@@ -1,0 +1,161 @@
+// drops.tap: plucked strings as drops falling into a pond at night.
+//
+// Every note is a drop.  It falls where its pitch puts it, low notes on the
+// left and high ones on the right, and the ring it makes travels outwards
+// for as long as the string rings, as tall as the string is loud and the
+// colour of the note's place in the octave, with smaller rings following
+// inside it.  Rings from different notes cross and add, as they do on
+// water.  The pond is seen from its bank, so the rings are flattened and
+// the far ones small.  The moon lights the water more the louder the whole
+// is, and its reflection is broken up by every ring that passes through it.
+//
+// It reads the two sides of the output, and the voices of a voices(...)
+// block bound to `strings` whose voice has one meter:
+//
+//   level  how loudly the string is ringing, 0..1
+//
+// To use it from another graph:
+//
+//   use "../visualizers/drops";
+//   tap mix.l, mix.r -> drops;
+meta { rate = 48000; channels = 2; visualizer = "drops"; }
+
+use "utility/music_note";
+
+const MOST = 16;                          // the most voices it draws
+
+viz drops 512x256 (left, right) {
+  state shimmer = 0;                      // the water never quite stands still
+  state vx[MOST] = 0;                     // each drop: where it fell,
+  state vy[MOST] = 0;
+  state vs[MOST] = 0;                     // how near it is (1 over its scale),
+  state vf[MOST] = 0;                     // how far its ring has travelled,
+  state vr[MOST] = 0;                     // and its colour times its height
+  state vg[MOST] = 0;
+  state vb[MOST] = 0;
+  state ar = 0;                           // the sum of the rings at the pixel being drawn
+  state ag = 0;
+  state ab = 0;
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+  hue(h)  = rgb(sat(abs(frac(h) * 6 - 3) - 1), sat(2 - abs(frac(h) * 6 - 2)), sat(2 - abs(frac(h) * 6 - 4)));
+
+  SHORE = 76;                             // where the far bank is
+  MX    = 404;                            // the moon
+  MY    = 34;
+  loud  = smooth(max(i < n) max(abs(left[i]), abs(right[i])), 5ms, 400ms);
+  shimmer = shimmer + 1 / fps;
+
+  // where a note's drop falls: across by pitch, C2 to C6; near or far by
+  // its place in the octave, so the notes of a chord do not land in a row
+  dx_(i)  = 36 + sat((strings[i].pitch - 36) / 48) * (W - 72);
+  dy_(i)  = SHORE + 26 + frac(strings[i].pitch * 7 / 12) * (H - SHORE - 50);
+  // the pond is seen at a slant: a ring is 2.6 times as wide as it is tall,
+  // and everything is smaller the further off it is
+  scale(i) = 0.45 + 0.55 * (dy_(i) - SHORE) / (H - SHORE);
+  // the ring: its front 90 pixels a second from the drop, as tall as the
+  // string is loud (over 66 dB)
+  front(i) = 4 + 90 * strings[i].age / 1s;
+  tall(i)  = strings[i].alive * sat(1 + db(max(strings[i].level, 0.000001)) / 66) / (1 + front(i) / 400);
+
+  // what the pixels need of each drop, worked out once a frame
+  for i in 0..strings.max {
+    vx[i] = dx_(i);
+    vy[i] = dy_(i);
+    vs[i] = 1 / scale(i);
+    vf[i] = front(i);
+    vr[i] = hue(strings[i].pitch / 12).r * tall(i);
+    vg[i] = hue(strings[i].pitch / 12).g * tall(i);
+    vb[i] = hue(strings[i].pitch / 12).b * tall(i);
+  }
+
+  for y in 0..H {
+    for x in 0..W {
+      if y < SHORE {
+        // the sky: stars, the moon and its halo, the far bank as a dark line of trees
+        mdx  = x - MX + 0.5;
+        mdy  = y - MY + 0.5;
+        md   = sqrt(mdx * mdx + mdy * mdy);
+        star = frac(sin(x * 12.9898 + y * 78.233) * 4375.85);
+        twinkle = 0.6 + 0.4 * sin(shimmer * 3 + star * 400);
+        night = mix(#0a1030, #03040c, sat(1 - y / SHORE));
+        halo = #9fb8ff * ((0.12 + 0.5 * loud) * exp(-max(md - 13, 0) / (14 + 40 * loud)));
+        trees = y > SHORE - 5 - 3 * frac(sin(floor(x / 3) * 7.31) * 91.7) - 2 * sin(x * 0.02);
+        sky  = if md < 13 then mix(#fff8e0, #d8d2b8, sat((mdx * 0.6 - mdy * 0.5 + 4) / 16) * 0.5)
+               else if trees then #020306
+               else if star > 0.996 then mix(night, #ffffff, twinkle)
+               else rgb(night.r + halo.r, night.g + halo.g, night.b + halo.b);
+        px(x, y, sky);
+      } else {
+        // the water: every ring's height here, in its own colour
+        far  = (y - SHORE) / (H - SHORE);                  // 0 at the far bank, 1 at the viewer's feet
+        // sharp ahead of a ring's front, trailing ripples behind it
+        ar = 0;
+        ag = 0;
+        ab = 0;
+        for i in 0..strings.max {
+          if vr[i] + vg[i] + vb[i] > 0.004 {
+            d = sqrt((x - vx[i]) ^ 2 + ((y - vy[i]) * 2.6) ^ 2) * vs[i] - vf[i];
+            w = cos(d * 0.42) * (if d > 0 then exp(-(d / 5) ^ 2) else exp(d / 46));
+            ar = ar + vr[i] * w;
+            ag = ag + vg[i] * w;
+            ab = ab + vb[i] * w;
+          }
+        }
+        hr   = ar;
+        hg   = ag;
+        hb   = ab;
+        h    = (hr + hg + hb) / 2;                         // the height itself, near enough
+        deep = mix(#0a1436, #02030a, far);
+        // the moon's path on the water, pushed about by the rings and by a slow swell
+        sway = 5 * sin(y * 0.33 + shimmer * 2.2) * far + 26 * h;
+        path = exp(-((x - MX + sway) / (5 + 26 * far)) ^ 2) * (0.5 + 0.5 * sin(y * 1.9 + shimmer * 4 + x * 0.05)) ^ 2;
+        moon = #cfd8ff * (path * (0.25 + 0.9 * loud));
+        // a crest catches the moon; a trough is darker than still water
+        glint = sat(h * 1.6) ^ 2;
+        dip  = 1 + 0.8 * clamp(h, -0.6, 0);
+        px(x, y, rgb((deep.r + moon.r) * dip + 1.4 * max(hr, 0) + glint,
+                     (deep.g + moon.g) * dip + 1.4 * max(hg, 0) + glint,
+                     (deep.b + moon.b) * dip + 1.4 * max(hb, 0) + glint));
+      }
+    }
+  }
+
+  // each drop as it falls, for the first tenth of a second of its note
+  for i in 0..strings.max {
+    fell = strings[i].age / 100ms;
+    if strings[i].alive > 0.5 && fell < 1 {
+      ink = mix(hue(strings[i].pitch / 12), #ffffff, 0.7);
+      at  = lerp(dy_(i) - 70, dy_(i), fell * fell);
+      rect(dx_(i) - 1 .. dx_(i) + 1, at - 10 .. at, ink * (0.4 + 0.6 * fell));
+      rect(dx_(i) - 1 .. dx_(i) + 2, at - 3 .. at, ink);
+    }
+  }
+}
+
+// something to look at: a slow tune on six plucked strings
+step  = floor(plain(now) * 2.5);
+tick  = step != step';
+pent(d)  = if d == 0 then 0 else if d == 1 then 2 else if d == 2 then 4 else if d == 3 then 7 else 9;
+tune(s)  = (s * 3 + floor(s / 6) * 4) % 14;
+note(s)  = 43 + 12 * floor(tune(s) / 5) + pent(tune(s) % 5);
+played   = music_note { pitch = note(step), velocity = 0.6 + 0.3 * (step % 4 == 0) };
+
+strings = voices(6, on = event(tick, 0, played), steal = quietest) v {
+  period = 1 / max(voice_freq(v), 30hz);
+  id = audio(v.id);
+  t  = if id != id' then 0 else t' + 1;
+  burst = noise() * v.velocity * (if t < period.smp then 1 else 0);
+  ring  = delay(s, period, max = 40ms, interp = linear);
+  s     = burst + exp(-6.9 * period / 4s) * onepole(ring, 12khz);
+
+  out   = pan(dc_block(s), voice_spread(v, 6, 0.7));
+  alive = v.age < 50ms || s.peak > 0.0005;
+
+  meter level = s.peak [0..1];
+}
+mix = strings * 0.4;
+
+tap mix.l, mix.r -> drops;
+out = mix;

@@ -1,10 +1,18 @@
+meta { visualizer = "strobe"; }
+
+use "../visualizers/strobe";
+
 param type      = sine | saw | triangle | square;
 param frequency = 440hz [0.1hz..20khz];
 param phase     = 0rad  [0..tau];
 
-out = match type {
+y = match type {
   sine     => sine(frequency, phase),
   saw      => saw(frequency, phase),
   triangle => tri(frequency, phase, 0.5),
   square   => square(frequency, phase, 0.5),
 };
+
+// the picture: a strobe tuner, the frequency and one cycle of the wave
+tap y -> strobe;
+out = y;

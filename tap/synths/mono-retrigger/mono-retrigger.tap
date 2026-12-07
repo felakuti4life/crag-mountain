@@ -1,0 +1,64 @@
+// mono-retrigger.tap: a one-voice synth whose envelope starts over on every
+// key, at the sample the key was played.
+//
+// An `on` block is a callback for a firing of an event.  It is not a loop:
+// its body runs once for each firing queued for the block being worked out,
+// in the order the host sent them, and what it leaves in a `state` takes
+// effect at the sample that firing was aimed at.  Here the two note events
+// keep up to eight firings a block each (their `queue`), so a fast run of
+// notes inside one block is played note for note.
+//
+// The states are the whole voice: which key sounds, how hard it was struck,
+// whether it is held, and how many keys have been struck.  The rest of the
+// graph reads them as signals that step in the middle of a block, so the
+// oscillator changes pitch and the envelope restarts exactly on the note,
+// not at the next block boundary.
+
+use "utility/music_note";
+use "../visualizers/solo";
+
+meta { visualizer = "solo"; }
+
+event note_on:  music_note midi note_on;
+event note_off: music_note midi note_off;
+
+param cutoff = 3khz [200hz..12khz] "Cutoff";
+param amp "Envelope" {
+  attack  = 5ms   [1ms..2s]  "A";
+  decay   = 150ms [1ms..2s]  "D";
+  sustain = 0.6   [0..1]     "S";
+  release = 250ms [1ms..5s]  "R";
+}
+param volume = -9db [-60db..6db] "Volume" : gain;
+
+state pitch  = 69;     // the key that sounds
+state level  = 0;      // how hard it was struck
+state gate   = 0;      // 1 while that key is held
+state struck = 0;      // goes up with every key: restarts the envelope
+
+on note_on n {
+  if n.velocity > 0 {
+    pitch  = n.pitch;
+    level  = n.velocity;
+    gate   = 1;
+    struck = struck + 1;
+  } else if n.pitch == pitch {
+    gate = 0;                       // velocity 0 is a note-off, as in MIDI
+  }
+}
+
+on note_off n {
+  if n.pitch == pitch { gate = 0; }  // only the key that sounds lets go
+}
+
+// gate_adsr starts its attack over whenever `retrig` changes, so a key played
+// while another is held (legato) restarts the envelope too.
+env = gate_adsr(gate, amp.attack, amp.decay, amp.sustain, amp.release, retrig = struck);
+
+y = saw(mtof(pitch)).lpf(cutoff) * env * level * volume;
+
+// the picture: the wave as a sun as high as the envelope, over the envelope's past
+tap y, env, pitch, gate -> solo;
+out = y;
+
+meter envelope = env.peak [0..1] as "Env";

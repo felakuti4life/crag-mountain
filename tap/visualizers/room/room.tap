@@ -1,0 +1,173 @@
+// room.tap: five speakers and a sub being folded down to two, seen from
+// above and then as wiring.
+//
+// On the left is the room.  The listener sits in the middle, facing up the
+// frame, with the speakers where the standard puts them: centre straight
+// ahead, the front pair 30 degrees either side, the surrounds 110 degrees
+// round, and the sub in the corner.  Each sends rings across the floor
+// towards the listener, as strong as it is loud, and lights the floor under
+// itself.
+//
+// On the right is what a fold-down does with them.  Each channel is a lamp,
+// and from it a wire runs to the left or the right of the two outputs, or to
+// both: full for the front pair, 3 dB down (drawn thinner) for the centre
+// and the surrounds.  Light runs along a wire as fast and as bright as the
+// channel is loud.  The sub's wire stops short: the fold-down leaves it out.
+// At the far end are the two outputs, as meters.
+//
+// It reads eight signals, a channel each: the six of the surround signal in
+// the order front left, front right, centre, sub, back left, back right,
+// and the two of the stereo signal made from them.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/room";
+//   tap s.fl, s.fr, s.fc, s.lfe, s.bl, s.br, out.l, out.r -> room;
+meta { rate = 48000; channels = 2; visualizer = "room"; }
+
+viz room 512x256 (fl, fr, fc, lfe, bl, br, left, right) {
+  state run = 0;                          // how far the rings and the lights on the wires have travelled
+  state pl = 0;                           // hold lines of the two outputs
+  state pr = 0;
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+  lv(v)   = sat(1 + db(max(v, 0.000001)) / 48);            // an amplitude as 0..1 over 48 dB
+
+  e0 = lv(smooth(max(i < n) abs(fl[i]), 2ms, 250ms));
+  e1 = lv(smooth(max(i < n) abs(fr[i]), 2ms, 250ms));
+  e2 = lv(smooth(max(i < n) abs(fc[i]), 2ms, 250ms));
+  e3 = lv(smooth(max(i < n) abs(lfe[i]), 2ms, 250ms));
+  e4 = lv(smooth(max(i < n) abs(bl[i]), 2ms, 250ms));
+  e5 = lv(smooth(max(i < n) abs(br[i]), 2ms, 250ms));
+  el = lv(smooth(max(i < n) abs(left[i]), 2ms, 250ms));
+  er = lv(smooth(max(i < n) abs(right[i]), 2ms, 250ms));
+  run  = run + 1 / fps;
+  sink = 0.3 / fps;
+  pl   = max(el, pl - sink);
+  pr   = max(er, pr - sink);
+
+  // a colour for each channel
+  C0 = #4fd8ff;                           // front left
+  C1 = #ffb347;                           // front right
+  C2 = #f4f4ff;                           // centre
+  C3 = #ff4f6a;                           // sub
+  C4 = #6a7dff;                           // back left
+  C5 = #ff7a3d;                           // back right
+
+  // the room: 256 by 256, the listener at (128, 136), the speakers 100 away
+  LX = 128;
+  LY = 136;
+  // rings from a speaker at (sx, sy): they leave it every 60 pixels at 90 a
+  // second, and thin out with distance
+  wave(x, y, sx, sy, e) = 0.6 * e * (0.5 + 0.5 * cos(tau * (sqrt((x - sx) ^ 2 + (y - sy) ^ 2) / 60 - run * 1.5))) ^ 4
+                            * exp(-sqrt((x - sx) ^ 2 + (y - sy) ^ 2) / 90);
+  pool(x, y, sx, sy, e) = (0.1 + 0.7 * e) * exp(-((x - sx) ^ 2 + (y - sy) ^ 2) / 200);
+  for y in 0..H {
+    for x in 0..256 {
+      w0 = wave(x, y, 78, 49, e0) + pool(x, y, 78, 49, e0);
+      w1 = wave(x, y, 178, 49, e1) + pool(x, y, 178, 49, e1);
+      w2 = wave(x, y, 128, 36, e2) + pool(x, y, 128, 36, e2);
+      w3 = wave(x, y, 226, 30, e3) + pool(x, y, 226, 30, e3);
+      w4 = wave(x, y, 34, 170, e4) + pool(x, y, 34, 170, e4);
+      w5 = wave(x, y, 222, 170, e5) + pool(x, y, 222, 170, e5);
+      tile = (floor(x / 16) + floor(y / 16)) % 2 == 0;     // the floor
+      wall = x < 3 || x > 252 || y < 3 || y > 252;
+      base = if wall then #2a3040 else if tile then #0a0c12 else #0c0f16;
+      px(x, y, rgb(base.r + C0.r * w0 + C1.r * w1 + C2.r * w2 + C3.r * w3 + C4.r * w4 + C5.r * w5,
+                   base.g + C0.g * w0 + C1.g * w1 + C2.g * w2 + C3.g * w3 + C4.g * w4 + C5.g * w5,
+                   base.b + C0.b * w0 + C1.b * w1 + C2.b * w2 + C3.b * w3 + C4.b * w4 + C5.b * w5));
+    }
+  }
+  // the speakers as boxes, the listener as a head with a nose
+  for q in [[78, 49, C0], [178, 49, C1], [128, 36, C2], [226, 30, C3], [34, 170, C4], [222, 170, C5]] {
+    rect(q[0] - 6 .. q[0] + 7, q[1] - 6 .. q[1] + 7, #05060a);
+    rect(q[0] - 4 .. q[0] + 5, q[1] - 4 .. q[1] + 5, q[2]);
+    rect(q[0] - 2 .. q[0] + 3, q[1] - 2 .. q[1] + 3, #05060a);
+  }
+  for dy in 0..19 {
+    for dx in 0..19 {
+      d = sqrt((dx - 9) ^ 2 + (dy - 9) ^ 2);
+      if d < 8.5 { px(LX - 9 + dx, LY - 9 + dy, if d > 6.5 then #dfe6ff else #1a2030); }
+    }
+  }
+  rect(LX - 1 .. LX + 2, LY - 13 .. LY - 8, #dfe6ff);
+  text(70, 60, "L");
+  text(180, 60, "R");
+  text(126, 16, "C");
+  text(212, 42, "SUB");
+  text(26, 182, "LS");
+  text(214, 182, "RS");
+
+  // the wiring: six lamps down the left, two outputs on the right
+  rect(256 .. W, 0 .. H, #06070c);
+  vline(256, 0 .. H, #2a3040);
+  AX = 300;                               // where the wires leave
+  BX = 452;                               // and arrive
+  UP = 84;                                // the left output's height
+  DN = 172;                               // the right output's
+  // a wire from height ya to yb carrying level e: dim all along, with
+  // lights that travel it, in the channel's colour, `thick` pixels thick
+  for q in [[30, UP, e0, C0, 2], [222, DN, e1, C1, 2], [94, UP, e2, C2, 1], [94, DN, e2, C2, 1],
+            [158, UP, e4, C4, 1], [190, DN, e5, C5, 1]] {
+    for k in 0..BX - AX {
+      t  = k / (BX - AX);
+      s  = t * t * (3 - 2 * t);           // leaves and arrives level
+      t1 = (k + 1) / (BX - AX);
+      wy = lerp(q[0], q[1], s);
+      wz = lerp(q[0], q[1], t1 * t1 * (3 - 2 * t1));
+      go = frac(k / 38 - run * (0.6 + 1.6 * q[2]));
+      on_ = sat(1 - go * 3) * q[2];
+      rect(AX + k .. AX + k + 1, min(wy, wz) - q[4] + 1 .. max(wy, wz) + q[4], mix(q[3] * 0.3, mix(q[3], #ffffff, 0.4), on_));
+    }
+  }
+  // the sub's wire goes nowhere
+  for k in 0..40 {
+    rect(AX + k .. AX + k + 1, 126 .. 127, C3 * (0.16 + 0.5 * e3 * sat(1 - k / 40)));
+  }
+  rect(AX + 39 .. AX + 41, 121 .. 132, C3 * 0.6);
+
+  for q in [[30, e0, C0], [222, e1, C1], [94, e2, C2], [126, e3, C3], [158, e4, C4], [190, e5, C5]] {
+    rect(AX - 22 .. AX - 2, q[0] - 9 .. q[0] + 9, #141824);
+    rect(AX - 20 .. AX - 4, q[0] - 7 .. q[0] + 7, q[2] * (0.12 + 0.88 * q[1]));
+  }
+  text(264, 26, "L");
+  text(264, 218, "R");
+  text(264, 90, "C");
+  text(260, 122, "SUB");
+  text(262, 154, "LS");
+  text(262, 186, "RS");
+
+  // the two outputs
+  for q in [[UP, el, pl, C0], [DN, er, pr, C1]] {
+    for y in 0..60 {
+      v   = (59 - y) / 60;
+      gap = y % 4 == 3;
+      rect(BX + 6 .. BX + 30, q[0] - 30 + y .. q[0] - 29 + y,
+           if gap then #06070c else if v <= q[1] then mix(q[3] * 0.5, mix(q[3], #ffffff, 0.5), v) else #141824);
+    }
+    hline(q[0] + 30 - q[2] * 60, BX + 6 .. BX + 30, #ffffff);
+  }
+  text(BX + 38, UP - 4, "L");
+  text(BX + 38, DN - 4, "R");
+}
+
+// something to look at: a sound that walks round the room, a voice in the
+// centre, a kick in the sub, and the fold-down of all six
+lfo(f)  = 0.5 + 0.5 * sine(f);
+turn    = phasor(0.25hz);                 // once round the four corners every four seconds
+near(a) = max(1 - 4 * abs(frac(turn - a + 0.5) - 0.5), 0);
+src     = (saw(196hz) + saw(293.7hz)).lpf(1.8khz) * 0.4;
+speech  = saw(130hz).lpf(900hz) * (square(1.3hz) * 0.5 + 0.5).lpf(6hz) * 0.5;
+beat    = square(1hz) * 0.5 + 0.5;
+thump   = sine(48hz) * max(beat - beat.lpf(3hz), 0).lpf(40hz) * 2;
+
+s_fl = src * near(0);
+s_fr = src * near(0.25);
+s_br = src * near(0.5);
+s_bl = src * near(0.75);
+k    = 1 / sqrt(2);
+mix  = stereo { l = (s_fl + k * speech + k * s_bl) * 0.6, r = (s_fr + k * speech + k * s_br) * 0.6 };
+
+tap s_fl, s_fr, speech, thump, s_bl, s_br, mix.l, mix.r -> room;
+out = mix;

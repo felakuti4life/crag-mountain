@@ -1,0 +1,98 @@
+// terrain.tap: the spectrum laid down as land, seen from just above it.
+//
+// Twenty times a second the spectrum of the block (48 bands, a sixth of an
+// octave apart) is written down as a row of a state array.  The rows are
+// drawn in perspective, the newest under the viewer's feet and the oldest at
+// the horizon, bass in the middle and treble out at both sides: a note is a
+// ridge running away into the distance for as long as it lasted.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/terrain";
+//   tap signal -> terrain;
+//
+// A viz block reads one channel, so tap a mono signal: for a stereo one,
+// mono = 0.5 * (s.l + s.r); tap mono -> terrain;
+meta { rate = 48000; channels = 1; visualizer = "terrain"; }
+
+const ROWS  = 48;                         // rows of land, two and a half seconds deep
+const BANDS = 48;
+
+viz terrain 512x256 {
+  state land[ROWS * BANDS] = 0;           // row r is land[r * BANDS ..], oldest overwritten first
+  state newest = 0;                       // the row written last
+  state drift  = 0;                       // 0..1: how far the land has moved towards the next row
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+
+  // The level, 0..1 over 48 dB, at k cycles per block, read through a window
+  // six cycles long or the whole block (see horizon.tap).
+  len(k)    = min(n, 6 * n / k);
+  win(i, k) = 0.5 - 0.5 * cos(tau * i / len(k));
+  re(k)     = sum(i < len(k)) win(i, k) * in[i] * cos(tau * k * i / n);
+  im(k)     = sum(i < len(k)) win(i, k) * in[i] * sin(tau * k * i / n);
+  level(k)  = sat((db(4 * sqrt(re(k) ^ 2 + im(k) ^ 2) / len(k)) + 54) / 48);
+
+  // a new row every 50 ms
+  drift = drift + 1 / (50ms * fps);
+  if drift >= 1 {
+    drift  = drift - floor(drift);
+    newest = (newest + 1) % ROWS;
+    for b in 0..BANDS { land[newest * BANDS + b] = level(1.12 ^ b); }
+  }
+
+  sky  = H * 0.2;                         // the row everything shrinks towards
+  tall = H * 0.5;                         // the height of a full-scale ridge at the viewer's feet
+
+  // Row `age` rows back is at distance z (1 at the foot of the picture): its
+  // ground is at row ground(z) of the picture, and everything on it is 1 / z
+  // the size.
+  far(age)  = 1 + (age + drift) * 0.075;
+  ground(z) = sky + (H - sky) / z;
+  // Which band is at column x of a row at distance z: bass in the middle,
+  // treble 0.4 of the picture's width away at the viewer's feet, and then the
+  // same again mirrored, so that the land has no edge.
+  across(x, z) = abs(x - W / 2) * z / (W * 0.4) * (BANDS - 1);
+  fold(p)      = abs((p + BANDS - 1) % (2 * BANDS - 2) - (BANDS - 1));
+  height(r, p) = lerp(land[r * BANDS + floor(p)], land[r * BANDS + floor(p) + 1], frac(p));
+
+  // the sky, lightest where the land ends
+  rim = ground(far(ROWS - 1));
+  for y in 0..H {
+    hline(y, mix(#03050b, #16405a, sat(1 - abs(y - rim) / (H * 0.4)) ^ 3));
+  }
+
+  // from the far edge to the viewer, each row hiding what is behind it
+  for back in 0..ROWS {
+    age  = ROWS - 1 - back;
+    r    = (newest - age + ROWS) % ROWS;
+    z    = far(age);
+    base = ground(z);
+    next = ground(max(far(age - 1), 0.9));            // the ground of the row in front
+    grow = if age < 1 then drift else 1;              // the newest rises out of the ground
+    haze = sat(1.1 - (age + drift) / ROWS) ^ 2;       // the far land is fainter
+    for x in 0..W {
+      h   = height(r, fold(across(x, z))) ^ 1.5 * grow;
+      top = base - tall * h / z;
+      // the slope below the line, lighter on high ground
+      rect(x .. x + 1, top .. next + 1, mix(#03060c, #0c3040, haze * (0.2 + 0.8 * h)));
+      // the line: teal in the valleys, through green, to pale gold on the peaks
+      ink = mix(mix(#0f6f86, #3ff0a8, sat(h * 2.2)), #fbffb8, sat(h * 2.2 - 1));
+      rect(x .. x + 1, top .. top + 1.6, mix(#0c3040, ink, haze * (0.3 + 0.7 * sat(h * 4))));
+    }
+  }
+}
+
+// something to look at: a bass note, a chord above it that brightens and
+// dims, and a bell now and then
+lfo(f) = 0.5 + 0.5 * sine(f);
+beat   = square(0.8hz) * 0.5 + 0.5;
+ping   = (beat - beat.lpf(2hz)).lpf(30hz);
+bass   = saw(55hz).lpf(200hz) * (0.3 + 0.7 * lfo(0.9hz));
+chord  = (saw(220hz) + saw(277.2hz) + saw(329.6hz)).lpf(300hz + 4khz * lfo(0.17hz)) * 0.25;
+bell   = (sine(1760hz) + 0.6 * sine(2637hz) + 0.4 * sine(4186hz)) * ping * 0.8;
+sig    = (bass + chord + bell) * 0.3;
+
+tap sig -> terrain;
+out = sig;

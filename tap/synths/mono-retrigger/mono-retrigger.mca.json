@@ -1,0 +1,42 @@
+{
+  "graph": "mono-retrigger",
+  "block_size": 512,
+  "results": [
+    {
+      "label": "Intel Haswell (x86-64-v3)",
+      "triple": "x86_64-linux-gnu",
+      "march": "x86-64",
+      "mcpu": "haswell",
+      "arch": "x86-64",
+      "ipc": 2.0861,
+      "block_rthroughput": 1447.5,
+      "cycles_per_sample": 2.8271,
+      "insns_per_block": 3922,
+      "uops_per_block": 5790
+    },
+    {
+      "label": "Intel Skylake-AVX512 (x86-64-v4)",
+      "triple": "x86_64-linux-gnu",
+      "march": "x86-64",
+      "mcpu": "skylake-avx512",
+      "arch": "x86-64",
+      "ipc": 2.1786,
+      "block_rthroughput": 1142.0,
+      "cycles_per_sample": 2.2305,
+      "insns_per_block": 4562,
+      "uops_per_block": 5858
+    },
+    {
+      "label": "AMD Zen 3 (znver3)",
+      "triple": "x86_64-linux-gnu",
+      "march": "x86-64",
+      "mcpu": "znver3",
+      "arch": "x86-64",
+      "ipc": 3.5116,
+      "block_rthroughput": 666.33,
+      "cycles_per_sample": 1.3014,
+      "insns_per_block": 3931,
+      "uops_per_block": 3998
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+// poly-synth.tap: an eight-voice synth written with voices(n).
+//
+// The block after `voices(...)` is one voice.  It is written once and runs
+// once per sounding voice: every x' and every filter in it has a state of its
+// own per voice, and `v` is the note that voice is playing.  A note-on goes to
+// a free voice; when all eight are busy the oldest is taken.
+//
+// The two meters in the block are per voice.  A host reads them as
+// lead[0].level, lead[1].level, ...: poly-synth.face draws a strip and an
+// envelope position for each voice from them, and the viz block below reads
+// the same values to draw the voices by pitch.
+
+use "utility/music_note";
+use saw_shape, pulse_shape, ramp from "../synths/poly/kit";
+
+meta { rate = 48000; visualizer = "voice_map"; }
+
+event note_on:  music_note;
+event note_off: music_note;
+
+param osc "Oscillators" {
+  shape  = 0.3 [0..1]       "Saw / Pulse";
+  width  = 0.5 [0.05..0.95] "Width";
+  detune = 8   [0..50]      "Detune";     // cents between the two oscillators
+  sub    = 0.3 [0..1]       "Sub";
+}
+param filter "Filter" {
+  cutoff    = 700hz [40hz..12khz] "Cutoff";
+  resonance = 2     [0.5..12]     "Res" pow 2;
+  env       = 3     [0..6]        "Env";  // octaves the envelope opens it
+  key       = 0.5   [0..1]        "Key";  // how far the cutoff follows the note
+}
+param amp "Amp" {
+  attack  = 4ms   [1ms..2s];
+  decay   = 300ms [5ms..4s];
+  sustain = 0.6   [0..1];
+  release = 400ms [5ms..6s];
+}
+param fenv "Filter Env" {
+  attack  = 2ms   [1ms..2s];
+  decay   = 500ms [5ms..4s];
+  sustain = 0.25  [0..1];
+  release = 400ms [5ms..6s];
+}
+param spread = 0.6 [0..1]         "Spread";
+param volume = -9db [-60db..6db]  "Volume" : gain;
+
+lead = voices(8, on = note_on, off = note_off) v {
+  f   = voice_freq(v);
+  a   = voice_adsr(v, amp.attack, amp.decay, amp.sustain, amp.release);
+  fe  = voice_adsr(v, fenv.attack, fenv.decay, fenv.sustain, fenv.release);
+
+  // two oscillators a few cents apart, and a sine an octave down
+  r   = 2 ^ (osc.detune / 2400);
+  dt1 = plain(f) * r / sr;
+  dt2 = plain(f) / r / sr;
+  p1  = ramp(dt1);
+  p2  = ramp(dt2);
+  o1  = lerp(saw_shape(p1, dt1), pulse_shape(p1, dt1, osc.width), osc.shape);
+  o2  = lerp(saw_shape(p2, dt2), pulse_shape(p2, dt2, osc.width), osc.shape);
+  x   = 0.5 * (o1 + o2) + osc.sub * sine(f / 2);
+
+  fc  = filter.cutoff * 2 ^ (filter.env * fe + filter.key * (v.pitch - 60) / 12);
+  y   = svf(x, fc, filter.resonance).low * a * v.velocity;
+  out = pan(y, voice_spread(v, 8, spread));
+
+  // the voice is free again once its envelope has run out
+  alive = v.gate > 0.5 || a.peak > 0.0005;
+
+  meter level = a.peak [0..1]                              as "Level";
+  meter pos   = voice_adsr_pos(v, a, amp.sustain) [0..4]   as "Envelope";
+}
+
+out = lead * volume * 0.35;
+
+meter playing = lead.active [0..8] as "Playing";
+
+// The voices by pitch: a bar where each note sits between C1 and C8, as tall
+// as its envelope, dim once the key is up.
+viz voice_map 256x96 {
+  fill(#0c0d10);
+  hline(H - 5, #3a3d42);
+  for i in 0..lead.max {
+    if lead[i].alive > 0.5 {
+      x = (lead[i].pitch - 24) / 84 * W;
+      h = lead[i].level * (H - 12);
+      rect(x - 2 .. x + 3, H - 6 - h .. H - 6, if lead[i].gate > 0.5 then #f2a23a else #7a5a2c);
+    }
+  }
+}

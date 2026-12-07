@@ -1,0 +1,145 @@
+// gonio.tap: a stereo signal on a goniometer, the screen a mastering room
+// keeps an eye on.
+//
+// Every sample is a point: how far up is the middle of the picture (left
+// plus right), how far to the left is its sides (left minus right).  A mono sound
+// is a line straight up, one that is all in the left or the right a line
+// leaning 45 degrees that way, a wide one a cloud, and one that would cancel
+// in mono a line lying flat.  The screen remembers, so the points leave
+// light that fades; it is teal where the sound is the middle's and rose
+// where it is the sides'.
+//
+// On the left are the levels of the middle and the sides; on the right the
+// levels of left and right, and under the screen how alike the two are,
+// from -1 (the same, turned over) through 0 (nothing in common) to +1 (the
+// same).
+//
+// It reads two signals, a channel each: the left and the right.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/gonio";
+//   tap s.l, s.r -> gonio;
+meta { rate = 48000; channels = 2; visualizer = "gonio"; }
+
+const SIDE = 224;                         // the screen, a square of this many cells
+
+viz gonio 512x256 (left, right) {
+  state lit[SIDE * SIDE] = 0;             // the light left on the screen
+  state pm = 0;                           // hold lines of the four meters
+  state ps = 0;
+  state pl = 0;
+  state pr = 0;
+
+  sat(v)  = clamp(v, 0, 1);
+  lv(v)   = sat(1 + db(max(v, 0.000001)) / 48);            // an amplitude as 0..1 over 48 dB
+
+  // the light fades, and this block's samples add theirs: each sample and
+  // two points on the way to the next, so a fast line is still a line
+  keep = exp(-1 / (140ms * fps));
+  for c in 0..SIDE * SIDE { lit[c] = lit[c] * keep; }
+  loud = smooth(max(i < n) max(abs(left[i]), abs(right[i])), 5ms, 600ms);
+  zoom = 0.46 * SIDE / max(loud * 1.5, 0.05);              // the picture fills the screen at any level
+  for i in 0..n - 1 {
+    for h in 0..3 {
+      l = lerp(left[i], left[i + 1], h / 3);
+      r = lerp(right[i], right[i + 1], h / 3);
+      x = floor(SIDE / 2 + clamp((r - l) * 0.7071 * zoom, -SIDE / 2 + 1, SIDE / 2 - 1));
+      y = floor(SIDE / 2 - clamp((l + r) * 0.7071 * zoom, -SIDE / 2 + 1, SIDE / 2 - 1));
+      c = y * SIDE + x;
+      lit[c] = min(lit[c] + 0.3, 2.5);
+    }
+  }
+
+  // the measures
+  em   = lv(smooth(max(i < n) abs(left[i] + right[i]) * 0.5, 1ms, 200ms));
+  es   = lv(smooth(max(i < n) abs(left[i] - right[i]) * 0.5, 1ms, 200ms));
+  el   = lv(smooth(max(i < n) abs(left[i]), 1ms, 200ms));
+  er   = lv(smooth(max(i < n) abs(right[i]), 1ms, 200ms));
+  both = mean(i < n) left[i] * right[i];
+  pow  = sqrt((mean(i < n) left[i] * left[i]) * (mean(i < n) right[i] * right[i]));
+  alike = smooth(if pow > 0.0000001 then clamp(both / pow, -1, 1) else 0, 80ms, 80ms);
+  sink = 0.3 / fps;
+  pm   = max(em, pm - sink);
+  ps   = max(es, ps - sink);
+  pl   = max(el, pl - sink);
+  pr   = max(er, pr - sink);
+
+  fill(#05070a);
+
+  // the screen
+  X0 = (W - SIDE) / 2;
+  Y0 = 4;
+  for y in 0..SIDE {
+    for x in 0..SIDE {
+      dx = x - SIDE / 2 + 0.5;
+      dy = y - SIDE / 2 + 0.5;
+      d  = sqrt(dx * dx + dy * dy);
+      // the graticule: the two axes, the two diagonals, a circle
+      axis = abs(dx) < 0.6 || abs(dy) < 0.6;
+      diag = abs(abs(dx) - abs(dy)) < 0.7;
+      ring = abs(d - SIDE * 0.46) < 0.7;
+      back = if d > SIDE * 0.5 then #05070a
+             else if axis || ring then #1f2c33 else if diag then #152026 else mix(#0b1114, #070a0d, d / (SIDE * 0.5));
+      // teal towards the upright, rose towards the level
+      lean = abs(dx) / max(abs(dx) + abs(dy), 0.001);
+      tint = mix(#38ffd0, #ff4fa0, sat(lean * 1.6 - 0.3));
+      v    = lit[y * SIDE + x];
+      glow = mix(tint, #ffffff, sat(v - 1)) * sat(v);
+      px(X0 + x, Y0 + y, rgb(back.r + glow.r, back.g + glow.g, back.b + glow.b));
+    }
+  }
+  text(W / 2 - 3, Y0 + 2, "M");
+  text(X0 + 20, Y0 + 26, "L");
+  text(X0 + SIDE - 26, Y0 + 26, "R");
+  text(X0 + 4, Y0 + SIDE / 2 - 10, "+S");
+  text(X0 + SIDE - 18, Y0 + SIDE / 2 - 10, "-S");
+
+  // how alike the two sides are, under the screen
+  CY = Y0 + SIDE + 8;
+  for x in 0..SIDE {
+    u = x / (SIDE - 1) * 2 - 1;           // -1..+1 along the strip
+    on_ = (u >= 0 && u <= alike) || (u < 0 && u >= alike);
+    rect(X0 + x .. X0 + x + 1, CY .. CY + 8,
+         if on_ then (if u < 0 then mix(#ffb030, #ff3030, -u) else mix(#30c0a0, #40ff90, u)) else #121820);
+  }
+  rect(X0 + SIDE / 2 .. X0 + SIDE / 2 + 1, CY - 2 .. CY + 10, #d0d8e0);
+  rect(X0 + (alike + 1) * 0.5 * (SIDE - 1) - 1 .. X0 + (alike + 1) * 0.5 * (SIDE - 1) + 2, CY - 2 .. CY + 10, #ffffff);
+  text(X0 - 20, CY, "-1");
+  text(X0 + SIDE + 6, CY, "+1");
+
+  // four meters: the middle and the sides, the left and the right
+  MT = 24;
+  MB = 236;
+  high = MB - MT;
+  for q in [[30, em, pm, 0], [78, es, ps, 1], [W - 104, el, pl, 2], [W - 56, er, pr, 2]] {
+    x0 = q[0];
+    for y in MT..MB {
+      v   = (MB - y) / high;
+      gap = (MB - y) % 4 == 3;            // a ladder of lamps
+      ink = if q[3] == 0 then mix(#0f6a5a, #38ffd0, v) else if q[3] == 1 then mix(#7a1f50, #ff4fa0, v) else mix(#2a5a8a, #bfe4ff, v);
+      rect(x0 .. x0 + 26, y .. y + 1, if gap then #05070a else if v <= q[1] then ink else #10151b);
+    }
+    hline(MB - q[2] * high, x0 .. x0 + 26, #ffffff);
+  }
+  text(38, 8, "MID");
+  text(82, 8, "SIDE");
+  text(W - 94, 8, "L");
+  text(W - 46, 8, "R");
+}
+
+// something to look at: a bass in the middle, a chord that wanders from one
+// side to the other and opens out, and a breath of noise with nothing in
+// common between its two sides
+lfo(f) = 0.5 + 0.5 * sine(f);
+bass   = saw(55hz).lpf(300hz) * 0.5;
+pad    = (saw(220hz) + saw(277.2hz) + saw(329.6hz)).lpf(2khz) * 0.25;
+pad2   = (saw(221.3hz) + saw(278.4hz) + saw(331hz)).lpf(2khz) * 0.25;
+wide   = lfo(0.13hz);                     // 0: the two sides the same; 1: different
+where  = 0.5 + 0.4 * sine(0.21hz);
+l      = bass + pad * cos(where * pi / 2) * 1.3 + wide * noise().lpf(3khz) * 0.3;
+r      = bass + lerp(pad, pad2, wide) * sin(where * pi / 2) * 1.3 + wide * noise().lpf(3khz) * 0.3;
+mix    = stereo { l = l * 0.4, r = r * 0.4 };
+
+tap mix.l, mix.r -> gonio;
+out = mix;

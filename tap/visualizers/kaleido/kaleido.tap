@@ -1,0 +1,73 @@
+// kaleido.tap: the waveform in a kaleidoscope.
+//
+// Each pixel is folded back into one wedge of the picture a few times over
+// (mirror, shift, turn), and what is left of its position picks two samples
+// of the block.  Their signs choose the colour of the glass and their sizes
+// how bright it is, so the picture is the waveform woven with itself and
+// mirrored: smooth sounds give broad panes, bright ones fine lace.  The
+// mirrors turn slowly, and faster when it is loud.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/kaleido";
+//   tap signal -> kaleido;
+//
+// A viz block reads one channel, so tap a mono signal: for a stereo one,
+// mono = 0.5 * (s.l + s.r); tap mono -> kaleido;
+meta { rate = 48000; channels = 1; visualizer = "kaleido"; }
+
+viz kaleido 384x192 {
+  state turn = 0;                         // angle of the mirrors
+
+  sat(v) = clamp(v, 0, 1);
+
+  peak = max(i < n) abs(in[i]);
+  gain = smooth(peak, 0ms, 400ms);        // up at once, down slowly
+  glow = smooth(peak, 100ms, 100ms);
+  turn = turn + (0.12 + 1.2 * glow) / fps;   // radians a second, a frame's worth of them
+  g    = 1 / max(gain, 0.05);
+
+  start = min(i in 1..n / 4) (if in[i - 1] < 0 && in[i] >= 0 then i else n / 4);
+  c1 = cos(turn);        s1 = sin(turn);
+  c2 = cos(turn * 0.61 + 0.9);  s2 = sin(turn * 0.61 + 0.9);
+  unit = H / 2;                           // one unit of the pattern, in pixels
+
+  for y in 0..H {
+    for x in 0..W {
+      // Mirror left-right and top-bottom, so the picture is always
+      // symmetric; then shift, turn and mirror twice more, so what is inside
+      // each quarter keeps changing as the mirrors turn.
+      x0 = (x - W / 2) / unit;
+      y0 = (y - H / 2) / unit;
+      xa = abs(x0) - 0.9;
+      ya = abs(y0) - 0.45;
+      xb = abs(xa * c1 - ya * s1) - 0.4;
+      yb = abs(xa * s1 + ya * c1) - 0.25;
+      xc = abs(xb * c2 - yb * s2);
+      yc = abs(xb * s2 + yb * c2);
+
+      // the last mirror is the diagonal; each side of it reads the block
+      pa = start + max(xc, yc) * n * 0.3;
+      pb = start + min(xc, yc) * n * 0.3 + n * 0.21;
+      ia = floor(pa);
+      ib = floor(pb);
+      a  = g * lerp(in[ia], in[ia + 1], pa - ia);
+      b  = g * lerp(in[ib], in[ib + 1], pb - ib);
+
+      // Four kinds of glass, by the signs of the two samples; brighter where
+      // both are large; and a dark line of lead wherever either crosses zero.
+      m    = sat(0.12 + 1.5 * sqrt(abs(a * b)));
+      lead = sat(min(abs(a), abs(b)) * 9);
+      c    = if a > 0 then (if b > 0 then mix(#2233b8, #5ad8ff, m) else mix(#6a22c0, #ff5aa8, m))
+                      else (if b > 0 then mix(#b02a6a, #ffb054, m) else mix(#0f6a6a, #8dffd2, m));
+      px(x, y, c * (lead * (0.6 + 0.4 * m) * sat(1.3 - 0.4 * (x0 * x0 * 0.25 + y0 * y0))));
+    }
+  }
+}
+
+// something to look at: a soft chord whose top note leans in and out
+lfo(f) = 0.5 + 0.5 * sine(f);
+sig    = (tri(196hz) + 0.8 * sine(293.7hz) + lfo(0.19hz) * 0.6 * saw(392.4hz).lpf(2khz)) * (0.1 + 0.14 * lfo(0.09hz));
+
+tap sig -> kaleido;
+out = sig;

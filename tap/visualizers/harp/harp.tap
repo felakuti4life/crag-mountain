@@ -1,0 +1,150 @@
+// harp.tap: a polyphonic synth as a harp that plays itself.
+//
+// There is a string for every key from C1 to C8, low on the left, the C
+// strings a little brighter.  A voice sets its string swinging: as wide as
+// its envelope and how hard it was played, in the colour of its note.  The
+// string is drawn where it is this instant, inside the faint shape of
+// everywhere it goes.  The more open the voice's filter, the more loops the
+// string breaks into, one for a dull note and up to five for a bright one,
+// so a filter sweep is seen as the string changing its mode.  A note begins
+// with a spark where the string was plucked, and a string whose key is up
+// swings on, dimmer, until its release is over.
+//
+// Behind the strings the output glows from the foot, left and right each on
+// its own side, in the colour of what is sounding.
+//
+// It reads the two sides of the output, and the voices of a voices(...)
+// block bound to `poly` whose voice has two meters, both 0..1:
+//
+//   level   the envelope that shapes the voice's loudness
+//   bright  how open or bright the voice is: a filter envelope, as a rule
+//
+// To use it from a synth:
+//
+//   use "../../visualizers/harp";
+//   tap mix.l, mix.r -> harp;            // for a mono synth: tap mix, mix -> harp;
+meta { rate = 48000; channels = 2; visualizer = "harp"; }
+
+use "utility/music_note";
+
+const LOW  = 24;                          // the lowest string: C1
+const KEYS = 85;                          // seven octaves and the C above, six pixels apart
+const MOST = 16;                          // the most voices there is room for
+
+viz harp 512x256 (left, right) {
+  state swing[MOST] = 0;                  // where each voice's string is in its swing, in turns
+  state lit[W * H] = 0;                   // light that lingers where a string has been
+  state tintr[KEYS] = 0;                  // what each string last glowed: red, green, blue
+  state tintg[KEYS] = 0;
+  state tintb[KEYS] = 0;
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+  add(a, b) = rgb(a.r + b.r, a.g + b.g, a.b + b.b);
+  hue(h)  = rgb(sat(abs(frac(h) * 6 - 3) - 1), sat(2 - abs(frac(h) * 6 - 2)), sat(2 - abs(frac(h) * 6 - 4)));
+
+  TOP  = 14;                              // the strings run between these two rows
+  FOOT = H - 14;
+  LONG = FOOT - TOP;
+  sx(p) = 3 + (p - LOW) * 6;              // the column a note's string hangs in
+
+  loud_l = smooth(max(i < n) abs(left[i]), 5ms, 250ms);
+  loud_r = smooth(max(i < n) abs(right[i]), 5ms, 250ms);
+  wr = sum(i < poly.max) hue(poly[i].pitch / 12).r * poly[i].level * poly[i].alive;
+  wg = sum(i < poly.max) hue(poly[i].pitch / 12).g * poly[i].level * poly[i].alive;
+  wb = sum(i < poly.max) hue(poly[i].pitch / 12).b * poly[i].level * poly[i].alive;
+  top  = max(max(wr, max(wg, wb)), 0.001);
+  wash = if top > 0.01 then rgb(wr / top, wg / top, wb / top) else #5f7cff;
+
+  // the light a string leaves fades, and each sounding string adds its own
+  keep = exp(-1 / (90ms * fps));
+  for c in 0..W * H { lit[c] = lit[c] * keep; }
+
+  for i in 0..poly.max {
+    if poly[i].alive > 0.5 && poly[i].pitch >= LOW && poly[i].pitch < LOW + KEYS {
+      // lower strings swing slower, as they do
+      swing[i] = frac(swing[i] + (2.2 + (poly[i].pitch - LOW) * 0.035) / fps);
+      loops = 1 + floor(sat(poly[i].bright) * 4.99);
+      wide  = (3 + 13 * poly[i].velocity) * poly[i].level * (if poly[i].gate > 0.5 then 1 else 0.75);
+      flash = sat(1 - poly[i].age / 110ms);
+      k     = floor(poly[i].pitch + 0.5) - LOW;
+      tone  = mix(hue(poly[i].pitch / 12), #ffffff, 0.35 * poly[i].bright + 0.4 * flash);
+      tintr[k] = tone.r;
+      tintg[k] = tone.g;
+      tintb[k] = tone.b;
+      power = (if poly[i].gate > 0.5 then 0.55 + 0.45 * poly[i].level else 0.2 + 0.6 * poly[i].level) + 0.6 * flash;
+      for y in TOP..FOOT {
+        u     = (y - TOP) / LONG;
+        shape = sin(pi * loops * u);
+        // the pluck: a bulge a third of the way down that dies in a tenth of a second
+        pluck = flash * 9 * exp(-((u - 0.33) * 9) ^ 2);
+        x     = sx(poly[i].pitch) + (wide * shape + pluck) * cos(tau * swing[i]);
+        reach = abs(wide * shape) + 1;
+        // everywhere it goes, faintly, and where it is, brightly
+        for d in 0..2 * reach {
+          c = y * W + floor(sx(poly[i].pitch) - reach + d);
+          lit[c] = min(lit[c] + 0.035 * power, 0.6);
+        }
+        c0 = y * W + floor(x);
+        lit[c0]     = min(lit[c0] + 1.1 * power, 1.8);
+        lit[c0 - 1] = min(lit[c0 - 1] + 0.35 * power, 1.8);
+        lit[c0 + 1] = min(lit[c0 + 1] + 0.35 * power, 1.8);
+      }
+    }
+  }
+
+  fill(#05050a);
+
+  for y in 0..H {
+    low = sat((y - TOP) / LONG);
+    for x in 0..W {
+      k    = clamp(floor((x + 3) / 6), 0, KEYS - 1);         // the string nearest this column
+      ink  = rgb(tintr[k], tintg[k], tintb[k]);
+      // the output, glowing from the foot: left on the left, right on the right
+      side = lerp(loud_l, loud_r, x / W);
+      fog  = wash * (0.9 * side * low * low * (0.6 + 0.4 * sin(x * 0.05 + y * 0.03)));
+      // a string at rest: one column in six, the C strings brighter
+      rest = x % 6 == 3 && y >= TOP && y < FOOT;
+      idle = if rest then (if (k + LOW) % 12 == 0 then #2a3350 else #141826) else #05050a;
+      v    = lit[y * W + x];
+      px(x, y, add(add(idle, fog), mix(ink, #ffffff, sat(v - 0.9)) * sat(v)));
+    }
+  }
+
+  // the two bars the strings are stretched between
+  rect(0 .. W, TOP - 4 .. TOP, #3a3122);
+  rect(0 .. W, TOP - 2 .. TOP - 1, #a48a52);
+  rect(0 .. W, FOOT .. FOOT + 4, #3a3122);
+  rect(0 .. W, FOOT + 1 .. FOOT + 2, #a48a52);
+  // a peg for every string that is sounding
+  for i in 0..poly.max {
+    if poly[i].alive > 0.5 {
+      rect(sx(floor(poly[i].pitch + 0.5)) - 2 .. sx(floor(poly[i].pitch + 0.5)) + 3, TOP - 5 .. TOP,
+           hue(poly[i].pitch / 12) * (if poly[i].gate > 0.5 then 1 else 0.45));
+    }
+  }
+  for o in 1..8 { text(sx(12 * o + 12) - 3, FOOT + 5, "C"); }
+}
+
+// something to look at: a tune that plays itself, on a small synth
+step  = floor(plain(now) * 6);
+tick  = step != step';
+pent(d)   = if d == 0 then 0 else if d == 1 then 3 else if d == 2 then 5 else if d == 3 then 7 else 10;
+tune(s)   = (s * 2 + floor(s / 8) * 3) % 13;
+pitch(s)  = 45 + 12 * floor(tune(s) / 5) + pent(tune(s) % 5);
+played(k) = music_note { pitch = pitch(step - k), velocity = 0.5 + 0.4 * ((step - k) % 3 == 0) };
+
+poly = voices(8, on = event(tick, 0, played(0)), off = event(tick, 0, played(3))) v {
+  a   = voice_adsr(v, 3ms, 300ms, 0.5, 900ms);
+  fe  = voice_adsr(v, 2ms, 400ms, 0.2, 600ms);
+  y   = svf(saw(voice_freq(v)), 400hz * 2 ^ (4 * fe), 2).low * a * v.velocity;
+  out = pan(y, voice_spread(v, 8, 0.7));
+  alive = v.gate > 0.5 || a.peak > 0.001;
+
+  meter level  = a.peak [0..1];
+  meter bright = fe.peak [0..1];
+}
+mix = poly * 0.3;
+
+tap mix.l, mix.r -> harp;
+out = mix;

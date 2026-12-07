@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "sample_rate": 48000,
+  "channels": 1,
+  "parameters": [
+  ],
+  "samplers": [],
+  "inlined_samplers": [],
+  "texture_samplers": [],
+  "events": [
+  ],
+  "meters": [
+    {
+      "name": "Output",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 0
+    }
+  ],
+  "visualizers": [
+    {"name": "comets", "width": 384, "height": 192, "audio_capture": "pcm", "audio_buf_elems": 512}
+  ],
+  "has_visualizer": true,
+  "has_audio_output": true,
+  "viz_width": 384,
+  "viz_height": 192,
+  "compiled_with": "5a91cb0"
+}

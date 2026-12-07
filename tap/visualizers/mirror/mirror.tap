@@ -1,0 +1,151 @@
+// mirror.tap: what an effect did to a sound, as two spectrograms back to back.
+//
+// What goes in rises from the middle of the frame in cold light, and what
+// comes out falls from it in warm light, the newest of both at the middle
+// and two seconds of each behind it.  Pitch runs from the bass on the left
+// to the treble on the right.  An effect that changes nothing draws the same
+// picture twice, one the reflection of the other, and everything else is
+// seen as what breaks the symmetry: a filter leaves part of the lower
+// picture dark, a frequency shifter slides it sideways, an echo draws the
+// upper picture again further down, a freeze turns it into stripes, and a
+// reverb lets it run like wet paint.
+//
+// The seam between them is the difference of the moment: green where the
+// effect has added to a band, red where it has taken away.
+//
+// It reads two signals, a channel each:
+//
+//   dry  what goes in
+//   wet  what comes out
+//
+// To use it from another graph:
+//
+//   use "../visualizers/mirror";
+//   tap in, out -> mirror;
+meta { rate = 48000; channels = 1; visualizer = "mirror"; }
+
+const BANDS = 48;
+const STEP  = 1.1225;                     // from one band to the next: a sixth of an octave
+const ROWS  = 116;                        // rows of history either side, one every 18 ms
+
+viz mirror 512x256 (dry, wet) {
+  state pd[ROWS * BANDS] = 0;             // row r of what went in is pd[r * BANDS ..], a ring
+  state pw[ROWS * BANDS] = 0;             // and of what came out
+  state head = 0;                         // the row written last
+  state drift = 0;                        // rows owed to the picture, and the part of one
+  state ld[BANDS] = 0;                    // the two spectra of the frame before
+  state lw[BANDS] = 0;
+  state cd[BANDS] = 0;                    // the two spectra now, risen fast and fallen slowly
+  state cw[BANDS] = 0;
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+
+  // The level, 0..1 over 54 dB, at k cycles per block, read through a window
+  // eight cycles long or the whole block (see horizon.tap).
+  len(k)    = min(n, 8 * n / k);
+  win(i, k) = 0.5 - 0.5 * cos(tau * i / len(k));
+  rd(k)     = sum(i < len(k)) win(i, k) * dry[i] * cos(tau * k * i / n);
+  id(k)     = sum(i < len(k)) win(i, k) * dry[i] * sin(tau * k * i / n);
+  rw(k)     = sum(i < len(k)) win(i, k) * wet[i] * cos(tau * k * i / n);
+  iw(k)     = sum(i < len(k)) win(i, k) * wet[i] * sin(tau * k * i / n);
+  lv(a, b, k) = sat((db(4 * sqrt(a * a + b * b) / len(k)) + 60) / 54);
+
+  // cold light for what goes in, warm for what comes out
+  cold(v) = mix(mix(mix(#00030a, #0b2a6a, sat(v * 3)), #23b7e6, sat(v * 3 - 1)), #e6fbff, sat(v * 3 - 2));
+  warm(v) = mix(mix(mix(#0a0200, #7a1638, sat(v * 3)), #ff7a2a, sat(v * 3 - 1)), #fff3c2, sat(v * 3 - 2));
+
+  rise = 1 - exp(-1 / (10ms * fps));
+  fall = exp(-1 / (140ms * fps));
+
+  // measure, and lay down the rows this frame has paid for
+  drift = drift + 1 / (18ms * fps);
+  rows  = min(floor(drift), ROWS);
+  drift = drift - floor(drift);
+  for b in 0..BANDS {
+    a = lv(rd(STEP ^ b), id(STEP ^ b), STEP ^ b);
+    o = lv(rw(STEP ^ b), iw(STEP ^ b), STEP ^ b);
+    cd[b] = if a > cd[b] then lerp(cd[b], a, rise) else max(a, cd[b] * fall);
+    cw[b] = if o > cw[b] then lerp(cw[b], o, rise) else max(o, cw[b] * fall);
+  }
+  for j in 0..rows {
+    r = (head + 1 + j) % ROWS;
+    for b in 0..BANDS {
+      pd[r * BANDS + b] = lerp(ld[b], cd[b], (j + 1) / rows);
+      pw[r * BANDS + b] = lerp(lw[b], cw[b], (j + 1) / rows);
+    }
+  }
+  head = (head + rows) % ROWS;
+  for b in 0..BANDS {
+    ld[b] = cd[b];
+    lw[b] = cw[b];
+  }
+
+  MID  = H / 2;
+  SEAM = 6;                               // half the height of the strip between the two
+  band(f) = log(f * n / sr) / log(STEP);
+  col(p)  = p * (W - 1) / (BANDS - 1);
+
+  // what went in, rising: the row `back` rows ago, between two bands
+  for y in 0..MID - SEAM {
+    back = MID - SEAM - 1 - y;
+    r    = (head - back + ROWS) % ROWS;
+    fade = 1 - 0.75 * (back / ROWS) ^ 2;
+    for x in 0..W {
+      p = x * (BANDS - 1) / (W - 1);
+      v = lerp(pd[r * BANDS + floor(p)], pd[r * BANDS + min(floor(p) + 1, BANDS - 1)], frac(p));
+      px(x, y, cold(v ^ 1.3) * fade);
+    }
+  }
+  // what came out, falling
+  for y in MID + SEAM..H {
+    back = y - MID - SEAM;
+    r    = (head - back + ROWS) % ROWS;
+    fade = 1 - 0.75 * (back / ROWS) ^ 2;
+    for x in 0..W {
+      p = x * (BANDS - 1) / (W - 1);
+      v = lerp(pw[r * BANDS + floor(p)], pw[r * BANDS + min(floor(p) + 1, BANDS - 1)], frac(p));
+      px(x, y, warm(v ^ 1.3) * fade);
+    }
+  }
+  // the seam: what the effect is adding and taking away at this moment
+  for x in 0..W {
+    p = x * (BANDS - 1) / (W - 1);
+    a = lerp(cd[floor(p)], cd[min(floor(p) + 1, BANDS - 1)], frac(p));
+    o = lerp(cw[floor(p)], cw[min(floor(p) + 1, BANDS - 1)], frac(p));
+    more = sat((o - a) * 4);
+    less = sat((a - o) * 4);
+    seam = mix(mix(#10131c, #3dff9a, more), #ff2f5f, less);
+    for y in MID - SEAM..MID + SEAM {
+      edge = 1 - 0.5 * abs(y - MID + 0.5) / SEAM;
+      px(x, y, seam * edge);
+    }
+  }
+
+  // decades, marked on the seam
+  d1 = col(band(100hz));
+  d2 = col(band(1khz));
+  d3 = col(band(10khz));
+  if d1 > 2 && d1 < W - 30 { vline(d1, MID - SEAM - 4 .. MID + SEAM + 4, #c8d4ff); text(d1 + 4, MID - 4, "100"); }
+  if d2 > 2 && d2 < W - 24 { vline(d2, MID - SEAM - 4 .. MID + SEAM + 4, #c8d4ff); text(d2 + 4, MID - 4, "1K"); }
+  if d3 > 2 && d3 < W - 30 { vline(d3, MID - SEAM - 4 .. MID + SEAM + 4, #c8d4ff); text(d3 + 4, MID - 4, "10K"); }
+  text(4, 4, "IN");
+  text(4, H - 12, "OUT");
+}
+
+// something to look at: a chord, a bell and a hiss, through an echo that is
+// dulled each time round and a slow notch
+lfo(f) = 0.5 + 0.5 * sine(f);
+beat   = square(0.8hz) * 0.5 + 0.5;
+ping   = (beat - beat.lpf(2hz)).lpf(30hz);
+chord  = (saw(110hz) + saw(164.8hz) + saw(277.2hz)).lpf(300hz + 3khz * lfo(0.19hz)) * 0.25 * lfo(0.4hz);
+bell   = (sine(1318.5hz) + 0.6 * sine(2637hz) + 0.4 * sine(4186hz)) * ping * 0.8;
+hiss   = noise().hpf(6khz) * 0.1 * lfo(0.31hz);
+dry    = (chord + bell + hiss) * 0.4;
+
+echo   = delay(dry + 0.6 * onepole(echo, 2.5khz), 330ms, max = 400ms);
+swept  = svf(dry + echo, 300hz * 2 ^ (4 * lfo(0.13hz)), 4);
+wet    = dry + echo - 0.9 * swept.band;
+
+tap dry, wet -> mirror;
+out = wet;

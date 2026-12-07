@@ -1,0 +1,157 @@
+// swarm.tap: the grains of a granulator as fireflies over the sound they
+// are reading.
+//
+// The frame is the sample laid out from its start on the left to its end on
+// the right.  Each grain is a light at the place it is reading, as bright
+// and as large as its envelope, so a grain is seen to light up, travel a
+// little way (forwards, or backwards if it plays in reverse) and go out
+// again; it leaves a trail of its own colour that fades in half a second.
+// Grains further to the left of the stereo picture fly higher.  Lights that
+// keep to one stretch show a narrow window, and lights all over the frame a
+// wide one.
+//
+// The strip along the foot counts where the grains have been reading over
+// the last few seconds, and the two waves at the top are the two sides of
+// what comes out.
+//
+// It reads the two sides of the output, and the voices of a voices(...)
+// block bound to `cloud` whose voice has three meters, all 0..1:
+//
+//   where  the place in the sample the grain is reading
+//   env    the grain's envelope
+//   side   where it sits between left (0) and right (1)
+//
+// To use it from a granulator:
+//
+//   use "../visualizers/swarm";
+//   tap mix.l, mix.r -> swarm;
+meta { rate = 48000; channels = 2; visualizer = "swarm"; }
+
+const CW = 256;                           // the picture the trails are kept in: half the frame's size
+const CH = 96;
+
+viz swarm 512x256 (left, right) {
+  state tr[CW * CH] = 0;                  // the trails: red, green and blue
+  state tg[CW * CH] = 0;
+  state tb[CW * CH] = 0;
+  state seen[CW] = 0;                     // how much reading each place has had lately
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+  hue(h)  = rgb(sat(abs(frac(h) * 6 - 3) - 1), sat(2 - abs(frac(h) * 6 - 2)), sat(2 - abs(frac(h) * 6 - 4)));
+  // a colour for each grain: neighbours far apart round the wheel
+  tone(i) = mix(hue(i * 0.618), #ffffff, 0.15);
+
+  keep = exp(-1 / (0.5s * fps));
+  for c in 0..CW * CH {
+    tr[c] = tr[c] * keep;
+    tg[c] = tg[c] * keep;
+    tb[c] = tb[c] * keep;
+  }
+  slow = exp(-1 / (4s * fps));
+  for c in 0..CW { seen[c] = seen[c] * slow; }
+
+  // each grain adds a round light where it is
+  for i in 0..cloud.max {
+    if cloud[i].alive > 0.5 && cloud[i].env > 0.004 {
+      gx   = cloud[i].where * (CW - 1);
+      gy   = 8 + cloud[i].side * (CH - 17);
+      size = 1.5 + 4.5 * cloud[i].env;
+      ink  = tone(i);
+      seen[floor(gx)] = min(seen[floor(gx)] + 2.5 * cloud[i].env / fps, 1);
+      for dy in 0..13 {
+        for dx in 0..13 {
+          q  = sqrt((dx - 6) ^ 2 + (dy - 6) ^ 2) / size;
+          cx = floor(gx) + dx - 6;
+          cy = floor(gy) + dy - 6;
+          if q < 1 && cx >= 0 && cx < CW && cy >= 0 && cy < CH {
+            c = cy * CW + cx;
+            w = 0.5 * cloud[i].env * (1 - q * q) ^ 2;
+            tr[c] = min(tr[c] + ink.r * w, 1.7);
+            tg[c] = min(tg[c] + ink.g * w, 1.7);
+            tb[c] = min(tb[c] + ink.b * w, 1.7);
+          }
+        }
+      }
+    }
+  }
+
+  fill(#04050a);
+
+  // the two sides of the output, along the top
+  el = smooth(max(i < n) abs(left[i]), 2ms, 200ms);
+  er = smooth(max(i < n) abs(right[i]), 2ms, 200ms);
+  gain = 12 / max(max(el, er), 0.03);
+  for x in 0..W {
+    a0 = 16 - clamp(left[x * (n - 1) / W] * gain, -13, 13);
+    a1 = 16 - clamp(left[(x + 1) * (n - 1) / W] * gain, -13, 13);
+    b0 = 46 - clamp(right[x * (n - 1) / W] * gain, -13, 13);
+    b1 = 46 - clamp(right[(x + 1) * (n - 1) / W] * gain, -13, 13);
+    rect(x .. x + 1, min(a0, a1) .. max(a0, a1) + 1, #5fd8ff * (0.3 + 0.7 * sat(el * 6)));
+    rect(x .. x + 1, min(b0, b1) .. max(b0, b1) + 1, #ffb86a * (0.3 + 0.7 * sat(er * 6)));
+  }
+  text(4, 2, "L");
+  text(4, 34, "R");
+
+  // the swarm: the trails' picture at twice its size, softened between cells
+  Y0 = 62;
+  for y in 0..CH * 2 {
+    for x in 0..W {
+      fx = x / 2;
+      fy = y / 2;
+      c  = floor(fy) * CW + floor(fx);
+      c1 = floor(fy) * CW + min(floor(fx) + 1, CW - 1);
+      r  = lerp(tr[c], tr[c1], frac(fx));
+      g  = lerp(tg[c], tg[c1], frac(fx));
+      b  = lerp(tb[c], tb[c1], frac(fx));
+      v  = max(r, max(g, b));
+      // a faint grid: tenths of the sample
+      rule = floor(x * 10 / W) != floor((x + 1) * 10 / W);
+      back = if rule then #10131f else mix(#070912, #04050a, abs(y - CH) / CH);
+      px(x, Y0 + y, rgb(back.r + r + sat(v - 1), back.g + g + sat(v - 1), back.b + b + sat(v - 1)));
+    }
+  }
+
+  // where the grains have been reading
+  hot(v) = mix(mix(#0c1020, #3a6bff, sat(v * 2)), #c8f4ff, sat(v * 2 - 1));
+  for x in 0..W {
+    v = lerp(seen[floor(x / 2)], seen[min(floor(x / 2) + 1, CW - 1)], frac(x / 2));
+    rect(x .. x + 1, H - 6 - 14 * sat(v * 1.5) .. H - 4, hot(v));
+  }
+  hline(H - 4, #1c2233);
+  text(4, Y0 + 2, "START");
+  text(W - 28, Y0 + 2, "END");
+  // a lamp for every grain there could be
+  for i in 0..cloud.max {
+    rect(W / 2 - cloud.max * 4 + i * 8 .. W / 2 - cloud.max * 4 + i * 8 + 6, 54 .. 59,
+         if cloud[i].alive > 0.5 then tone(i) * (0.2 + 0.8 * cloud[i].env) else #12141c);
+  }
+}
+
+// something to look at: twelve grains reading a sound that is not there (a
+// tone whose pitch is the place being read), from a window that moves
+const at_win = [0.0, 0.63, 0.27, 0.85, 0.12, 0.74, 0.42, 0.95, 0.5,  0.31, 0.69, 0.06];
+const at_len  = [0.3, 0.72, 0.1,  0.55, 0.9,  0.22, 0.66, 0.44, 0.8,  0.05, 0.6,  0.35];
+const at_phase  = [0.0, 0.37, 0.71, 0.13, 0.55, 0.88, 0.29, 0.62, 0.2,  0.46, 0.8,  0.07];
+const at_side = [0.5, 0.2,  0.8,  0.35, 0.65, 0.1,  0.9,  0.45, 0.55, 0.25, 0.75, 0.05];
+
+win_pos  = 0.5 + 0.35 * sine(0.09hz);     // the middle of the window
+win_size = 0.08 + 0.3 * (0.5 + 0.5 * sine(0.14hz));
+
+cloud = voices(12, count = 12) g {
+  dur  = lerp(250ms, 700ms, at_len[g.index]);
+  ph   = phasor(1 / dur, at_phase[g.index]);
+  dir  = if g.index % 3 == 2 then -1 else 1;               // a third of them play backwards
+  pos  = clamp(win_pos + (at_win[g.index] - 0.5) * win_size + dir * 0.04 * ph, 0, 1);
+  env  = max(0, min(ph / 0.3, (1 - ph) / 0.7)) ^ 2;
+
+  out  = pan(sine(110hz * 2 ^ (3 * pos)) * env, at_side[g.index]);
+
+  meter where = pos.peak [0..1];
+  meter env   = env.peak [0..1];
+  meter side  = at_side[g.index] [0..1];
+}
+mix = cloud * 0.12;
+
+tap mix.l, mix.r -> swarm;
+out = mix;

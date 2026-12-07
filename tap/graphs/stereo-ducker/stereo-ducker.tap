@@ -1,7 +1,8 @@
 // stereo-ducker.tap: one ducker per channel, sharing the global knobs.
 use ducker from "dynamics";
+use "../visualizers/tide";
 
-meta { rate = 48000; }
+meta { rate = 48000; visualizer = "tide"; }
 
 in music: stereo;
 in voice;
@@ -11,5 +12,10 @@ right = ducker(music.r, voice);
 
 meter duck_l = left.reduction  [-60..0];
 meter duck_r = right.reduction [-60..0];
+
+// the picture: the voice as an island, the music (both sides as one) as the
+// river drawing in round it
+ducked = 0.5 * (left + right);
+tap voice, 0.5 * (music.l + music.r), ducked, ducked -> tide;
 
 out = stereo { l = left, r = right };

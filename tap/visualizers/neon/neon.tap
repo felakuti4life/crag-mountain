@@ -1,0 +1,78 @@
+// neon.tap: a scope drawn as a glowing tube.
+//
+// The trace starts at the first rising zero crossing, so a steady tone holds
+// still, and is scaled by a slow peak follower, so a quiet signal still fills
+// the picture.  Every pixel is lit by how far it is from the trace: a white
+// core, a tight bloom and a wide halo, tinted by a palette that drifts along
+// the trace.  The area between the trace and the centre line is filled faintly.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/neon";
+//   tap signal -> neon;
+//
+// A viz block reads one channel, so tap a mono signal: for a stereo one,
+// mono = 0.5 * (s.l + s.r); tap mono -> neon;
+meta { rate = 48000; channels = 1; visualizer = "neon"; }
+
+viz neon 512x256 {
+  sat(v)    = clamp(v, 0, 1);
+  sq(v)     = v * v;
+  pal(p)    = rgb(0.5 + 0.5 * cos(tau * p), 0.5 + 0.5 * cos(tau * (p + 0.33)), 0.5 + 0.5 * cos(tau * (p + 0.67)));
+
+  t    = now / 8s;                                  // the palette goes round in eight seconds
+  gain = smooth(max(i < n) abs(in[i]), 0ms, 400ms); // the peak: up at once, down slowly
+  g    = 0.9 / max(gain, 0.05);
+
+  // the window: nearly half a block (the rest is for the glow just past the
+  // right edge), from the first rising zero crossing in the other half
+  span  = 0.48 * n;
+  start = min(i in 1..n / 2) (if in[i - 1] < 0 && in[i] >= 0 then i else n / 2);
+  mid   = H / 2;
+  amp   = H / 2 - 10;
+
+  // the trace's row at column x, between samples
+  row(x) = mid - amp * clamp(g * lerp(in[floor(start + x * span / W)],
+                                      in[floor(start + x * span / W) + 1],
+                                      start + x * span / W - floor(start + x * span / W)), -1, 1);
+
+  // the rows the trace covers on its way from column c to the next
+  lo(c) = min(row(c), row(c + 1));
+  hi(c) = max(row(c), row(c + 1));
+  // how far row y is outside lo..hi
+  gap(l, h, y) = max(max(l - y, y - h), 0);
+
+  for x in 0..W {
+    a    = row(x);
+    tint = pal(t + 0.45 * x / W);
+    // this column, and a few to either side so that a steep edge glows sideways too
+    l0 = lo(x);      h0 = hi(x);
+    l1 = lo(x - 1);  h1 = hi(x - 1);   l2 = lo(x + 1);  h2 = hi(x + 1);
+    l3 = lo(x - 3);  h3 = hi(x - 3);   l4 = lo(x + 3);  h4 = hi(x + 3);
+    l5 = lo(x - 7);  h5 = hi(x - 7);   l6 = lo(x + 7);  h6 = hi(x + 7);
+    for y in 0..H {
+      // squared distance to the trace
+      d2    = min(sq(gap(l0, h0, y)),
+                  sq(gap(l1, h1, y)) + 1,  sq(gap(l2, h2, y)) + 1,
+                  sq(gap(l3, h3, y)) + 9,  sq(gap(l4, h4, y)) + 9,
+                  sq(gap(l5, h5, y)) + 49, sq(gap(l6, h6, y)) + 49);
+      core  = sat(1.5 - sqrt(d2));
+      glow  = 0.75 * exp(-d2 / 14) + 0.3 / (1 + d2 / 90);
+      // between the trace and the centre line, fading away from the trace
+      body  = if (y - mid) * (y - a) < 0 then 0.34 * (1 - abs(y - a) / max(abs(mid - a), 1)) else 0;
+      k     = glow + body;
+      back  = 0.02 + 0.05 * y / H;
+      px(x, y, rgb(sat(back * 0.5 + tint.r * k + core),
+                   sat(back * 0.6 + tint.g * k + core),
+                   sat(back * 1.6 + tint.b * k + core)));
+    }
+  }
+}
+
+// something to look at: three detuned saws under a filter that opens and closes
+lfo(f) = 0.5 + 0.5 * sine(f);
+tone   = saw(110hz) + 0.7 * saw(110.6hz) + 0.5 * saw(165.3hz);
+sig    = tone.lpf(300hz + 2600hz * lfo(0.21hz)) * (0.12 + 0.2 * lfo(0.37hz));
+
+tap sig -> neon;
+out = sig;

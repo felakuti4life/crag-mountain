@@ -2,8 +2,9 @@
 // `::` sets a global from the file.
 use ducker from "dynamics" as music_duck with { ratio = 12 };
 use ducker from "dynamics" as fx_duck;
+use "../visualizers/tide";
 
-meta { rate = 48000; }
+meta { rate = 48000; visualizer = "tide"; }
 
 in music: stereo;
 in fx:    stereo;
@@ -18,5 +19,11 @@ ml = music_duck(music.l, voice);
 mr = music_duck(music.r, voice);
 fl = fx_duck(fx.l, voice);
 fr = fx_duck(fx.r, voice);
+
+// the picture: the voice as an island, and both buses together as the river
+// drawing in round it
+before = 0.5 * (music.l + music.r + fx.l + fx.r);
+after  = 0.5 * (ml + mr + fl + fr);
+tap voice, before, after, after -> tide;
 
 out = stereo { l = ml + fl, r = mr + fr };

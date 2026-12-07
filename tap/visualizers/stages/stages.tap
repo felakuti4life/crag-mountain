@@ -1,0 +1,134 @@
+// stages.tap: a signal at four places along a chain, one above the other.
+//
+// Each of the four lanes is the signal at one place: as it arrives at the
+// top, as it leaves at the foot, and at two places between.  A lane is a
+// scope whose screen remembers, so the wave of the moment is bright and
+// where it has been glows behind it; all four start at the same instant (a
+// rising zero crossing of the first), so what a stage does to the shape of
+// the wave is seen by looking down the frame: a filter rounds it, a
+// crossover takes the slow part one way and the fast part the other, a
+// clipper squares its shoulders, a reverb blurs it.
+//
+// Down the right is the level at each place, and between two places how
+// many dB the stage between them added (green, to the right) or took away
+// (red, to the left).
+//
+// It reads four signals, a channel each: the first place to the last.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/stages";
+//   tap in, filtered, squeezed, out -> stages;
+meta { rate = 48000; channels = 1; visualizer = "stages"; }
+
+const SW   = 392;                         // the scopes' width
+const LANE = 64;                          // and the height of one
+
+viz stages 512x256 (a, b, c, d) {
+  state lit[SW * LANE * 4] = 0;           // the light left on the four screens
+
+  sat(v)  = clamp(v, 0, 1);
+  lv(v)   = sat(1 + db(max(v, 0.000001)) / 48);
+
+  // where the first signal first rises through zero, in the first half of
+  // the block: every lane starts there (see neon.tap)
+  start = min(i < n / 2) (if a[i] <= 0 && a[i + 1] > 0 then i else n / 2);
+  from  = if start >= n / 2 then 0 else start;
+  span  = n / 2;                          // samples across a lane
+
+  e0 = smooth(max(i < n) abs(a[i]), 2ms, 200ms);
+  e1 = smooth(max(i < n) abs(b[i]), 2ms, 200ms);
+  e2 = smooth(max(i < n) abs(c[i]), 2ms, 200ms);
+  e3 = smooth(max(i < n) abs(d[i]), 2ms, 200ms);
+  // one scale for all four, so they can be compared: the loudest fills its lane
+  most = smooth(max(max(e0, e1), max(e2, e3)), 5ms, 1.5s);
+  gain = (LANE / 2 - 3) / max(most, 0.02);
+
+  // a signal between two of its samples
+  fa(t) = lerp(a[floor(t)], a[floor(t) + 1], t - floor(t));
+  fb(t) = lerp(b[floor(t)], b[floor(t) + 1], t - floor(t));
+  fc(t) = lerp(c[floor(t)], c[floor(t) + 1], t - floor(t));
+  fd(t) = lerp(d[floor(t)], d[floor(t) + 1], t - floor(t));
+
+  keep = exp(-1 / (110ms * fps));
+  for k in 0..SW * LANE * 4 { lit[k] = lit[k] * keep; }
+
+  // draw this block's wave into each screen: a column at a time, from where
+  // the wave is in this column to where it is in the next
+  for x in 0..SW {
+    t0 = from + x * span / SW;
+    t1 = from + (x + 1) * span / SW;
+    for q in [[0, fa(t0), fa(t1)], [1, fb(t0), fb(t1)], [2, fc(t0), fc(t1)], [3, fd(t0), fd(t1)]] {
+      y0 = clamp(LANE / 2 - q[1] * gain, 1, LANE - 2);
+      y1 = clamp(LANE / 2 - q[2] * gain, 1, LANE - 2);
+      for y in floor(min(y0, y1))..floor(max(y0, y1)) + 1 {
+        k = (q[0] * LANE + y) * SW + x;
+        lit[k] = min(lit[k] + 0.9 / (1 + 0.25 * abs(y1 - y0)), 2.2);
+      }
+    }
+  }
+
+  fill(#06070b);
+
+  // the four screens, each in its own colour
+  for q in [[0, #5fd8ff], [1, #7dffb0], [2, #ffd45f], [3, #ff7a9a]] {
+    for y in 0..LANE {
+      zero = y == LANE / 2;
+      rim  = y == 0 || y == LANE - 1;
+      for x in 0..SW {
+        v    = lit[(q[0] * LANE + y) * SW + x];
+        // the light spreads a little: the cell and its two neighbours above and below
+        soft = 0.35 * (lit[(q[0] * LANE + y - 1) * SW + x] + lit[(q[0] * LANE + y + 1) * SW + x]);
+        back = if rim then #06070b else if zero || x % 49 == 0 then #171c29 else #0b0d14;
+        glow = mix(q[1], #ffffff, sat(v - 1)) * sat(v + (if rim then 0 else soft));
+        px(x, q[0] * LANE + y, rgb(back.r + glow.r, back.g + glow.g, back.b + glow.b));
+      }
+    }
+  }
+  text(4, 3, "1");
+  text(4, LANE + 3, "2");
+  text(4, 2 * LANE + 3, "3");
+  text(4, 3 * LANE + 3, "4");
+
+  // the level at each place, and what each stage did to it
+  rect(SW .. W, 0 .. H, #07080d);
+  vline(SW, 0 .. H, #2b3044);
+  LX = SW + 10;
+  LW = W - LX - 8;
+  for q in [[0, e0, #5fd8ff], [1, e1, #7dffb0], [2, e2, #ffd45f], [3, e3, #ff7a9a]] {
+    T = q[0] * LANE + 10;
+    for x in 0..LW {
+      u = x / LW;
+      if x % 3 < 2 { rect(LX + x .. LX + x + 1, T .. T + 18, if u <= lv(q[1]) then mix(q[2] * 0.4, q[2], u) else #131722); }
+    }
+  }
+  for q in [[0, e0, e1], [1, e1, e2], [2, e2, e3]] {
+    T    = q[0] * LANE + 40;
+    mid  = LX + LW / 2;
+    step = clamp(db(max(q[2], 0.000001)) - db(max(q[1], 0.000001)), -24, 24);     // dB, this stage
+    live = q[1] > 0.001 || q[2] > 0.001;
+    rect(LX .. LX + LW, T .. T + 10, #10131c);
+    if live {
+      rect(min(mid, mid + step * LW / 48) .. max(mid, mid + step * LW / 48) + 1, T .. T + 10,
+           if step < 0 then mix(#ff9a3a, #ff3a2a, -step / 24) else mix(#3ad0a0, #6aff7a, step / 24));
+    }
+    vline(mid, T - 2 .. T + 12, #dfe6ff);
+    // an arrow down to the next place
+    rect(mid - 1 .. mid + 2, T + 14 .. T + 22, #3a4258);
+    rect(mid - 3 .. mid + 4, T + 20 .. T + 22, #3a4258);
+  }
+  text(LX, LANE - 10, "-");
+  text(LX + LW - 8, LANE - 10, "+");
+}
+
+// something to look at: a rich tone made dull, then loud enough to clip,
+// then given a tail
+lfo(f) = 0.5 + 0.5 * sine(f);
+src    = (saw(220hz) + 0.5 * square(440hz) + 0.3 * saw(662hz)) * 0.3 * (0.3 + 0.7 * lfo(0.6hz));
+dull   = src.lpf(300hz + 2.5khz * lfo(0.17hz));
+loud   = (dull * (1.5 + 6 * lfo(0.23hz))).soft_clip(drive = 2) * 0.6;
+tail   = delay(loud + 0.55 * onepole(tail, 3khz), 43ms, max = 50ms);
+last   = 0.6 * loud + 0.5 * tail;
+
+tap src, dull, loud, last -> stages;
+out = last;

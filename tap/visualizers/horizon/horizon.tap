@@ -1,0 +1,125 @@
+// horizon.tap: the spectrum as a mountain range at sunset.
+//
+// Twelve bands, half an octave apart, are measured straight from the block
+// (a viz block has no FFT: each band is the block multiplied by a windowed
+// sine and cosine at its frequency and summed).  They rise fast and fall
+// slowly, and make the skyline: bass at the two edges, treble in the middle.
+// The sun swells with the bass, the stars come out with the treble, and the
+// grid on the plain runs towards you faster the louder it gets.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/horizon";
+//   tap signal -> horizon;
+//
+// A viz block reads one channel, so tap a mono signal: for a stereo one,
+// mono = 0.5 * (s.l + s.r); tap mono -> horizon;
+meta { rate = 48000; channels = 1; visualizer = "horizon"; }
+
+viz horizon 512x256 {
+  state scroll = 0;                       // how far the grid has run
+  // one per band; a viz block has no arrays of state yet, hence twelve names
+  state b0 = 0; state b1 = 0; state b2  = 0; state b3  = 0;
+  state b4 = 0; state b5 = 0; state b6  = 0; state b7  = 0;
+  state b8 = 0; state b9 = 0; state b10 = 0; state b11 = 0;
+
+  sat(v)   = clamp(v, 0, 1);
+  frac(v)  = v - floor(v);
+  ease(v)  = v * v * (3 - 2 * v);
+
+  // The level, 0..1 over 48 dB, at k cycles per block.  The window is six
+  // cycles long (or the whole block), so a band is as wide as it is high.
+  len(k)   = min(n, 6 * n / k);
+  win(i, k) = 0.5 - 0.5 * cos(tau * i / len(k));
+  re(k)    = sum(i < len(k)) win(i, k) * in[i] * cos(tau * k * i / n);
+  im(k)    = sum(i < len(k)) win(i, k) * in[i] * sin(tau * k * i / n);
+  level(k) = sat((db(4 * sqrt(re(k) ^ 2 + im(k) ^ 2) / len(k)) + 54) / 48);
+  // up in 15 ms, down at 60 dB a second (1.25 of the 48 dB that 0..1 spans)
+  rise = 1 - exp(-1 / (15ms * fps));
+  fall = 1.25 / fps;
+  follow(old, v) = if v > old then lerp(old, v, rise) else max(v, old - fall);
+
+  b0  = follow(b0,  level(1));     b1  = follow(b1,  level(1.5));
+  b2  = follow(b2,  level(2.25));  b3  = follow(b3,  level(3.4));
+  b4  = follow(b4,  level(5));     b5  = follow(b5,  level(7.6));
+  b6  = follow(b6,  level(11.4));  b7  = follow(b7,  level(17));
+  b8  = follow(b8,  level(26));    b9  = follow(b9,  level(38));
+  b10 = follow(b10, level(58));    b11 = follow(b11, level(86));
+  band(k) = if k < 0.5 then b0 else if k < 1.5 then b1 else if k < 2.5 then b2 else if k < 3.5 then b3
+       else if k < 4.5 then b4 else if k < 5.5 then b5 else if k < 6.5 then b6 else if k < 7.5 then b7
+       else if k < 8.5 then b8 else if k < 9.5 then b9 else if k < 10.5 then b10 else b11;
+
+  loud   = smooth(max(i < n) abs(in[i]), 100ms, 100ms);
+  scroll = scroll + (0.36 + 4.2 * loud) / fps;   // squares of the grid a second
+  bass   = max(b0, b1);
+  air    = max(b10, b11);
+
+  sky  = floor(H * 0.62);                 // the row of the horizon
+  sunx = W / 2;
+  suny = sky - 46;
+  sunr = 46 + 16 * bass;
+
+  side(x)  = abs(x - W / 2) / (W / 2);   // 0 in the middle, 1 at the edges
+  slot(x)  = (1 - side(x)) * 11;         // the band at column x: treble in the middle
+  // the row of the skyline at column x; the range is lower in the middle
+  ridge(x) = sky - 6 - H * 0.5 * (0.3 + 0.7 * side(x))
+                 * lerp(band(floor(slot(x))), band(floor(slot(x)) + 1), ease(frac(slot(x))));
+
+  // sky, sun and mountains, a column at a time
+  for x in 0..W {
+    top = ridge(x);
+    for y in 0..sky {
+      d    = sqrt((x - sunx) ^ 2 + (y - suny) ^ 2);
+      v    = y / sky;
+      back = mix(mix(#0a0322, #3b0f63, sat(v * 1.6)), #ff5c8a, sat(v * 2.2 - 1.25) * 0.85);
+      // the sun: yellow over pink, cut by bars that widen towards its foot
+      bar  = frac((y - suny) / 9 + scroll * 0.25) < 0.12 + 0.5 * (y - suny) / sunr;
+      disc = if y > suny && bar then 0 else sat(sunr - d);
+      body = mix(#ffe46b, #ff3d81, sat((y - suny + sunr) / (2 * sunr)));
+      halo = 0.55 * exp(-max(d - sunr, 0) / 26);
+      air0 = mix(back, #ff6a9a, halo);
+      lit  = mix(air0, body, disc);
+      // the range: dark, with faint strata and a bright rim
+      edge = sat(1.6 - abs(y - top) * 0.7);
+      seam = if frac((y - top) / 11) < 0.12 then 0.5 else 0;
+      rock = mix(mix(#1c0b3f, #080316, sat((y - top) / 60)), #5a2a9a, seam * sat(1 - (y - top) / 70));
+      px(x, y, if y < top - 1 then lit else mix(rock, mix(#ff4fd8, #6ff3ff, side(x)), edge));
+    }
+  }
+
+  // stars, every third one two pixels wide: brighter with the top bands
+  for j in 0..48 {
+    sx = frac(sin(j * 12.9898) * 437.585) * W;
+    sy = frac(sin(j * 78.233) * 251.123) * sky * 0.5;
+    tw = 0.25 + 0.75 * air * (0.5 + 0.5 * sin(scroll * 3 + j));
+    if sy < ridge(sx) - 3 && (sx - sunx) ^ 2 + (sy - suny) ^ 2 > (sunr + 3) ^ 2 {
+      rect(sx .. sx + 1 + j % 3 / 2, sy .. sy + 1, rgb(0.45 + 0.55 * tw, 0.4 + 0.55 * tw, 0.6 + 0.4 * tw));
+    }
+  }
+
+  // the plain: a grid in perspective, running towards the viewer
+  for y in sky..H {
+    dy   = y - sky + 0.5;
+    fz   = frac(150 / dy + scroll);       // 150 / dy is how far away this row is
+    gap  = dy * dy / 150;                 // rows between two lines across
+    hl   = sat(1.3 - min(fz, 1 - fz) * gap) * sat(gap / 2 - 0.6);
+    for x in 0..W {
+      fx = frac((x - W / 2) / dy * 1.7 + 0.5);
+      vl = sat(1.3 - min(fx, 1 - fx) * dy / 1.7) * sat(dy / 24 - 0.25);
+      glow = exp(-dy / 5);                // the light on the horizon
+      base = mix(#1d0b40, #05020f, sat(dy / 70));
+      px(x, y, mix(mix(base, #ff3fc8, max(hl, vl) * (0.4 + 0.6 * sat(dy / 60 + loud))), #ff9fd6, glow));
+    }
+  }
+}
+
+// something to look at: a bass note, a chord above it that brightens and
+// dims, and a hiss that comes and goes
+lfo(f) = 0.5 + 0.5 * sine(f);
+bass   = saw(55hz).lpf(180hz) * (0.3 + 0.7 * lfo(1.9hz));
+chord  = (saw(220hz) + saw(277.2hz) + saw(329.6hz)).lpf(300hz + 5khz * lfo(0.17hz)) * 0.25;
+hiss   = noise().hpf(6khz) * 0.2 * lfo(0.41hz) * lfo(0.07hz);
+sig    = (bass + chord + hiss) * 0.3;
+
+tap sig -> horizon;
+out = sig;

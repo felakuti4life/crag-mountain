@@ -22,15 +22,16 @@
 //
 // A real 2600 plays one note (two with the 3620 keyboard).  Here four of them
 // share one front panel.  Play it with `note_on` and `note_off` (a
-// music_note; pitch is a MIDI note number, velocity 0..1).  One note-on and
-// one note-off per block.
+// music_note; pitch is a MIDI note number, velocity 0..1).  Up to eight
+// note-ons and eight note-offs a block.
 //
 // Not modelled: the patch points themselves, the preamp and envelope
 // follower, the lag processor, voltage processors and electronic switch.
 
 use "kit";
+use "../../visualizers/harp";
 
-meta { channels = 2; }
+meta { channels = 2; visualizer = "harp"; }
 
 event note_on:  music_note;
 event note_off: music_note;
@@ -103,9 +104,13 @@ sh = sample_hold(noise(), ramp(audio(sh_rate) / sr));
 // A slider at full scale bends an oscillator by this many semitones.
 const FM_RANGE = 24;
 
-def voice(v) {
-  adsr = env_adsr(v, attack, decay, sustain, release);
-  ar   = env_ar(v, ar_attack, ar_release);
+// One voice.  `reset = never`: a voice picks up where its last note left
+// it, so the oscillators run free and portamento starts from the note the
+// voice played before.  A voice is free again once its key is up and its
+// output has died away.
+poly = voices(4, on = note_on, off = note_off, reset = never) v {
+  adsr = voice_adsr(v, attack, decay, sustain, release);
+  ar   = voice_ar(v, ar_attack, ar_release);
   nz   = colored(noise_color);
   note = glide(v.pitch, portamento);
 
@@ -135,17 +140,12 @@ def voice(v) {
 
   // the AR input of the VCA is linear, the ADSR input exponential
   gain = min(vca_ar * ar + vca_adsr * adsr * adsr, 1.5);
-  return (vca_vcf * y + vca_ring * ring) * gain * (0.5 + 0.5 * v.velocity);
+  out  = pan((vca_vcf * y + vca_ring * ring) * gain * (0.5 + 0.5 * v.velocity), voice_place(v, 4, pan_spread));
+
+  // what a picture of the voices reads: see tap/examples/visualizers
+  meter level  = min(gain.peak, 1) [0..1] as "Level";
+  meter bright = adsr.peak [0..1] as "Filter";
 }
-
-// `best` is written before `v`: a cycle between bindings has to be entered
-// through a signal, not through the array.
-def slot(i) = voice_ctl(i, best, note_on, note_off);
-best = max(i < 4) v[i].cand;
-v    = [slot(0), slot(1), slot(2), slot(3)];
-
-def place(i) = 0.5 + pan_spread * (if i % 2 < 1 then 1 else -1) * (floor(i / 2) + 1) / 4;
-dry = sum(i < 4) pan(voice(v[i]), place(i));
 
 // ---- spring reverb -------------------------------------------------------------
 // A spring is dispersive: high frequencies travel faster than low ones, so an
@@ -163,9 +163,13 @@ def spring(x, length, a) {
 }
 // Lengths are in samples (33 ms and 41 ms at 48 kHz) so the graph follows
 // the host's sample rate.
-send = (dry.l + dry.r) * 0.25;
+send = (poly.l + poly.r) * 0.25;
 s1   = spring(send, 1583, 0.62);
 s2   = spring(send, 1973, 0.58);
 tank = stereo { l = s1 + 0.4 * s2, r = s2 + 0.4 * s1 };
 
-out = (dry + reverb * tank) * volume;
+master = (poly + reverb * tank) * volume;
+
+// the picture: a string for each voice
+tap master.l, master.r -> harp;
+out = master;

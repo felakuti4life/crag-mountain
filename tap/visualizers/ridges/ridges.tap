@@ -1,0 +1,84 @@
+// ridges.tap: the last two seconds as a stack of ridge lines.
+//
+// Every 70 ms the block is written down as a row of a state array: how large
+// the signal is along it, tallest in the middle.  The rows are drawn one above
+// the other, the newest at the foot, each hiding what is behind it, and the
+// whole stack climbs steadily, so a note that has ended can be watched going
+// away up the picture.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/ridges";
+//   tap signal -> ridges;
+//
+// A viz block reads one channel, so tap a mono signal: for a stereo one,
+// mono = 0.5 * (s.l + s.r); tap mono -> ridges;
+meta { rate = 48000; channels = 1; visualizer = "ridges"; }
+
+const ROWS   = 30;                        // lines on the screen
+const POINTS = 128;                       // values kept for each
+
+viz ridges 512x256 {
+  state rows[ROWS * POINTS] = 0;          // row r is rows[r * POINTS ..], oldest overwritten first
+  state newest = 0;                       // the row written last
+  state climb  = 0;                       // 0..1: how far the stack has moved towards the next row
+
+  sat(v) = clamp(v, 0, 1);
+
+  gain = smooth(max(i < n) abs(in[i]), 0ms, 1.5s);    // the peak: up at once, down slowly
+  g    = 1 / max(gain, 0.08);
+
+  // a new row every 70 ms
+  climb = climb + 1 / (70ms * fps);
+  if climb >= 1 {
+    climb  = climb - floor(climb);
+    newest = (newest + 1) % ROWS;
+    start  = min(i in 1..n / 4) (if in[i - 1] < 0 && in[i] >= 0 then i else n / 4);
+    for j in 0..POINTS {
+      // the size of the signal around this point, and a window that lifts the middle
+      at   = start + j * 0.7 * n / POINTS;
+      size = max(k < 4) abs(in[at + k]);
+      lift = sin(pi * j / (POINTS - 1)) ^ 2;
+      rows[newest * POINTS + j] = sat(size * g) * (0.15 + 0.85 * lift);
+    }
+  }
+
+  left  = W * 0.16;
+  right = W * 0.84;
+  step  = (H - 44) / (ROWS - 1);          // rows of pixels between two lines
+  tall  = 58;                             // the height of a full-scale ridge
+
+  // value of row r at column x, between its points
+  spot(x)     = (x - left) / (right - left) * (POINTS - 1);
+  value(r, x) = lerp(rows[r * POINTS + floor(spot(x))], rows[r * POINTS + floor(spot(x)) + 1], spot(x) - floor(spot(x)));
+
+  fill(#06070c);
+  // from the back (the oldest, at the top) to the front
+  for back in 0..ROWS {
+    age  = ROWS - 1 - back;                           // 0 for the newest
+    r    = (newest - age + ROWS) % ROWS;
+    foot = H - 14 - (age + climb) * step;             // where this line rests
+    // the newest grows out of the floor, the oldest sinks back into the dark
+    grow = if age < 1 then climb else 1;
+    dim  = sat((ROWS - 1 - age - climb) / 4);
+    ink  = mix(#3a4a8c, #f4f6ff, sat(1 - (age + climb) / (ROWS * 0.8))) * dim;
+    for x in left..right {
+      a = foot - tall * grow * value(r, x);
+      b = foot - tall * grow * value(r, x + 1);
+      rect(x .. x + 1, min(a, b) .. foot + 1, #06070c);          // hide what is behind
+      rect(x .. x + 1, min(a, b) .. max(a, b) + 1.5, ink);       // the line itself
+    }
+  }
+}
+
+// something to look at: a slow arpeggio with breath in it, and room between
+// the notes
+lfo(f) = 0.5 + 0.5 * sine(f);
+beat   = square(1.4hz) * 0.5 + 0.5;
+env    = (beat - beat.lpf(1.5hz)).lpf(25hz);
+note   = 110hz * (1 + 0.5 * (square(0.35hz) * 0.5 + 0.5) + 0.25 * (square(0.175hz) * 0.5 + 0.5));
+voice  = (saw(note) + 0.6 * saw(note * 2.01) + 0.4 * square(note * 3.02)).lpf(600hz + 3khz * lfo(0.11hz));
+sig    = (voice + 0.5 * noise().lpf(5khz)) * env * 0.4;
+
+tap sig -> ridges;
+out = sig;

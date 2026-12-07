@@ -1,0 +1,197 @@
+// wheel.tap: the harmony a polyphonic synth is playing, as a figure.
+//
+// The twelve notes stand round a wheel a fifth apart, so notes that sound
+// well together are neighbours: a major or minor chord is a small triangle
+// on one side of the wheel, and a dissonance reaches across it.  Each voice
+// is a light at its note's place, further out the higher its octave, as
+// large as its envelope and whiter the more its filter is open; a glide is
+// seen to travel.  Lines join the voices whose keys are down, so a chord is
+// drawn as its shape.  The lights leave trails, and a note begins with a
+// flash.  The light at the hub is the loudness of the whole.
+//
+// Either side is one side of the output as a wave running down the frame,
+// drawn in the colours of the notes being played, with its level below.
+//
+// It reads the two sides of the output, and the voices of a voices(...)
+// block bound to `poly` whose voice has two meters, both 0..1:
+//
+//   level   the envelope that shapes the voice's loudness
+//   bright  how open or bright the voice is: a filter envelope, as a rule
+//
+// To use it from a synth:
+//
+//   use "../../visualizers/wheel";
+//   tap mix.l, mix.r -> wheel;           // for a mono synth: tap mix, mix -> wheel;
+meta { rate = 48000; channels = 2; visualizer = "wheel"; }
+
+use "utility/music_note";
+
+const SIDE = 240;                         // the wheel's own picture, a square of this many cells
+
+viz wheel 512x256 (left, right) {
+  state tr[SIDE * SIDE] = 0;              // the trails: red, green and blue
+  state tg[SIDE * SIDE] = 0;
+  state tb[SIDE * SIDE] = 0;
+  state spin = 0;                         // for the hub's rays
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+  add(a, b) = rgb(a.r + b.r, a.g + b.g, a.b + b.b);
+  hue(h)  = rgb(sat(abs(frac(h) * 6 - 3) - 1), sat(2 - abs(frac(h) * 6 - 2)), sat(2 - abs(frac(h) * 6 - 4)));
+
+  // a voice's place: seven steps round the wheel for every semitone, which
+  // puts fifths side by side, and a radius that grows with the octave
+  turn(p)  = tau * (p * 7 / 12) - tau / 4;
+  reach(p) = 34 + 76 * sat((p - 24) / 84);
+  vx(i)    = SIDE / 2 + reach(poly[i].pitch) * cos(turn(poly[i].pitch));
+  vy(i)    = SIDE / 2 + reach(poly[i].pitch) * sin(turn(poly[i].pitch));
+  tone(i)  = mix(hue(poly[i].pitch / 12), #ffffff, 0.5 * poly[i].bright);
+
+  // the trails fade
+  keep = exp(-1 / (0.35s * fps));
+  for c in 0..SIDE * SIDE {
+    tr[c] = tr[c] * keep;
+    tg[c] = tg[c] * keep;
+    tb[c] = tb[c] * keep;
+  }
+
+  // the lines of the chord: between every two voices whose keys are down
+  for i in 0..poly.max {
+    for j in 0..i {
+      if poly[i].gate > 0.5 && poly[j].gate > 0.5 && poly[i].alive > 0.5 && poly[j].alive > 0.5 {
+        ink = mix(tone(i), tone(j), 0.5) * (0.16 * (poly[i].level + poly[j].level));
+        for k in 0..90 {
+          t = k / 90;
+          c = floor(lerp(vy(i), vy(j), t)) * SIDE + floor(lerp(vx(i), vx(j), t));
+          tr[c] = min(tr[c] + ink.r, 1.5);
+          tg[c] = min(tg[c] + ink.g, 1.5);
+          tb[c] = min(tb[c] + ink.b, 1.5);
+        }
+      }
+    }
+  }
+
+  // the voices: a round light each, and a wider one for the moment a note begins
+  for i in 0..poly.max {
+    if poly[i].alive > 0.5 {
+      flash = sat(1 - poly[i].age / 90ms);
+      size  = 2.5 + 6 * poly[i].level + 9 * flash;
+      power = (if poly[i].gate > 0.5 then 0.5 + 0.5 * poly[i].level else 0.7 * poly[i].level) + flash;
+      ink   = mix(tone(i), #ffffff, 0.45 * flash);
+      for dy in 0..37 {
+        for dx in 0..37 {
+          q  = sqrt((dx - 18) ^ 2 + (dy - 18) ^ 2) / size;
+          cx = floor(vx(i)) + dx - 18;
+          cy = floor(vy(i)) + dy - 18;
+          if q < 1 && cx >= 0 && cx < SIDE && cy >= 0 && cy < SIDE {
+            c = cy * SIDE + cx;
+            w = 0.45 * power * (1 - q * q) ^ 2;
+            tr[c] = min(tr[c] + ink.r * w, 1.6);
+            tg[c] = min(tg[c] + ink.g * w, 1.6);
+            tb[c] = min(tb[c] + ink.b * w, 1.6);
+          }
+        }
+      }
+    }
+  }
+
+  // the whole, and the colour of what is sounding
+  loud = smooth(max(i < n) max(abs(left[i]), abs(right[i])), 5ms, 250ms);
+  sr_  = sum(i < poly.max) tone(i).r * poly[i].level * poly[i].alive;
+  sg_  = sum(i < poly.max) tone(i).g * poly[i].level * poly[i].alive;
+  sb_  = sum(i < poly.max) tone(i).b * poly[i].level * poly[i].alive;
+  top  = max(max(sr_, max(sg_, sb_)), 0.001);
+  wash = if top > 0.01 then rgb(sr_ / top, sg_ / top, sb_ / top) else #5f7cff;
+  spin = spin + 0.15 / fps;
+
+  fill(#04050a);
+
+  // the wheel, in the middle of the frame
+  X0 = (W - SIDE) / 2;
+  Y0 = (H - SIDE) / 2;
+  for y in 0..SIDE {
+    for x in 0..SIDE {
+      dx = x - SIDE / 2;
+      dy = y - SIDE / 2;
+      d  = sqrt(dx * dx + dy * dy);
+      // rings where the octaves change, and the rim
+      ring = abs(d - 34) < 0.6 || abs(d - 72) < 0.6 || abs(d - 110) < 0.6;
+      // the hub: a soft light with slow rays
+      rays = 0.6 + 0.4 * cos(6 * (dx * cos(spin) + dy * sin(spin)) / max(d, 1));
+      hub  = (0.25 + 2.2 * loud) * exp(-d / (7 + 26 * loud)) * rays;
+      back = if ring then #161b2a else if d < 110 then #080a12 else #04050a;
+      c    = y * SIDE + x;
+      px(X0 + x, Y0 + y, add(add(back, wash * hub), rgb(tr[c], tg[c], tb[c])));
+    }
+  }
+
+  // the spokes and the names of the notes, a fifth apart
+  for s in 0..12 {
+    a = tau * s / 12 - tau / 4;
+    for r in 0..12 {
+      px(W / 2 + (112 + r * 0.5) * cos(a), H / 2 + (112 + r * 0.5) * sin(a), hue(s * 7 / 12) * 0.8);
+    }
+  }
+  name(s) = tau * s / 12 - tau / 4;
+  lx(s)   = W / 2 + 123 * cos(name(s)) - 3;
+  ly(s)   = H / 2 + 119 * sin(name(s)) - 4;
+  text(lx(0), ly(0) + 5, "C");
+  text(lx(1), ly(1), "G");
+  text(lx(2), ly(2), "D");
+  text(lx(3), ly(3), "A");
+  text(lx(4), ly(4), "E");
+  text(lx(5), ly(5), "B");
+  text(lx(6) - 4, ly(6) - 5, "F#");
+  text(lx(7) - 6, ly(7), "C#");
+  text(lx(8) - 8, ly(8), "G#");
+  text(lx(9) - 8, ly(9), "D#");
+  text(lx(10) - 8, ly(10), "A#");
+  text(lx(11), ly(11), "F");
+
+  // either side of the output, as a wave running down the frame
+  el = sat(1 + db(max(smooth(max(i < n) abs(left[i]), 1ms, 150ms), 0.000001)) / 48);
+  er = sat(1 + db(max(smooth(max(i < n) abs(right[i]), 1ms, 150ms), 0.000001)) / 48);
+  for y in 8..H - 22 {
+    t  = (y - 8) * n / (H - 30);
+    a  = 56 + clamp(left[t] * 110, -50, 50);
+    b  = W - 56 + clamp(right[t] * 110, -50, 50);
+    a1 = 56 + clamp(left[t + n / (H - 30)] * 110, -50, 50);
+    b1 = W - 56 + clamp(right[t + n / (H - 30)] * 110, -50, 50);
+    rect(min(a, a1) - 1 .. max(a, a1) + 2, y .. y + 1, wash * 0.35);
+    rect(min(b, b1) - 1 .. max(b, b1) + 2, y .. y + 1, wash * 0.35);
+    rect(min(a, a1) .. max(a, a1) + 1, y .. y + 1, mix(wash, #ffffff, 0.5));
+    rect(min(b, b1) .. max(b, b1) + 1, y .. y + 1, mix(wash, #ffffff, 0.5));
+  }
+  for x in 0..100 {
+    u = x / 100;
+    if x % 3 < 2 {
+      rect(6 + x .. 7 + x, H - 14 .. H - 8, if u <= el then mix(#30d880, #ffd040, u) else #131722);
+      rect(W - 7 - x .. W - 6 - x, H - 14 .. H - 8, if u <= er then mix(#30d880, #ffd040, u) else #131722);
+    }
+  }
+  text(6, 4, "L");
+  text(W - 12, 4, "R");
+}
+
+// something to look at: a tune that plays itself, on a small synth
+step  = floor(plain(now) * 6);
+tick  = step != step';
+pent(d)   = if d == 0 then 0 else if d == 1 then 3 else if d == 2 then 5 else if d == 3 then 7 else 10;
+tune(s)   = (s * 2 + floor(s / 8) * 3) % 13;
+pitch(s)  = 45 + 12 * floor(tune(s) / 5) + pent(tune(s) % 5);
+played(k) = music_note { pitch = pitch(step - k), velocity = 0.5 + 0.4 * ((step - k) % 3 == 0) };
+
+poly = voices(8, on = event(tick, 0, played(0)), off = event(tick, 0, played(3))) v {
+  a   = voice_adsr(v, 3ms, 300ms, 0.5, 900ms);
+  fe  = voice_adsr(v, 2ms, 400ms, 0.2, 600ms);
+  y   = svf(saw(voice_freq(v)), 400hz * 2 ^ (4 * fe), 2).low * a * v.velocity;
+  out = pan(y, voice_spread(v, 8, 0.7));
+  alive = v.gate > 0.5 || a.peak > 0.001;
+
+  meter level  = a.peak [0..1];
+  meter bright = fe.peak [0..1];
+}
+mix = poly * 0.3;
+
+tap mix.l, mix.r -> wheel;
+out = mix;

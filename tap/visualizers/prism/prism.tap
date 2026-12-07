@@ -1,0 +1,137 @@
+// prism.tap: the sound as white light, and a prism that splits it.
+//
+// A beam comes in from the left, as bright as the sound is loud, and enters
+// a glass prism.  Out of the far face comes a fan of thirty-two rays, one per
+// band a quarter of an octave apart: red for the bass, bent least, through
+// to violet for the treble, bent most.  Each ray is as bright as its band.
+// Where the fan meets the screen on the right it leaves the spectrum as a
+// row of lit bars, and the screen keeps a little of what fell on it (a
+// state array that fades), so a note that has stopped still glows there for
+// a moment.  Dust in the air sparkles where a ray passes through it.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/prism";
+//   tap signal -> prism;
+//
+// A viz block reads one channel, so tap a mono signal: for a stereo one,
+// mono = 0.5 * (s.l + s.r); tap mono -> prism;
+meta { rate = 48000; channels = 1; visualizer = "prism"; }
+
+const BANDS = 32;
+const STEP  = 1.19;                       // from one band to the next: 32 bands span 7.8 octaves
+
+viz prism 512x256 {
+  state cur[BANDS] = 0;                   // the spectrum now, risen fast and fallen slowly
+  state screen[H] = 0;                    // the light left on the screen, a row at a time
+  state t = 0;                            // seconds of picture, for the dust
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+  hash(v) = frac(sin(v * 12.9898) * 43758.55);
+
+  // The level, 0..1 over 54 dB, at k cycles per block (see horizon.tap).
+  len(k)    = min(n, 6 * n / k);
+  win(i, k) = 0.5 - 0.5 * cos(tau * i / len(k));
+  re(k)     = sum(i < len(k)) win(i, k) * in[i] * cos(tau * k * i / n);
+  im(k)     = sum(i < len(k)) win(i, k) * in[i] * sin(tau * k * i / n);
+  level(k)  = sat((db(4 * sqrt(re(k) ^ 2 + im(k) ^ 2) / len(k)) + 60) / 54);
+
+  // the spectrum of light, 0 red .. 1 violet
+  hue(u) = mix(mix(mix(mix(mix(#ff2020, #ff8a10, sat(u * 5)), #ffee30, sat(u * 5 - 1)), #30f060, sat(u * 5 - 2)),
+                   #20a8ff, sat(u * 5 - 3)), #9a40ff, sat(u * 5 - 4));
+  add(a, b) = rgb(a.r + b.r, a.g + b.g, a.b + b.b);
+
+  rise = 1 - exp(-1 / (10ms * fps));
+  fall = exp(-1 / (200ms * fps));
+  for b in 0..BANDS {
+    v      = level(STEP ^ b);
+    cur[b] = if v > cur[b] then lerp(cur[b], v, rise) else max(v, cur[b] * fall);
+  }
+  loud = smooth(max(i < n) abs(in[i]), 5ms, 250ms);
+  t    = t + 1 / fps;
+  spec(p) = lerp(cur[floor(p)], cur[min(floor(p) + 1, BANDS - 1)], frac(p));
+
+  // the prism: a triangle with its point up
+  ax = 196;  ay = 34;                     // the apex
+  bx = 128;  by = 214;                    // the foot on the left
+  cx = 264;  cy = 214;                    // the foot on the right
+  // where the beam goes in, on the left face, and the point the fan opens from, on the right
+  inx = lerp(ax, bx, 0.55);  iny = lerp(ay, by, 0.55);
+  ox  = lerp(ax, cx, 0.5);   oy  = lerp(ay, cy, 0.5);
+  // the slopes of the reddest and the most violet ray, and the screen
+  s0 = -0.08;
+  s1 = 0.45;
+  sx = W - 14;
+
+  // which side of the edge from (x0, y0) to (x1, y1) a point is on
+  side(x, y, x0, y0, x1, y1) = (x1 - x0) * (y - y0) - (y1 - y0) * (x - x0);
+
+  for y in 0..H {
+    // the screen keeps a little of the light that fell on its row
+    q = (y + 0.5 - oy) / (sx - ox);
+    p = (q - s0) / (s1 - s0) * (BANDS - 1);
+    fresh = if p >= 0 && p <= BANDS - 1 then spec(p) else 0;
+    screen[y] = max(fresh, screen[y] * exp(-1 / (400ms * fps)));
+
+    for x in 0..W {
+      fx = x + 0.5;
+      fy = y + 0.5;
+      // the room: dark, a little lighter where the light is
+      room = mix(#04040a, #0d0c1a, sat(1 - abs(fy - oy) / 200) * (0.3 + 0.7 * loud));
+
+      // inside the glass?
+      e0 = side(fx, fy, ax, ay, bx, by);
+      e1 = side(fx, fy, bx, by, cx, cy);
+      e2 = side(fx, fy, cx, cy, ax, ay);
+      inside = e0 <= 0 && e1 <= 0 && e2 <= 0;
+      // how far outside the glass, in pixels (negative inside): the edges are where it is near 0
+      away = max(max(e0 / 193, e1 / 136), e2 / 193);
+      rim = sat(1.5 - abs(away));
+
+      // the white beam, from the left edge to the glass, and on through it
+      by0 = lerp(iny, oy, sat((fx - inx) / (ox - inx)));
+      beam = if fx < inx then sat(1.8 - abs(fy - iny)) * (0.25 + 0.75 * loud) * 1.4 else 0;
+      inner = if inside && fx >= inx then sat(2.5 - abs(fy - by0)) * (0.2 + 0.8 * loud) * 0.8 else 0;
+
+      // the fan, beyond the right face: which band, and how far between two
+      dx = fx - ox;
+      sl = (fy - oy) / max(dx, 0.001);
+      u  = (sl - s0) / (s1 - s0);
+      fan = if dx > 0 && !inside && fx < sx && u >= 0 && u <= 1 then 1 else 0;
+      pp  = u * (BANDS - 1);
+      core = 1 - abs(frac(pp) - 0.5) * 1.6;              // brighter down the middle of each ray
+      v    = if fan > 0 then spec(pp) else 0;
+      ray  = v ^ 1.2 * 1.3 * (0.5 + 0.5 * core) * sat(dx / 30) * (0.5 + 0.5 * sat(1 - dx / 380)) * fan;
+      // dust: a few motes in the air light up where a ray passes
+      mote = hash(floor(fx / 3) * 7.1 + floor(fy / 3) * 31.7 + floor(t * 3));
+      dust = if mote > 0.985 then 1.5 else 1;
+
+      col = add(room, hue(u) * (ray * dust));
+      col = add(col, #f4f2ff * (beam + inner));
+      glass = mix(col, mix(#9fb4ff, #ffffff, rim * rim), 0.08 + 0.22 * rim * rim);
+      col = if inside then glass else col;
+      col = mix(col, #cfdcff, rim * 0.7);   // the edges of the glass catch the light
+
+      // the screen: a narrow strip that shows what fell on it
+      lit = screen[y];
+      sc  = mix(#121020, hue(sat((q - s0) / (s1 - s0))), lit ^ 1.2);
+      col = if fx >= sx then mix(sc, #ffffff, sat(lit * 1.6 - 1.2) * 0.6) else col;
+      px(x, y, col);
+    }
+  }
+}
+
+// something to look at: a bass note, a chord that opens and closes, a bell
+// now and then and some hiss
+lfo(f) = 0.5 + 0.5 * sine(f);
+beat   = square(0.9hz) * 0.5 + 0.5;
+ping   = (beat - beat.lpf(2hz)).lpf(30hz);
+bass   = saw(49hz).lpf(220hz) * (0.3 + 0.7 * lfo(1.1hz));
+chord  = (saw(196hz) + saw(246.9hz) + saw(293.7hz)).lpf(300hz + 5khz * lfo(0.19hz)) * 0.25;
+bell   = (sine(1568hz) + 0.6 * sine(3136hz) + 0.4 * sine(6272hz)) * ping * 0.8;
+hiss   = noise().hpf(8khz) * 0.15 * lfo(0.37hz);
+sig    = (bass + chord + bell + hiss) * 0.3;
+
+tap sig -> prism;
+out = sig;

@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "block_size": 512,
+  "sample_rate": 48000,
+  "channels":    1,
+  "compiled_with": "5a91cb0",
+  "adaa": {
+    "mode": "first-order",
+    "tanh_count": 0,
+    "hard_clip_count": 0
+  },
+  "ops": [
+    {
+      "id": 0,
+      "op": "tapir.param_enum",
+      "name": "",
+      "file": "/tmp/tmpqtks6s10/tap-stage/tap/synths/osc.tapir.mlir",
+      "line": 2710,
+      "col": 11,
+      "graph_stack": ["tap_osc"],
+      "is_audio": false,
+      "channels": 0,
+      "sample_rate": 0,
+      "probe_index": null
+    },
+    {
+      "id": 1,
+      "op": "tapir.param",
+      "name": "",
+      "file": "/tmp/tmpqtks6s10/tap-stage/tap/synths/osc.tapir.mlir",
+      "line": 2711,
+      "col": 11,
+      "graph_stack": ["tap_osc"],
+      "is_audio": false,
+      "channels": 0,
+      "sample_rate": 0,
+      "probe_index": null
+    },
+    {
+      "id": 2,
+      "op": "tapir.param",
+      "name": "",
+      "file": "/tmp/tmpqtks6s10/tap-stage/tap/synths/osc.tapir.mlir",
+      "line": 2712,
+      "col": 11,
+      "graph_stack": ["tap_osc"],
+      "is_audio": false,
+      "channels": 0,
+      "sample_rate": 0,
+      "probe_index": null
+    },
+    {
+      "id": 3,
+      "op": "arith.constant",
+      "name": "",
+      "file": "/tmp/tmpqtks6s10/tap-stage/tap/synths/osc.tapir.mlir",
+      "line": 2713,
+      "col": 11,
+      "graph_stack": ["tap_osc"],
+      "is_audio": false,
+      "channels": 0,
+      "sample_rate": 0,
+      "probe_index": null
+    },
+    {
+      "id": 4,
+      "op": "arith.constant",
+      "name": "",
+      "file": "/tmp/tmpqtks6s10/tap-stage/tap/synths/osc.tapir.mlir",
+      "line": 2714,
+      "col": 11,
+      "graph_stack": ["tap_osc"],
+      "is_audio": false,
+      "channels": 0,
+      "sample_rate": 0,
+      "probe_index": null
+    },
+    {
+      "id": 5,
+      "op": "tapir.selector",
+      "name": "",
+      "file": "/tmp/tmpqtks6s10/tap-stage/tap/synths/osc.tapir.mlir",
+      "line": 2715,
+      "col": 13,
+      "graph_stack": ["tap_osc"],
+      "is_audio": true,
+      "channels": 1,
+      "sample_rate": 0,
+      "probe_index": null
+    },
+    {
+      "id": 6,
+      "op": "tapir.visualizer_ref",
+      "name": "",
+      "file": "/tmp/tmpqtks6s10/tap-stage/tap/synths/osc.tapir.mlir",
+      "line": 2730,
+      "col": 5,
+      "graph_stack": ["tap_osc"],
+      "is_audio": false,
+      "channels": 0,
+      "sample_rate": 0,
+      "probe_index": null
+    }
+  ]
+}

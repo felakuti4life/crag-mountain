@@ -1,0 +1,203 @@
+// squeeze.tap: what a compressor did to the last five seconds.
+//
+// The lower panel is the level going in and the level coming out, scrolling
+// to the left.  Where the two agree the picture is teal; the part of the
+// input that the compressor took away is drawn hot, so the reduction is the
+// orange crest sitting on top of the output, and it is as tall as the dB
+// lost.  Where the output is the louder (makeup gain) the difference is blue.
+// The dashed line is the threshold.
+//
+// The upper panel is the gain reduction alone, hanging from 0 dB like a
+// curtain, with a dotted line at the deepest it has been in the time shown.
+//
+// On the right are three meters, in, reduction and out, each with a hold
+// line, and the reduction of the moment in dB as a number.
+//
+// It reads four signals, a channel each:
+//
+//   dry     what goes in (for a ducker, the sidechain: what the detector hears)
+//   wet     what comes out
+//   gain    the gain the compressor applies, 1 for none
+//   thresh  the threshold, as an amplitude
+//
+// To use it from another graph:
+//
+//   use "../visualizers/squeeze";
+//   tap in, out, gr.lin, threshold -> squeeze;
+meta { rate = 48000; channels = 1; visualizer = "squeeze"; }
+
+const COLS  = 392;                        // columns of history, one every 12 ms
+const SPAN  = 54;                         // dB from the top of the level scale to the bottom
+const DEPTH = 24;                         // dB of reduction from the top of its scale to the bottom
+
+viz squeeze 512x256 (dry, wet, gain, thresh) {
+  state hin[COLS] = 0;                    // the level in, 0..1 over SPAN, a ring of columns
+  state hout[COLS] = 0;                   // the level out
+  state hgr[COLS] = 0;                    // the reduction, 0..1 over DEPTH
+  state head = 0;                         // the newest column
+  state drift = 0;                        // columns owed to the picture, and the part of one
+  state lin = 0;                          // the frame before, to fade from
+  state lout = 0;
+  state lgr = 0;
+  state pin = 0;                          // the hold lines of the three meters
+  state pout = 0;
+  state pgr = 0;
+
+  sat(v)  = clamp(v, 0, 1);
+  lv(v)   = sat(1 + db(max(v, 0.000001)) / SPAN);        // an amplitude as 0..1 of the level scale
+
+  // measure: both levels with the same quick rise and slow fall, so the
+  // difference between them is the compressor's and not the meter's
+  ein = lv(smooth(max(i < n) abs(dry[i]), 1ms, 90ms));
+  eou = lv(smooth(max(i < n) abs(wet[i]), 1ms, 90ms));
+  red = -db(max(mean(i < n) gain[i], 0.0001));           // dB of reduction, 0 or more
+  egr = sat(red / DEPTH);
+  thr = lv(thresh[0]);
+
+  // lay down the columns this frame has paid for
+  drift = drift + 1 / (12ms * fps);
+  cols  = min(floor(drift), COLS);
+  drift = drift - floor(drift);
+  for j in 0..cols {
+    c = (head + 1 + j) % COLS;
+    t = (j + 1) / cols;
+    hin[c]  = lerp(lin, ein, t);
+    hout[c] = lerp(lout, eou, t);
+    hgr[c]  = lerp(lgr, egr, t);
+  }
+  head = (head + cols) % COLS;
+  lin  = ein;
+  lout = eou;
+  lgr  = egr;
+
+  sink = 0.3 / fps;                       // a hold line gives back 0.3 of its scale a second
+  pin  = max(ein, pin - sink);
+  pout = max(eou, pout - sink);
+  pgr  = max(egr, pgr - sink);
+  deepest = max(c < COLS) hgr[c];
+
+  fill(#07080d);
+
+  // the two panels: reduction above, levels below
+  GT = 14;
+  GB = 78;
+  LT = 90;
+  LB = 252;
+  tall = LB - LT;
+  deep = GB - GT;
+
+  // the reduction, as a curtain let down from 0 dB
+  for y in GT..GB {
+    d = (y - GT) / deep;                  // how far down the scale this row is
+    rule = (y - GT) % 16 == 0;            // a line every 6 dB
+    for x in 0..COLS {
+      g    = hgr[(head + 1 + x) % COLS];
+      age  = 0.4 + 0.6 * sat(x / 60);     // the oldest fade into the dark
+      hem  = sat(1 - (g - d) * deep / 3); // brightest at the curtain's lower edge
+      hung = mix(mix(#8a2408, #ff6a1a, d / max(g, 0.01)), #ffe08a, hem * hem) * age;
+      back = if rule then #1b1f2c else #0c0e16;
+      px(x, y, if d < g then hung else back);
+    }
+  }
+  if deepest > 0.02 {
+    for x in 0..COLS { if x % 3 == 0 { px(x, GT + deepest * deep, #fff0c0); } }
+  }
+
+  // the levels: out in teal, what was taken off in orange, what was added in blue
+  for y in LT..LB {
+    h    = (LB - y) / tall;               // the level this row stands for
+    rule = (LB - y) % 36 == 0;            // a line every 12 dB
+    for x in 0..COLS {
+      c    = (head + 1 + x) % COLS;
+      a    = hin[c];
+      o    = hout[c];
+      age  = 0.4 + 0.6 * sat(x / 60);
+      body = mix(#0a3a44, #38e6cc, sat(h / max(o, 0.01)) ^ 3);
+      shed = mix(#ff4a12, #ffd95a, sat((h - o) / max(a - o, 0.01)));
+      lift = mix(#2f58ff, #9fc0ff, sat((h - a) / max(o - a, 0.01)));
+      back = if rule then #1b1f2c else #0c0e16;
+      px(x, y, if h <= min(a, o) then body * age
+               else if h <= a then shed * age
+               else if h <= o then lift * age
+               else back);
+    }
+  }
+  ty = LB - thr * tall;
+  if thr > 0.01 {
+    for x in 0..COLS { if x % 8 < 5 { px(x, ty, #fff27a); } }
+    text(4, ty - 10, "THR");
+  }
+  text(4, 2, "REDUCTION");
+  text(4, GB + 2, "IN / OUT");
+  vline(COLS, 0 .. H, #2b3044);
+
+  // three meters: in and out rise from the foot, the reduction hangs from the top
+  MT = 20;
+  MB = 176;
+  high = MB - MT;
+  lamp(v) = if v > 0.9 then #ff4030 else if v > 0.72 then #ffd040 else #30d880;
+  for y in MT..MB {
+    v   = (MB - y) / high;
+    gap = (MB - y) % 4 == 3;              // the meters are ladders of lamps
+    d   = (y - MT) / high;
+    rect(408 .. 430, y .. y + 1, if gap then #07080d else if v <= ein then lamp(v) else #141821);
+    rect(444 .. 466, y .. y + 1, if gap then #07080d else if d < egr then mix(#ff8a2a, #ff3a1a, d) else #1c1612);
+    rect(480 .. 502, y .. y + 1, if gap then #07080d else if v <= eou then lamp(v) else #141821);
+  }
+  hline(MB - pin * high, 408 .. 430, #f4f6ff);
+  hline(MT + pgr * high, 444 .. 466, #fff0c0);
+  hline(MB - pout * high, 480 .. 502, #f4f6ff);
+  text(412, 6, "IN");
+  text(448, 6, "GR");
+  text(480, 6, "OUT");
+
+  // the reduction as a number: tens, ones, a point and tenths of a dB
+  shown  = min(smooth(red, 0ms, 120ms), 99.9);
+  tens   = floor(shown / 10);
+  ones   = floor(shown) % 10;
+  tenths = floor(shown * 10) % 10;
+  // which of a digit's seven bars are lit: a the top, b and c the right
+  // side, d the foot, e and f the left side, g the middle
+  sa(d) = d != 1 && d != 4;
+  sb(d) = d != 5 && d != 6;
+  sc(d) = d != 2;
+  sd(d) = d != 1 && d != 4 && d != 7;
+  se(d) = d == 0 || d == 2 || d == 6 || d == 8;
+  sf(d) = d != 1 && d != 2 && d != 3 && d != 7;
+  sg(d) = d > 1 && d != 7;
+  ink(lit) = if lit then #ffb040 else #24180e;
+  DY = 192;
+  for q in [[tens, 406, tens > 0], [ones, 430, 1], [tenths, 462, 1]] {
+    d  = q[0];
+    x0 = q[1];
+    up = q[2];
+    rect(x0 + 3 .. x0 + 15, DY .. DY + 3,       ink(up && sa(d)));
+    rect(x0 + 15 .. x0 + 18, DY + 3 .. DY + 18,  ink(up && sb(d)));
+    rect(x0 + 15 .. x0 + 18, DY + 21 .. DY + 36, ink(up && sc(d)));
+    rect(x0 + 3 .. x0 + 15, DY + 36 .. DY + 39,  ink(up && sd(d)));
+    rect(x0 .. x0 + 3, DY + 21 .. DY + 36,       ink(up && se(d)));
+    rect(x0 .. x0 + 3, DY + 3 .. DY + 18,        ink(up && sf(d)));
+    rect(x0 + 3 .. x0 + 15, DY + 18 .. DY + 21,  ink(up && sg(d)));
+  }
+  rect(454 .. 458, DY + 35 .. DY + 39, #ffb040);
+  text(486, DY + 30, "DB");
+  text(406, DY + 48, "REDUCTION");
+}
+
+// something to look at: a kick over a pad that swells, through a compressor
+lfo(f)  = 0.5 + 0.5 * sine(f);
+beat    = square(2hz) * 0.5 + 0.5;
+hit     = max(beat - beat.lpf(4hz), 0).lpf(60hz);
+kick    = sine(52hz + 120hz * hit) * hit * 2.4;
+pad     = (saw(110hz) + saw(164.8hz) + saw(220hz)).lpf(400hz + 2khz * lfo(0.11hz)) * 0.3 * lfo(0.17hz);
+dry     = (kick + pad) * (0.12 + 0.88 * lfo(0.19hz));
+
+const THRESHOLD = -20db;
+const RATIO     = 5;
+const MAKEUP    = 4db;
+env  = dry.rms.smooth(4ms, 160ms);
+gr   = min((max(env, 1e-7).db - THRESHOLD.db) * (1 / RATIO - 1), 0);
+wet  = dry * gr.lin * MAKEUP;
+
+tap dry, wet, gr.lin, THRESHOLD -> squeeze;
+out = wet;

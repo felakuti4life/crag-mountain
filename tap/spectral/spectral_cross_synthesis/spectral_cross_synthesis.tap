@@ -1,8 +1,10 @@
 meta {
   rate       = 48000;
   channels   = 1;
-  visualizer = "spectrometer";
+  visualizer = "iris";
 }
+
+use "../visualizers/iris";
 
 in a;
 in b;
@@ -10,4 +12,8 @@ in b;
 param wet_level = 0.7 [0..1];
 param dry_level = 0   [0..1];
 
-out = dry_level * a + wet_level * (a.fft * b.fft).ifft;
+y = dry_level * a + wet_level * (a.fft * b.fft).ifft;
+
+// the picture: the two sounds as the fibres of an eye, and what was made of them as a ring between
+tap a, b, y -> iris;
+out = y;

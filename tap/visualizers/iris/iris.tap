@@ -1,0 +1,143 @@
+// iris.tap: two sounds and what was made of them, as an eye.
+//
+// The spectrum runs round the eye, the bass at the top and the treble at
+// the foot, the same on both sides.  The first sound is the fibres that
+// grow outwards from the pupil, in blue; the second is the fibres that grow
+// inwards from the rim, in rose; and what was made of the two is the ring of
+// gold between them, as thick as each band is loud.  So a vocoder is seen
+// to work: the gold ring is bright only where the blue fibres give it
+// something to sound with and the rose ones tell it to.  The pupil opens
+// with the loudness of the result.
+//
+// It reads three signals, a channel each:
+//
+//   a  the first sound (for a vocoder, the carrier)
+//   b  the second (the voice)
+//   y  what was made of them
+//
+// To use it from another graph:
+//
+//   use "../visualizers/iris";
+//   tap carrier, voice, out -> iris;
+meta { rate = 48000; channels = 1; visualizer = "iris"; }
+
+const BANDS = 40;
+const STEP  = 1.1487;                     // from one band to the next: a fifth of an octave
+
+viz iris 512x256 (a, b, y) {
+  state ca[BANDS] = 0;                    // the three spectra, risen fast and fallen slowly
+  state cb[BANDS] = 0;
+  state cy[BANDS] = 0;
+  state turn = 0;                         // the shimmer in the fibres
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+
+  // The level, 0..1 over 54 dB, at k cycles per block (see horizon.tap).
+  len(k)    = min(n, 6 * n / k);
+  win(i, k) = 0.5 - 0.5 * cos(tau * i / len(k));
+  ra(k)     = sum(i < len(k)) win(i, k) * a[i] * cos(tau * k * i / n);
+  ia(k)     = sum(i < len(k)) win(i, k) * a[i] * sin(tau * k * i / n);
+  rb(k)     = sum(i < len(k)) win(i, k) * b[i] * cos(tau * k * i / n);
+  ib(k)     = sum(i < len(k)) win(i, k) * b[i] * sin(tau * k * i / n);
+  ry(k)     = sum(i < len(k)) win(i, k) * y[i] * cos(tau * k * i / n);
+  iy(k)     = sum(i < len(k)) win(i, k) * y[i] * sin(tau * k * i / n);
+  lv(p, q, k) = sat((db(4 * sqrt(p * p + q * q) / len(k)) + 60) / 54);
+
+  // the angle from straight up, 0..1 from the top to the foot (see bloom.tap)
+  at1(t)       = t * (0.7854 + 0.273 * (1 - t));
+  oct(x, y)    = at1(min(abs(x), abs(y)) / max(max(abs(x), abs(y)), 0.001)) / pi;
+  turnof(x, y) = if abs(x) > abs(y) then 0.5 - oct(x, y) else oct(x, y);
+  around(x, y) = if y > 0 then 1 - turnof(x, y) else turnof(x, y);
+
+  add4(p, q, r, s) = rgb(p.r + q.r + r.r + s.r, p.g + q.g + r.g + s.g, p.b + q.b + r.b + s.b);
+
+  rise = 1 - exp(-1 / (12ms * fps));
+  fall = exp(-1 / (200ms * fps));
+  for k in 0..BANDS {
+    va = lv(ra(STEP ^ k), ia(STEP ^ k), STEP ^ k);
+    vb = lv(rb(STEP ^ k), ib(STEP ^ k), STEP ^ k);
+    vy = lv(ry(STEP ^ k), iy(STEP ^ k), STEP ^ k);
+    ca[k] = if va > ca[k] then lerp(ca[k], va, rise) else max(va, ca[k] * fall);
+    cb[k] = if vb > cb[k] then lerp(cb[k], vb, rise) else max(vb, cb[k] * fall);
+    cy[k] = if vy > cy[k] then lerp(cy[k], vy, rise) else max(vy, cy[k] * fall);
+  }
+  loud = smooth(max(k < BANDS) cy[k], 20ms, 300ms);
+  turn = turn + 0.2 / fps;
+
+  PUPIL = 20 + 12 * loud;                 // the pupil opens with the result
+  RING  = 76;                             // where the gold ring lies
+  RIM   = 122;                            // the edge of the iris
+  REACH = 44;                             // how far a full fibre reaches
+
+  for py in 0..H {
+    for qx in 0..W {
+      dx = qx - W / 2 + 0.5;
+      dy = py - H / 2 + 0.5;
+      d  = sqrt(dx * dx + dy * dy);
+      u  = around(dx, dy);
+      p  = u * (BANDS - 1);
+      i0 = floor(p);
+      i1 = min(i0 + 1, BANDS - 1);
+      va = lerp(ca[i0], ca[i1], frac(p));
+      vb = lerp(cb[i0], cb[i1], frac(p));
+      vy = lerp(cy[i0], cy[i1], frac(p));
+
+      // fibres: three to a band, each a little different from its neighbours
+      fibre = 0.55 + 0.45 * cos(tau * 3 * p) * (0.7 + 0.3 * sin(d * 0.35 + turn * tau + p));
+
+      // the first sound, outwards from the pupil
+      tipa  = PUPIL + 4 + REACH * va;
+      ina   = sat(tipa - d) * sat(d - PUPIL);
+      blue  = mix(#0a2a8a, #5fe0ff, sat((d - PUPIL) / max(tipa - PUPIL, 1))) * (ina * fibre * (0.3 + 0.9 * va));
+
+      // the second, inwards from the rim
+      tipb  = RIM - 4 - REACH * vb;
+      inb   = sat(d - tipb) * sat(RIM - d);
+      rose  = mix(#ff7ab0, #8a0f4a, sat((d - tipb) / max(RIM - tipb, 1))) * (inb * fibre * (0.3 + 0.9 * vb));
+
+      // what was made of them: a ring as thick as the band is loud, and its glow
+      half  = 1 + 12 * vy;
+      away  = abs(d - RING);
+      gold  = mix(#ffb52e, #fffbe0, sat(1 - away / half)) * (sat(half - away) * (0.35 + 0.65 * vy));
+      glow  = #ff9a2e * (0.5 * vy * exp(-max(away - half, 0) / 9));
+
+      // the eye itself: a dark iris, a darker pupil with a glint, the night outside
+      limb  = sat(RIM - d) * sat((d - PUPIL) * 0.5);
+      iris  = mix(#06070d, #0d1322, limb * (0.6 + 0.4 * fibre));
+      edge  = #2a3a66 * (sat(1 - abs(d - RIM) / 2.5) + 0.6 * sat(1 - abs(d - PUPIL) / 2));
+      halo  = #20305c * (0.5 * exp(-max(d - RIM, 0) / 26) * (0.4 + 0.6 * loud));
+      gx    = dx + PUPIL * 0.35;
+      gy    = dy + PUPIL * 0.35;
+      glint = #ffffff * (0.8 * sat(1 - sqrt(gx * gx + gy * gy) / (PUPIL * 0.22)));
+      base  = if d < PUPIL then glint else if d < RIM then rgb(iris.r + edge.r, iris.g + edge.g, iris.b + edge.b)
+              else rgb(#04050a.r + halo.r + edge.r, #04050a.g + halo.g + edge.g, #04050a.b + halo.b + edge.b);
+      lit   = if d < RIM && d >= PUPIL then add4(base, blue, rose, rgb(gold.r + glow.r, gold.g + glow.g, gold.b + glow.b)) else base;
+      px(qx, py, lit);
+    }
+  }
+
+  rect(6 .. 14, 6 .. 14, #5fe0ff);
+  text(18, 6, "A");
+  rect(6 .. 14, 20 .. 28, #ff7ab0);
+  text(18, 20, "B");
+  rect(6 .. 14, 34 .. 42, #ffcf5a);
+  text(18, 34, "OUT");
+  text(W / 2 - 16, 2, "BASS");
+  text(W / 2 - 24, H - 11, "TREBLE");
+}
+
+// something to look at: a chord given the shape of a voice that is not
+// there, by four bands that each follow the voice and open the chord
+lfo(f)  = 0.5 + 0.5 * sine(f);
+car     = (saw(98hz) + saw(146.8hz) + saw(196hz) + saw(246.9hz)) * 0.22 + noise() * 0.03;
+vowel   = 0.5 + 0.5 * sine(0.23hz);
+buzz    = saw(140hz * (1 + 0.1 * sine(0.9hz))) * (square(1.1hz) * 0.5 + 0.5).lpf(8hz);
+voc     = (svf(buzz, 300hz + 500hz * vowel, 8).band + svf(buzz, 2.4khz - 1.3khz * vowel, 10).band
+           + 0.3 * svf(buzz, 3.2khz, 10).band) * 0.6;
+
+def chan(f) = svf(car, f, 5).band * svf(voc, f, 5).band.rms.smooth(5ms, 60ms) * 3;
+made    = chan(250hz) + chan(500hz) + chan(1khz) + chan(2khz) + chan(3.5khz);
+
+tap car, voc, made -> iris;
+out = made;

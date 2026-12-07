@@ -1,0 +1,52 @@
+// pluck.tap: plucked strings, six voices with a delay line each.
+//
+// There is no note-off here, so a voice is a one-shot: `v.gate` is a pulse on
+// the block the note starts, and the voice is free again when `alive` says
+// the string has stopped ringing.  The string is a Karplus-Strong loop: a
+// burst of noise one period long goes round a delay of one period, a little
+// duller and quieter each time.
+//
+// The delay is inside the block, so each voice has its own.  A delay in a
+// voices block is kept once per voice (6 x 40 ms here), which is why `max` is
+// no longer than the lowest note needs.
+//
+// `steal = quietest` gives a seventh note to the string that has faded most.
+
+use "utility/music_note";
+
+meta { rate = 48000; visualizer = "drops"; }
+
+use "../visualizers/drops";
+
+event pluck: music_note;
+
+param decay  = 3s  [0.2s..10s]   "Decay";
+param tone   = 0.6 [0..1]        "Tone";
+param spread = 0.7 [0..1]        "Spread";
+param volume = -6db [-60db..6db] "Volume" : gain;
+
+strings = voices(6, on = pluck, steal = quietest) v {
+  period = 1 / max(voice_freq(v), 30hz);
+
+  // samples since this voice was given its note
+  id = audio(v.id);
+  t  = if id != id' then 0 else t' + 1;
+
+  burst = noise() * v.velocity * (if t < period.smp then 1 else 0);
+  loss  = exp(-6.9 * period / decay);          // -60 dB after `decay`
+  ring  = delay(s, period, max = 40ms, interp = linear);
+  s     = burst + loss * onepole(ring, lerp(1.2khz, 14khz, tone));
+
+  out   = pan(dc_block(s), voice_spread(v, 6, spread));
+  alive = v.age < 50ms || s.peak > 0.0005;
+
+  meter level = s.peak [0..1] as "Level";
+}
+
+mix = strings * volume * 0.5;
+
+// the picture: every note a drop in a pond, its ring as tall as the string is loud
+tap mix.l, mix.r -> drops;
+out = mix;
+
+meter ringing = strings.active [0..6] as "Ringing";

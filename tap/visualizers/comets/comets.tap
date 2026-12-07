@@ -1,0 +1,118 @@
+// comets.tap: forty lights on springs, and the trails they leave.
+//
+// Each light is tied to the middle of the picture by a spring and pushed
+// round it, harder the louder the sound, though less and less towards the
+// edge.  An attack throws them all outwards, to be pulled back in over the
+// next second.  Where a light has been, it leaves its colour in the
+// picture, and the picture fades: three state arrays hold the red, green and
+// blue still left at every point, and four more where each light is and how
+// fast it is going.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/comets";
+//   tap signal -> comets;
+//
+// A viz block reads one channel, so tap a mono signal: for a stereo one,
+// mono = 0.5 * (s.l + s.r); tap mono -> comets;
+meta { rate = 48000; channels = 1; visualizer = "comets"; }
+
+const LIGHTS = 40;
+
+viz comets 384x192 {
+  state red[W * H] = 0;  state green[W * H] = 0;  state blue[W * H] = 0;   // the light left at each point
+  state px0[LIGHTS] = 0; state py0[LIGHTS] = 0;                            // where each light is: 0, 0 is the middle,
+  state vx0[LIGHTS] = 0; state vy0[LIGHTS] = 0;                            // y runs -1..1, and how fast it is going
+  state throws = 0;                                                        // attacks so far (it starts again at 1000)
+  state risen  = 0;                                                        // 1 while an attack is going on
+
+  sat(v)     = clamp(v, 0, 1);
+  frac(v)    = v - floor(v);
+  dice(a, b) = frac(sin(a * 12.9898 + b * 7.8233) * 4375.85);              // a number 0..1 that depends on a and b
+  pal(p)     = rgb(0.5 + 0.5 * cos(tau * p), 0.5 + 0.5 * cos(tau * (p + 0.33)), 0.5 + 0.5 * cos(tau * (p + 0.67)));
+
+  rms   = sqrt(mean(i < n) in[i] * in[i]);
+  loud  = smooth(rms, 30ms, 250ms);
+  slow  = smooth(rms, 300ms, 300ms);
+  // an attack: louder than it has been lately.  It counts once, on the first
+  // frame that sees it, however many frames it lasts.
+  over   = if rms > 1.6 * slow + 0.02 then 1 else 0;
+  kick   = over * (1 - risen);
+  risen  = over;
+  throws = (throws + kick) % 1000;
+
+  dt   = min(1 / fps, 50ms);              // the time this frame stands for
+  keep = exp(-1 / (800ms * fps));         // what a point keeps of its light from one frame to the next
+  unit = H * 0.47;                        // pixels for a distance of 1
+
+  for i in 0..LIGHTS {
+    q  = dice(i, 1);                      // what kind of light this is, 0..1
+    x  = px0[i];  y = py0[i];
+    // an attack throws it outwards, each time in a direction of its own
+    way = tau * dice(i, throws);
+    rim = x * x * 0.25 + y * y;           // 0 in the middle, 1 at the edge of the picture
+    vx = vx0[i] + kick * cos(way) * (1 + 1.6 * q) * sat(4 * rms + 0.3) * sat(1 - rim);
+    vy = vy0[i] + kick * sin(way) * (0.7 + 1.1 * q) * sat(4 * rms + 0.3) * sat(1 - rim);
+    // the spring (stiffer far out, so nothing reaches the edge) and the push
+    // round the middle, which a loud sound makes harder
+    pull = 3 + 4 * q + 30 * rim * rim;
+    turn = (1.5 + 2.5 * q) * (0.3 + 3 * sat(2 * loud)) * sat(1.1 - 1.4 * rim);
+    ax = -pull * x - turn * y * 2;
+    ay = -pull * y + turn * x * 0.5;
+    drag = exp(-1.4 * dt);
+    vx1 = (vx + ax * dt) * drag;
+    vy1 = (vy + ay * dt) * drag;
+    x1 = clamp(x + vx1 * dt, -1.95, 1.95);
+    y1 = clamp(y + vy1 * dt, -0.97, 0.97);
+    px0[i] = x1;  py0[i] = y1;  vx0[i] = vx1;  vy0[i] = vy1;
+
+    // its colour, left along the way from where it was to where it is
+    c     = pal(i / LIGHTS * 0.7 + 0.02 * now);
+    sx0   = W / 2 + x * unit;   sy0 = H / 2 - y * unit;
+    sx1   = W / 2 + x1 * unit;  sy1 = H / 2 - y1 * unit;
+    path  = max(abs(sx1 - sx0), abs(sy1 - sy0));        // in pixels
+    steps = clamp(ceil(path), 1, 64);
+    dose  = (0.5 * path + 2 * dt) / steps;              // so much a pixel travelled, and a little for staying
+    for s in 0..steps {
+      u  = (s + 1) / steps;
+      at = floor(lerp(sy0, sy1, u)) * W + floor(lerp(sx0, sx1, u));
+      // a soft dot three pixels across
+      for dy in [-1, 0, 1] {
+        for dx in [-1, 0, 1] {
+          w = dose / (1 + 1.5 * abs(dx) + 1.5 * abs(dy));
+          red[at + dy * W + dx]   = red[at + dy * W + dx]   + w * c.r;
+          green[at + dy * W + dx] = green[at + dy * W + dx] + w * c.g;
+          blue[at + dy * W + dx]  = blue[at + dy * W + dx]  + w * c.b;
+        }
+      }
+    }
+  }
+
+  // show the picture, and let it fade
+  for y in 0..H {
+    for x in 0..W {
+      at = y * W + x;
+      r = red[at];  g = green[at];  b = blue[at];
+      white = sat((r + g + b) * 0.25 - 0.5);            // where much light has piled up it goes white
+      px(x, y, rgb(sat(0.015 + 1 - exp(-r) + white), sat(0.012 + 1 - exp(-g) + white), sat(0.03 + 1 - exp(-b) + white)));
+      red[at] = r * keep;  green[at] = g * keep;  blue[at] = b * keep;
+    }
+  }
+
+  // the lights themselves, on top
+  for i in 0..LIGHTS {
+    x = W / 2 + px0[i] * unit;
+    y = H / 2 - py0[i] * unit;
+    rect(x .. x + 2, y .. y + 2, #ffffff);
+  }
+}
+
+// something to look at: a pad that swells, and a pluck every second or so
+lfo(f) = 0.5 + 0.5 * sine(f);
+pad    = (saw(146.8hz) + saw(220.3hz) + saw(293.2hz)).lpf(250hz + 3khz * lfo(0.11hz)) * 0.12 * lfo(0.19hz);
+tick   = square(0.9hz) * 0.5 + 0.5;
+pluck  = saw(587hz).lpf(4khz) * (tick - tick.lpf(6hz)).lpf(40hz) * 0.35;
+sig    = pad + pluck;
+
+tap sig -> comets;
+out = sig;

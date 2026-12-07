@@ -13,14 +13,15 @@
 // mode self-oscillates at full resonance while the two-pole mode cannot.
 //
 // Play it with `note_on` and `note_off` (a music_note; pitch is a MIDI note
-// number, velocity 0..1).  One note-on and one note-off per block.
+// number, velocity 0..1).  Up to eight note-ons and eight note-offs a block.
 //
 // Not modelled: the aux envelope, LFOs 2-4 and the modulation matrix, unison,
 // the second layer, the sequencers, the arpeggiator and the effects.
 
 use "kit";
+use "../../visualizers/roll";
 
-meta { channels = 2; }
+meta { channels = 2; visualizer = "roll"; }
 
 event note_on:  music_note;
 event note_off: music_note;
@@ -94,7 +95,10 @@ def osc(shape, p, dt, w) = match shape {
   pulse  => pulse_shape(p, dt, w)
 };
 
-def voice(v) {
+// One voice.  `reset = never`: a voice picks up where its last note left
+// it, so the oscillators run free and a glide starts from the note the voice
+// played before.
+poly = voices(8, on = note_on, off = note_off, reset = never) v {
   note = glide(v.pitch, mixer.glide) + lfo.pitch * lfo_s;
 
   // osc 2 is the sync master
@@ -107,7 +111,7 @@ def voice(v) {
   sq  = pulse_shape(ramp(dt1 / 2), dt1 / 2, 0.5);
   mix = (1 - mixer.balance) * o1 + mixer.balance * o2 + mixer.sub * sq + mixer.noise * noise();
 
-  fenv  = env_adsr(v, filter.attack, filter.decay, filter.sustain, filter.release);
+  fenv  = voice_adsr(v, filter.attack, filter.decay, filter.sustain, filter.release);
   depth = filter.env_amount * (1 - filter.env_velocity + filter.env_velocity * v.velocity);
   oct   = depth * fenv + filter.key_track * (note - 60) / 12 + lfo.cutoff * lfo_s + 3 * filter.audio_mod * o1;
   // two poles of feedback cannot oscillate, so only the four-pole mode sings
@@ -115,17 +119,19 @@ def voice(v) {
   two   = if filter.four_pole then 0 else 1;
   y     = ota_lowpass(mix, filter.cutoff * 2 ^ oct, k, two, drive = 0.7);
 
-  aenv = env_adsr(v, amp.attack, amp.decay, amp.sustain, amp.release);
-  return y * aenv * (1 - amp.velocity + amp.velocity * v.velocity);
+  aenv = voice_adsr(v, amp.attack, amp.decay, amp.sustain, amp.release);
+  out  = pan(y * aenv * (1 - amp.velocity + amp.velocity * v.velocity), voice_place(v, 8, amp.spread));
+
+  // the voice is free again once the amp envelope has run out
+  alive = v.gate > 0.5 || aenv.peak > 0.0001;
+
+  // what a picture of the voices reads: see tap/examples/visualizers
+  meter level  = aenv.peak [0..1] as "Level";
+  meter bright = fenv.peak [0..1] as "Filter";
 }
 
-// `best` is written before `v`: a cycle between bindings has to be entered
-// through a signal, not through the array.
-def slot(i) = voice_ctl(i, best, note_on, note_off);
-best = max(i < 8) v[i].cand;
-v    = [slot(0), slot(1), slot(2), slot(3), slot(4), slot(5), slot(6), slot(7)];
+master = poly * amp.volume;
 
-// odd voices lean left, even voices right, the first pair nearest the centre
-def place(i) = 0.5 + amp.spread * (if i % 2 < 1 then 1 else -1) * (floor(i / 2) + 1) / 8;
-
-out = sum(i < 8) pan(voice(v[i]), place(i)) * amp.volume;
+// the picture: a piano roll of what the voices play
+tap master.l, master.r -> roll;
+out = master;

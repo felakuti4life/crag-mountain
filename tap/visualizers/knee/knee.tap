@@ -1,0 +1,175 @@
+// knee.tap: the curve a compressor is really following.
+//
+// On the left, the level going in is plotted across and the level coming
+// out upwards, both in dB, on a screen that remembers: the spot leaves light
+// that fades over a couple of seconds.  A signal the compressor leaves alone
+// runs up the diagonal.  Above the threshold (the dashed lines) the spot
+// falls away from the diagonal, and what it draws there is the knee and the
+// ratio as they are, not as the knobs say: a slow attack shows as a loop that
+// overshoots the curve and settles back, a slow release as a loop underneath
+// it.  The orange bar from the diagonal down to the spot is the gain
+// reduction of the moment.
+//
+// On the right, above, is how the last ten seconds were spent: a bar for
+// each half dB of reduction, as tall as the time spent there, with the
+// reduction of the moment in white.  A compressor that only catches peaks
+// piles up at the left; one that is always working makes a hill further in.
+// Below are the three levels as bars with hold lines.
+//
+// It reads four signals, a channel each:
+//
+//   dry     what goes in (for a ducker, the sidechain: what the detector hears)
+//   wet     what comes out
+//   gain    the gain the compressor applies, 1 for none
+//   thresh  the threshold, as an amplitude
+//
+// To use it from another graph:
+//
+//   use "../visualizers/knee";
+//   tap in, out, gr.lin, threshold -> knee;
+meta { rate = 48000; channels = 1; visualizer = "knee"; }
+
+const SIDE  = 120;                        // cells along each side of the screen, two pixels each
+const SPAN  = 48;                         // dB along each axis
+const BINS  = 48;                         // bars of the histogram, half a dB each
+const DEPTH = 24;                         // dB of reduction the histogram and the meter cover
+
+viz knee 512x256 (dry, wet, gain, thresh) {
+  state glow[SIDE * SIDE] = 0;            // the light left on the screen
+  state time[BINS] = 0;                   // seconds spent at each reduction, fading
+  state lx = 0;                           // where the spot was a frame ago, in cells
+  state ly = 0;
+  state pin = 0;                          // the hold lines of the three bars
+  state pout = 0;
+  state pgr = 0;
+
+  sat(v)  = clamp(v, 0, 1);
+  lv(v)   = sat(1 + db(max(v, 0.000001)) / SPAN);        // an amplitude as 0..1 of an axis
+  add(a, b) = rgb(a.r + b.r, a.g + b.g, a.b + b.b);
+
+  // both levels with the same rise and fall, so the spot leaves the diagonal
+  // only as far as the compressor moved it
+  ein = lv(smooth(max(i < n) abs(dry[i]), 1ms, 60ms));
+  eou = lv(smooth(max(i < n) abs(wet[i]), 1ms, 60ms));
+  red = -db(max(mean(i < n) gain[i], 0.0001));           // dB of reduction, 0 or more
+  egr = sat(red / DEPTH);
+  thr = lv(thresh[0]);
+
+  // the screen fades, and the spot draws from where it was to where it is
+  keep = exp(-1 / (1.6s * fps));
+  for c in 0..SIDE * SIDE { glow[c] = glow[c] * keep; }
+  sx = ein * (SIDE - 1);
+  sy = eou * (SIDE - 1);
+  for k in 0..24 {
+    t  = (k + 1) / 24;
+    cx = floor(lerp(lx, sx, t) + 0.5);
+    cy = floor(lerp(ly, sy, t) + 0.5);
+    if cx >= 1 && cx < SIDE - 1 && cy >= 1 && cy < SIDE - 1 {
+      for j in [0 - 1, 0, 1] {
+        for i in [0 - 1, 0, 1] {
+          c = (cy + j) * SIDE + cx + i;
+          glow[c] = min(glow[c] + (if i == 0 && j == 0 then 0.16 else 0.05), 1.3);
+        }
+      }
+    }
+  }
+  lx = sx;
+  ly = sy;
+
+  // the histogram: every bar fades, and the bar of the moment gains a frame
+  fade = exp(-1 / (10s * fps));
+  for b in 0..BINS { time[b] = time[b] * fade; }
+  now_bin = min(floor(red * 2), BINS - 1);
+  time[now_bin] = time[now_bin] + 1 / fps;
+  most = max(max(b < BINS) time[b], 0.05);
+
+  sink = 0.3 / fps;
+  pin  = max(ein, pin - sink);
+  pout = max(eou, pout - sink);
+  pgr  = max(egr, pgr - sink);
+
+  fill(#06070c);
+
+  // the screen: a square of SIDE cells, input across and output up
+  X0 = 8;
+  Y0 = 8;
+  SZ = SIDE * 2;
+  dotx = X0 + ein * (SZ - 1);
+  doty = Y0 + (1 - eou) * (SZ - 1);
+  thx  = floor(X0 + thr * (SZ - 1));
+  thy  = floor(Y0 + (1 - thr) * (SZ - 1));
+  // phosphor: deep green through cyan to white
+  lit(g) = mix(mix(#04201c, #20e8b0, sat(g * 1.6)), #f2fff8, sat(g * 1.4 - 0.9));
+  for y in Y0..Y0 + SZ {
+    v    = 1 - (y - Y0) / (SZ - 1);       // the output level of this row
+    for x in X0..X0 + SZ {
+      u    = (x - X0) / (SZ - 1);         // the input level of this column
+      g    = glow[floor((Y0 + SZ - 1 - y) / 2) * SIDE + floor((x - X0) / 2)];
+      rule = (x - X0) % 60 == 0 || (Y0 + SZ - 1 - y) % 60 == 0;      // a line every 12 dB
+      diag = abs((x - X0) - (Y0 + SZ - 1 - y)) < 1;                  // out = in
+      gate = (x == thx && y % 6 < 3) || (y == thy && x % 6 < 3);
+      // the reduction: from the diagonal down to the spot
+      drop = abs(x - dotx) < 2 && v < ein && v > eou;
+      halo = exp(-((x - dotx) ^ 2 + (y - doty) ^ 2) / 14);
+      back = if gate then #7a7430 else if diag then #2c3a52 else if rule then #141a26 else #090b12;
+      base = if drop then mix(#ff9a2a, #ff3c14, sat((ein - v) / max(ein - eou, 0.01))) else add(back, lit(g) * sat(g * 3));
+      px(x, y, add(base, #ffffff * halo));
+    }
+  }
+  text(X0 + 4, Y0 + 4, "OUT");
+  text(X0 + SZ - 22, Y0 + SZ - 12, "IN");
+  if thr > 0.05 { text(thx + 4, Y0 + SZ - 12, "THR"); }
+
+  // how the last ten seconds were spent
+  HX = 264;
+  HT = 22;
+  HB = 118;
+  for b in 0..BINS {
+    tall = (HB - HT) * time[b] / most;
+    here = b == now_bin;
+    rect(HX + b * 5 .. HX + b * 5 + 4, HB - tall .. HB,
+         if here then #ffffff else mix(#ffd95a, #ff3c14, b / (BINS - 1)));
+    rect(HX + b * 5 .. HX + b * 5 + 4, HB .. HB + 2, if b % 12 == 0 then #8a90a8 else #232838);
+  }
+  text(HX, 6, "TIME AT EACH REDUCTION");
+  text(HX, HB + 6, "0");
+  text(HX + 114, HB + 6, "12");
+  text(HX + 222, HB + 6, "24");
+
+  // three bars, each with a hold line: in, out, and the reduction from the right
+  BW = 200;
+  BX = 296;
+  lamp(v) = if v > 0.9 then #ff4030 else if v > 0.75 then #ffd040 else #30d880;
+  for x in 0..BW {
+    v   = x / BW;
+    gap = x % 4 == 3;
+    rect(BX + x .. BX + x + 1, 150 .. 166, if gap then #06070c else if v <= ein then lamp(v) else #141821);
+    rect(BX + x .. BX + x + 1, 182 .. 198, if gap then #06070c else if v <= eou then lamp(v) else #141821);
+    rect(BX + x .. BX + x + 1, 214 .. 230,
+         if gap then #06070c else if 1 - v < egr then mix(#ff8a2a, #ff3a1a, 1 - v) else #1c1612);
+  }
+  vline(BX + pin * BW, 148 .. 168, #f4f6ff);
+  vline(BX + pout * BW, 180 .. 200, #f4f6ff);
+  vline(BX + BW - pgr * BW, 212 .. 232, #fff0c0);
+  text(HX, 154, "IN");
+  text(HX, 186, "OUT");
+  text(HX, 218, "GR");
+}
+
+// something to look at: a kick over a pad that swells, through a compressor
+// with a slow enough attack to show
+lfo(f)  = 0.5 + 0.5 * sine(f);
+beat    = square(2hz) * 0.5 + 0.5;
+hit     = max(beat - beat.lpf(4hz), 0).lpf(60hz);
+kick    = sine(52hz + 120hz * hit) * hit * 2.4;
+pad     = (saw(110hz) + saw(164.8hz) + saw(220hz)).lpf(400hz + 2khz * lfo(0.11hz)) * 0.3 * lfo(0.17hz);
+dry     = (kick + pad) * (0.12 + 0.88 * lfo(0.19hz));
+
+const THRESHOLD = -24db;
+const RATIO     = 6;
+env  = dry.rms.smooth(25ms, 220ms);
+gr   = min((max(env, 1e-7).db - THRESHOLD.db) * (1 / RATIO - 1), 0);
+wet  = dry * gr.lin;
+
+tap dry, wet, gr.lin, THRESHOLD -> knee;
+out = wet;

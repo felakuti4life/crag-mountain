@@ -1,0 +1,124 @@
+// ladder.tap: what a MIDI effect does to the notes it is played.
+//
+// There are two keyboards, C1 to C7: the one along the foot is what was
+// played, and the one along the top is what was sent on.  Each note is a
+// thread of light from the key that was struck to the key that left, with a
+// spark that runs up it in a fifth of a second; the thread stays for two
+// seconds and fades, so a run of notes is a set of rungs, all leaning the
+// same way for a transposer, as steep as the shift is small.  Both keys
+// glow while their thread does.  Behind the threads the audio that passes
+// through is a faint wave.
+//
+// It reads four signals, a channel each:
+//
+//   sig     the audio passing through
+//   played  the note last played, as a MIDI note number
+//   sent    the note it left as
+//   count   a number that changes with every note played, 0 before the first
+//
+// To use it from another graph:
+//
+//   use "../visualizers/ladder";
+//   tap in, last_pitch, last_pitch + shift, notes_played -> ladder;
+meta { rate = 48000; channels = 1; visualizer = "ladder"; }
+
+const RUNGS = 24;                         // threads remembered
+
+viz ladder 512x256 (sig, played, sent, count) {
+  state ra[RUNGS] = 0;                    // each thread: the note played,
+  state rb[RUNGS] = 0;                    // the note sent,
+  state rt[RUNGS] = 0;                    // and how long ago, in seconds (0: never)
+  state next = 0;                         // the thread to write next
+  state was = 0;                          // the count a frame ago
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+  hue(h)  = rgb(sat(abs(frac(h) * 6 - 3) - 1), sat(2 - abs(frac(h) * 6 - 2)), sat(2 - abs(frac(h) * 6 - 4)));
+
+  LOW  = 24;                              // C1
+  SPAN = 72;                              // to C7
+  TOP  = 30;                              // the foot of the upper keyboard
+  FOOT = H - 30;                          // the top of the lower one
+  kx(p) = 4 + sat((p - LOW) / SPAN) * (W - 8);
+
+  // the threads grow older; a new note takes the oldest one's place
+  for k in 0..RUNGS { if rt[k] > 0 { rt[k] = rt[k] + 1 / fps; } }
+  tick = count[n - 1];
+  if tick != was {
+    ra[next] = played[n - 1];
+    rb[next] = sent[n - 1];
+    rt[next] = 0.0001;
+    next = (next + 1) % RUNGS;
+  }
+  was = tick;
+
+  fill(#05060a);
+
+  // the audio, faintly, across the middle
+  loud = smooth(max(i < n) abs(sig[i]), 2ms, 300ms);
+  for x in 0..W {
+    y0 = H / 2 - clamp(sig[x * (n - 1) / W] * 40 / max(loud, 0.05), -44, 44);
+    y1 = H / 2 - clamp(sig[(x + 1) * (n - 1) / W] * 40 / max(loud, 0.05), -44, 44);
+    rect(x .. x + 1, min(y0, y1) .. max(y0, y1) + 1, #1a2a4a * sat(0.2 + loud * 8));
+  }
+
+  // the threads, the oldest first
+  for j in 0..RUNGS {
+    k    = (next + j) % RUNGS;
+    age  = rt[k];
+    if age > 0 && age < 2.2 {
+      left = sat(1 - age / 2);            // 1 new, 0 after two seconds
+      tone = hue(ra[k] / 12);
+      xa   = kx(ra[k]);
+      xb   = kx(rb[k]);
+      at   = age / 200ms;                 // where the spark is, 0 at the foot and 1 at the top
+      for y in TOP..FOOT {
+        t  = (FOOT - y) / (FOOT - TOP);
+        x  = lerp(xa, xb, t);
+        x1 = lerp(xa, xb, t + 1 / (FOOT - TOP));
+        lit = sat(1 - abs(t - at) * 7) * sat(2 - at);
+        done = if t < at then 1 else 0.25;                 // dim above the spark until it has passed
+        rect(min(x, x1) - 1 .. max(x, x1) + 2, y .. y + 1, mix(#05060a, tone, 0.22 * left * left * done));
+        rect(min(x, x1) .. max(x, x1) + 1, y .. y + 1, mix(mix(#05060a, tone, left * done), #ffffff, lit));
+        if lit > 0.3 { rect(x - 2 .. x + 3, y .. y + 1, mix(tone, #ffffff, 0.6) * lit); }
+      }
+    }
+  }
+
+  // the two keyboards: every key a tick, C a taller one, a key with a
+  // thread on it lit
+  for p in 0..SPAN + 1 {
+    pc    = p % 12;
+    black = pc == 1 || pc == 3 || pc == 6 || pc == 8 || pc == 10;
+    x     = kx(LOW + p);
+    idle  = if black then #1b1e2a else if pc == 0 then #9aa0b8 else #5a5f74;
+    rect(x - 2 .. x + 3, (if black then 12 else 6) .. TOP - 2, idle);
+    rect(x - 2 .. x + 3, FOOT + 2 .. (if black then H - 12 else H - 6), idle);
+  }
+  for j in 0..RUNGS {
+    k   = (next + j) % RUNGS;
+    age = rt[k];
+    if age > 0 && age < 2.2 {
+      left = sat(1 - age / 2);
+      tone = hue(ra[k] / 12);
+      rect(kx(ra[k]) - 3 .. kx(ra[k]) + 4, FOOT + 1 .. H - 5, mix(tone * (0.25 + 0.75 * left), #ffffff, sat(1 - age / 120ms)));
+      if age > 200ms {
+        rect(kx(rb[k]) - 3 .. kx(rb[k]) + 4, 5 .. TOP - 1, mix(tone * (0.25 + 0.75 * left), #ffffff, sat(1 - (age - 200ms) / 120ms)));
+      }
+    }
+  }
+  text(4, TOP + 4, "SENT");
+  text(4, FOOT - 12, "PLAYED");
+}
+
+// something to look at: a tune sent on a fifth higher, and now and then an
+// octave lower
+step  = floor(plain(now) * 5);
+pent(d)  = if d == 0 then 0 else if d == 1 then 3 else if d == 2 then 5 else if d == 3 then 7 else 10;
+tune(s)  = (s * 3 + floor(s / 8) * 2) % 11;
+key      = 43 + 12 * floor(tune(step) / 5) + pent(tune(step) % 5);
+shift    = if floor(step / 16) % 2 == 0 then 7 else -12;
+sig      = sine(mtof(key + shift)) * 0.2 * exp(-8 * frac(plain(now) * 5));
+
+tap sig, key, key + shift, step -> ladder;
+out = sig;

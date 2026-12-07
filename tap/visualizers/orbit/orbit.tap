@@ -1,0 +1,92 @@
+// orbit.tap: the signal as a curve in space.
+//
+// Each sample is plotted against the signal a little later and later again
+// (x = s[i], y = s[i + lag], z = s[i + 2 lag]), which turns a waveform into a
+// closed loop whose shape is its timbre: a sine is a tilted ellipse, a saw a
+// line and a leap back, noise a cloud.  The curve turns slowly about the vertical
+// axis, is brighter where it is near and where it moves slowly, and glows on
+// the floor below it.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/orbit";
+//   tap signal -> orbit;
+//
+// A viz block reads one channel, so tap a mono signal: for a stereo one,
+// mono = 0.5 * (s.l + s.r); tap mono -> orbit;
+meta { rate = 48000; channels = 1; visualizer = "orbit"; }
+
+viz orbit 512x256 {
+  sat(v) = clamp(v, 0, 1);
+  pal(p) = rgb(0.5 + 0.5 * cos(tau * p), 0.5 + 0.5 * cos(tau * (p + 0.33)), 0.5 + 0.5 * cos(tau * (p + 0.67)));
+
+  t    = tau * now / 13s;                           // once round in thirteen seconds
+  gain = smooth(max(i < n) abs(in[i]), 0ms, 550ms); // the peak: up at once, down slowly
+  g    = 1 / max(gain, 0.05);
+
+  lag   = floor(n / 16);
+  count = n - 2 * lag - 1;
+  sub   = 4;                              // points drawn between two samples
+  ca = cos(t);  sa = sin(t);
+  cb = cos(0.42);  sb = sin(0.42);        // the tilt towards the viewer
+  R  = H * 0.45;
+  cx = W / 2;
+  cy = H * 0.45;
+
+  // sample i + f, between samples
+  s(i, f) = g * lerp(in[i], in[i + 1], f);
+
+  // floor: a soft pool of light
+  for y in 0..H {
+    for x in 0..W {
+      u = (x - cx) / (W * 0.5);
+      v = (y - H * 0.86) / (H * 0.2);
+      k = 0.09 * sat(1 - u * u - v * v);
+      px(x, y, rgb(0.02 + k * 0.5, 0.018 + k * 0.5, 0.045 + k));
+    }
+  }
+
+  // The glow on the floor first, then a wide halo for every point, a tighter
+  // one, and the points themselves: a pixel keeps the last thing drawn on it.
+  for pass in [0, 1, 2, 3] {
+    for i in 0..count {
+      for j in 0..sub {
+        f  = j / sub;
+        x0 = s(i, f);
+        y0 = s(i + lag, f);
+        z0 = s(i + 2 * lag, f);
+        x1 = x0 * ca + z0 * sa;           // turn
+        z1 = z0 * ca - x0 * sa;
+        y2 = y0 * cb - z1 * sb;           // tilt
+        z2 = y0 * sb + z1 * cb;
+        p  = 2.4 / (3.2 + z2);            // nearer is larger
+        sx = cx + R * x1 * p * 1.7;
+        sy = cy - R * y2 * p;
+        // Like the beam of a scope, the line from one sample to the next is
+        // faint where it has far to go: the jump of a saw is a dim thread and
+        // noise a cloud of points, not a tangle.  The samples themselves stay lit.
+        far  = 8 * g * (abs(in[i + 1] - in[i]) + abs(in[i + lag + 1] - in[i + lag])
+                        + abs(in[i + 2 * lag + 1] - in[i + 2 * lag]));
+        beam = if j < 1 then 1 else 0.1 + 0.9 / (1 + far * far);
+        near = sat(0.5 - 0.4 * z2) * beam;
+        tint = pal(0.04 + 0.44 * i / count + 0.03 * sin(t)) * (0.3 + 0.7 * beam);
+        if pass == 0 {
+          fx = cx + R * x1 * 1.5;
+          fy = H * 0.88 + z1 * H * 0.06;
+          rect(fx - 1 .. fx + 2, fy .. fy + 2, tint * 0.3);
+        }
+        if pass == 1 { rect(sx - 2 .. sx + 3, sy - 2 .. sy + 3, tint * (0.10 + 0.16 * near)); }
+        if pass == 2 { rect(sx - 1 .. sx + 2, sy - 1 .. sy + 2, tint * (0.3 + 0.45 * near)); }
+        if pass == 3 { rect(sx .. sx + 1, sy .. sy + 1, mix(tint, #ffffff, 0.2 + 0.6 * near)); }
+      }
+    }
+  }
+}
+
+// something to look at: a tone whose harmonics come and go
+lfo(f) = 0.5 + 0.5 * sine(f);
+tone   = sine(220hz) + lfo(0.13hz) * 0.6 * sine(440hz) + lfo(0.31hz) * 0.5 * sine(660hz) + lfo(0.07hz) * 0.4 * sine(1320.5hz);
+sig    = tone * 0.2;
+
+tap sig -> orbit;
+out = sig;

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 6 92 92" width="128" height="128" role="img" aria-label="TapIR">
+  <title>TapIR — tapir head mark</title>
+  <style>
+    .ink { stroke: #2a1f1a; } .eye { fill: #2a1f1a; } .saddle { fill: #e9d9c9; }
+    @media (prefers-color-scheme: dark) {
+      .ink { stroke: #efe6da; } .eye { fill: #efe6da; } .saddle { fill: #4a4239; }
+    }
+  </style>
+  <!-- A tapir's head whose snout gives off sound waves.  Same coordinates as
+       the body in tapir-logo.svg, so the two line up exactly. -->
+  <g>
+    <g class="ink" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Back of the neck, over the crown, down the long head to the snout tip. -->
+      <path d="M62 58 C60 40 66 28 80 30 C90 33 98 35 105 41 C112 47 117 55 118 64 C118.5 68 117 71 114 73"></path>
+      <!-- Under the head and down the throat. -->
+      <path d="M108 63 C100 57 90 58 86 64 C83 69 82 74 82 80"></path>
+      <path d="M76 32 C72 26 71 20 74 15 C80 17 84 23 84 30"></path>
+    </g>
+    <circle class="eye" cx="97" cy="44" r="2.8"></circle>
+    <!-- Sound waves from the snout tip (centre 119,72). -->
+    <g fill="none" stroke-width="5.5" stroke-linecap="round">
+      <path d="M124.7 63.8 A10 10 0 0 1 127.2 77.7" stroke="#c45c82"></path>
+      <path d="M129.3 57.3 A18 18 0 0 1 133.7 82.3" stroke="#c45c82"></path>
+      <path d="M133.9 50.7 A26 26 0 0 1 140.3 86.9" stroke="#5a8f6e"></path>
+    </g>
+  </g>
+</svg>

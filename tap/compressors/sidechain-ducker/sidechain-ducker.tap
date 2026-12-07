@@ -1,8 +1,10 @@
 meta {
   rate       = 48000;
   channels   = 1;
-  visualizer = "compressor-viz";
+  visualizer = "needle";
 }
+
+use "../visualizers/needle";
 
 in program;
 in sidechain;
@@ -17,4 +19,8 @@ env  = sidechain.rms.smooth(attack, release);
 over = max(env, 1e-7).db - threshold.db;
 gr   = clamp(over * (1 / ratio - 1), depth.db, 0);
 
-out = program * gr.lin;
+ducked = program * gr.lin;
+
+// the picture: what the detector hears, what came out, the gain applied and the threshold
+tap sidechain, ducked, gr.lin, threshold -> needle;
+out = ducked;

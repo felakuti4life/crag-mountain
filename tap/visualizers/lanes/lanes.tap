@@ -1,0 +1,197 @@
+// lanes.tap: every voice of a polyphonic synth, a lane each.
+//
+// A lane is one voice, and there are as many lanes as the synth has voices.
+// From the left: a lamp that is lit while the voice's key is down and dim
+// while it rings on; the note it is playing, by name; how hard it was
+// played, as a bar; and then the last four seconds of the voice.  There the
+// filled shape is its envelope, in the colour of its note, bright while the
+// key was down and dull after, and the white line over it is how open its
+// filter was, so the two envelopes can be read against each other.  A thin
+// upright line marks each new note, which shows a voice being given a second
+// note before its first has died, and a voice being stolen.  At the right
+// end of the lane a mark stands where the note is between C1 and C8.
+//
+// The strip along the foot is the sum: the output's two sides over the same
+// four seconds, left upwards and right downwards.
+//
+// It reads the two sides of the output, and the voices of a voices(...)
+// block bound to `poly` whose voice has two meters, both 0..1:
+//
+//   level   the envelope that shapes the voice's loudness
+//   bright  how open or bright the voice is: a filter envelope, as a rule
+//
+// To use it from a synth:
+//
+//   use "../../visualizers/lanes";
+//   tap mix.l, mix.r -> lanes;           // for a mono synth: tap mix, mix -> lanes;
+meta { rate = 48000; channels = 2; visualizer = "lanes"; }
+
+use "utility/music_note";
+
+const MOST = 16;                          // the most voices there is room for
+const COLS = 320;                         // columns of history, one every 12.5 ms
+
+viz lanes 512x256 (left, right) {
+  state hl[MOST * COLS] = 0;              // each voice's envelope, column by column
+  state hb[MOST * COLS] = 0;              // its brightness
+  state hg[MOST * COLS] = 0;              // 0 free, 1 ringing on, 2 key down, 3 a note began here
+  state hp[MOST * COLS] = 0;              // its note, for the colour
+  state ol[COLS] = 0;                     // the output: left and right
+  state or_[COLS] = 0;
+  state was[MOST] = 0;                    // each voice's note count a frame ago
+  state head = 0;                         // the newest column
+  state drift = 0;                        // columns owed to the picture, and the part of one
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+  hue(h)  = rgb(sat(abs(frac(h) * 6 - 3) - 1), sat(2 - abs(frac(h) * 6 - 2)), sat(2 - abs(frac(h) * 6 - 4)));
+
+  el = smooth(max(i < n) abs(left[i]), 1ms, 100ms);
+  er = smooth(max(i < n) abs(right[i]), 1ms, 100ms);
+
+  // lay down the columns this frame has paid for
+  drift = drift + 1 / (12.5ms * fps);
+  cols  = min(floor(drift), COLS);
+  drift = drift - floor(drift);
+  for j in 0..cols {
+    c = (head + 1 + j) % COLS;
+    ol[c]  = el;
+    or_[c] = er;
+    for i in 0..poly.max {
+      began = poly[i].id != was[i] && j == 0;
+      k = i * COLS + c;
+      hl[k] = if poly[i].alive > 0.5 then poly[i].level else 0;
+      hb[k] = if poly[i].alive > 0.5 then poly[i].bright else 0;
+      hp[k] = poly[i].pitch;
+      hg[k] = if poly[i].alive < 0.5 then 0 else if began then 3 else if poly[i].gate > 0.5 then 2 else 1;
+    }
+  }
+  if cols > 0 {
+    for i in 0..poly.max { was[i] = poly[i].id; }
+  }
+  head = (head + cols) % COLS;
+
+  fill(#06070b);
+
+  FOOT = 34;                              // the strip of the output, along the foot
+  TALL = floor((H - FOOT - 14) / poly.max);          // of a lane
+  HX   = 96;                              // where the history begins
+  text(4, 3, "VOICE");
+  text(HX, 3, "ENVELOPE AND FILTER");
+  text(HX + COLS + 20, 3, "PITCH");
+
+  for i in 0..poly.max {
+    T = 14 + i * TALL;                    // the lane's upper edge
+    B = T + TALL - 2;
+    tone = hue(poly[i].pitch / 12);
+    busy = poly[i].alive > 0.5;
+    down = poly[i].gate > 0.5;
+
+    // the history
+    for x in 0..COLS {
+      k    = i * COLS + (head + 1 + x) % COLS;
+      g    = hg[k];
+      age  = 0.45 + 0.55 * sat(x / 80);
+      ink  = hue(hp[k] / 12);
+      high = hl[k] * (TALL - 3);
+      rect(HX + x .. HX + x + 1, T .. B, if x % 40 == 0 then #111521 else #0a0c13);
+      if g > 0.5 {
+        rect(HX + x .. HX + x + 1, B - high .. B, mix(#0a0c13, ink, if g > 1.5 then 0.8 else 0.3) * age);
+        px(HX + x, B - high, mix(ink, #ffffff, 0.3) * age);
+        px(HX + x, B - 1 - hb[k] * (TALL - 4), #ffffff * (0.4 + 0.6 * age));
+      }
+      if g > 2.5 { rect(HX + x .. HX + x + 1, T .. B, mix(ink, #ffffff, 0.7)); }
+    }
+
+    // the lamp, and how hard the note was played
+    rect(4 .. 12, T + 1 .. B - 1, if !busy then #171b26 else if down then tone else tone * (0.25 + 0.4 * poly[i].level));
+    rect(16 .. 20, T .. B, #12151e);
+    if busy { rect(16 .. 20, B - poly[i].velocity * (TALL - 2) .. B, #d8dcea); }
+
+    // the note, by name
+    pc = floor(poly[i].pitch + 0.5) % 12;
+    oc = floor((poly[i].pitch + 0.5) / 12) - 1;
+    ty = T + (TALL - 10) / 2;
+    if busy {
+      if pc == 0  { text(28, ty, "C"); }
+      if pc == 1  { text(28, ty, "C#"); }
+      if pc == 2  { text(28, ty, "D"); }
+      if pc == 3  { text(28, ty, "D#"); }
+      if pc == 4  { text(28, ty, "E"); }
+      if pc == 5  { text(28, ty, "F"); }
+      if pc == 6  { text(28, ty, "F#"); }
+      if pc == 7  { text(28, ty, "G"); }
+      if pc == 8  { text(28, ty, "G#"); }
+      if pc == 9  { text(28, ty, "A"); }
+      if pc == 10 { text(28, ty, "A#"); }
+      if pc == 11 { text(28, ty, "B"); }
+      sharp = pc == 1 || pc == 3 || pc == 6 || pc == 8 || pc == 10;
+      ox = if sharp then 46 else 38;
+      if oc == 0 { text(ox, ty, "0"); }
+      if oc == 1 { text(ox, ty, "1"); }
+      if oc == 2 { text(ox, ty, "2"); }
+      if oc == 3 { text(ox, ty, "3"); }
+      if oc == 4 { text(ox, ty, "4"); }
+      if oc == 5 { text(ox, ty, "5"); }
+      if oc == 6 { text(ox, ty, "6"); }
+      if oc == 7 { text(ox, ty, "7"); }
+      if oc == 8 { text(ox, ty, "8"); }
+    }
+
+    // the envelope of the moment, as a bar beside the history
+    rect(66 .. 90, T .. B, #0d1018);
+    if busy { rect(66 .. 66 + 24 * poly[i].level, T + 1 .. B - 1, mix(tone, #ffffff, 0.5 * poly[i].bright) * (if down then 1 else 0.5)); }
+
+    // where the note is, C1 to C8
+    PX = HX + COLS + 8;
+    PW = W - PX - 6;
+    rect(PX .. PX + PW, T .. B, #0a0c13);
+    for o in 0..8 { rect(PX + o * PW / 7 .. PX + o * PW / 7 + 1, T .. B, #1a2030); }
+    if busy {
+      at = PX + sat((poly[i].pitch - 24) / 84) * (PW - 3);
+      rect(at .. at + 3, T .. B, if down then tone else tone * 0.45);
+    }
+  }
+
+  // the sum, along the foot: left upwards and right downwards
+  MID = H - FOOT / 2 - 1;
+  for x in 0..COLS {
+    c   = (head + 1 + x) % COLS;
+    age = 0.45 + 0.55 * sat(x / 80);
+    a   = sat(1 + db(max(ol[c], 0.000001)) / 48) * (FOOT / 2 - 2);
+    b   = sat(1 + db(max(or_[c], 0.000001)) / 48) * (FOOT / 2 - 2);
+    rect(HX + x .. HX + x + 1, MID - a .. MID, mix(#1c5a8a, #6fd8ff, a / (FOOT / 2)) * age);
+    rect(HX + x .. HX + x + 1, MID + 1 .. MID + 1 + b, mix(#8a4a1c, #ffc070, b / (FOOT / 2)) * age);
+  }
+  hline(MID, HX .. HX + COLS, #2a3044);
+  text(4, MID - 12, "OUT L");
+  text(4, MID + 4, "OUT R");
+  // how many voices are sounding, as lamps
+  for i in 0..poly.max {
+    rect(HX + COLS + 8 + i * 5 .. HX + COLS + 12 + i * 5, MID - 6 .. MID + 6,
+         if poly[i].alive > 0.5 then hue(poly[i].pitch / 12) * (if poly[i].gate > 0.5 then 1 else 0.4) else #171b26);
+  }
+}
+
+// something to look at: a tune that plays itself, on a small synth
+step  = floor(plain(now) * 6);
+tick  = step != step';
+pent(d)   = if d == 0 then 0 else if d == 1 then 3 else if d == 2 then 5 else if d == 3 then 7 else 10;
+tune(s)   = (s * 2 + floor(s / 8) * 3) % 13;
+pitch(s)  = 45 + 12 * floor(tune(s) / 5) + pent(tune(s) % 5);
+played(k) = music_note { pitch = pitch(step - k), velocity = 0.5 + 0.4 * ((step - k) % 3 == 0) };
+
+poly = voices(8, on = event(tick, 0, played(0)), off = event(tick, 0, played(3))) v {
+  a   = voice_adsr(v, 3ms, 300ms, 0.5, 900ms);
+  fe  = voice_adsr(v, 2ms, 400ms, 0.2, 600ms);
+  y   = svf(saw(voice_freq(v)), 400hz * 2 ^ (4 * fe), 2).low * a * v.velocity;
+  out = pan(y, voice_spread(v, 8, 0.7));
+  alive = v.gate > 0.5 || a.peak > 0.001;
+
+  meter level  = a.peak [0..1];
+  meter bright = fe.peak [0..1];
+}
+mix = poly * 0.3;
+
+tap mix.l, mix.r -> lanes;
+out = mix;

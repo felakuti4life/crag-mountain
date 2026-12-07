@@ -1,0 +1,170 @@
+// tide.tap: a voice making room for itself in the music, as an island in a
+// river.
+//
+// Time runs to the left, six seconds of it.  The voice (or whatever a ducker
+// listens to) is the island down the middle of the frame, as wide as it is
+// loud.  The music is the water either side of it.  Its outer bank, the
+// faint line, is where the music would reach had nothing been done to it;
+// the water is where it does reach, and the bed left dry between the two,
+// drawn in ember, is what the ducker took away.  So when the voice speaks
+// the island swells and the river draws in from its banks, and when it
+// stops the water comes back.  The island grows into the river from within
+// and the banks close on it from without, so the water is squeezed twice.
+//
+// On the right are the levels of the moment: the voice, the music before
+// and after, and the mix that leaves; and how many dB the music is down.
+//
+// It reads four signals, a channel each:
+//
+//   key     what the ducker listens to: the voice
+//   before  the music as it arrives
+//   after   the music as the ducker leaves it
+//   mix     what goes out
+//
+// To use it from another graph:
+//
+//   use "../visualizers/tide";
+//   tap voice, music, ducked, out -> tide;
+meta { rate = 48000; channels = 1; visualizer = "tide"; }
+
+const COLS = 400;                         // columns of history, one every 15 ms
+
+viz tide 512x256 (key, before, after, mix) {
+  state hk[COLS] = 0;                     // the voice, 0..1 over 48 dB, a ring of columns
+  state hb[COLS] = 0;                     // the music before
+  state ha[COLS] = 0;                     // and after
+  state head = 0;
+  state drift = 0;
+  state lk = 0;                           // the frame before, to fade from
+  state lb = 0;
+  state la = 0;
+  state flow = 0;                         // the water moves
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+  lv(v)   = sat(1 + db(max(v, 0.000001)) / 48);
+
+  ek = lv(smooth(max(i < n) abs(key[i]), 2ms, 120ms));
+  eb = lv(smooth(max(i < n) abs(before[i]), 2ms, 120ms));
+  ea = lv(smooth(max(i < n) abs(after[i]), 2ms, 120ms));
+  em = lv(smooth(max(i < n) abs(mix[i]), 2ms, 120ms));
+  rb = smooth(sqrt(mean(i < n) before[i] * before[i]), 30ms, 30ms);
+  ra = smooth(sqrt(mean(i < n) after[i] * after[i]), 30ms, 30ms);
+  down = if rb > 0.0001 then clamp(-db(max(ra, 0.000001) / rb), 0, 60) else 0;      // dB the music is down
+
+  drift = drift + 1 / (15ms * fps);
+  cols  = min(floor(drift), COLS);
+  drift = drift - floor(drift);
+  for j in 0..cols {
+    c = (head + 1 + j) % COLS;
+    t = (j + 1) / cols;
+    hk[c] = lerp(lk, ek, t);
+    hb[c] = lerp(lb, eb, t);
+    ha[c] = lerp(la, ea, t);
+  }
+  head = (head + cols) % COLS;
+  lk = ek;
+  lb = eb;
+  la = ea;
+  flow = flow + 1 / fps;
+
+  MID   = H / 2;
+  ISLE  = 34;                             // half the island's width when the voice is full
+  WATER = 78;                             // the width of the river when the music is full
+
+  for y in 0..H {
+    d = abs(y - MID + 0.5);               // how far from the middle of the island
+    for x in 0..COLS {
+      c    = (head + 1 + x) % COLS;
+      age  = 0.45 + 0.55 * sat(x / 70);
+      isle = 2 + hk[c] * ISLE;
+      some = hb[c] > 0.01 || ha[c] > 0.01;                // no music, no river
+      wet  = if some then ISLE + 8 + ha[c] * WATER else 0;
+      bank = if some then ISLE + 8 + hb[c] * WATER else 0;
+      // the island: sand at the shore, lit along its spine
+      land = mix(#ffe9a8, #c98a3a, sat(d / isle)) * (0.5 + 0.5 * hk[c]);
+      // the water: deep at the island, bright at its edge, with a ripple that runs
+      into = sat((d - isle - 3) / max(wet - isle - 3, 1));
+      wave = 0.85 + 0.15 * sin(x * 0.11 + d * 0.5 - flow * 5 + sin(x * 0.031 + flow));
+      sea  = mix(#0b4a78, #49e0e6, into * into) * wave;
+      foam = #e8ffff * sat(1 - abs(d - wet) / 1.5);
+      // the bed the water has left: ember, hotter the more was taken
+      took = sat((bank - wet) / 30);
+      bed  = mix(#3a1410, #ff6a2a, took * (0.4 + 0.6 * sat((d - wet) / max(bank - wet, 1))));
+      edge = sat(1 - abs(d - bank) / 1.2);
+      dark = mix(#07080d, #0b0d15, sat(1 - d / MID));
+      body = if d < isle then land
+             else if d < isle + 3 then #0a2030
+             else if d < wet then rgb(sea.r + foam.r, sea.g + foam.g, sea.b + foam.b)
+             else if d < bank then bed
+             else dark;
+      px(x, y, mix(body, #8fa6c8, 0.55 * edge) * age);
+    }
+  }
+  text(4, 4, "MUSIC");
+  text(4, MID - 4, "VOICE");
+
+  // the levels of the moment
+  rect(COLS .. W, 0 .. H, #06070c);
+  vline(COLS, 0 .. H, #2b3044);
+  MT = 20;
+  MB = 180;
+  high = MB - MT;
+  for q in [[408, ek, #ffd27a], [434, eb, #8fa6c8], [460, ea, #49e0e6], [486, em, #f4f6ff]] {
+    for y in MT..MB {
+      v   = (MB - y) / high;
+      gap = (MB - y) % 4 == 3;
+      rect(q[0] .. q[0] + 18, y .. y + 1, if gap then #06070c else if v <= q[1] then mix(q[2] * 0.45, q[2], v) else #131722);
+    }
+  }
+  text(410, 6, "V");
+  text(436, 6, "M");
+  text(458, 6, "M'");
+  text(484, 6, "OUT");
+
+  // how far the music is down: a bar that grows from the left, 24 dB wide, and the number
+  shown = min(smooth(down, 0ms, 150ms), 99);
+  rect(408 .. 504, 190 .. 198, #1c1612);
+  rect(408 .. 408 + 96 * sat(shown / 24), 190 .. 198, mix(#ff8a2a, #ff3a1a, sat(shown / 24)));
+  tens = floor(shown / 10);
+  ones = floor(shown) % 10;
+  sa(d) = d != 1 && d != 4;
+  sb(d) = d != 5 && d != 6;
+  sc(d) = d != 2;
+  sd(d) = d != 1 && d != 4 && d != 7;
+  se(d) = d == 0 || d == 2 || d == 6 || d == 8;
+  sf(d) = d != 1 && d != 2 && d != 3 && d != 7;
+  sg(d) = d > 1 && d != 7;
+  ink(lit) = if lit then #ffb040 else #24180e;
+  DY = 206;
+  for q in [[tens, 420, tens > 0], [ones, 444, 1]] {
+    d  = q[0];
+    x0 = q[1];
+    up = q[2];
+    rect(x0 + 3 .. x0 + 15, DY .. DY + 3,       ink(up && sa(d)));
+    rect(x0 + 15 .. x0 + 18, DY + 3 .. DY + 18,  ink(up && sb(d)));
+    rect(x0 + 15 .. x0 + 18, DY + 21 .. DY + 36, ink(up && sc(d)));
+    rect(x0 + 3 .. x0 + 15, DY + 36 .. DY + 39,  ink(up && sd(d)));
+    rect(x0 .. x0 + 3, DY + 21 .. DY + 36,       ink(up && se(d)));
+    rect(x0 .. x0 + 3, DY + 3 .. DY + 18,        ink(up && sf(d)));
+    rect(x0 + 3 .. x0 + 15, DY + 18 .. DY + 21,  ink(up && sg(d)));
+  }
+  text(470, DY + 6, "DB");
+  text(470, DY + 22, "DOWN");
+}
+
+// something to look at: a pad that breathes, and a voice that comes and
+// goes and pushes it down
+lfo(f)  = 0.5 + 0.5 * sine(f);
+music   = (saw(110hz) + saw(138.6hz) + saw(164.8hz) + saw(220hz)).lpf(500hz + 2khz * lfo(0.13hz))
+          * 0.22 * (0.6 + 0.4 * lfo(0.37hz));
+talking = (square(0.45hz) * 0.5 + 0.5).lpf(5hz) * (0.35 + 0.65 * lfo(3.1hz)) * (0.5 + 0.5 * lfo(7.3hz));
+voice   = svf(saw(150hz * (1 + 0.08 * sine(2.3hz))), 700hz + 500hz * sine(1.9hz), 4).band * talking * 0.9;
+
+level   = max(voice.rms.smooth(8ms, 350ms), 1e-7).db;
+gr      = min((level - (-30)) * (1 / 3 - 1), 0);
+ducked  = music * gr.lin;
+sent    = ducked + voice;
+
+tap voice, music, ducked, sent -> tide;
+out = sent;

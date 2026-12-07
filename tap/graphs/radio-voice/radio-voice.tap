@@ -1,7 +1,8 @@
 // radio-voice.tap: a voice-over chain built from the graphs in dynamics.tap.
 use compressor, ducker from "dynamics";
+use "../visualizers/tide";
 
-meta { rate = 48000; channels = 1; }
+meta { rate = 48000; channels = 1; visualizer = "tide"; }
 
 in music;
 in voice;
@@ -13,5 +14,8 @@ bed   = ducker(music, tight, ratio = duck_ratio);   // audio by position, params
 level = compressor(bed + tight) with { ratio = 2 }; // a second compressor, own knobs
 
 meter ducking = bed.reduction [-60..0];             // a control output of that call
+
+// the picture: the voice as an island, the music as the river drawing in round it
+tap tight, music, bed, level -> tide;
 
 out = level;                                        // used as audio, level is its out

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "block_size": 512,
+  "sample_rate": 48000,
+  "channels":    1,
+  "compiled_with": "5a91cb0",
+  "adaa": {
+    "mode": "first-order",
+    "tanh_count": 0,
+    "hard_clip_count": 0
+  },
+  "ops": [
+    {
+      "id": 0,
+      "op": "tapir.param",
+      "name": "",
+      "file": "/__w/tapir/tapir/standard-graphs/playback/random-wave.tapir.mlir",
+      "line": 27,
+      "col": 13,
+      "graph_stack": ["random-wave"],
+      "is_audio": false,
+      "channels": 0,
+      "sample_rate": 0,
+      "probe_index": null
+    },
+    {
+      "id": 1,
+      "op": "tapir.param_enum",
+      "name": "",
+      "file": "/__w/tapir/tapir/standard-graphs/playback/random-wave.tapir.mlir",
+      "line": 28,
+      "col": 18,
+      "graph_stack": ["random-wave"],
+      "is_audio": false,
+      "channels": 0,
+      "sample_rate": 0,
+      "probe_index": null
+    },
+    {
+      "id": 2,
+      "op": "arith.constant",
+      "name": "",
+      "file": "/__w/tapir/tapir/standard-graphs/playback/random-wave.tapir.mlir",
+      "line": 35,
+      "col": 14,
+      "graph_stack": ["random-wave"],
+      "is_audio": false,
+      "channels": 0,
+      "sample_rate": 0,
+      "probe_index": null
+    },
+    {
+      "id": 3,
+      "op": "arith.constant",
+      "name": "",
+      "file": "/__w/tapir/tapir/standard-graphs/playback/random-wave.tapir.mlir",
+      "line": 36,
+      "col": 14,
+      "graph_stack": ["random-wave"],
+      "is_audio": false,
+      "channels": 0,
+      "sample_rate": 0,
+      "probe_index": null
+    },
+    {
+      "id": 4,
+      "op": "tapir.selector",
+      "name": "",
+      "file": "/__w/tapir/tapir/standard-graphs/playback/random-wave.tapir.mlir",
+      "line": 41,
+      "col": 12,
+      "graph_stack": ["random-wave"],
+      "is_audio": true,
+      "channels": 1,
+      "sample_rate": 0,
+      "probe_index": null
+    }
+  ]
+}

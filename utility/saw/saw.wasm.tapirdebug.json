@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "block_size": 512,
+  "sample_rate": 48000,
+  "channels":    1,
+  "compiled_with": "5a91cb0",
+  "adaa": {
+    "mode": "first-order",
+    "tanh_count": 0,
+    "hard_clip_count": 0
+  },
+  "ops": [
+    {
+      "id": 0,
+      "op": "tapir.param",
+      "name": "",
+      "file": "/__w/tapir/tapir/standard-graphs/utility/saw.tapir.mlir",
+      "line": 15,
+      "col": 13,
+      "graph_stack": ["saw_tone"],
+      "is_audio": false,
+      "channels": 0,
+      "sample_rate": 0,
+      "probe_index": null
+    },
+    {
+      "id": 1,
+      "op": "tapir.param",
+      "name": "",
+      "file": "/__w/tapir/tapir/standard-graphs/utility/saw.tapir.mlir",
+      "line": 16,
+      "col": 12,
+      "graph_stack": ["saw_tone"],
+      "is_audio": false,
+      "channels": 0,
+      "sample_rate": 0,
+      "probe_index": null
+    },
+    {
+      "id": 2,
+      "op": "tapir.param",
+      "name": "",
+      "file": "/__w/tapir/tapir/standard-graphs/utility/saw.tapir.mlir",
+      "line": 17,
+      "col": 14,
+      "graph_stack": ["saw_tone"],
+      "is_audio": false,
+      "channels": 0,
+      "sample_rate": 0,
+      "probe_index": null
+    },
+    {
+      "id": 3,
+      "op": "tapir.saw",
+      "name": "",
+      "file": "/__w/tapir/tapir/standard-graphs/utility/saw.tapir.mlir",
+      "line": 19,
+      "col": 12,
+      "graph_stack": ["saw_tone"],
+      "is_audio": true,
+      "channels": 1,
+      "sample_rate": 0,
+      "probe_index": null
+    },
+    {
+      "id": 4,
+      "op": "tapir.scale",
+      "name": "",
+      "file": "/__w/tapir/tapir/standard-graphs/utility/saw.tapir.mlir",
+      "line": 24,
+      "col": 19,
+      "graph_stack": ["saw_tone"],
+      "is_audio": true,
+      "channels": 1,
+      "sample_rate": 0,
+      "probe_index": null
+    }
+  ]
+}

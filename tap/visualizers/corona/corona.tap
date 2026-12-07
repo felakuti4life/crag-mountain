@@ -1,0 +1,89 @@
+// corona.tap: the level as an eclipse.
+//
+// A dark disc grows with the level (its radius is the RMS in decibels), and
+// the waveform stands around it as rays: each ray is one sample of the block,
+// as long as that sample is large.  The block runs up one side of the disc and
+// back down the other, so the picture has no seam.  A thin ring marks the peak
+// and is slow to fall back.  A brighter sound turns the light from amber to
+// blue-white.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/corona";
+//   tap signal -> corona;
+//
+// A viz block reads one channel, so tap a mono signal: for a stereo one,
+// mono = 0.5 * (s.l + s.r); tap mono -> corona;
+meta { rate = 48000; channels = 1; visualizer = "corona"; }
+
+viz corona 512x256 {
+  state hold  = 0;                        // peak, slow to fall
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+
+  peak  = max(i < n) abs(in[i]);
+  rms   = sqrt(mean(i < n) in[i] * in[i]);
+  cross = mean(i in 1..n - 1) (if in[i - 1] * in[i] < 0 then 1 else 0);
+  level = smooth(sat((db(rms) + 48) / 48), 50ms, 50ms);     // RMS, 0..1 over 48 dB
+  hold  = max(sat((db(peak) + 48) / 48), hold - 0.36 / fps);  // falls 17 dB a second (0.36 of 48)
+  gain  = smooth(peak, 0ms, 400ms);                           // for the rays: up at once, down slowly
+  heat  = smooth(sat(sqrt(cross * 3)), 160ms, 160ms);         // brightness
+  turn  = now / 8s;                                           // the rays drift round, a radian in eight seconds
+  g     = 1 / max(gain, 0.05);
+
+  cx   = W / 2;
+  cy   = H / 2;
+  disc = 30 + 32 * level;                 // radius of the dark disc
+  long = 34 + 66 * level;                 // length of a full-scale ray
+  near = mix(#ffd9a0, #d8f1ff, heat);     // the light close to the disc
+  wide = mix(#ff6a2b, #3a8dff, heat);     // and further out
+
+  // the light at a distance r from the centre, with nothing in front of it
+  shine(r) = sat(0.9 * exp(-(r - disc) / (14 + 34 * level)) * (0.4 + 0.6 * level));
+  air(r)   = mix(mix(#04040c, wide, shine(r)), near, shine(r) * shine(r) * shine(r));
+
+  for y in 0..H {
+    for x in 0..W {
+      r   = sqrt((x - cx) ^ 2 + (y - cy) ^ 2);
+      rim = sat(1.5 - abs(r - disc));     // the bright edge of the disc
+      px(x, y, if r < disc - 1 then mix(#000000, #0c0a18, r / disc) else mix(air(r), #ffffff, 0.8 * rim * (0.3 + 0.7 * level)));
+    }
+  }
+
+  // rays
+  start = min(i in 1..n / 2) (if in[i - 1] < 0 && in[i] >= 0 then i else n / 2);
+  rays  = 1000;
+  for j in 0..rays {
+    side = if j < rays / 2 then j else rays - j;         // up one side, down the other
+    s    = abs(in[floor(start + side * (n / 2 - 1) / (rays / 2))]) * g;
+    fine = 0.55 + 0.45 * frac(sin(j * 91.7) * 437.5);    // no two rays quite alike
+    len  = 3 + long * s * fine;
+    ca   = cos(turn + tau * j / rays);
+    sa   = sin(turn + tau * j / rays);
+    for q in 0..len {
+      r = disc + 1 + q;
+      k = (1 - q / len) ^ 2 * (0.3 + 0.7 * s) * fine;
+      c = air(r);
+      rect(cx + ca * r .. cx + ca * r + 1, cy + sa * r .. cy + sa * r + 1,
+           rgb(sat(c.r + k * near.r), sat(c.g + k * near.g), sat(c.b + k * near.b)));
+    }
+  }
+
+  // the peak ring
+  for j in 0..1400 {
+    r = disc + 2 + long * hold;
+    x = cx + r * cos(tau * j / 1400);
+    y = cy + r * sin(tau * j / 1400);
+    rect(x .. x + 1, y .. y + 1, mix(air(r), #ffffff, 0.45));
+  }
+}
+
+// something to look at: a phrase that swells and falls away, with an edge
+// that comes and goes
+lfo(f) = 0.5 + 0.5 * sine(f);
+tone   = (saw(98hz) + saw(147.2hz) + 0.6 * square(196.5hz)).lpf(200hz + 4khz * lfo(0.29hz));
+sig    = tone * 0.3 * (0.04 + 0.96 * lfo(0.31hz) ^ 2);
+
+tap sig -> corona;
+out = sig;

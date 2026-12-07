@@ -1,0 +1,109 @@
+// embers.tap: sparks off a fire.
+//
+// Sparks leave the foot of the picture and rise, swaying, until they burn
+// out.  How many there are and how fast they leave follows the level of the
+// sound, and an attack sends up a burst.  Each spark warms the picture where
+// it is, and the warmth drifts upwards and dies away as smoke would: one
+// state array holds the heat at every point, and five more the sparks.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/embers";
+//   tap signal -> embers;
+//
+// A viz block reads one channel, so tap a mono signal: for a stereo one,
+// mono = 0.5 * (s.l + s.r); tap mono -> embers;
+meta { rate = 48000; channels = 1; visualizer = "embers"; }
+
+const SPARKS = 140;
+
+viz embers 384x192 {
+  state heat[W * H] = 0;                                   // the warmth at each point
+  state sx[SPARKS] = 0;  state sy[SPARKS] = 0;             // where each spark is, in pixels
+  state svx[SPARKS] = 0; state svy[SPARKS] = 0;            // how fast it is going, in pixels a second
+  state life[SPARKS] = 0;                                  // seconds it has left; none: it is waiting to be lit
+  state lit = 0;                                           // sparks lit so far (it starts again at 4096)
+  state owed = 0;                                          // sparks due but not yet lit
+  state risen = 0;                                         // 1 while an attack is going on
+
+  sat(v)     = clamp(v, 0, 1);
+  frac(v)    = v - floor(v);
+  dice(a, b) = frac(sin(a * 12.9898 + b * 7.8233) * 4375.85);   // a number 0..1 that depends on a and b
+
+  rms   = sqrt(mean(i < n) in[i] * in[i]);
+  loud  = smooth(rms, 20ms, 200ms);
+  slow  = smooth(rms, 300ms, 300ms);
+  dt    = min(1 / fps, 50ms);                              // the time this frame stands for
+
+  // so many sparks a second for the level, and a burst at an attack: once,
+  // on the first frame that sees it, however many frames it lasts
+  over  = if rms > 1.6 * slow + 0.02 then 1 else 0;
+  owed  = min(owed + 420 * loud * dt + 45 * over * (1 - risen), SPARKS);
+  risen = over;
+
+  for i in 0..SPARKS {
+    if life[i] > 0 {
+      // rising, swaying in a wind that changes from place to place, slowing as it goes
+      x  = sx[i];  y = sy[i];
+      vx = svx[i] + (70 * sin(y * 0.045 + now * 1.3 + i) + 40 * sin(x * 0.03 - now * 0.7)) * dt;
+      vy = svy[i] + 26 * dt;
+      x1 = x + vx * dt;
+      y1 = y + vy * dt;
+      sx[i] = x1;  sy[i] = y1;  svx[i] = vx * exp(-0.8 * dt);  svy[i] = vy;
+      life[i] = life[i] - dt;
+      // warm the picture along the way it went: so much for each pixel
+      // travelled and a little for the time spent, less as it burns out
+      path  = max(abs(x1 - x), abs(y1 - y));
+      steps = clamp(ceil(path), 1, 24);
+      warm  = (9 * sat(life[i] * 1.5) + 2) * (0.4 * path + 2 * dt) / steps;
+      for s in 0..steps {
+        u  = (s + 1) / steps;
+        px1 = lerp(x, x1, u);
+        if px1 >= 1 && px1 < W - 1 {
+          at = floor(lerp(y, y1, u)) * W + floor(px1);
+          heat[at]     = heat[at] + warm;
+          heat[at + 1] = heat[at + 1] + 0.5 * warm;
+          heat[at - 1] = heat[at - 1] + 0.5 * warm;
+        }
+      }
+    } else {
+      if owed >= 1 {
+        // light it: somewhere along the foot, mostly near the middle, going up
+        owed = owed - 1;
+        lit  = (lit + 1) % 4096;
+        a = dice(i, lit);  b = dice(lit + 0.5, i);  c = dice(i + 0.25, lit + 0.75);
+        sx[i]   = W * (0.5 + 0.42 * (a + b - 1));
+        sy[i]   = H - 3;
+        svx[i]  = 60 * (c - 0.5);
+        svy[i]  = -(50 + 150 * a * b + 260 * sat(loud * 3) * c);
+        life[i] = 0.7 + 1.6 * b;
+      }
+    }
+  }
+
+  // show the heat, let it rise and cool
+  cool = exp(-1 / (260ms * fps));
+  lift = sat(18 / fps);                                    // rising 18 rows a second: the share of a point's heat that comes from below
+  for y in 0..H {
+    for x in 0..W {
+      at = y * W + x;
+      v  = heat[at];
+      k  = 1 - exp(-0.35 * v);
+      // black, through red and orange, to yellow-white
+      px(x, y, rgb(sat(0.03 + 2.6 * k), sat(0.012 + 1.9 * k * k), sat(0.03 + 2.2 * k * k * k * k)));
+      heat[at] = cool * lerp(v, 0.5 * heat[at + W] + 0.25 * (heat[at + W - 1] + heat[at + W + 1]), lift);
+    }
+  }
+}
+
+// something to look at: a drum, a little unevenly, and a held note that
+// swells under it
+lfo(f) = 0.5 + 0.5 * sine(f);
+beat   = square(1.7hz) * 0.5 + 0.5;
+hit    = (beat - beat.lpf(4hz)).lpf(50hz);
+drum   = (sine(70hz) + 0.3 * noise().lpf(2khz)) * hit * (0.5 + 0.5 * lfo(0.43hz));
+pad    = (saw(110hz) + saw(165.2hz)).lpf(700hz) * 0.25 * lfo(0.13hz) ^ 2;
+sig    = drum * 0.8 + pad;
+
+tap sig -> embers;
+out = sig;

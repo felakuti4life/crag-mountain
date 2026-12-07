@@ -7,8 +7,10 @@
 meta {
   rate       = 48000;
   channels   = 1;
-  visualizer = "spectrometer";
+  visualizer = "iris";
 }
+
+use "../visualizers/iris";
 
 in carrier;
 in voice;
@@ -25,4 +27,8 @@ mod_env = bin_smooth(bin_blur(mod.mag, 6), 0ms, release);
 
 shape = min(mod_env / (car_env + 1e-4), 100);
 
-out = gain * (car * lerp(1, shape, depth)).ifft;
+y = gain * (car * lerp(1, shape, depth)).ifft;
+
+// the picture: the two sounds as the fibres of an eye, and what was made of them as a ring between
+tap carrier, voice, y -> iris;
+out = y;

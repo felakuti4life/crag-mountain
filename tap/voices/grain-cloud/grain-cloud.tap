@@ -1,0 +1,57 @@
+// grain-cloud.tap: a granulator whose grain count is a run-time number.
+//
+// `voices(16, count = grains)` runs the first `grains` voices and no more, so
+// eight grains cost half of sixteen.  (granulator2.tap unrolls its eight
+// grains with `sum` and gates the ones that are off; they still run.)
+//
+// `g.index` is the voice being worked out.  Indexing a constant array with
+// it reads that voice's entry, which is how each grain gets its own place in
+// the ranges below.
+
+sampler audio;
+
+meta { rate = 48000; channels = 2; visualizer = "swarm"; }
+
+use "../visualizers/swarm";
+
+param grains: int = 8     [1..16]        "Grains";
+param window_pos  = 0.1   [0..1]         "Position";
+param window_size = 0.25  [0.01..1]      "Size";
+param speed_min   = 1     [-2..2]        "Speed Min";
+param speed_max   = 1     [-2..2]        "Speed Max";
+param grain_min   = 80ms  [20ms..500ms]  "Length Min";
+param grain_max   = 140ms [20ms..500ms]  "Length Max";
+param skew        = 0.5   [0.05..0.95]   "Skew";
+param output_gain = 0.7   [0..2]         "Gain";
+
+// Where each of the 16 grains sits inside the ranges above.
+const u_win = [0.0, 0.63, 0.27, 0.85, 0.12, 0.74, 0.42, 0.95, 0.5,  0.31, 0.69, 0.06, 0.9,  0.2,  0.56, 0.8];
+const u_spd = [0.5, 0.18, 0.83, 0.35, 0.66, 0.05, 0.95, 0.42, 0.75, 0.25, 0.6,  0.1,  0.9,  0.3,  0.45, 0.7];
+const u_sz  = [0.3, 0.72, 0.1,  0.55, 0.9,  0.22, 0.66, 0.44, 0.8,  0.05, 0.6,  0.35, 0.95, 0.15, 0.5,  0.75];
+const u_ph  = [0.0, 0.37, 0.71, 0.13, 0.55, 0.88, 0.29, 0.62, 0.2,  0.46, 0.8,  0.07, 0.93, 0.33, 0.67, 0.5];
+const u_pan = [0.5, 0.2,  0.8,  0.35, 0.65, 0.1,  0.9,  0.45, 0.55, 0.25, 0.75, 0.05, 0.95, 0.3,  0.7,  0.4];
+
+len       = max(audio.len, 1);
+win_len   = max(window_size * len, 1);
+win_start = window_pos * max(len - win_len, 0);
+
+cloud = voices(16, count = grains) g {
+  speed = lerp(speed_min, speed_max, u_spd[g.index]);
+  dur   = lerp(grain_min, grain_max, u_sz[g.index]);
+
+  ph    = phasor(1 / dur, u_ph[g.index]);              // envelope phase, 0..1
+  pos   = win_start + u_win[g.index] * win_len + speed * dur.smp * ph;
+  env   = max(0, min(ph / skew, (1 - ph) / (1 - skew))) ^ 2;
+
+  out   = pan(audio.at(pos, wrap) * env, u_pan[g.index]);
+
+  meter where = frac(pos / len).peak [0..1] as "Position";   // where in the sample it reads
+  meter env   = env.peak [0..1]             as "Envelope";
+  meter side  = u_pan[g.index] [0..1]       as "Side";       // where it sits, left to right
+}
+
+mix = cloud * (output_gain / sqrt(max(grains, 1)));
+
+// the picture: each grain a firefly at the place in the sample it is reading
+tap mix.l, mix.r -> swarm;
+out = mix;

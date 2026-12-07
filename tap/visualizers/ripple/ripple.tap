@@ -1,0 +1,61 @@
+// ripple.tap: the waveform as rings on water.
+//
+// The distance of a pixel from the centre picks a sample, so the block lies
+// outwards from the middle as rings: the surface is high where the signal is
+// positive and low where it is negative.  The slope of the surface is lit from
+// the upper left, which is what makes it read as water and not as stripes.
+// The rings start at a rising zero crossing, so a steady tone stands still.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/ripple";
+//   tap signal -> ripple;
+//
+// A viz block reads one channel, so tap a mono signal: for a stereo one,
+// mono = 0.5 * (s.l + s.r); tap mono -> ripple;
+meta { rate = 48000; channels = 1; visualizer = "ripple"; }
+
+viz ripple 512x256 {
+  sat(v) = clamp(v, 0, 1);
+
+  peak = max(i < n) abs(in[i]);
+  gain = smooth(peak, 0ms, 400ms);        // for the height: up at once, down slowly
+  glow = smooth(peak, 75ms, 75ms);        // for the colour
+  g    = 1 / max(gain, 0.05);
+  warm = sat(glow * 3 - 0.15);
+  // the usual step between two samples, so a low note is lit as well as a high one
+  steep = 1 / max(g * mean(i < n - 1) abs(in[i + 1] - in[i]), 0.001);
+
+  start = min(i in 1..n / 4) (if in[i - 1] < 0 && in[i] >= 0 then i else n / 4);
+  reach = sqrt(W * W / 4 + H * H);        // the far corner, with rows counted double
+  step  = 0.7 * n / reach;                // samples per pixel of radius
+
+  deep  = mix(#020a1c, #0c0524, warm);    // teal when quiet, violet when loud
+  body  = mix(#0e7f96, #7a3be0, warm);
+  crest = mix(#a8f5ee, #ffd0f0, warm);
+
+  for y in 0..H {
+    dy = (y - H / 2) * 2;                 // seen from an angle: the rings are ellipses
+    for x in 0..W {
+      dx = x - W / 2;
+      r  = sqrt(dx * dx + dy * dy);
+      p  = start + r * step;
+      i  = floor(p);
+      a  = in[i] * g;
+      b  = in[i + 1] * g;
+      calm = 1 - 0.7 * r / reach;         // the rings die away towards the edge
+      h    = lerp(a, b, p - i) * calm;    // height of the water here
+      // the slope along the radius, lit from the upper left
+      lit  = (b - a) * steep * (dx * 0.6 + dy * 0.8) / max(r, 1) * calm;
+      c    = mix(mix(deep, body, sat(0.5 + 0.5 * h + 0.3 * lit)), crest, sat(0.45 * lit + 0.3 * h - 0.15));
+      px(x, y, c);
+    }
+  }
+}
+
+// something to look at: a tone with a second, slightly sharp, an octave and a fifth up
+lfo(f) = 0.5 + 0.5 * sine(f);
+sig    = (tri(330hz) + lfo(0.23hz) * 0.7 * sine(991hz) + lfo(0.17hz) * 0.3 * saw(1322hz).lpf(4khz)) * (0.1 + 0.15 * lfo(0.11hz));
+
+tap sig -> ripple;
+out = sig;

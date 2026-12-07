@@ -1,0 +1,133 @@
+// bloom.tap: the spectrum as a flower, and its past as rings around it.
+//
+// Forty bands, a fifth of an octave apart, go round the flower from the top
+// (bass) to the foot (treble), the same on both sides.  A petal reaches out
+// as far as its band is loud, so a low note is a wide crown and a bright
+// sound a long beard.  Every 40 ms the spectrum is written down as a ring of
+// a state array; the rings leave the flower and drift outwards, so what was
+// played a second ago is a ripple some way out, in the same place round the
+// circle as its pitch.  The colour goes round the circle too, from amber
+// bass to violet treble.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/bloom";
+//   tap signal -> bloom;
+//
+// A viz block reads one channel, so tap a mono signal: for a stereo one,
+// mono = 0.5 * (s.l + s.r); tap mono -> bloom;
+meta { rate = 48000; channels = 1; visualizer = "bloom"; }
+
+const BANDS = 40;
+const STEP  = 1.15;                       // from one band to the next: 40 bands span 7.9 octaves
+const RINGS = 40;                         // rings kept, 1.6 seconds of them
+
+viz bloom 512x256 {
+  state rings[RINGS * BANDS] = 0;         // ring r is rings[r * BANDS ..], oldest overwritten first
+  state newest = 0;                       // the ring written last
+  state drift = 0;                        // 0..1: how far the rings have moved towards the next
+  state cur[BANDS] = 0;                   // the spectrum now, risen fast and fallen slowly
+  state turn = 0;                         // the phase of the shimmer on the rings
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+
+  // The level, 0..1 over 54 dB, at k cycles per block (see horizon.tap).
+  len(k)    = min(n, 6 * n / k);
+  win(i, k) = 0.5 - 0.5 * cos(tau * i / len(k));
+  re(k)     = sum(i < len(k)) win(i, k) * in[i] * cos(tau * k * i / n);
+  im(k)     = sum(i < len(k)) win(i, k) * in[i] * sin(tau * k * i / n);
+  level(k)  = sat((db(4 * sqrt(re(k) ^ 2 + im(k) ^ 2) / len(k)) + 60) / 54);
+
+  // The angle from straight up, 0..1 from the top to the foot, of a point
+  // (x, y) from the middle: atan of the smaller over the larger side, good to
+  // a quarter of a degree, then folded into the right eighth.
+  at1(t)     = t * (0.7854 + 0.273 * (1 - t));
+  oct(x, y)  = at1(min(abs(x), abs(y)) / max(max(abs(x), abs(y)), 0.001)) / pi;
+  turnof(x, y) = if abs(x) > abs(y) then 0.5 - oct(x, y) else oct(x, y);
+  around(x, y) = if y > 0 then 1 - turnof(x, y) else turnof(x, y);
+
+  // light added to light
+  add3(a, b, c) = rgb(a.r + b.r + c.r, a.g + b.g + c.g, a.b + b.b + c.b);
+
+  // round the circle: amber, rose, violet, a cold blue at the foot
+  hue(u) = mix(mix(mix(#ffb347, #ff4f7b, sat(u * 3)), #a64dff, sat(u * 3 - 1)), #4dc3ff, sat(u * 3 - 2));
+
+  rise = 1 - exp(-1 / (12ms * fps));
+  fall = exp(-1 / (220ms * fps));
+  for b in 0..BANDS {
+    v      = level(STEP ^ b);
+    cur[b] = if v > cur[b] then lerp(cur[b], v, rise) else max(v, cur[b] * fall);
+  }
+  loud = max(b < BANDS) cur[b];
+
+  // a new ring every 40 ms
+  drift = drift + 1 / (40ms * fps);
+  if drift >= 1 {
+    drift  = drift - floor(drift);
+    newest = (newest + 1) % RINGS;
+    for b in 0..BANDS { rings[newest * BANDS + b] = cur[b]; }
+  }
+  turn = turn + 0.3 / fps;
+
+  cx   = W / 2;
+  cy   = H / 2;
+  core = 14;                              // the heart of the flower
+  reach = 64;                             // how far a full petal reaches past it
+  out0 = core + reach + 4;                // where the rings start
+  gap  = 3.2;                             // pixels from one ring to the next
+
+  spec(p)    = lerp(cur[floor(p)], cur[min(floor(p) + 1, BANDS - 1)], frac(p));
+  ring(r, p) = lerp(rings[r * BANDS + floor(p)], rings[r * BANDS + min(floor(p) + 1, BANDS - 1)], frac(p));
+
+  for y in 0..H {
+    for x in 0..W {
+      dx = x - cx + 0.5;
+      dy = y - cy + 0.5;
+      d  = sqrt(dx * dx + dy * dy);
+      u  = around(dx, dy);
+      p  = u * (BANDS - 1);
+      tint = hue(u);
+
+      // the flower: a petal as long as its band, soft at the tip
+      v    = spec(p);
+      tip  = core + reach * v;
+      body = sat(tip - d + 1);
+      vein = 0.75 + 0.25 * sat(1 - abs(frac(p + 0.5) - 0.5) * 6);
+      heart = sat(1 - d / core);
+      petal = mix(tint * (0.25 + 0.75 * v) * vein, #fff4e0, heart * (0.4 + 0.6 * loud));
+
+      // the rings outside it: age a ring's distance out, between two rings
+      age  = (d - out0) / gap + drift;
+      a0   = floor(age);
+      r0   = if newest - a0 < 0 then newest - a0 + RINGS else newest - a0;
+      r1   = if r0 < 1 then r0 - 1 + RINGS else r0 - 1;
+      past = lerp(ring(r0, p), ring(r1, p), frac(age));
+      band = 1 - abs(frac(age) - 0.5);                     // a little brighter in the middle of a ring
+      left = sat(1 - age / RINGS);
+      fade = left * left * sat(age);
+      shim = 0.8 + 0.2 * sin(age * 0.9 - turn * tau + u * 9);
+      ripple = tint * (past * (0.3 + 0.7 * past) * (0.6 + 0.4 * band) * fade * shim * 2);
+
+      sky  = mix(#05030c, #120a24, sat(1 - d / 300));
+      halo = tint * (0.25 * loud * exp(-max(d - tip, 0) / 18));
+      back = add3(sky, ripple, halo);
+      lit  = if d < tip + 1 then mix(back, petal, body) else back;
+      px(x, y, lit);
+    }
+  }
+}
+
+// something to look at: a low drone, a chord that opens and closes, a bell
+// now and then and a breath of noise
+lfo(f) = 0.5 + 0.5 * sine(f);
+beat   = square(0.6hz) * 0.5 + 0.5;
+ping   = (beat - beat.lpf(2hz)).lpf(30hz);
+drone  = saw(73.4hz).lpf(260hz) * (0.4 + 0.6 * lfo(0.5hz));
+chord  = (saw(293.7hz) + saw(370hz) + saw(440hz)).lpf(400hz + 4khz * lfo(0.23hz)) * 0.25;
+bell   = (sine(1174.7hz) + 0.6 * sine(2349hz) + 0.4 * sine(4699hz)) * ping * 0.8;
+air    = noise().hpf(5khz) * 0.12 * lfo(0.29hz);
+sig    = (drone + chord + bell + air) * 0.3;
+
+tap sig -> bloom;
+out = sig;

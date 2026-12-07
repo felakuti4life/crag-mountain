@@ -13,14 +13,15 @@
 // of self-oscillation, as the original does.
 //
 // Play it with `note_on` and `note_off` (a music_note; pitch is a MIDI note
-// number, velocity 0..1).  One note-on and one note-off per block.
+// number, velocity 0..1).  Up to eight note-ons and eight note-offs a block.
 //
 // Not modelled: the arpeggiator, split and dual modes, unison and solo
 // assignment, envelope key follow, and VCO-2's low-frequency mode.
 
 use "kit";
+use "../../visualizers/wheel";
 
-meta { channels = 2; }
+meta { channels = 2; visualizer = "wheel"; }
 
 event note_on:  music_note;
 event note_off: music_note;
@@ -87,9 +88,11 @@ def fade_in(v, time) {
   return y;
 }
 
-def voice(v) {
-  env1 = env_adsr(v, env1_attack, env1_decay, env1_sustain, env1_release);
-  env2 = env_adsr(v, env2_attack, env2_decay, env2_sustain, env2_release);
+// One voice.  `reset = never`: a voice picks up where its last note left
+// it, so the oscillators run free.
+poly = voices(8, on = note_on, off = note_off, reset = never) v {
+  env1 = voice_adsr(v, env1_attack, env1_decay, env1_sustain, env1_release);
+  env2 = voice_adsr(v, env2_attack, env2_decay, env2_sustain, env2_release);
   wob  = lfo * fade_in(v, lfo_delay);
 
   bend  = vco_lfo * wob + vco_env * env1;
@@ -125,15 +128,19 @@ def voice(v) {
   y    = ota_lowpass(hp, cutoff * 2 ^ oct, 3.8 * resonance, two, drive = 0.35);
 
   amp = env2 * (1 + vca_lfo * 0.5 * (wob - 1)) * (1 - velocity_amount + velocity_amount * v.velocity);
-  return y * amp;
+  out = pan(y * amp, voice_place(v, 8, pan_spread));
+
+  // The voice is free again once ENV-2 has run out.  (Its output cannot say:
+  // the LFO can close the VCA while the note is still sounding.)
+  alive = v.gate > 0.5 || env2.peak > 0.0001;
+
+  // what a picture of the voices reads: see tap/examples/visualizers
+  meter level  = env2.peak [0..1] as "Level";
+  meter bright = fenv.peak [0..1] as "Filter";
 }
 
-// `best` is written before `v`: a cycle between bindings has to be entered
-// through a signal, not through the array.
-def slot(i) = voice_ctl(i, best, note_on, note_off);
-best = max(i < 8) v[i].cand;
-v    = [slot(0), slot(1), slot(2), slot(3), slot(4), slot(5), slot(6), slot(7)];
+master = poly * volume;
 
-def place(i) = 0.5 + pan_spread * (if i % 2 < 1 then 1 else -1) * (floor(i / 2) + 1) / 8;
-
-out = sum(i < 8) pan(voice(v[i]), place(i)) * volume;
+// the picture: the voices on a wheel of fifths
+tap master.l, master.r -> wheel;
+out = master;

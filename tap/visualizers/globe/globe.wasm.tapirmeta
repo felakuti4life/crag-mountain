@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "sample_rate": 48000,
+  "channels": 4,
+  "parameters": [
+  ],
+  "samplers": [],
+  "inlined_samplers": [],
+  "texture_samplers": ["font"],
+  "events": [
+  ],
+  "meters": [
+  ],
+  "visualizers": [
+    {"name": "globe", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 2048}
+  ],
+  "has_visualizer": true,
+  "has_audio_output": true,
+  "viz_width": 512,
+  "viz_height": 256,
+  "compiled_with": "5a91cb0"
+}

@@ -1,0 +1,200 @@
+// funnel.tap: dynamic range going into a compressor and coming out.
+//
+// Height is level, in dB, the same on both sides.  Sparks set off from the
+// left at the height of the level going in, cross the compressor in the
+// middle, and leave on the right at the height of the level coming out, so a
+// spark's fall through the middle is the dB the compressor took from it.  A
+// spark is blue when nothing was taken and burns through orange to red the
+// more was, and each leaves a trail.  Loud sparks fall and quiet ones run
+// straight: the fan that goes in wide comes out narrow.
+//
+// The bar let down from the top of the compressor is the gain reduction of
+// the moment, drawn in the dB of the picture, so it is as long as the sparks'
+// fall.  The dashed line on the left is the threshold.
+//
+// At either edge is how the last several seconds were spent, a bar for each
+// level as long as the time spent there, and beside it a bracket from the
+// quietest to the loudest of them.  The bracket on the right is the shorter
+// by the range the compressor took away.
+//
+// It reads four signals, a channel each:
+//
+//   dry     what goes in (for a ducker, the sidechain: what the detector hears)
+//   wet     what comes out
+//   gain    the gain the compressor applies, 1 for none
+//   thresh  the threshold, as an amplitude
+//
+// To use it from another graph:
+//
+//   use "../visualizers/funnel";
+//   tap in, out, gr.lin, threshold -> funnel;
+meta { rate = 48000; channels = 1; visualizer = "funnel"; }
+
+const PW    = 256;                        // the picture the trails are kept in, half the frame each way
+const PH    = 128;
+const SPARKS = 220;
+const ROWS  = 64;                         // bars at either edge, four pixels each
+const SPAN  = 48;                         // dB from the top of the frame to the foot
+const SPEED = 0.5;                        // of the way across in a second
+
+viz funnel 512x256 (dry, wet, gain, thresh) {
+  state tr[PW * PH] = 0;                  // the trails: red, green and blue
+  state tg[PW * PH] = 0;
+  state tb[PW * PH] = 0;
+  state fx[SPARKS] = 0;                   // how far across each spark is; 0 or past 1 is none
+  state fa[SPARKS] = 0;                   // the level it set off at, 0..1 of the scale
+  state fb[SPARKS] = 0;                   // the level it will leave at
+  state fh[SPARKS] = 0;                   // how much was taken from it, 0..1 over 18 dB
+  state next = 0;                         // the spark to set off next
+  state owed = 0;                         // sparks owed, and the part of one
+  state hi[ROWS] = 0;                     // seconds spent at each level, going in
+  state ho[ROWS] = 0;                     // and coming out
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+  hash(v) = frac(sin(v * 12.9898) * 43758.55);
+  lv(v)   = sat(1 + db(max(v, 0.000001)) / SPAN);        // an amplitude as 0..1 of the scale
+  ease(t) = t * t * (3 - 2 * t);
+  add(a, b) = rgb(a.r + b.r, a.g + b.g, a.b + b.b);
+
+  ein = lv(smooth(max(i < n) abs(dry[i]), 1ms, 70ms));
+  eou = lv(smooth(max(i < n) abs(wet[i]), 1ms, 70ms));
+  red = -db(max(mean(i < n) gain[i], 0.0001));           // dB of reduction, 0 or more
+  thr = lv(thresh[0]);
+
+  // the loudest and the quietest of the last few seconds, either side
+  top_i = smooth(ein, 0ms, 4s);
+  low_i = 1 - smooth(1 - ein, 0ms, 4s);
+  top_o = smooth(eou, 0ms, 4s);
+  low_o = 1 - smooth(1 - eou, 0ms, 4s);
+
+  // the compressor stands between these two places across the frame
+  A = 0.37;
+  B = 0.63;
+  // the height of a spark at x, that set off at level a and will leave at b
+  path(x, a, b) = lerp(a, b, ease(sat((x - A) / (B - A))));
+  // its colour: blue untouched, through orange to red
+  hot(h) = mix(mix(#38b8ff, #ffa028, sat(h * 2.5)), #ff3018, sat(h * 2 - 0.9));
+
+  // the trails fade
+  keep = exp(-1 / (0.5s * fps));
+  for c in 0..PW * PH {
+    tr[c] = tr[c] * keep;
+    tg[c] = tg[c] * keep;
+    tb[c] = tb[c] * keep;
+  }
+
+  // set off the sparks this frame has paid for, a little apart
+  owed = owed + 100 / fps;
+  born = min(floor(owed), 40);
+  owed = owed - floor(owed);
+  for j in 0..born {
+    s = (next + j) % SPARKS;
+    w = hash(next + j + now) * 0.03 - 0.015;
+    fx[s] = 0.0001 + (j / born) * SPEED / fps;
+    fa[s] = ein + w;
+    fb[s] = eou + w;
+    fh[s] = sat(red / 18);
+  }
+  next = (next + born) % SPARKS;
+
+  // move them on, and leave light where they went
+  step = SPEED / fps;
+  for s in 0..SPARKS {
+    if fx[s] > 0 && fx[s] < 1 {
+      col = hot(fh[s]);
+      for k in 0..6 {
+        x  = fx[s] + step * (k + 1) / 6;
+        cx = floor(x * (PW - 1));
+        cy = floor((1 - path(x, fa[s], fb[s])) * (PH - 1));
+        if x < 1 && cy >= 0 && cy < PH {
+          c = cy * PW + cx;
+          tr[c] = min(tr[c] + col.r * 0.3, 1.4);
+          tg[c] = min(tg[c] + col.g * 0.3, 1.4);
+          tb[c] = min(tb[c] + col.b * 0.3, 1.4);
+        }
+      }
+      fx[s] = fx[s] + step;
+    }
+  }
+
+  // how the time was spent
+  fade = exp(-1 / (6s * fps));
+  for r in 0..ROWS {
+    hi[r] = hi[r] * fade;
+    ho[r] = ho[r] * fade;
+  }
+  ri = clamp(floor((1 - ein) * ROWS), 0, ROWS - 1);
+  ro = clamp(floor((1 - eou) * ROWS), 0, ROWS - 1);
+  hi[ri] = hi[ri] + 1 / fps;
+  ho[ro] = ho[ro] + 1 / fps;
+  most = max(max(max(r < ROWS) hi[r], max(r < ROWS) ho[r]), 0.05);
+
+  fill(#04050a);
+
+  LA = A * W;                             // the compressor, in pixels
+  LB = B * W;
+  bar = red * H / SPAN;                   // the reduction, in the dB of the picture
+  for y in 0..H {
+    rule = y % 64 == 0;                   // a line every 12 dB
+    r    = floor(y * ROWS / H);
+    wi   = 40 * hi[r] / most;
+    wo   = 40 * ho[r] / most;
+    for x in 0..W {
+      c    = floor(y / 2) * PW + floor(x / 2);
+      in_it = x >= LA && x < LB;
+      // the body of the compressor: a faint slab, with lit edges
+      slab = if in_it then 0.05 + 0.1 * sat(1 - min(x - LA, LB - x) / 6) else 0;
+      back = add(if rule then #121724 else #06080f, #6a7cff * slab);
+      // the bars at the edges
+      side = if x < wi then mix(#0b2a40, #3aa8e8, x / 40)
+             else if x >= W - wo then mix(#40200b, #ffa24a, (W - x) / 40)
+             else back;
+      // the reduction, let down from the top of the compressor
+      drop = abs(x - W / 2) < 5 && y < bar;
+      base = if drop then mix(#ffb347, #ff3a1a, y / max(bar, 1)) else side;
+      px(x, y, add(base, rgb(tr[c], tg[c], tb[c])));
+    }
+  }
+
+  // the threshold, as far as the compressor
+  ty = (1 - thr) * (H - 1);
+  if thr > 0.02 {
+    for x in 0..LA { if x % 8 < 4 { px(x, ty, #fff27a); } }
+    text(LA - 30, ty - 10, "THR");
+  }
+
+  // the brackets: quietest to loudest, going in and coming out
+  yi0 = (1 - top_i) * (H - 1);
+  yi1 = (1 - low_i) * (H - 1);
+  yo0 = (1 - top_o) * (H - 1);
+  yo1 = (1 - low_o) * (H - 1);
+  rect(46 .. 48, yi0 .. yi1 + 1, #7fd4ff);
+  rect(46 .. 54, yi0 .. yi0 + 2, #7fd4ff);
+  rect(46 .. 54, yi1 - 1 .. yi1 + 1, #7fd4ff);
+  rect(W - 48 .. W - 46, yo0 .. yo1 + 1, #ffc27a);
+  rect(W - 54 .. W - 46, yo0 .. yo0 + 2, #ffc27a);
+  rect(W - 54 .. W - 46, yo1 - 1 .. yo1 + 1, #ffc27a);
+
+  text(58, 4, "IN");
+  text(W - 84, 4, "OUT");
+  text(W / 2 + 10, 4, "GR");
+  text(LA + 6, H - 12, "COMPRESSOR");
+}
+
+// something to look at: a kick over a pad that swells, through a compressor
+lfo(f)  = 0.5 + 0.5 * sine(f);
+beat    = square(2hz) * 0.5 + 0.5;
+hit     = max(beat - beat.lpf(4hz), 0).lpf(60hz);
+kick    = sine(52hz + 120hz * hit) * hit * 2.4;
+pad     = (saw(110hz) + saw(164.8hz) + saw(220hz)).lpf(400hz + 2khz * lfo(0.11hz)) * 0.3 * lfo(0.17hz);
+dry     = (kick + pad) * (0.12 + 0.88 * lfo(0.19hz));
+
+const THRESHOLD = -24db;
+const RATIO     = 6;
+env  = dry.rms.smooth(4ms, 160ms);
+gr   = min((max(env, 1e-7).db - THRESHOLD.db) * (1 / RATIO - 1), 0);
+wet  = dry * gr.lin;
+
+tap dry, wet, gr.lin, THRESHOLD -> funnel;
+out = wet;

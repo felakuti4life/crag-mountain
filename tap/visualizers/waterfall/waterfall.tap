@@ -1,0 +1,128 @@
+// waterfall.tap: a spectrogram that scrolls, with the spectrum of the moment
+// beside it.
+//
+// Each frame the spectrum of the block (64 bands, an eighth of an octave
+// apart) is measured and laid down as columns of a state array, a column
+// every 12 ms, the newest at the right.  The columns between two frames are
+// faded from the last spectrum into this one, so the picture moves at the
+// same speed and as smoothly at any frame rate.  Height is pitch, on a log
+// scale with the bass at the foot; heat is level, over 54 dB.  The strip on
+// the right is the spectrum now, as bars with a hold line that falls slowly.
+// The labels mark 100 Hz, 1 kHz and 10 kHz wherever the rate and the block
+// size put them.
+//
+// To use it from another graph:
+//
+//   use "../visualizers/waterfall";
+//   tap signal -> waterfall;
+//
+// A viz block reads one channel, so tap a mono signal: for a stereo one,
+// mono = 0.5 * (s.l + s.r); tap mono -> waterfall;
+meta { rate = 48000; channels = 1; visualizer = "waterfall"; }
+
+const BANDS = 64;
+const STEP  = 1.09;                       // from one band to the next: 64 bands span 7.6 octaves
+const COLS  = 448;                        // columns of history, five and a half seconds of it
+
+viz waterfall 512x256 {
+  state past[COLS * BANDS] = 0;           // column c is past[c * BANDS ..], a ring, oldest overwritten first
+  state head = 0;                         // the column written last
+  state drift = 0;                        // columns owed to the picture, and the part of one
+  state last[BANDS] = 0;                  // the spectrum of the frame before
+  state cur[BANDS] = 0;                   // the spectrum now, risen fast and fallen slowly
+  state hold[BANDS] = 0;                  // a line at each band's recent peak
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+
+  // The level, 0..1 over 54 dB, at k cycles per block, read through a window
+  // eight cycles long or the whole block (see horizon.tap).
+  len(k)    = min(n, 8 * n / k);
+  win(i, k) = 0.5 - 0.5 * cos(tau * i / len(k));
+  re(k)     = sum(i < len(k)) win(i, k) * in[i] * cos(tau * k * i / n);
+  im(k)     = sum(i < len(k)) win(i, k) * in[i] * sin(tau * k * i / n);
+  level(k)  = sat((db(4 * sqrt(re(k) ^ 2 + im(k) ^ 2) / len(k)) + 60) / 54);
+
+  // heat: black, through violet, red and orange, to a pale yellow
+  heat(v) = mix(mix(mix(mix(#000004, #2c0b5a, sat(v * 4)), #8c2470, sat(v * 4 - 1)),
+                    #f2603a, sat(v * 4 - 2)), #fcf3b0, sat(v * 4 - 3));
+
+  rise = 1 - exp(-1 / (10ms * fps));
+  fall = exp(-1 / (180ms * fps));
+  sink = 0.4 / fps;                       // the hold line falls 0.4 of the scale a second
+
+  // measure, and lay down the columns this frame has paid for
+  drift = drift + 1 / (12ms * fps);
+  cols  = min(floor(drift), COLS);
+  drift = drift - floor(drift);
+  for b in 0..BANDS {
+    v       = level(STEP ^ b);
+    cur[b]  = if v > cur[b] then lerp(cur[b], v, rise) else max(v, cur[b] * fall);
+    hold[b] = max(cur[b], hold[b] - sink);
+  }
+  for j in 0..cols {
+    c = (head + 1 + j) % COLS;
+    for b in 0..BANDS { past[c * BANDS + b] = lerp(last[b], cur[b], (j + 1) / cols); }
+  }
+  head = (head + cols) % COLS;
+  for b in 0..BANDS { last[b] = cur[b]; }
+
+  // the row of band p, with the bass at the foot; and the band of a frequency
+  row(p)  = H - 3 - p * (H - 6) / (BANDS - 1);
+  band(f) = log(f * n / sr) / log(STEP);
+  // the history at column x and row y, between two bands
+  at(c, p) = lerp(past[c * BANDS + floor(p)], past[c * BANDS + min(floor(p) + 1, BANDS - 1)], frac(p));
+
+  // the spectrogram
+  for y in 0..H {
+    p = clamp((H - 3 - y) * (BANDS - 1) / (H - 6), 0, BANDS - 1);
+    for x in 0..COLS {
+      c = (head + 1 + x) % COLS;
+      v = at(c, p);
+      px(x, y, heat(v ^ 1.3) * (0.35 + 0.65 * sat(x / 40)));   // the oldest fade into the dark
+    }
+  }
+
+  // decades: a faint line across, and a label
+  d1 = row(band(100hz));
+  d2 = row(band(1khz));
+  d3 = row(band(10khz));
+  for x in 0..COLS {
+    if x % 4 < 2 {
+      px(x, d1, mix(heat(at((head + 1 + x) % COLS, band(100hz))), #6fd8ff, 0.35));
+      px(x, d2, mix(heat(at((head + 1 + x) % COLS, band(1khz))), #6fd8ff, 0.35));
+      px(x, d3, mix(heat(at((head + 1 + x) % COLS, band(10khz))), #6fd8ff, 0.35));
+    }
+  }
+  if d1 > 10 && d1 < H - 2 { text(4, d1 - 9, "100"); }
+  if d2 > 10 && d2 < H - 2 { text(4, d2 - 9, "1K"); }
+  if d3 > 10 && d3 < H - 2 { text(4, d3 - 9, "10K"); }
+
+  // the spectrum now, on the right: a bar per band and its hold line
+  left = COLS + 4;
+  wide = W - left - 3;
+  rect(COLS .. W, 0 .. H, #07060e);
+  vline(COLS, 0 .. H, #2a2340);
+  for y in 0..H {
+    p = clamp((H - 3 - y) * (BANDS - 1) / (H - 6), 0, BANDS - 1);
+    v = lerp(cur[floor(p)], cur[min(floor(p) + 1, BANDS - 1)], frac(p));
+    h = lerp(hold[floor(p)], hold[min(floor(p) + 1, BANDS - 1)], frac(p));
+    rect(left .. left + wide * v, y .. y + 1, heat(0.25 + 0.75 * v));
+    rect(left + wide * h - 1 .. left + wide * h + 1, y .. y + 1, #e8f6ff);
+  }
+}
+
+// something to look at: a bass that walks, a chord that opens and closes, a
+// bell now and then and a hiss that comes and goes
+lfo(f) = 0.5 + 0.5 * sine(f);
+beat   = square(0.7hz) * 0.5 + 0.5;
+ping   = (beat - beat.lpf(2hz)).lpf(30hz);
+walk   = 55hz * (1 + 0.5 * (square(0.35hz) * 0.5 + 0.5));
+bass   = saw(walk).lpf(240hz) * (0.4 + 0.6 * lfo(1.4hz));
+chord  = (saw(220hz) + saw(261.6hz) + saw(329.6hz)).lpf(300hz + 5khz * lfo(0.21hz)) * 0.25;
+bell   = (sine(1760hz) + 0.6 * sine(2637hz) + 0.4 * sine(5274hz)) * ping * 0.7;
+hiss   = noise().hpf(7khz) * 0.15 * lfo(0.33hz);
+sig    = (bass + chord + bell + hiss) * 0.3;
+
+tap sig -> waterfall;
+out = sig;
