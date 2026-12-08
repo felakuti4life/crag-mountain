@@ -1,26 +1,3 @@
-/**
- * tap_face.js - draws a compiled TapIR panel (.tapface) on a canvas and
- * connects it to a Tapdeck.
- *
- *   const player = await Tapdeck.create('synth.wasm', 'synth.wasm.tapirmeta');
- *   const face   = await TapFace.mount(canvas, player, 'synth.tapface');
- *
- * The panel logic is the same C runtime native hosts use (face/runtime/
- * tap_face.c), built to tap_face.wasm; this file loads it, forwards pointer
- * and keyboard input, applies what the user did to the player, and draws the
- * instance list with WebGL2 in one instanced call.  The shaders are
- * face/render/*.glsl.
- *
- * The panel reflows to the canvas: it is laid out for the canvas's CSS width,
- * so rows wrap on a narrow page, and it only scales down below the narrowest
- * layout it has.  Every pointer is followed separately (chords on a touch
- * keyboard, two sliders at once).  The canvas takes keyboard focus: Tab moves
- * between controls, arrows change them, and typing a number sets a value.
- *
- * No dependencies.  tap_face.wasm must sit next to this file, or pass
- * { wasmUrl }.  Without a player the face still works: pass null and listen
- * with { onAction }.
- */
 "use strict";
 
 (function (root, factory) {
@@ -29,7 +6,6 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   const scriptUrl = (typeof document !== "undefined" && document.currentScript && document.currentScript.src) || "";
 
-  // ---- shaders: face/render/face.vert.glsl and face.frag.glsl, GL flavour -------------
   const VERT = `#version 300 es
 uniform vec4 uView;
 layout(location = 0) in vec2 aCorner;
@@ -137,7 +113,6 @@ void main() {
   outColor = vec4(col.rgb * a, a);
 }`;
 
-  // Offsets into TapFaceHeader / TapFacePin / TapFaceInstance (face/include/tap_face.h).
   const MAGIC = 0x43414643, INSTANCE_BYTES = 64, PIN_BYTES = 64, MAX_TEXTURES = 8;
   const H_TEXTURE_COUNT = 132, H_TEXTURE_OFF = 136, H_MAX_INSTANCES = 144;
   const PIN = { FLOAT: 0, INT: 1, BOOL: 2, ENUM: 3, EVENT: 4, NOTE: 5, METER: 6,
@@ -145,7 +120,6 @@ void main() {
                 LINE_METER: 13 };
   const ACTION = { SET: 1, BEGIN: 2, END: 3, FIRE: 4, NOTE_ON: 5, NOTE_OFF: 6, SEND: 7 };
   const CURSORS = ["default", "pointer", "ns-resize", "ew-resize"];
-  // KeyboardEvent.key -> TAP_FACE_KEY_*
   const KEYS = { ArrowUp: 3, ArrowDown: 4, ArrowLeft: 5, ArrowRight: 6, PageUp: 7, PageDown: 8, Home: 9, End: 10,
                  Enter: 11, Escape: 12, Backspace: 13, Delete: 14 };
 
@@ -162,22 +136,6 @@ void main() {
   }
 
   class TapFace {
-    /**
-     * @param {HTMLCanvasElement} canvas  Sized by CSS width; its height follows the panel's aspect.
-     * @param {Tapdeck|null}   player  The running graph, or null.
-     * @param {string|ArrayBuffer|Uint8Array} face  URL or bytes of the .tapface.
-     * @param {object} [options]
-     * @param {string}   [options.wasmUrl]   Location of tap_face.wasm.
-     * @param {function} [options.onAction]  Called with {type, pin, name, value, aux} for everything the user does.
-     * @param {boolean}  [options.reflow=true]  Lay the panel out for the canvas's width.  false: always the
-     *                                          design layout, scaled to fit.
-     * @param {number}   [options.zoom=1]       CSS px per design px when reflowing.
-     * @param {boolean}  [options.keyboard=true]  Take keyboard focus (Tab, arrows, typed values).
-     * @param {object|number[]} [options.visualizers]  Which visualizer each `viz` shows, by the name the layout
-     *                                          gave it ({ scope: 1 }) or by slot ([1, 0]).  Default: the index
-     *                                          the panel was compiled with (the graph's visualizer of that name).
-     * @param {number}   [options.visualizer]   Shorthand for the visualizer of the first slot.
-     */
     static async mount(canvas, player, face, options = {}) {
       const wasmUrl = options.wasmUrl || (scriptUrl ? new URL("tap_face.wasm", scriptUrl).href : "tap_face.wasm");
       let bytes = face;
@@ -220,22 +178,16 @@ void main() {
 
       let h = this._view();
       if (h.getUint32(this._blob, true) !== MAGIC) throw new Error("TapFace: bad magic");
-      /** Design size in px: the layout with all the room it wants. */
       this.designWidth = h.getFloat32(this._blob + 12, true);
       this.designHeight = h.getFloat32(this._blob + 16, true);
-      /** Size of the layout shown now, in design px.  Follows the canvas when the panel reflows. */
       this.width = this.designWidth;
       this.height = this.designHeight;
-      /** The narrowest the layout goes; a narrower canvas scales it down. */
       this.minWidth = x.tap_face_min_width(this._face);
       this.name = this._string(h.getUint32(this._blob + 20, true));
       this._maxInstances = h.getUint32(this._blob + H_MAX_INSTANCES, true);
       this._instances = this._alloc(this._maxInstances * INSTANCE_BYTES);
-      // That allocation may have grown the memory, which detaches every view
-      // of it taken before.
       h = this._view();
 
-      // The pins this panel uses, by id.
       const pinCount = h.getUint32(this._blob + 24, true), pinOff = this._blob + h.getUint32(this._blob + 28, true);
       this.pins = [];
       this._pinByName = new Map();
@@ -246,17 +198,15 @@ void main() {
           name: this._string(v.getUint32(o + 12, true)), label: this._string(v.getUint32(o + 16, true)),
           unit: this._string(v.getUint32(o + 20, true)),
           min: v.getFloat32(o + 24, true), max: v.getFloat32(o + 28, true), default: v.getFloat32(o + 32, true),
-          parent: v.getUint32(o + 56, true), // FIELD: the id of its struct event
-          data: v.getUint32(o + 60, true),   // LINE_METER: the line (slot is the meter's index); METER: 1 = int table
+          parent: v.getUint32(o + 56, true),
+          data: v.getUint32(o + 60, true),
         };
         this.pins.push(pin);
         this._pinByName.set(pin.name, pin);
       }
       this._meters = this.pins.filter((p) => p.kind === PIN.METER);
-      // One voice's value each: lead[3].level is line 3 of the line meter "lead.level".
       this._lineMeters = this.pins.filter((p) => p.kind === PIN.LINE_METER);
 
-      /** The visualizers the panel shows, by texture slot: [{ name, source }]. */
       this.textures = [];
       const texCount = h.getUint32(this._blob + H_TEXTURE_COUNT, true), texOff = this._blob + h.getUint32(this._blob + H_TEXTURE_OFF, true);
       for (let i = 0; i < texCount && i < MAX_TEXTURES; ++i) {
@@ -280,9 +230,6 @@ void main() {
       this._raf = requestAnimationFrame(this._frame);
     }
 
-    // ---- public -------------------------------------------------------------------
-
-    /** Sets a pin from the host side (a preset, automation).  Does not call the player. */
     setValue(name, value) {
       const pin = this._pinByName.get(name);
       if (pin) this._x.tap_face_set_value(this._face, pin.id, value);
@@ -291,20 +238,18 @@ void main() {
       const pin = this._pinByName.get(name);
       return pin ? this._x.tap_face_value(this._face, pin.id) : undefined;
     }
-    /** The value as the panel shows it, e.g. "1.20 kHz". */
     formatValue(name) {
       const pin = this._pinByName.get(name);
       if (!pin) return "";
       const n = this._x.tap_face_format_value(this._face, pin.id, this._text, 64);
       return new TextDecoder().decode(new Uint8Array(this._x.memory.buffer, this._text, n));
     }
-    /** Where a pin's control is now, in design px: {x, y, w, h}, or null if it has none. */
     rectOf(name) {
       const pin = this._pinByName.get(name);
       if (!pin) return null;
       const h = this._view(), count = h.getUint32(this._blob + 32, true), off = this._blob + h.getUint32(this._blob + 36, true);
       for (let i = 0; i < count; ++i) {
-        const w = off + i * 96, v = this._view(), n = v.getUint32(w + 48, true); // TapFaceWidget
+        const w = off + i * 96, v = this._view(), n = v.getUint32(w + 48, true);
         for (let k = 0; k < n && k < 4; ++k) {
           if (v.getUint32(w + 32 + k * 4, true) !== pin.id) continue;
           this._x.tap_face_widget_rect(this._face, i, this._text);
@@ -314,7 +259,6 @@ void main() {
       }
       return null;
     }
-    /** Keyboard input from code: key is a KeyboardEvent.key ("Tab", "ArrowUp", "Enter", or a character). */
     key(key, shift = false) {
       const x = this._x;
       let used = 0;
@@ -324,14 +268,11 @@ void main() {
       this._pump();
       return !!used;
     }
-    /** The name of the pin with keyboard focus, or null. */
     get focused() {
       const pin = this.pins[this._x.tap_face_focus_pin(this._face)];
       return pin ? pin.name : null;
     }
-    /** Lights a key without firing an event (incoming MIDI). */
     showNote(note, on) { this._x.tap_face_show_note(this._face, note | 0, on ? 1 : 0); }
-    /** Number of instances in the last frame drawn. */
     get instanceCount() { return this._count || 0; }
 
     destroy() {
@@ -344,8 +285,6 @@ void main() {
       gl.deleteTexture(this._atlas); gl.deleteTexture(this._imageTex); gl.deleteVertexArray(this._vao);
       for (const t of this._vizTex) gl.deleteTexture(t);
     }
-
-    // ---- memory -------------------------------------------------------------------
 
     _alloc(n) {
       const ptr = this._heap;
@@ -363,8 +302,6 @@ void main() {
       while (mem[end]) ++end;
       return new TextDecoder().decode(mem.subarray(ptr, end));
     }
-
-    // ---- GL -------------------------------------------------------------------------
 
     _initGL(h) {
       const gl = this.canvas.getContext("webgl2", { premultipliedAlpha: true, antialias: false, alpha: true });
@@ -403,12 +340,12 @@ void main() {
         gl.vertexAttribPointer(loc, size, type, norm, INSTANCE_BYTES, off);
         gl.vertexAttribDivisor(loc, 1);
       };
-      attr(1, 4, gl.FLOAT, false, 0);          // rect
-      attr(2, 4, gl.FLOAT, false, 16);         // p
-      attr(3, 4, gl.FLOAT, false, 32);         // q
-      attr(4, 4, gl.UNSIGNED_BYTE, true, 48);  // fill
-      attr(5, 4, gl.UNSIGNED_BYTE, true, 52);  // line
-      attr(6, 2, gl.FLOAT, false, 56);         // line width, kind
+      attr(1, 4, gl.FLOAT, false, 0);
+      attr(2, 4, gl.FLOAT, false, 16);
+      attr(3, 4, gl.FLOAT, false, 32);
+      attr(4, 4, gl.UNSIGNED_BYTE, true, 48);
+      attr(5, 4, gl.UNSIGNED_BYTE, true, 52);
+      attr(6, 2, gl.FLOAT, false, 56);
       gl.bindVertexArray(null);
 
       const linear = () => {
@@ -417,7 +354,6 @@ void main() {
           gl.texParameteri(gl.TEXTURE_2D, k, v);
       };
       const x = this._x, dims = this._text;
-      // The glyph atlas: one 8-bit sdf channel.
       let ptr = x.tap_face_atlas(this._face, dims, dims + 4);
       let v = this._view(), aw = v.getUint32(dims, true), ah = v.getUint32(dims + 4, true);
       this._atlas = gl.createTexture();
@@ -427,7 +363,6 @@ void main() {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, aw, ah, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array(x.memory.buffer, ptr, aw * ah));
       linear();
 
-      // The image atlas (filmstrips and pictures), premultiplied; one clear pixel if the panel has none.
       ptr = x.tap_face_images(this._face, dims, dims + 4);
       v = this._view(); aw = v.getUint32(dims, true); ah = v.getUint32(dims + 4, true);
       this._imageTex = gl.createTexture();
@@ -439,7 +374,6 @@ void main() {
       else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
       linear();
 
-      // One texture per visualizer slot: a dark pixel until the player has a frame.
       this._vizTex = [];
       this._vizFrame = [];
       for (let i = 0; i < MAX_TEXTURES; ++i) {
@@ -458,8 +392,6 @@ void main() {
       const cssW = this.canvas.clientWidth || this.designWidth;
       const dpr = (typeof devicePixelRatio !== "undefined" && devicePixelRatio) || 1;
       if (this.options.reflow !== false) {
-        // One design px per CSS px (times zoom): a narrow canvas wraps the rows
-        // instead of shrinking them, down to the narrowest layout there is.
         x.tap_face_resize(this._face, cssW / (this.options.zoom || 1), 0);
         x.tap_face_size(this._face, this._text, this._text + 4);
         const v = this._view();
@@ -494,8 +426,6 @@ void main() {
       gl.bindVertexArray(null);
     }
 
-    // ---- input ------------------------------------------------------------------------
-
     _bindInput() {
       const c = this.canvas, x = this._x;
       c.style.touchAction = "none";
@@ -505,7 +435,6 @@ void main() {
       };
       const on = (type, fn) => { c.addEventListener(type, fn); this._listeners.push([type, fn]); };
       this._listeners = [];
-      // Each pointer (the mouse, every finger) is followed by its own id.
       const id = (e) => e.pointerId >>> 0;
       on("pointermove", (e) => { const [px, py] = pos(e); x.tap_face_pointer_move(this._face, id(e), px, py, e.shiftKey ? 1 : 0); this._pump(); });
       on("pointerdown", (e) => {
@@ -519,7 +448,7 @@ void main() {
       });
       const up = (e) => {
         x.tap_face_pointer_up(this._face, id(e));
-        if (e.pointerType && e.pointerType !== "mouse") x.tap_face_pointer_leave(this._face, id(e)); // a lifted finger is gone
+        if (e.pointerType && e.pointerType !== "mouse") x.tap_face_pointer_leave(this._face, id(e));
         this._pump();
       };
       on("pointerup", up);
@@ -528,7 +457,7 @@ void main() {
 
       if (this.options.keyboard === false) return;
       if (!c.hasAttribute("tabindex")) c.tabIndex = 0;
-      c.style.outline = "none"; // the panel draws its own ring, round the control
+      c.style.outline = "none";
       on("keydown", (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         if (this.key(e.key, e.shiftKey)) e.preventDefault();
@@ -536,7 +465,6 @@ void main() {
       on("blur", () => { x.tap_face_blur(this._face); this._pump(); });
     }
 
-    // Applies everything the user did since the last call.
     _pump() {
       const x = this._x;
       while (x.tap_face_poll(this._face, this._action)) {
@@ -549,12 +477,11 @@ void main() {
           if (type === ACTION.SET) {
             if (pin.kind === PIN.FLOAT) p.setParam(pin.slot, value);
             else if (pin.kind <= PIN.ENUM) p.setParamInt(pin.slot, Math.round(value));
-            // a SET on a field or a value event only changes what will be sent
           } else if (type === ACTION.SEND) {
             if (pin.kind === PIN.EVENT_FLOAT) { if (p.fireEventFloat) p.fireEventFloat(pin.slot, 0, value); }
             else if (p.fireEventInt) p.fireEventInt(pin.slot, 0, Math.round(value));
           } else if (type === ACTION.FIRE) {
-            if (pin.kind === PIN.EVENT_STRUCT) { // its fields, packed by the runtime
+            if (pin.kind === PIN.EVENT_STRUCT) {
               const n = x.tap_face_event_payload(this._face, pin.id, this._payload, 4096);
               if (n && p.fireEventStruct) p.fireEventStruct(pin.slot, 0, new Uint8Array(x.memory.buffer, this._payload, n).slice());
             } else p.fireEvent(pin.slot, 0);
@@ -567,7 +494,6 @@ void main() {
       this.canvas.style.cursor = CURSORS[x.tap_face_cursor(this._face)] || "default";
     }
 
-    // A note is a struct event; its payload layout comes from the .tapirmeta.
     _fireNote(pin, pitch, velocity) {
       const p = this.player, ev = p && p.meta && p.meta.events && p.meta.events[pin.metaIndex];
       if (!ev || !p.fireEventStruct) return;
@@ -592,7 +518,6 @@ void main() {
       const x = this._x, p = this.player;
       if (p) {
         for (const m of this._meters) {
-          // an int, bool or enum meter lives in the graph's other meter table
           const v = m.data === 1 && p.getMeterInt ? p.getMeterInt(m.slot) : p.getMeter ? p.getMeter(m.slot) : undefined;
           if (typeof v === "number" && Number.isFinite(v)) x.tap_face_set_value(this._face, m.id, v);
         }
@@ -603,7 +528,7 @@ void main() {
           }
         }
         if (p.visualize) {
-          for (let i = 0; i < this.textures.length; ++i) { // each slot shows its own visualizer
+          for (let i = 0; i < this.textures.length; ++i) {
             const frame = p.visualize(this.textures[i].source);
             if (!frame || frame === this._vizFrame[i]) continue;
             const gl = this.gl;

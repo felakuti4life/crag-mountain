@@ -1,7 +1,3 @@
-// Soft-Knee Feed-Forward Compressor
-//
-// Downward feed-forward compressor with a quadratic knee transition.
-
 module {
   tapir.graph name = "soft_knee_feed_forward_compressor"
              sample_rate = 48000 channels = 1 default_visualizer = "compressor-viz" {

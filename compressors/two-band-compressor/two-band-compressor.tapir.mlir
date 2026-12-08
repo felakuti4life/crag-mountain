@@ -1,8 +1,3 @@
-// Two-Band Compressor
-//
-// Splits signal into low/high bands with a low-pass crossover, applies
-// independent compression per band, then recombines.
-
 module {
   tapir.graph name = "two_band_compressor"
              sample_rate = 48000 channels = 1 default_visualizer = "compressor-viz" {
@@ -34,7 +29,6 @@ module {
     %k20  = arith.constant 8.6858896380650366 : f32
     %kdb  = arith.constant 0.11512925464970229 : f32
 
-    // Low band gain
     %ld    = tapir.rms %low : !tapir.audio<f32, 0, 0> -> f32
     %le    = tapir.smooth %ld, %low_atk_ms, %low_rel_ms : f32, f32, f32 -> f32
     %les   = arith.maximumf %le, %tiny : f32
@@ -49,7 +43,6 @@ module {
     %lgain = math.exp %llin : f32
     %low_c = tapir.scale %low, %lgain : !tapir.audio<f32, 0, 0>, f32 -> !tapir.audio<f32, 0, 0>
 
-    // High band gain
     %hd    = tapir.rms %high : !tapir.audio<f32, 0, 0> -> f32
     %he    = tapir.smooth %hd, %high_atk_ms, %high_rel_ms : f32, f32, f32 -> f32
     %hes   = arith.maximumf %he, %tiny : f32

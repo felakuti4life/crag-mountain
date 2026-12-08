@@ -1,7 +1,3 @@
-// Feedback Peak Compressor
-//
-// Feedback topology with peak detection on delayed output.
-
 module {
   tapir.graph name = "feedback_peak_compressor"
              sample_rate = 48000 channels = 1 default_visualizer = "compressor-viz" {

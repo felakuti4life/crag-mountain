@@ -1,7 +1,3 @@
-// Sidechain Ducker
-//
-// Two-input compressor topology where sidechain drives gain reduction on program.
-
 module {
   tapir.graph name = "sidechain_ducker"
              sample_rate = 48000 channels = 1 default_visualizer = "compressor-viz" {

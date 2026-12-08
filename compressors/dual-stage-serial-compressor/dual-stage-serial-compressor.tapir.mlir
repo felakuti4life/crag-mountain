@@ -1,7 +1,3 @@
-// Dual-Stage Serial Compressor
-//
-// Two serial downward stages: gentle "leveler" then fast "peak tamer".
-
 module {
   tapir.graph name = "dual_stage_serial_compressor"
              sample_rate = 48000 channels = 1 default_visualizer = "compressor-viz" {
@@ -23,7 +19,6 @@ module {
     %k20ln10   = arith.constant 8.6858896380650366 : f32
     %kln10_20  = arith.constant 0.11512925464970229 : f32
 
-    // Stage 1
     %d1        = tapir.rms %input : !tapir.audio<f32, 0, 0> -> f32
     %e1        = tapir.smooth %d1, %atk1_ms, %rel1_ms : f32, f32, f32 -> f32
     %e1s       = arith.maximumf %e1, %tiny : f32
@@ -38,7 +33,6 @@ module {
     %g1        = math.exp %g1log : f32
     %s1        = tapir.scale %input, %g1 : !tapir.audio<f32, 0, 0>, f32 -> !tapir.audio<f32, 0, 0>
 
-    // Stage 2
     %d2        = tapir.peak %s1 : !tapir.audio<f32, 0, 0> -> f32
     %e2        = tapir.smooth %d2, %atk2_ms, %rel2_ms : f32, f32, f32 -> f32
     %e2s       = arith.maximumf %e2, %tiny : f32

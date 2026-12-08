@@ -1,8 +1,3 @@
-// Program-Dependent Release Compressor
-//
-// Blends a fast and a slow envelope follower so release behavior adapts with
-// signal intensity.
-
 module {
   tapir.graph name = "program_dependent_release_compressor"
              sample_rate = 48000 channels = 1 default_visualizer = "compressor-viz" {
@@ -27,7 +22,6 @@ module {
     %envf_db  = arith.mulf %log_f, %k20ln10 : f32
     %envs_db  = arith.mulf %log_s, %k20ln10 : f32
 
-    // Blend toward the fast release path as level rises above threshold.
     %above    = arith.subf %envf_db, %threshold_db : f32
     %zero     = arith.constant 0.0 : f32
     %above_p  = arith.maximumf %above, %zero : f32

@@ -1,7 +1,3 @@
-// Parallel Compressor
-//
-// New York style topology: heavily compressed branch blended with dry branch.
-
 module {
   tapir.graph name = "parallel_compressor"
              sample_rate = 48000 channels = 1 default_visualizer = "compressor-viz" {

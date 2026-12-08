@@ -1,7 +1,3 @@
-// Upward Compressor
-//
-// Boosts signals below threshold (instead of reducing signals above threshold).
-
 module {
   tapir.graph name = "upward_compressor"
              sample_rate = 48000 channels = 1 default_visualizer = "compressor-viz" {

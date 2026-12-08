@@ -1,8 +1,3 @@
-// Feedback RMS Compressor
-//
-// Feedback topology: gain-control signal is derived from the previous output
-// block (not directly from input), then applied to the current input block.
-
 module {
   tapir.graph name = "feedback_rms_compressor"
              sample_rate = 48000 channels = 1 default_visualizer = "compressor-viz" {

@@ -1,8 +1,3 @@
-// Opto-Style Compressor
-//
-// Feed-forward topology with fast attack and dual-time release blend to emulate
-// opto memory behavior.
-
 module {
   tapir.graph name = "opto_style_compressor"
              sample_rate = 48000 channels = 1 default_visualizer = "compressor-viz" {

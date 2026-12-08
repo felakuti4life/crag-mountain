@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "gen_datetime": "2026-12-07 22:32 UTC",
-  "git_commit": "746f009",
+  "gen_datetime": "2026-12-08 07:35 UTC",
+  "git_commit": "5366337",
   "targets": [
     {
       "stem": "big_muff_full",
@@ -441,7 +441,7 @@
       "debug": "analysis/intelligibility_analyzer/intelligibility_analyzer.wasm.tapirdebug.json",
       "source": "analysis/intelligibility_analyzer/intelligibility_analyzer.tapir.mlir",
       "sources": "analysis/intelligibility_analyzer/intelligibility_analyzer.wasm.tapirsrc.json",
-      "short_desc": "Intelligibility Analyzer"
+      "short_desc": ""
     },
     {
       "stem": "dual-stage-serial-compressor",
@@ -452,7 +452,7 @@
       "debug": "compressors/dual-stage-serial-compressor/dual-stage-serial-compressor.wasm.tapirdebug.json",
       "source": "compressors/dual-stage-serial-compressor/dual-stage-serial-compressor.tapir.mlir",
       "sources": "compressors/dual-stage-serial-compressor/dual-stage-serial-compressor.wasm.tapirsrc.json",
-      "short_desc": "Dual-Stage Serial Compressor"
+      "short_desc": ""
     },
     {
       "stem": "feed-forward-compressor",
@@ -463,7 +463,7 @@
       "debug": "compressors/feed-forward-compressor/feed-forward-compressor.wasm.tapirdebug.json",
       "source": "compressors/feed-forward-compressor/feed-forward-compressor.tapir.mlir",
       "sources": "compressors/feed-forward-compressor/feed-forward-compressor.wasm.tapirsrc.json",
-      "short_desc": "Feed-Forward RMS Compressor"
+      "short_desc": ""
     },
     {
       "stem": "feedback-peak-compressor",
@@ -474,7 +474,7 @@
       "debug": "compressors/feedback-peak-compressor/feedback-peak-compressor.wasm.tapirdebug.json",
       "source": "compressors/feedback-peak-compressor/feedback-peak-compressor.tapir.mlir",
       "sources": "compressors/feedback-peak-compressor/feedback-peak-compressor.wasm.tapirsrc.json",
-      "short_desc": "Feedback Peak Compressor"
+      "short_desc": ""
     },
     {
       "stem": "feedback-rms-compressor",
@@ -485,7 +485,7 @@
       "debug": "compressors/feedback-rms-compressor/feedback-rms-compressor.wasm.tapirdebug.json",
       "source": "compressors/feedback-rms-compressor/feedback-rms-compressor.tapir.mlir",
       "sources": "compressors/feedback-rms-compressor/feedback-rms-compressor.wasm.tapirsrc.json",
-      "short_desc": "Feedback RMS Compressor"
+      "short_desc": ""
     },
     {
       "stem": "lookahead-limiter",
@@ -496,7 +496,7 @@
       "debug": "compressors/lookahead-limiter/lookahead-limiter.wasm.tapirdebug.json",
       "source": "compressors/lookahead-limiter/lookahead-limiter.tapir.mlir",
       "sources": "compressors/lookahead-limiter/lookahead-limiter.wasm.tapirsrc.json",
-      "short_desc": "Lookahead Limiter"
+      "short_desc": ""
     },
     {
       "stem": "opto-style-compressor",
@@ -507,7 +507,7 @@
       "debug": "compressors/opto-style-compressor/opto-style-compressor.wasm.tapirdebug.json",
       "source": "compressors/opto-style-compressor/opto-style-compressor.tapir.mlir",
       "sources": "compressors/opto-style-compressor/opto-style-compressor.wasm.tapirsrc.json",
-      "short_desc": "Opto-Style Compressor"
+      "short_desc": ""
     },
     {
       "stem": "parallel-compressor",
@@ -518,7 +518,7 @@
       "debug": "compressors/parallel-compressor/parallel-compressor.wasm.tapirdebug.json",
       "source": "compressors/parallel-compressor/parallel-compressor.tapir.mlir",
       "sources": "compressors/parallel-compressor/parallel-compressor.wasm.tapirsrc.json",
-      "short_desc": "Parallel Compressor"
+      "short_desc": ""
     },
     {
       "stem": "peak-limiter",
@@ -529,7 +529,7 @@
       "debug": "compressors/peak-limiter/peak-limiter.wasm.tapirdebug.json",
       "source": "compressors/peak-limiter/peak-limiter.tapir.mlir",
       "sources": "compressors/peak-limiter/peak-limiter.wasm.tapirsrc.json",
-      "short_desc": "Peak Limiter"
+      "short_desc": ""
     },
     {
       "stem": "program-dependent-release-compressor",
@@ -540,7 +540,7 @@
       "debug": "compressors/program-dependent-release-compressor/program-dependent-release-compressor.wasm.tapirdebug.json",
       "source": "compressors/program-dependent-release-compressor/program-dependent-release-compressor.tapir.mlir",
       "sources": "compressors/program-dependent-release-compressor/program-dependent-release-compressor.wasm.tapirsrc.json",
-      "short_desc": "Program-Dependent Release Compressor"
+      "short_desc": ""
     },
     {
       "stem": "sidechain-ducker",
@@ -551,7 +551,7 @@
       "debug": "compressors/sidechain-ducker/sidechain-ducker.wasm.tapirdebug.json",
       "source": "compressors/sidechain-ducker/sidechain-ducker.tapir.mlir",
       "sources": "compressors/sidechain-ducker/sidechain-ducker.wasm.tapirsrc.json",
-      "short_desc": "Sidechain Ducker"
+      "short_desc": ""
     },
     {
       "stem": "soft-knee-feed-forward-compressor",
@@ -562,7 +562,7 @@
       "debug": "compressors/soft-knee-feed-forward-compressor/soft-knee-feed-forward-compressor.wasm.tapirdebug.json",
       "source": "compressors/soft-knee-feed-forward-compressor/soft-knee-feed-forward-compressor.tapir.mlir",
       "sources": "compressors/soft-knee-feed-forward-compressor/soft-knee-feed-forward-compressor.wasm.tapirsrc.json",
-      "short_desc": "Soft-Knee Feed-Forward Compressor"
+      "short_desc": ""
     },
     {
       "stem": "two-band-compressor",
@@ -573,7 +573,7 @@
       "debug": "compressors/two-band-compressor/two-band-compressor.wasm.tapirdebug.json",
       "source": "compressors/two-band-compressor/two-band-compressor.tapir.mlir",
       "sources": "compressors/two-band-compressor/two-band-compressor.wasm.tapirsrc.json",
-      "short_desc": "Two-Band Compressor"
+      "short_desc": ""
     },
     {
       "stem": "upward-compressor",
@@ -584,7 +584,7 @@
       "debug": "compressors/upward-compressor/upward-compressor.wasm.tapirdebug.json",
       "source": "compressors/upward-compressor/upward-compressor.tapir.mlir",
       "sources": "compressors/upward-compressor/upward-compressor.wasm.tapirsrc.json",
-      "short_desc": "Upward Compressor"
+      "short_desc": ""
     },
     {
       "stem": "51-to-stereo",
@@ -595,7 +595,7 @@
       "debug": "conversions/51-to-stereo/51-to-stereo.wasm.tapirdebug.json",
       "source": "conversions/51-to-stereo/51-to-stereo.tapir.mlir",
       "sources": "conversions/51-to-stereo/51-to-stereo.wasm.tapirsrc.json",
-      "short_desc": "5.1-to-Stereo Downmix (ITU-R BS.775)"
+      "short_desc": ""
     },
     {
       "stem": "decode-foa-mono",
@@ -606,7 +606,7 @@
       "debug": "conversions/ambisonics/decode-foa-mono/decode-foa-mono.wasm.tapirdebug.json",
       "source": "conversions/ambisonics/decode-foa-mono/decode-foa-mono.tapir.mlir",
       "sources": "conversions/ambisonics/decode-foa-mono/decode-foa-mono.wasm.tapirsrc.json",
-      "short_desc": "First-Order Ambisonics Decoder \u2014 FOA \u2192 Mono"
+      "short_desc": ""
     },
     {
       "stem": "decode-foa-stereo",
@@ -617,7 +617,7 @@
       "debug": "conversions/ambisonics/decode-foa-stereo/decode-foa-stereo.wasm.tapirdebug.json",
       "source": "conversions/ambisonics/decode-foa-stereo/decode-foa-stereo.tapir.mlir",
       "sources": "conversions/ambisonics/decode-foa-stereo/decode-foa-stereo.wasm.tapirsrc.json",
-      "short_desc": "First-Order Ambisonics Decoder \u2014 FOA \u2192 Stereo"
+      "short_desc": ""
     },
     {
       "stem": "encode-foa",
@@ -628,7 +628,7 @@
       "debug": "conversions/ambisonics/encode-foa/encode-foa.wasm.tapirdebug.json",
       "source": "conversions/ambisonics/encode-foa/encode-foa.tapir.mlir",
       "sources": "conversions/ambisonics/encode-foa/encode-foa.wasm.tapirsrc.json",
-      "short_desc": "First-Order Ambisonics Encoder (Mono \u2192 FOA)"
+      "short_desc": ""
     },
     {
       "stem": "encode-hoa2",
@@ -639,7 +639,7 @@
       "debug": "conversions/ambisonics/encode-hoa2/encode-hoa2.wasm.tapirdebug.json",
       "source": "conversions/ambisonics/encode-hoa2/encode-hoa2.tapir.mlir",
       "sources": "conversions/ambisonics/encode-hoa2/encode-hoa2.wasm.tapirsrc.json",
-      "short_desc": "Second-Order Ambisonics Encoder (Mono \u2192 HOA2)"
+      "short_desc": ""
     },
     {
       "stem": "foa-mirror-frontback",
@@ -650,7 +650,7 @@
       "debug": "conversions/ambisonics/foa-mirror-frontback/foa-mirror-frontback.wasm.tapirdebug.json",
       "source": "conversions/ambisonics/foa-mirror-frontback/foa-mirror-frontback.tapir.mlir",
       "sources": "conversions/ambisonics/foa-mirror-frontback/foa-mirror-frontback.wasm.tapirsrc.json",
-      "short_desc": "FOA Transform: Mirror Front/Back"
+      "short_desc": ""
     },
     {
       "stem": "foa-mirror-leftright",
@@ -661,7 +661,7 @@
       "debug": "conversions/ambisonics/foa-mirror-leftright/foa-mirror-leftright.wasm.tapirdebug.json",
       "source": "conversions/ambisonics/foa-mirror-leftright/foa-mirror-leftright.tapir.mlir",
       "sources": "conversions/ambisonics/foa-mirror-leftright/foa-mirror-leftright.wasm.tapirsrc.json",
-      "short_desc": "FOA Transform: Mirror Left/Right"
+      "short_desc": ""
     },
     {
       "stem": "foa-mirror-updown",
@@ -672,7 +672,7 @@
       "debug": "conversions/ambisonics/foa-mirror-updown/foa-mirror-updown.wasm.tapirdebug.json",
       "source": "conversions/ambisonics/foa-mirror-updown/foa-mirror-updown.tapir.mlir",
       "sources": "conversions/ambisonics/foa-mirror-updown/foa-mirror-updown.wasm.tapirsrc.json",
-      "short_desc": "FOA Transform: Mirror Up/Down"
+      "short_desc": ""
     },
     {
       "stem": "foa-rotate-yaw",
@@ -683,7 +683,7 @@
       "debug": "conversions/ambisonics/foa-rotate-yaw/foa-rotate-yaw.wasm.tapirdebug.json",
       "source": "conversions/ambisonics/foa-rotate-yaw/foa-rotate-yaw.tapir.mlir",
       "sources": "conversions/ambisonics/foa-rotate-yaw/foa-rotate-yaw.wasm.tapirsrc.json",
-      "short_desc": "FOA Transform: Rotate (Yaw) \u2014 Rotate the Soundfield Around the Z Axis"
+      "short_desc": ""
     },
     {
       "stem": "foa-tilt-roll",
@@ -694,7 +694,7 @@
       "debug": "conversions/ambisonics/foa-tilt-roll/foa-tilt-roll.wasm.tapirdebug.json",
       "source": "conversions/ambisonics/foa-tilt-roll/foa-tilt-roll.tapir.mlir",
       "sources": "conversions/ambisonics/foa-tilt-roll/foa-tilt-roll.wasm.tapirsrc.json",
-      "short_desc": "FOA Transform: Tilt (Roll) \u2014 Rotate the Soundfield Around the X Axis"
+      "short_desc": ""
     },
     {
       "stem": "foa-to-hoa2",
@@ -705,7 +705,7 @@
       "debug": "conversions/ambisonics/foa-to-hoa2/foa-to-hoa2.wasm.tapirdebug.json",
       "source": "conversions/ambisonics/foa-to-hoa2/foa-to-hoa2.tapir.mlir",
       "sources": "conversions/ambisonics/foa-to-hoa2/foa-to-hoa2.wasm.tapirsrc.json",
-      "short_desc": "Order Conversion: First-Order \u2192 Second-Order Ambisonics (FOA \u2192 HOA2)"
+      "short_desc": ""
     },
     {
       "stem": "foa-tumble-pitch",
@@ -716,7 +716,7 @@
       "debug": "conversions/ambisonics/foa-tumble-pitch/foa-tumble-pitch.wasm.tapirdebug.json",
       "source": "conversions/ambisonics/foa-tumble-pitch/foa-tumble-pitch.tapir.mlir",
       "sources": "conversions/ambisonics/foa-tumble-pitch/foa-tumble-pitch.wasm.tapirsrc.json",
-      "short_desc": "FOA Transform: Tumble (Pitch) \u2014 Rotate the Soundfield Around the Y Axis"
+      "short_desc": ""
     },
     {
       "stem": "hoa2-to-foa",
@@ -727,7 +727,7 @@
       "debug": "conversions/ambisonics/hoa2-to-foa/hoa2-to-foa.wasm.tapirdebug.json",
       "source": "conversions/ambisonics/hoa2-to-foa/hoa2-to-foa.tapir.mlir",
       "sources": "conversions/ambisonics/hoa2-to-foa/hoa2-to-foa.wasm.tapirsrc.json",
-      "short_desc": "Order Conversion: Second-Order \u2192 First-Order Ambisonics (HOA2 \u2192 FOA)"
+      "short_desc": ""
     },
     {
       "stem": "51-breakout-center",
@@ -738,7 +738,7 @@
       "debug": "conversions/breakout/51-breakout-center/51-breakout-center.wasm.tapirdebug.json",
       "source": "conversions/breakout/51-breakout-center/51-breakout-center.tapir.mlir",
       "sources": "conversions/breakout/51-breakout-center/51-breakout-center.wasm.tapirsrc.json",
-      "short_desc": "5.1 Surround (ITU-R BS.775 / SMPTE) Breakout - Front Center  (FC)"
+      "short_desc": ""
     },
     {
       "stem": "51-breakout-front-left",
@@ -749,7 +749,7 @@
       "debug": "conversions/breakout/51-breakout-front-left/51-breakout-front-left.wasm.tapirdebug.json",
       "source": "conversions/breakout/51-breakout-front-left/51-breakout-front-left.tapir.mlir",
       "sources": "conversions/breakout/51-breakout-front-left/51-breakout-front-left.wasm.tapirsrc.json",
-      "short_desc": "5.1 Surround (ITU-R BS.775 / SMPTE) Breakout - Front Left    (FL)"
+      "short_desc": ""
     },
     {
       "stem": "51-breakout-front-right",
@@ -760,7 +760,7 @@
       "debug": "conversions/breakout/51-breakout-front-right/51-breakout-front-right.wasm.tapirdebug.json",
       "source": "conversions/breakout/51-breakout-front-right/51-breakout-front-right.tapir.mlir",
       "sources": "conversions/breakout/51-breakout-front-right/51-breakout-front-right.wasm.tapirsrc.json",
-      "short_desc": "5.1 Surround (ITU-R BS.775 / SMPTE) Breakout - Front Right   (FR)"
+      "short_desc": ""
     },
     {
       "stem": "51-breakout-lfe",
@@ -771,7 +771,7 @@
       "debug": "conversions/breakout/51-breakout-lfe/51-breakout-lfe.wasm.tapirdebug.json",
       "source": "conversions/breakout/51-breakout-lfe/51-breakout-lfe.tapir.mlir",
       "sources": "conversions/breakout/51-breakout-lfe/51-breakout-lfe.wasm.tapirsrc.json",
-      "short_desc": "5.1 Surround (ITU-R BS.775 / SMPTE) Breakout - LFE / Sub     (LFE)"
+      "short_desc": ""
     },
     {
       "stem": "51-breakout-surround-left",
@@ -782,7 +782,7 @@
       "debug": "conversions/breakout/51-breakout-surround-left/51-breakout-surround-left.wasm.tapirdebug.json",
       "source": "conversions/breakout/51-breakout-surround-left/51-breakout-surround-left.tapir.mlir",
       "sources": "conversions/breakout/51-breakout-surround-left/51-breakout-surround-left.wasm.tapirsrc.json",
-      "short_desc": "5.1 Surround (ITU-R BS.775 / SMPTE) Breakout - Surround Left (BL)"
+      "short_desc": ""
     },
     {
       "stem": "51-breakout-surround-right",
@@ -793,7 +793,7 @@
       "debug": "conversions/breakout/51-breakout-surround-right/51-breakout-surround-right.wasm.tapirdebug.json",
       "source": "conversions/breakout/51-breakout-surround-right/51-breakout-surround-right.tapir.mlir",
       "sources": "conversions/breakout/51-breakout-surround-right/51-breakout-surround-right.wasm.tapirsrc.json",
-      "short_desc": "5.1 Surround (ITU-R BS.775 / SMPTE) Breakout - Surround Right(BR)"
+      "short_desc": ""
     },
     {
       "stem": "71-breakout-center",
@@ -804,7 +804,7 @@
       "debug": "conversions/breakout/71-breakout-center/71-breakout-center.wasm.tapirdebug.json",
       "source": "conversions/breakout/71-breakout-center/71-breakout-center.tapir.mlir",
       "sources": "conversions/breakout/71-breakout-center/71-breakout-center.wasm.tapirsrc.json",
-      "short_desc": "7.1 Surround (SMPTE) Breakout - Front Center  (FC)"
+      "short_desc": ""
     },
     {
       "stem": "71-breakout-front-left",
@@ -815,7 +815,7 @@
       "debug": "conversions/breakout/71-breakout-front-left/71-breakout-front-left.wasm.tapirdebug.json",
       "source": "conversions/breakout/71-breakout-front-left/71-breakout-front-left.tapir.mlir",
       "sources": "conversions/breakout/71-breakout-front-left/71-breakout-front-left.wasm.tapirsrc.json",
-      "short_desc": "7.1 Surround (SMPTE) Breakout - Front Left    (FL)"
+      "short_desc": ""
     },
     {
       "stem": "71-breakout-front-right",
@@ -826,7 +826,7 @@
       "debug": "conversions/breakout/71-breakout-front-right/71-breakout-front-right.wasm.tapirdebug.json",
       "source": "conversions/breakout/71-breakout-front-right/71-breakout-front-right.tapir.mlir",
       "sources": "conversions/breakout/71-breakout-front-right/71-breakout-front-right.wasm.tapirsrc.json",
-      "short_desc": "7.1 Surround (SMPTE) Breakout - Front Right   (FR)"
+      "short_desc": ""
     },
     {
       "stem": "71-breakout-lfe",
@@ -837,7 +837,7 @@
       "debug": "conversions/breakout/71-breakout-lfe/71-breakout-lfe.wasm.tapirdebug.json",
       "source": "conversions/breakout/71-breakout-lfe/71-breakout-lfe.tapir.mlir",
       "sources": "conversions/breakout/71-breakout-lfe/71-breakout-lfe.wasm.tapirsrc.json",
-      "short_desc": "7.1 Surround (SMPTE) Breakout - LFE / Sub     (LFE)"
+      "short_desc": ""
     },
     {
       "stem": "71-breakout-rear-left",
@@ -848,7 +848,7 @@
       "debug": "conversions/breakout/71-breakout-rear-left/71-breakout-rear-left.wasm.tapirdebug.json",
       "source": "conversions/breakout/71-breakout-rear-left/71-breakout-rear-left.tapir.mlir",
       "sources": "conversions/breakout/71-breakout-rear-left/71-breakout-rear-left.wasm.tapirsrc.json",
-      "short_desc": "7.1 Surround (SMPTE) Breakout - Back Left     (BL)"
+      "short_desc": ""
     },
     {
       "stem": "71-breakout-rear-right",
@@ -859,7 +859,7 @@
       "debug": "conversions/breakout/71-breakout-rear-right/71-breakout-rear-right.wasm.tapirdebug.json",
       "source": "conversions/breakout/71-breakout-rear-right/71-breakout-rear-right.tapir.mlir",
       "sources": "conversions/breakout/71-breakout-rear-right/71-breakout-rear-right.wasm.tapirsrc.json",
-      "short_desc": "7.1 Surround (SMPTE) Breakout - Back Right    (BR)"
+      "short_desc": ""
     },
     {
       "stem": "71-breakout-side-left",
@@ -870,7 +870,7 @@
       "debug": "conversions/breakout/71-breakout-side-left/71-breakout-side-left.wasm.tapirdebug.json",
       "source": "conversions/breakout/71-breakout-side-left/71-breakout-side-left.tapir.mlir",
       "sources": "conversions/breakout/71-breakout-side-left/71-breakout-side-left.wasm.tapirsrc.json",
-      "short_desc": "7.1 Surround (SMPTE) Breakout - Side Left     (SL)"
+      "short_desc": ""
     },
     {
       "stem": "71-breakout-side-right",
@@ -881,7 +881,7 @@
       "debug": "conversions/breakout/71-breakout-side-right/71-breakout-side-right.wasm.tapirdebug.json",
       "source": "conversions/breakout/71-breakout-side-right/71-breakout-side-right.tapir.mlir",
       "sources": "conversions/breakout/71-breakout-side-right/71-breakout-side-right.wasm.tapirsrc.json",
-      "short_desc": "7.1 Surround (SMPTE) Breakout - Side Right    (SR)"
+      "short_desc": ""
     },
     {
       "stem": "foa-breakout-w",
@@ -892,7 +892,7 @@
       "debug": "conversions/breakout/foa-breakout-w/foa-breakout-w.wasm.tapirdebug.json",
       "source": "conversions/breakout/foa-breakout-w/foa-breakout-w.tapir.mlir",
       "sources": "conversions/breakout/foa-breakout-w/foa-breakout-w.wasm.tapirsrc.json",
-      "short_desc": "First-Order Ambisonics (AmbiX: ACN/SN3D) Breakout - W (l=0, m= 0) omnidirectional"
+      "short_desc": ""
     },
     {
       "stem": "foa-breakout-x",
@@ -903,7 +903,7 @@
       "debug": "conversions/breakout/foa-breakout-x/foa-breakout-x.wasm.tapirdebug.json",
       "source": "conversions/breakout/foa-breakout-x/foa-breakout-x.tapir.mlir",
       "sources": "conversions/breakout/foa-breakout-x/foa-breakout-x.wasm.tapirsrc.json",
-      "short_desc": "First-Order Ambisonics (AmbiX: ACN/SN3D) Breakout - X (l=1, m= 1) front/back"
+      "short_desc": ""
     },
     {
       "stem": "foa-breakout-y",
@@ -914,7 +914,7 @@
       "debug": "conversions/breakout/foa-breakout-y/foa-breakout-y.wasm.tapirdebug.json",
       "source": "conversions/breakout/foa-breakout-y/foa-breakout-y.tapir.mlir",
       "sources": "conversions/breakout/foa-breakout-y/foa-breakout-y.wasm.tapirsrc.json",
-      "short_desc": "First-Order Ambisonics (AmbiX: ACN/SN3D) Breakout - Y (l=1, m=-1) left/right"
+      "short_desc": ""
     },
     {
       "stem": "foa-breakout-z",
@@ -925,7 +925,7 @@
       "debug": "conversions/breakout/foa-breakout-z/foa-breakout-z.wasm.tapirdebug.json",
       "source": "conversions/breakout/foa-breakout-z/foa-breakout-z.tapir.mlir",
       "sources": "conversions/breakout/foa-breakout-z/foa-breakout-z.wasm.tapirsrc.json",
-      "short_desc": "First-Order Ambisonics (AmbiX: ACN/SN3D) Breakout - Z (l=1, m= 0) up/down"
+      "short_desc": ""
     },
     {
       "stem": "quad-breakout-front-left",
@@ -936,7 +936,7 @@
       "debug": "conversions/breakout/quad-breakout-front-left/quad-breakout-front-left.wasm.tapirdebug.json",
       "source": "conversions/breakout/quad-breakout-front-left/quad-breakout-front-left.tapir.mlir",
       "sources": "conversions/breakout/quad-breakout-front-left/quad-breakout-front-left.wasm.tapirsrc.json",
-      "short_desc": "Quadraphonic (FL/FR/RL/RR) Breakout - Front Left  (FL)"
+      "short_desc": ""
     },
     {
       "stem": "quad-breakout-front-right",
@@ -947,7 +947,7 @@
       "debug": "conversions/breakout/quad-breakout-front-right/quad-breakout-front-right.wasm.tapirdebug.json",
       "source": "conversions/breakout/quad-breakout-front-right/quad-breakout-front-right.tapir.mlir",
       "sources": "conversions/breakout/quad-breakout-front-right/quad-breakout-front-right.wasm.tapirsrc.json",
-      "short_desc": "Quadraphonic (FL/FR/RL/RR) Breakout - Front Right (FR)"
+      "short_desc": ""
     },
     {
       "stem": "quad-breakout-rear-left",
@@ -958,7 +958,7 @@
       "debug": "conversions/breakout/quad-breakout-rear-left/quad-breakout-rear-left.wasm.tapirdebug.json",
       "source": "conversions/breakout/quad-breakout-rear-left/quad-breakout-rear-left.tapir.mlir",
       "sources": "conversions/breakout/quad-breakout-rear-left/quad-breakout-rear-left.wasm.tapirsrc.json",
-      "short_desc": "Quadraphonic (FL/FR/RL/RR) Breakout - Rear Left   (RL)"
+      "short_desc": ""
     },
     {
       "stem": "quad-breakout-rear-right",
@@ -969,7 +969,7 @@
       "debug": "conversions/breakout/quad-breakout-rear-right/quad-breakout-rear-right.wasm.tapirdebug.json",
       "source": "conversions/breakout/quad-breakout-rear-right/quad-breakout-rear-right.tapir.mlir",
       "sources": "conversions/breakout/quad-breakout-rear-right/quad-breakout-rear-right.wasm.tapirsrc.json",
-      "short_desc": "Quadraphonic (FL/FR/RL/RR) Breakout - Rear Right  (RR)"
+      "short_desc": ""
     },
     {
       "stem": "stereo-breakout-left",
@@ -980,7 +980,7 @@
       "debug": "conversions/breakout/stereo-breakout-left/stereo-breakout-left.wasm.tapirdebug.json",
       "source": "conversions/breakout/stereo-breakout-left/stereo-breakout-left.tapir.mlir",
       "sources": "conversions/breakout/stereo-breakout-left/stereo-breakout-left.wasm.tapirsrc.json",
-      "short_desc": "Stereo (L/R) Breakout - Left  (L)"
+      "short_desc": ""
     },
     {
       "stem": "stereo-breakout-right",
@@ -991,7 +991,7 @@
       "debug": "conversions/breakout/stereo-breakout-right/stereo-breakout-right.wasm.tapirdebug.json",
       "source": "conversions/breakout/stereo-breakout-right/stereo-breakout-right.tapir.mlir",
       "sources": "conversions/breakout/stereo-breakout-right/stereo-breakout-right.wasm.tapirsrc.json",
-      "short_desc": "Stereo (L/R) Breakout - Right (R)"
+      "short_desc": ""
     },
     {
       "stem": "51-to-71-equal-power",
@@ -1002,7 +1002,7 @@
       "debug": "conversions/layouts/51-to-71-equal-power/51-to-71-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/51-to-71-equal-power/51-to-71-equal-power.tapir.mlir",
       "sources": "conversions/layouts/51-to-71-equal-power/51-to-71-equal-power.wasm.tapirsrc.json",
-      "short_desc": "5.1 to 7.1 (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "51-to-71-linear",
@@ -1013,7 +1013,7 @@
       "debug": "conversions/layouts/51-to-71-linear/51-to-71-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/51-to-71-linear/51-to-71-linear.tapir.mlir",
       "sources": "conversions/layouts/51-to-71-linear/51-to-71-linear.wasm.tapirsrc.json",
-      "short_desc": "5.1 to 7.1 (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "51-to-mono-equal-power",
@@ -1024,7 +1024,7 @@
       "debug": "conversions/layouts/51-to-mono-equal-power/51-to-mono-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/51-to-mono-equal-power/51-to-mono-equal-power.tapir.mlir",
       "sources": "conversions/layouts/51-to-mono-equal-power/51-to-mono-equal-power.wasm.tapirsrc.json",
-      "short_desc": "5.1 to Mono (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "51-to-mono-linear",
@@ -1035,7 +1035,7 @@
       "debug": "conversions/layouts/51-to-mono-linear/51-to-mono-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/51-to-mono-linear/51-to-mono-linear.tapir.mlir",
       "sources": "conversions/layouts/51-to-mono-linear/51-to-mono-linear.wasm.tapirsrc.json",
-      "short_desc": "5.1 to Mono (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "51-to-quad-equal-power",
@@ -1046,7 +1046,7 @@
       "debug": "conversions/layouts/51-to-quad-equal-power/51-to-quad-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/51-to-quad-equal-power/51-to-quad-equal-power.tapir.mlir",
       "sources": "conversions/layouts/51-to-quad-equal-power/51-to-quad-equal-power.wasm.tapirsrc.json",
-      "short_desc": "5.1 to Quad (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "51-to-quad-linear",
@@ -1057,7 +1057,7 @@
       "debug": "conversions/layouts/51-to-quad-linear/51-to-quad-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/51-to-quad-linear/51-to-quad-linear.tapir.mlir",
       "sources": "conversions/layouts/51-to-quad-linear/51-to-quad-linear.wasm.tapirsrc.json",
-      "short_desc": "5.1 to Quad (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "51-to-stereo-equal-power",
@@ -1068,7 +1068,7 @@
       "debug": "conversions/layouts/51-to-stereo-equal-power/51-to-stereo-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/51-to-stereo-equal-power/51-to-stereo-equal-power.tapir.mlir",
       "sources": "conversions/layouts/51-to-stereo-equal-power/51-to-stereo-equal-power.wasm.tapirsrc.json",
-      "short_desc": "5.1 to Stereo (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "51-to-stereo-linear",
@@ -1079,7 +1079,7 @@
       "debug": "conversions/layouts/51-to-stereo-linear/51-to-stereo-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/51-to-stereo-linear/51-to-stereo-linear.tapir.mlir",
       "sources": "conversions/layouts/51-to-stereo-linear/51-to-stereo-linear.wasm.tapirsrc.json",
-      "short_desc": "5.1 to Stereo (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "71-to-51-equal-power",
@@ -1090,7 +1090,7 @@
       "debug": "conversions/layouts/71-to-51-equal-power/71-to-51-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/71-to-51-equal-power/71-to-51-equal-power.tapir.mlir",
       "sources": "conversions/layouts/71-to-51-equal-power/71-to-51-equal-power.wasm.tapirsrc.json",
-      "short_desc": "7.1 to 5.1 (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "71-to-51-linear",
@@ -1101,7 +1101,7 @@
       "debug": "conversions/layouts/71-to-51-linear/71-to-51-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/71-to-51-linear/71-to-51-linear.tapir.mlir",
       "sources": "conversions/layouts/71-to-51-linear/71-to-51-linear.wasm.tapirsrc.json",
-      "short_desc": "7.1 to 5.1 (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "71-to-mono-equal-power",
@@ -1112,7 +1112,7 @@
       "debug": "conversions/layouts/71-to-mono-equal-power/71-to-mono-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/71-to-mono-equal-power/71-to-mono-equal-power.tapir.mlir",
       "sources": "conversions/layouts/71-to-mono-equal-power/71-to-mono-equal-power.wasm.tapirsrc.json",
-      "short_desc": "7.1 to Mono (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "71-to-mono-linear",
@@ -1123,7 +1123,7 @@
       "debug": "conversions/layouts/71-to-mono-linear/71-to-mono-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/71-to-mono-linear/71-to-mono-linear.tapir.mlir",
       "sources": "conversions/layouts/71-to-mono-linear/71-to-mono-linear.wasm.tapirsrc.json",
-      "short_desc": "7.1 to Mono (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "71-to-quad-equal-power",
@@ -1134,7 +1134,7 @@
       "debug": "conversions/layouts/71-to-quad-equal-power/71-to-quad-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/71-to-quad-equal-power/71-to-quad-equal-power.tapir.mlir",
       "sources": "conversions/layouts/71-to-quad-equal-power/71-to-quad-equal-power.wasm.tapirsrc.json",
-      "short_desc": "7.1 to Quad (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "71-to-quad-linear",
@@ -1145,7 +1145,7 @@
       "debug": "conversions/layouts/71-to-quad-linear/71-to-quad-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/71-to-quad-linear/71-to-quad-linear.tapir.mlir",
       "sources": "conversions/layouts/71-to-quad-linear/71-to-quad-linear.wasm.tapirsrc.json",
-      "short_desc": "7.1 to Quad (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "71-to-stereo-equal-power",
@@ -1156,7 +1156,7 @@
       "debug": "conversions/layouts/71-to-stereo-equal-power/71-to-stereo-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/71-to-stereo-equal-power/71-to-stereo-equal-power.tapir.mlir",
       "sources": "conversions/layouts/71-to-stereo-equal-power/71-to-stereo-equal-power.wasm.tapirsrc.json",
-      "short_desc": "7.1 to Stereo (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "71-to-stereo-linear",
@@ -1167,7 +1167,7 @@
       "debug": "conversions/layouts/71-to-stereo-linear/71-to-stereo-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/71-to-stereo-linear/71-to-stereo-linear.tapir.mlir",
       "sources": "conversions/layouts/71-to-stereo-linear/71-to-stereo-linear.wasm.tapirsrc.json",
-      "short_desc": "7.1 to Stereo (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "mono-to-51-equal-power",
@@ -1178,7 +1178,7 @@
       "debug": "conversions/layouts/mono-to-51-equal-power/mono-to-51-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/mono-to-51-equal-power/mono-to-51-equal-power.tapir.mlir",
       "sources": "conversions/layouts/mono-to-51-equal-power/mono-to-51-equal-power.wasm.tapirsrc.json",
-      "short_desc": "Mono to 5.1 (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "mono-to-51-linear",
@@ -1189,7 +1189,7 @@
       "debug": "conversions/layouts/mono-to-51-linear/mono-to-51-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/mono-to-51-linear/mono-to-51-linear.tapir.mlir",
       "sources": "conversions/layouts/mono-to-51-linear/mono-to-51-linear.wasm.tapirsrc.json",
-      "short_desc": "Mono to 5.1 (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "mono-to-71-equal-power",
@@ -1200,7 +1200,7 @@
       "debug": "conversions/layouts/mono-to-71-equal-power/mono-to-71-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/mono-to-71-equal-power/mono-to-71-equal-power.tapir.mlir",
       "sources": "conversions/layouts/mono-to-71-equal-power/mono-to-71-equal-power.wasm.tapirsrc.json",
-      "short_desc": "Mono to 7.1 (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "mono-to-71-linear",
@@ -1211,7 +1211,7 @@
       "debug": "conversions/layouts/mono-to-71-linear/mono-to-71-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/mono-to-71-linear/mono-to-71-linear.tapir.mlir",
       "sources": "conversions/layouts/mono-to-71-linear/mono-to-71-linear.wasm.tapirsrc.json",
-      "short_desc": "Mono to 7.1 (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "mono-to-quad-equal-power",
@@ -1222,7 +1222,7 @@
       "debug": "conversions/layouts/mono-to-quad-equal-power/mono-to-quad-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/mono-to-quad-equal-power/mono-to-quad-equal-power.tapir.mlir",
       "sources": "conversions/layouts/mono-to-quad-equal-power/mono-to-quad-equal-power.wasm.tapirsrc.json",
-      "short_desc": "Mono to Quad (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "mono-to-quad-linear",
@@ -1233,7 +1233,7 @@
       "debug": "conversions/layouts/mono-to-quad-linear/mono-to-quad-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/mono-to-quad-linear/mono-to-quad-linear.tapir.mlir",
       "sources": "conversions/layouts/mono-to-quad-linear/mono-to-quad-linear.wasm.tapirsrc.json",
-      "short_desc": "Mono to Quad (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "mono-to-stereo-equal-power",
@@ -1244,7 +1244,7 @@
       "debug": "conversions/layouts/mono-to-stereo-equal-power/mono-to-stereo-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/mono-to-stereo-equal-power/mono-to-stereo-equal-power.tapir.mlir",
       "sources": "conversions/layouts/mono-to-stereo-equal-power/mono-to-stereo-equal-power.wasm.tapirsrc.json",
-      "short_desc": "Mono to Stereo (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "mono-to-stereo-linear",
@@ -1255,7 +1255,7 @@
       "debug": "conversions/layouts/mono-to-stereo-linear/mono-to-stereo-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/mono-to-stereo-linear/mono-to-stereo-linear.tapir.mlir",
       "sources": "conversions/layouts/mono-to-stereo-linear/mono-to-stereo-linear.wasm.tapirsrc.json",
-      "short_desc": "Mono to Stereo (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "quad-to-51-equal-power",
@@ -1266,7 +1266,7 @@
       "debug": "conversions/layouts/quad-to-51-equal-power/quad-to-51-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/quad-to-51-equal-power/quad-to-51-equal-power.tapir.mlir",
       "sources": "conversions/layouts/quad-to-51-equal-power/quad-to-51-equal-power.wasm.tapirsrc.json",
-      "short_desc": "Quad to 5.1 (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "quad-to-51-linear",
@@ -1277,7 +1277,7 @@
       "debug": "conversions/layouts/quad-to-51-linear/quad-to-51-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/quad-to-51-linear/quad-to-51-linear.tapir.mlir",
       "sources": "conversions/layouts/quad-to-51-linear/quad-to-51-linear.wasm.tapirsrc.json",
-      "short_desc": "Quad to 5.1 (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "quad-to-71-equal-power",
@@ -1288,7 +1288,7 @@
       "debug": "conversions/layouts/quad-to-71-equal-power/quad-to-71-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/quad-to-71-equal-power/quad-to-71-equal-power.tapir.mlir",
       "sources": "conversions/layouts/quad-to-71-equal-power/quad-to-71-equal-power.wasm.tapirsrc.json",
-      "short_desc": "Quad to 7.1 (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "quad-to-71-linear",
@@ -1299,7 +1299,7 @@
       "debug": "conversions/layouts/quad-to-71-linear/quad-to-71-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/quad-to-71-linear/quad-to-71-linear.tapir.mlir",
       "sources": "conversions/layouts/quad-to-71-linear/quad-to-71-linear.wasm.tapirsrc.json",
-      "short_desc": "Quad to 7.1 (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "quad-to-mono-equal-power",
@@ -1310,7 +1310,7 @@
       "debug": "conversions/layouts/quad-to-mono-equal-power/quad-to-mono-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/quad-to-mono-equal-power/quad-to-mono-equal-power.tapir.mlir",
       "sources": "conversions/layouts/quad-to-mono-equal-power/quad-to-mono-equal-power.wasm.tapirsrc.json",
-      "short_desc": "Quad to Mono (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "quad-to-mono-linear",
@@ -1321,7 +1321,7 @@
       "debug": "conversions/layouts/quad-to-mono-linear/quad-to-mono-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/quad-to-mono-linear/quad-to-mono-linear.tapir.mlir",
       "sources": "conversions/layouts/quad-to-mono-linear/quad-to-mono-linear.wasm.tapirsrc.json",
-      "short_desc": "Quad to Mono (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "quad-to-stereo-equal-power",
@@ -1332,7 +1332,7 @@
       "debug": "conversions/layouts/quad-to-stereo-equal-power/quad-to-stereo-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/quad-to-stereo-equal-power/quad-to-stereo-equal-power.tapir.mlir",
       "sources": "conversions/layouts/quad-to-stereo-equal-power/quad-to-stereo-equal-power.wasm.tapirsrc.json",
-      "short_desc": "Quad to Stereo (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "quad-to-stereo-linear",
@@ -1343,7 +1343,7 @@
       "debug": "conversions/layouts/quad-to-stereo-linear/quad-to-stereo-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/quad-to-stereo-linear/quad-to-stereo-linear.tapir.mlir",
       "sources": "conversions/layouts/quad-to-stereo-linear/quad-to-stereo-linear.wasm.tapirsrc.json",
-      "short_desc": "Quad to Stereo (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "stereo-to-51-equal-power",
@@ -1354,7 +1354,7 @@
       "debug": "conversions/layouts/stereo-to-51-equal-power/stereo-to-51-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/stereo-to-51-equal-power/stereo-to-51-equal-power.tapir.mlir",
       "sources": "conversions/layouts/stereo-to-51-equal-power/stereo-to-51-equal-power.wasm.tapirsrc.json",
-      "short_desc": "Stereo to 5.1 (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "stereo-to-51-linear",
@@ -1365,7 +1365,7 @@
       "debug": "conversions/layouts/stereo-to-51-linear/stereo-to-51-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/stereo-to-51-linear/stereo-to-51-linear.tapir.mlir",
       "sources": "conversions/layouts/stereo-to-51-linear/stereo-to-51-linear.wasm.tapirsrc.json",
-      "short_desc": "Stereo to 5.1 (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "stereo-to-71-equal-power",
@@ -1376,7 +1376,7 @@
       "debug": "conversions/layouts/stereo-to-71-equal-power/stereo-to-71-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/stereo-to-71-equal-power/stereo-to-71-equal-power.tapir.mlir",
       "sources": "conversions/layouts/stereo-to-71-equal-power/stereo-to-71-equal-power.wasm.tapirsrc.json",
-      "short_desc": "Stereo to 7.1 (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "stereo-to-71-linear",
@@ -1387,7 +1387,7 @@
       "debug": "conversions/layouts/stereo-to-71-linear/stereo-to-71-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/stereo-to-71-linear/stereo-to-71-linear.tapir.mlir",
       "sources": "conversions/layouts/stereo-to-71-linear/stereo-to-71-linear.wasm.tapirsrc.json",
-      "short_desc": "Stereo to 7.1 (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "stereo-to-mono-equal-power",
@@ -1398,7 +1398,7 @@
       "debug": "conversions/layouts/stereo-to-mono-equal-power/stereo-to-mono-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/stereo-to-mono-equal-power/stereo-to-mono-equal-power.tapir.mlir",
       "sources": "conversions/layouts/stereo-to-mono-equal-power/stereo-to-mono-equal-power.wasm.tapirsrc.json",
-      "short_desc": "Stereo to Mono (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "stereo-to-mono-linear",
@@ -1409,7 +1409,7 @@
       "debug": "conversions/layouts/stereo-to-mono-linear/stereo-to-mono-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/stereo-to-mono-linear/stereo-to-mono-linear.tapir.mlir",
       "sources": "conversions/layouts/stereo-to-mono-linear/stereo-to-mono-linear.wasm.tapirsrc.json",
-      "short_desc": "Stereo to Mono (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "stereo-to-quad-equal-power",
@@ -1420,7 +1420,7 @@
       "debug": "conversions/layouts/stereo-to-quad-equal-power/stereo-to-quad-equal-power.wasm.tapirdebug.json",
       "source": "conversions/layouts/stereo-to-quad-equal-power/stereo-to-quad-equal-power.tapir.mlir",
       "sources": "conversions/layouts/stereo-to-quad-equal-power/stereo-to-quad-equal-power.wasm.tapirsrc.json",
-      "short_desc": "Stereo to Quad (Equal-Power)"
+      "short_desc": ""
     },
     {
       "stem": "stereo-to-quad-linear",
@@ -1431,7 +1431,7 @@
       "debug": "conversions/layouts/stereo-to-quad-linear/stereo-to-quad-linear.wasm.tapirdebug.json",
       "source": "conversions/layouts/stereo-to-quad-linear/stereo-to-quad-linear.tapir.mlir",
       "sources": "conversions/layouts/stereo-to-quad-linear/stereo-to-quad-linear.wasm.tapirsrc.json",
-      "short_desc": "Stereo to Quad (Linear)"
+      "short_desc": ""
     },
     {
       "stem": "midside-to-stereo",
@@ -1442,7 +1442,7 @@
       "debug": "conversions/midside-to-stereo/midside-to-stereo.wasm.tapirdebug.json",
       "source": "conversions/midside-to-stereo/midside-to-stereo.tapir.mlir",
       "sources": "conversions/midside-to-stereo/midside-to-stereo.wasm.tapirsrc.json",
-      "short_desc": "Mid/Side to Stereo Decoder (Mid-Side \u2192 Stereo)"
+      "short_desc": ""
     },
     {
       "stem": "mono-to-stereo",
@@ -1453,7 +1453,7 @@
       "debug": "conversions/mono-to-stereo/mono-to-stereo.wasm.tapirdebug.json",
       "source": "conversions/mono-to-stereo/mono-to-stereo.tapir.mlir",
       "sources": "conversions/mono-to-stereo/mono-to-stereo.wasm.tapirsrc.json",
-      "short_desc": "Mono-to-Stereo Channel Mixer"
+      "short_desc": ""
     },
     {
       "stem": "stereo-to-51",
@@ -1464,7 +1464,7 @@
       "debug": "conversions/stereo-to-51/stereo-to-51.wasm.tapirdebug.json",
       "source": "conversions/stereo-to-51/stereo-to-51.tapir.mlir",
       "sources": "conversions/stereo-to-51/stereo-to-51.wasm.tapirsrc.json",
-      "short_desc": "Stereo-to-5.1 Upmix (Phantom Center)"
+      "short_desc": ""
     },
     {
       "stem": "stereo-to-midside",
@@ -1475,7 +1475,7 @@
       "debug": "conversions/stereo-to-midside/stereo-to-midside.wasm.tapirdebug.json",
       "source": "conversions/stereo-to-midside/stereo-to-midside.tapir.mlir",
       "sources": "conversions/stereo-to-midside/stereo-to-midside.wasm.tapirsrc.json",
-      "short_desc": "Stereo to Mid/Side Encoder (Stereo \u2192 Mid-Side)"
+      "short_desc": ""
     },
     {
       "stem": "stereo-to-mono-average",
@@ -1486,7 +1486,7 @@
       "debug": "conversions/stereo-to-mono-average/stereo-to-mono-average.wasm.tapirdebug.json",
       "source": "conversions/stereo-to-mono-average/stereo-to-mono-average.tapir.mlir",
       "sources": "conversions/stereo-to-mono-average/stereo-to-mono-average.wasm.tapirsrc.json",
-      "short_desc": "Stereo-to-Mono Average Downmix"
+      "short_desc": ""
     },
     {
       "stem": "stereo-to-mono-left",
@@ -1497,7 +1497,7 @@
       "debug": "conversions/stereo-to-mono-left/stereo-to-mono-left.wasm.tapirdebug.json",
       "source": "conversions/stereo-to-mono-left/stereo-to-mono-left.tapir.mlir",
       "sources": "conversions/stereo-to-mono-left/stereo-to-mono-left.wasm.tapirsrc.json",
-      "short_desc": "Stereo-to-Mono Left-Channel Downmix"
+      "short_desc": ""
     },
     {
       "stem": "stereo-to-mono-mid-side",
@@ -1508,7 +1508,7 @@
       "debug": "conversions/stereo-to-mono-mid-side/stereo-to-mono-mid-side.wasm.tapirdebug.json",
       "source": "conversions/stereo-to-mono-mid-side/stereo-to-mono-mid-side.tapir.mlir",
       "sources": "conversions/stereo-to-mono-mid-side/stereo-to-mono-mid-side.wasm.tapirsrc.json",
-      "short_desc": "Stereo-to-Mono Mid/Side (M/S) Downmix \u2014 Mid extraction"
+      "short_desc": ""
     },
     {
       "stem": "stereo-to-mono-right",
@@ -1519,7 +1519,7 @@
       "debug": "conversions/stereo-to-mono-right/stereo-to-mono-right.wasm.tapirdebug.json",
       "source": "conversions/stereo-to-mono-right/stereo-to-mono-right.tapir.mlir",
       "sources": "conversions/stereo-to-mono-right/stereo-to-mono-right.wasm.tapirsrc.json",
-      "short_desc": "Stereo-to-Mono Right-Channel Downmix"
+      "short_desc": ""
     },
     {
       "stem": "cubic-distortion",
@@ -1530,7 +1530,7 @@
       "debug": "distortion/cubic-distortion/cubic-distortion.wasm.tapirdebug.json",
       "source": "distortion/cubic-distortion/cubic-distortion.tapir.mlir",
       "sources": "distortion/cubic-distortion/cubic-distortion.wasm.tapirsrc.json",
-      "short_desc": "Cubic Soft Clipper"
+      "short_desc": ""
     },
     {
       "stem": "fuzz",
@@ -1541,7 +1541,7 @@
       "debug": "distortion/fuzz/fuzz.wasm.tapirdebug.json",
       "source": "distortion/fuzz/fuzz.tapir.mlir",
       "sources": "distortion/fuzz/fuzz.wasm.tapirsrc.json",
-      "short_desc": "Fuzz Distortion"
+      "short_desc": ""
     },
     {
       "stem": "hard-clipper",
@@ -1552,7 +1552,7 @@
       "debug": "distortion/hard-clipper/hard-clipper.wasm.tapirdebug.json",
       "source": "distortion/hard-clipper/hard-clipper.tapir.mlir",
       "sources": "distortion/hard-clipper/hard-clipper.wasm.tapirsrc.json",
-      "short_desc": "Hard Clipper"
+      "short_desc": ""
     },
     {
       "stem": "soft-clipper",
@@ -1563,7 +1563,7 @@
       "debug": "distortion/soft-clipper/soft-clipper.wasm.tapirdebug.json",
       "source": "distortion/soft-clipper/soft-clipper.tapir.mlir",
       "sources": "distortion/soft-clipper/soft-clipper.wasm.tapirsrc.json",
-      "short_desc": "Soft Clipper (Tanh Saturation)"
+      "short_desc": ""
     },
     {
       "stem": "envelope-filter",
@@ -1574,7 +1574,7 @@
       "debug": "filtering/envelope-filter/envelope-filter.wasm.tapirdebug.json",
       "source": "filtering/envelope-filter/envelope-filter.tapir.mlir",
       "sources": "filtering/envelope-filter/envelope-filter.wasm.tapirsrc.json",
-      "short_desc": "Envelope-Driven Filter (Auto-Wah)"
+      "short_desc": ""
     },
     {
       "stem": "lfo-filter",
@@ -1585,7 +1585,7 @@
       "debug": "filtering/lfo-filter/lfo-filter.wasm.tapirdebug.json",
       "source": "filtering/lfo-filter/lfo-filter.tapir.mlir",
       "sources": "filtering/lfo-filter/lfo-filter.wasm.tapirsrc.json",
-      "short_desc": "LFO-Driven Filter"
+      "short_desc": ""
     },
     {
       "stem": "multiband-eq",
@@ -1596,7 +1596,7 @@
       "debug": "filtering/multiband-eq/multiband-eq.wasm.tapirdebug.json",
       "source": "filtering/multiband-eq/multiband-eq.tapir.mlir",
       "sources": "filtering/multiband-eq/multiband-eq.wasm.tapirsrc.json",
-      "short_desc": "Multiband EQ (3-Band)"
+      "short_desc": ""
     },
     {
       "stem": "granulator",
@@ -1607,7 +1607,7 @@
       "debug": "granulation/granulator/granulator.wasm.tapirdebug.json",
       "source": "granulation/granulator/granulator.tapir.mlir",
       "sources": "granulation/granulator/granulator.wasm.tapirsrc.json",
-      "short_desc": "Granulator"
+      "short_desc": ""
     },
     {
       "stem": "granulator2",
@@ -1618,7 +1618,7 @@
       "debug": "granulation/granulator2/granulator2.wasm.tapirdebug.json",
       "source": "granulation/granulator2/granulator2.tapir.mlir",
       "sources": "granulation/granulator2/granulator2.wasm.tapirsrc.json",
-      "short_desc": "Granulator 2"
+      "short_desc": ""
     },
     {
       "stem": "granulator3",
@@ -1629,7 +1629,7 @@
       "debug": "granulation/granulator3/granulator3.wasm.tapirdebug.json",
       "source": "granulation/granulator3/granulator3.tapir.mlir",
       "sources": "granulation/granulator3/granulator3.wasm.tapirsrc.json",
-      "short_desc": "Granulator 3  --  generated by scripts/gen/gen_granulator3.py; edit the generator."
+      "short_desc": ""
     },
     {
       "stem": "chorus",
@@ -1640,7 +1640,7 @@
       "debug": "modulation/chorus/chorus.wasm.tapirdebug.json",
       "source": "modulation/chorus/chorus.tapir.mlir",
       "sources": "modulation/chorus/chorus.wasm.tapirsrc.json",
-      "short_desc": "Stereo Chorus"
+      "short_desc": ""
     },
     {
       "stem": "flanger",
@@ -1651,7 +1651,7 @@
       "debug": "modulation/flanger/flanger.wasm.tapirdebug.json",
       "source": "modulation/flanger/flanger.tapir.mlir",
       "sources": "modulation/flanger/flanger.wasm.tapirsrc.json",
-      "short_desc": "Flanger"
+      "short_desc": ""
     },
     {
       "stem": "phaser",
@@ -1662,7 +1662,7 @@
       "debug": "modulation/phaser/phaser.wasm.tapirdebug.json",
       "source": "modulation/phaser/phaser.tapir.mlir",
       "sources": "modulation/phaser/phaser.wasm.tapirsrc.json",
-      "short_desc": "Phaser"
+      "short_desc": ""
     },
     {
       "stem": "vibrato",
@@ -1673,7 +1673,7 @@
       "debug": "modulation/vibrato/vibrato.wasm.tapirdebug.json",
       "source": "modulation/vibrato/vibrato.tapir.mlir",
       "sources": "modulation/vibrato/vibrato.wasm.tapirsrc.json",
-      "short_desc": "Vibrato"
+      "short_desc": ""
     },
     {
       "stem": "brass_bell",
@@ -1684,7 +1684,7 @@
       "debug": "physical/Bell/brass_bell/brass_bell.wasm.tapirdebug.json",
       "source": "physical/Bell/brass_bell/brass_bell.tapir.mlir",
       "sources": "physical/Bell/brass_bell/brass_bell.wasm.tapirsrc.json",
-      "short_desc": "Spatial modal graph for object 'bell_spatial'."
+      "short_desc": ""
     },
     {
       "stem": "ceramic_plate",
@@ -1695,7 +1695,7 @@
       "debug": "physical/ceramic_plate/ceramic_plate/ceramic_plate.wasm.tapirdebug.json",
       "source": "physical/ceramic_plate/ceramic_plate/ceramic_plate.tapir.mlir",
       "sources": "physical/ceramic_plate/ceramic_plate/ceramic_plate.wasm.tapirsrc.json",
-      "short_desc": "Modal synthesis graph for object 'ceramic_plate'."
+      "short_desc": ""
     },
     {
       "stem": "metal_plate",
@@ -1706,7 +1706,7 @@
       "debug": "physical/metal_plate/metal_plate/metal_plate.wasm.tapirdebug.json",
       "source": "physical/metal_plate/metal_plate/metal_plate.tapir.mlir",
       "sources": "physical/metal_plate/metal_plate/metal_plate.wasm.tapirsrc.json",
-      "short_desc": "Modal synthesis graph for object 'metal_plate'."
+      "short_desc": ""
     },
     {
       "stem": "wooden_block",
@@ -1717,7 +1717,7 @@
       "debug": "physical/wooden_block/wooden_block/wooden_block.wasm.tapirdebug.json",
       "source": "physical/wooden_block/wooden_block/wooden_block.tapir.mlir",
       "sources": "physical/wooden_block/wooden_block/wooden_block.wasm.tapirsrc.json",
-      "short_desc": "Modal synthesis graph for object 'wooden_block'."
+      "short_desc": ""
     },
     {
       "stem": "image_reader",
@@ -1728,7 +1728,7 @@
       "debug": "playback/image_reader/image_reader.wasm.tapirdebug.json",
       "source": "playback/image_reader/image_reader.tapir.mlir",
       "sources": "playback/image_reader/image_reader.wasm.tapirsrc.json",
-      "short_desc": "Image Reader"
+      "short_desc": ""
     },
     {
       "stem": "random-wave",
@@ -1739,7 +1739,7 @@
       "debug": "playback/random-wave/random-wave.wasm.tapirdebug.json",
       "source": "playback/random-wave/random-wave.tapir.mlir",
       "sources": "playback/random-wave/random-wave.wasm.tapirsrc.json",
-      "short_desc": "Random Wave"
+      "short_desc": ""
     },
     {
       "stem": "wave_player_retrigger",
@@ -1750,7 +1750,7 @@
       "debug": "playback/wave_player_retrigger/wave_player_retrigger.wasm.tapirdebug.json",
       "source": "playback/wave_player_retrigger/wave_player_retrigger.tapir.mlir",
       "sources": "playback/wave_player_retrigger/wave_player_retrigger.wasm.tapirsrc.json",
-      "short_desc": "Wave Player Retrigger"
+      "short_desc": ""
     },
     {
       "stem": "bandlimited-sinc-resampler",
@@ -1761,7 +1761,7 @@
       "debug": "resamplers/bandlimited-sinc-resampler/bandlimited-sinc-resampler.wasm.tapirdebug.json",
       "source": "resamplers/bandlimited-sinc-resampler/bandlimited-sinc-resampler.tapir.mlir",
       "sources": "resamplers/bandlimited-sinc-resampler/bandlimited-sinc-resampler.wasm.tapirsrc.json",
-      "short_desc": "Band-Limited Sinc Resampler"
+      "short_desc": ""
     },
     {
       "stem": "lagrangian-resampler",
@@ -1772,7 +1772,7 @@
       "debug": "resamplers/lagrangian-resampler/lagrangian-resampler.wasm.tapirdebug.json",
       "source": "resamplers/lagrangian-resampler/lagrangian-resampler.tapir.mlir",
       "sources": "resamplers/lagrangian-resampler/lagrangian-resampler.wasm.tapirsrc.json",
-      "short_desc": "Lagrangian Resampler (4-point Cubic Polynomial Interpolation)"
+      "short_desc": ""
     },
     {
       "stem": "sinc-pitch-shifter",
@@ -1783,7 +1783,7 @@
       "debug": "resamplers/sinc-pitch-shifter/sinc-pitch-shifter.wasm.tapirdebug.json",
       "source": "resamplers/sinc-pitch-shifter/sinc-pitch-shifter.tapir.mlir",
       "sources": "resamplers/sinc-pitch-shifter/sinc-pitch-shifter.wasm.tapirsrc.json",
-      "short_desc": "Sinc Pitch Shifter (two read-head, windowed-sinc resampler)"
+      "short_desc": ""
     },
     {
       "stem": "thiran-resampler",
@@ -1794,7 +1794,7 @@
       "debug": "resamplers/thiran-resampler/thiran-resampler.wasm.tapirdebug.json",
       "source": "resamplers/thiran-resampler/thiran-resampler.tapir.mlir",
       "sources": "resamplers/thiran-resampler/thiran-resampler.wasm.tapirsrc.json",
-      "short_desc": "Thiran Resampler (Allpass-Chain Fractional Delay)"
+      "short_desc": ""
     },
     {
       "stem": "convolution-reverb",
@@ -1805,7 +1805,7 @@
       "debug": "reverb/convolution-reverb/convolution-reverb.wasm.tapirdebug.json",
       "source": "reverb/convolution-reverb/convolution-reverb.tapir.mlir",
       "sources": "reverb/convolution-reverb/convolution-reverb.wasm.tapirsrc.json",
-      "short_desc": "Convolution Reverb"
+      "short_desc": ""
     },
     {
       "stem": "fft-convolution",
@@ -1816,7 +1816,7 @@
       "debug": "reverb/fft-convolution/fft-convolution.wasm.tapirdebug.json",
       "source": "reverb/fft-convolution/fft-convolution.tapir.mlir",
       "sources": "reverb/fft-convolution/fft-convolution.wasm.tapirsrc.json",
-      "short_desc": "FFT Convolution"
+      "short_desc": ""
     },
     {
       "stem": "freeverb",
@@ -1827,7 +1827,7 @@
       "debug": "reverb/freeverb/freeverb.wasm.tapirdebug.json",
       "source": "reverb/freeverb/freeverb.tapir.mlir",
       "sources": "reverb/freeverb/freeverb.wasm.tapirsrc.json",
-      "short_desc": "Freeverb-Inspired Reverb"
+      "short_desc": ""
     },
     {
       "stem": "schroeder-reverb",
@@ -1838,7 +1838,7 @@
       "debug": "reverb/schroeder-reverb/schroeder-reverb.wasm.tapirdebug.json",
       "source": "reverb/schroeder-reverb/schroeder-reverb.tapir.mlir",
       "sources": "reverb/schroeder-reverb/schroeder-reverb.wasm.tapirsrc.json",
-      "short_desc": "Schroeder Reverberator"
+      "short_desc": ""
     },
     {
       "stem": "conductor",
@@ -1849,7 +1849,7 @@
       "debug": "sequencing/conductor/conductor.wasm.tapirdebug.json",
       "source": "sequencing/conductor/conductor.tapir.mlir",
       "sources": "sequencing/conductor/conductor.wasm.tapirsrc.json",
-      "short_desc": "Conductor graph \u2014 tempo clock with public beat/measure control outputs."
+      "short_desc": ""
     },
     {
       "stem": "simple_amp_sequencer",
@@ -1860,7 +1860,7 @@
       "debug": "sequencing/simple_amp_sequencer/simple_amp_sequencer.wasm.tapirdebug.json",
       "source": "sequencing/simple_amp_sequencer/simple_amp_sequencer.tapir.mlir",
       "sources": "sequencing/simple_amp_sequencer/simple_amp_sequencer.wasm.tapirsrc.json",
-      "short_desc": "Simple amplitude sequencer \u2014 applies beat-indexed gain steps to audio."
+      "short_desc": ""
     },
     {
       "stem": "hrtf_spatializer_cipic",
@@ -1871,7 +1871,7 @@
       "debug": "spatial/cipic/hrtf_spatializer_cipic/hrtf_spatializer_cipic.wasm.tapirdebug.json",
       "source": "spatial/cipic/hrtf_spatializer_cipic/hrtf_spatializer_cipic.tapir.mlir",
       "sources": "spatial/cipic/hrtf_spatializer_cipic/hrtf_spatializer_cipic.wasm.tapirsrc.json",
-      "short_desc": "HRTF Spatializer (CIPIC, fixed-position renderer)"
+      "short_desc": ""
     },
     {
       "stem": "hrtf_spatializer_cipic_interp",
@@ -1882,7 +1882,7 @@
       "debug": "spatial/cipic/hrtf_spatializer_cipic_interp/hrtf_spatializer_cipic_interp.wasm.tapirdebug.json",
       "source": "spatial/cipic/hrtf_spatializer_cipic_interp/hrtf_spatializer_cipic_interp.tapir.mlir",
       "sources": "spatial/cipic/hrtf_spatializer_cipic_interp/hrtf_spatializer_cipic_interp.wasm.tapirsrc.json",
-      "short_desc": "HRTF Spatializer (CIPIC, k=3 linear-interpolation renderer)"
+      "short_desc": ""
     },
     {
       "stem": "hrtf_spatializer_cipic_runtime",
@@ -1893,7 +1893,7 @@
       "debug": "spatial/cipic/hrtf_spatializer_cipic_runtime/hrtf_spatializer_cipic_runtime.wasm.tapirdebug.json",
       "source": "spatial/cipic/hrtf_spatializer_cipic_runtime/hrtf_spatializer_cipic_runtime.tapir.mlir",
       "sources": "spatial/cipic/hrtf_spatializer_cipic_runtime/hrtf_spatializer_cipic_runtime.wasm.tapirsrc.json",
-      "short_desc": "HRTF Spatializer (CIPIC, runtime-position renderer)"
+      "short_desc": ""
     },
     {
       "stem": "hrtf_spatializer",
@@ -1904,7 +1904,7 @@
       "debug": "spatial/hrtf_spatializer/hrtf_spatializer.wasm.tapirdebug.json",
       "source": "spatial/hrtf_spatializer/hrtf_spatializer.tapir.mlir",
       "sources": "spatial/hrtf_spatializer/hrtf_spatializer.wasm.tapirsrc.json",
-      "short_desc": "HRTF Spatializer (Naive ITD/ILD Reference)"
+      "short_desc": ""
     },
     {
       "stem": "hrtf_spatializer_ss2",
@@ -1915,7 +1915,7 @@
       "debug": "spatial/ss2/hrtf_spatializer_ss2/hrtf_spatializer_ss2.wasm.tapirdebug.json",
       "source": "spatial/ss2/hrtf_spatializer_ss2/hrtf_spatializer_ss2.tapir.mlir",
       "sources": "spatial/ss2/hrtf_spatializer_ss2/hrtf_spatializer_ss2.wasm.tapirsrc.json",
-      "short_desc": "HRTF Spatializer (SS2, fixed-position renderer)"
+      "short_desc": ""
     },
     {
       "stem": "hrtf_spatializer_ss2_interp",
@@ -1926,7 +1926,7 @@
       "debug": "spatial/ss2/hrtf_spatializer_ss2_interp/hrtf_spatializer_ss2_interp.wasm.tapirdebug.json",
       "source": "spatial/ss2/hrtf_spatializer_ss2_interp/hrtf_spatializer_ss2_interp.tapir.mlir",
       "sources": "spatial/ss2/hrtf_spatializer_ss2_interp/hrtf_spatializer_ss2_interp.wasm.tapirsrc.json",
-      "short_desc": "HRTF Spatializer (SS2, k=3 linear-interpolation renderer)"
+      "short_desc": ""
     },
     {
       "stem": "hrtf_spatializer_ss2_runtime",
@@ -1937,7 +1937,7 @@
       "debug": "spatial/ss2/hrtf_spatializer_ss2_runtime/hrtf_spatializer_ss2_runtime.wasm.tapirdebug.json",
       "source": "spatial/ss2/hrtf_spatializer_ss2_runtime/hrtf_spatializer_ss2_runtime.tapir.mlir",
       "sources": "spatial/ss2/hrtf_spatializer_ss2_runtime/hrtf_spatializer_ss2_runtime.wasm.tapirsrc.json",
-      "short_desc": "HRTF Spatializer (SS2, runtime-position renderer)"
+      "short_desc": ""
     },
     {
       "stem": "fft_block_echo",
@@ -1948,7 +1948,7 @@
       "debug": "spectral/fft_block_echo/fft_block_echo.wasm.tapirdebug.json",
       "source": "spectral/fft_block_echo/fft_block_echo.tapir.mlir",
       "sources": "spectral/fft_block_echo/fft_block_echo.wasm.tapirsrc.json",
-      "short_desc": "FFT Block Echo"
+      "short_desc": ""
     },
     {
       "stem": "fft_round_trip",
@@ -1959,7 +1959,7 @@
       "debug": "spectral/fft_round_trip/fft_round_trip.wasm.tapirdebug.json",
       "source": "spectral/fft_round_trip/fft_round_trip.tapir.mlir",
       "sources": "spectral/fft_round_trip/fft_round_trip.wasm.tapirsrc.json",
-      "short_desc": "FFT Round-Trip"
+      "short_desc": ""
     },
     {
       "stem": "spectral_block_delay",
@@ -1970,7 +1970,7 @@
       "debug": "spectral/spectral_block_delay/spectral_block_delay.wasm.tapirdebug.json",
       "source": "spectral/spectral_block_delay/spectral_block_delay.tapir.mlir",
       "sources": "spectral/spectral_block_delay/spectral_block_delay.wasm.tapirsrc.json",
-      "short_desc": "Spectral Block Delay"
+      "short_desc": ""
     },
     {
       "stem": "spectral_cross_synthesis",
@@ -1981,7 +1981,7 @@
       "debug": "spectral/spectral_cross_synthesis/spectral_cross_synthesis.wasm.tapirdebug.json",
       "source": "spectral/spectral_cross_synthesis/spectral_cross_synthesis.tapir.mlir",
       "sources": "spectral/spectral_cross_synthesis/spectral_cross_synthesis.wasm.tapirsrc.json",
-      "short_desc": "Spectral Cross-Synthesis"
+      "short_desc": ""
     },
     {
       "stem": "spectral_self_convolution",
@@ -1992,7 +1992,7 @@
       "debug": "spectral/spectral_self_convolution/spectral_self_convolution.wasm.tapirdebug.json",
       "source": "spectral/spectral_self_convolution/spectral_self_convolution.tapir.mlir",
       "sources": "spectral/spectral_self_convolution/spectral_self_convolution.wasm.tapirsrc.json",
-      "short_desc": "Spectral Self-Convolution"
+      "short_desc": ""
     },
     {
       "stem": "mono_synth",
@@ -2003,7 +2003,7 @@
       "debug": "synth/mono_synth/mono_synth.wasm.tapirdebug.json",
       "source": "synth/mono_synth/mono_synth.tapir.mlir",
       "sources": "synth/mono_synth/mono_synth.wasm.tapirsrc.json",
-      "short_desc": "Monophonic synthesizer \u2014 music_note event \u2192 oscillator \u2192 filter \u2192 envelope"
+      "short_desc": ""
     },
     {
       "stem": "adsr",
@@ -2014,7 +2014,7 @@
       "debug": "utility/adsr/adsr.wasm.tapirdebug.json",
       "source": "utility/adsr/adsr.tapir.mlir",
       "sources": "utility/adsr/adsr.wasm.tapirsrc.json",
-      "short_desc": "ADSR Envelope Generator"
+      "short_desc": ""
     },
     {
       "stem": "amplitude_envelope",
@@ -2025,7 +2025,7 @@
       "debug": "utility/amplitude_envelope/amplitude_envelope.wasm.tapirdebug.json",
       "source": "utility/amplitude_envelope/amplitude_envelope.tapir.mlir",
       "sources": "utility/amplitude_envelope/amplitude_envelope.wasm.tapirsrc.json",
-      "short_desc": "Amplitude Envelope"
+      "short_desc": ""
     },
     {
       "stem": "delay",
@@ -2036,7 +2036,7 @@
       "debug": "utility/delay/delay.wasm.tapirdebug.json",
       "source": "utility/delay/delay.tapir.mlir",
       "sources": "utility/delay/delay.wasm.tapirsrc.json",
-      "short_desc": "Delay"
+      "short_desc": ""
     },
     {
       "stem": "filter",
@@ -2047,7 +2047,7 @@
       "debug": "utility/filter/filter.wasm.tapirdebug.json",
       "source": "utility/filter/filter.tapir.mlir",
       "sources": "utility/filter/filter.wasm.tapirsrc.json",
-      "short_desc": "Filter"
+      "short_desc": ""
     },
     {
       "stem": "fire_note",
@@ -2058,7 +2058,7 @@
       "debug": "utility/fire_note/fire_note.wasm.tapirdebug.json",
       "source": "utility/fire_note/fire_note.tapir.mlir",
       "sources": "utility/fire_note/fire_note.wasm.tapirsrc.json",
-      "short_desc": "Fire Note \u2014 convert a bare trigger into a music_note note_on event."
+      "short_desc": ""
     },
     {
       "stem": "gain",
@@ -2069,7 +2069,7 @@
       "debug": "utility/gain/gain.wasm.tapirdebug.json",
       "source": "utility/gain/gain.tapir.mlir",
       "sources": "utility/gain/gain.wasm.tapirsrc.json",
-      "short_desc": "Gain"
+      "short_desc": ""
     },
     {
       "stem": "arpeggiator",
@@ -2080,7 +2080,7 @@
       "debug": "utility/logic/arpeggiator/arpeggiator.wasm.tapirdebug.json",
       "source": "utility/logic/arpeggiator/arpeggiator.tapir.mlir",
       "sources": "utility/logic/arpeggiator/arpeggiator.wasm.tapirsrc.json",
-      "short_desc": "Arpeggiator \u2014 step through a chord built on a root note, one note per bang."
+      "short_desc": ""
     },
     {
       "stem": "bang_note",
@@ -2091,7 +2091,7 @@
       "debug": "utility/logic/bang_note/bang_note.wasm.tapirdebug.json",
       "source": "utility/logic/bang_note/bang_note.tapir.mlir",
       "sources": "utility/logic/bang_note/bang_note.wasm.tapirsrc.json",
-      "short_desc": "Bang Note \u2014 fire a music_note struct event on demand."
+      "short_desc": ""
     },
     {
       "stem": "block_lfo",
@@ -2102,7 +2102,7 @@
       "debug": "utility/logic/block_lfo/block_lfo.wasm.tapirdebug.json",
       "source": "utility/logic/block_lfo/block_lfo.tapir.mlir",
       "sources": "utility/logic/block_lfo/block_lfo.wasm.tapirsrc.json",
-      "short_desc": "Block LFO \u2014 block-rate low-frequency oscillator with sample-accurate retrigger."
+      "short_desc": ""
     },
     {
       "stem": "coin-flip",
@@ -2113,7 +2113,7 @@
       "debug": "utility/logic/coin-flip/coin-flip.wasm.tapirdebug.json",
       "source": "utility/logic/coin-flip/coin-flip.tapir.mlir",
       "sources": "utility/logic/coin-flip/coin-flip.wasm.tapirsrc.json",
-      "short_desc": "Coin Flip \u2014 emit a random boolean each time it is banged."
+      "short_desc": ""
     },
     {
       "stem": "float_peak",
@@ -2124,7 +2124,7 @@
       "debug": "utility/logic/float_peak/float_peak.wasm.tapirdebug.json",
       "source": "utility/logic/float_peak/float_peak.tapir.mlir",
       "sources": "utility/logic/float_peak/float_peak.wasm.tapirsrc.json",
-      "short_desc": "Float Peak \u2014 track the running maximum of a float parameter."
+      "short_desc": ""
     },
     {
       "stem": "observe_float",
@@ -2135,7 +2135,7 @@
       "debug": "utility/logic/observe_float/observe_float.wasm.tapirdebug.json",
       "source": "utility/logic/observe_float/observe_float.tapir.mlir",
       "sources": "utility/logic/observe_float/observe_float.wasm.tapirsrc.json",
-      "short_desc": "Observe Float \u2014 emit an event when a float parameter changes."
+      "short_desc": ""
     },
     {
       "stem": "random-in-range-float",
@@ -2146,7 +2146,7 @@
       "debug": "utility/logic/random-in-range-float/random-in-range-float.wasm.tapirdebug.json",
       "source": "utility/logic/random-in-range-float/random-in-range-float.tapir.mlir",
       "sources": "utility/logic/random-in-range-float/random-in-range-float.wasm.tapirsrc.json",
-      "short_desc": "Random In Range (Float) \u2014 emit a random float in [min, max] each bang."
+      "short_desc": ""
     },
     {
       "stem": "random-in-range-int",
@@ -2157,7 +2157,7 @@
       "debug": "utility/logic/random-in-range-int/random-in-range-int.wasm.tapirdebug.json",
       "source": "utility/logic/random-in-range-int/random-in-range-int.tapir.mlir",
       "sources": "utility/logic/random-in-range-int/random-in-range-int.wasm.tapirsrc.json",
-      "short_desc": "Random In Range (Int) \u2014 emit a random integer in [min, max] each bang."
+      "short_desc": ""
     },
     {
       "stem": "add_float",
@@ -2168,7 +2168,7 @@
       "debug": "utility/math/add_float/add_float.wasm.tapirdebug.json",
       "source": "utility/math/add_float/add_float.tapir.mlir",
       "sources": "utility/math/add_float/add_float.wasm.tapirsrc.json",
-      "short_desc": "add_float \u2014 a + b on float control values."
+      "short_desc": ""
     },
     {
       "stem": "add_int",
@@ -2179,7 +2179,7 @@
       "debug": "utility/math/add_int/add_int.wasm.tapirdebug.json",
       "source": "utility/math/add_int/add_int.tapir.mlir",
       "sources": "utility/math/add_int/add_int.wasm.tapirsrc.json",
-      "short_desc": "add_int \u2014 a + b on int control values."
+      "short_desc": ""
     },
     {
       "stem": "multiply_float",
@@ -2190,7 +2190,7 @@
       "debug": "utility/math/multiply_float/multiply_float.wasm.tapirdebug.json",
       "source": "utility/math/multiply_float/multiply_float.tapir.mlir",
       "sources": "utility/math/multiply_float/multiply_float.wasm.tapirsrc.json",
-      "short_desc": "multiply_float \u2014 a * b on float control values."
+      "short_desc": ""
     },
     {
       "stem": "multiply_int",
@@ -2201,7 +2201,7 @@
       "debug": "utility/math/multiply_int/multiply_int.wasm.tapirdebug.json",
       "source": "utility/math/multiply_int/multiply_int.tapir.mlir",
       "sources": "utility/math/multiply_int/multiply_int.wasm.tapirsrc.json",
-      "short_desc": "multiply_int \u2014 a * b on int control values."
+      "short_desc": ""
     },
     {
       "stem": "mixer4",
@@ -2212,7 +2212,7 @@
       "debug": "utility/mixer4/mixer4.wasm.tapirdebug.json",
       "source": "utility/mixer4/mixer4.tapir.mlir",
       "sources": "utility/mixer4/mixer4.wasm.tapirsrc.json",
-      "short_desc": "Mixer (4 \u2192 1)"
+      "short_desc": ""
     },
     {
       "stem": "noise",
@@ -2223,7 +2223,7 @@
       "debug": "utility/noise/noise.wasm.tapirdebug.json",
       "source": "utility/noise/noise.tapir.mlir",
       "sources": "utility/noise/noise.wasm.tapirsrc.json",
-      "short_desc": "White Noise"
+      "short_desc": ""
     },
     {
       "stem": "osc",
@@ -2234,7 +2234,7 @@
       "debug": "utility/osc/osc.wasm.tapirdebug.json",
       "source": "utility/osc/osc.tapir.mlir",
       "sources": "utility/osc/osc.wasm.tapirsrc.json",
-      "short_desc": "Osc"
+      "short_desc": ""
     },
     {
       "stem": "pan",
@@ -2245,7 +2245,7 @@
       "debug": "utility/pan/pan.wasm.tapirdebug.json",
       "source": "utility/pan/pan.tapir.mlir",
       "sources": "utility/pan/pan.wasm.tapirsrc.json",
-      "short_desc": "Pan (mono \u2192 stereo)"
+      "short_desc": ""
     },
     {
       "stem": "saw",
@@ -2256,7 +2256,7 @@
       "debug": "utility/saw/saw.wasm.tapirdebug.json",
       "source": "utility/saw/saw.tapir.mlir",
       "sources": "utility/saw/saw.wasm.tapirsrc.json",
-      "short_desc": "Saw Tone"
+      "short_desc": ""
     },
     {
       "stem": "select2",
@@ -2267,7 +2267,7 @@
       "debug": "utility/select2/select2.wasm.tapirdebug.json",
       "source": "utility/select2/select2.tapir.mlir",
       "sources": "utility/select2/select2.wasm.tapirsrc.json",
-      "short_desc": "Select2"
+      "short_desc": ""
     },
     {
       "stem": "grainbrain",
@@ -2278,7 +2278,7 @@
       "debug": "webaudio-ports/grainbrain/grainbrain.wasm.tapirdebug.json",
       "source": "webaudio-ports/grainbrain/grainbrain.tapir.mlir",
       "sources": "webaudio-ports/grainbrain/grainbrain.wasm.tapirsrc.json",
-      "short_desc": "grainBrain (TapIR port)"
+      "short_desc": ""
     },
     {
       "stem": "radio-voice",

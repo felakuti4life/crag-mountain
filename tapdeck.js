@@ -1,54 +1,3 @@
-/**
- * tapdeck.js — Web Audio host for WASM TapIR graph binaries.
- *
- * Usage:
- *   const player = await Tapdeck.create('graph.wasm', 'graph.wasm.tapirmeta');
- *   await player.start(); // begin audio output (returns a Promise)
- *   player.stop();        // stop audio output
- *   player.setParam(idx, value);
- *   player.getParam(idx) -> float
- *   player.meta          // parsed .tapirmeta JSON
- *   player.numParams     // number of parameters
- *   player.numSamplers   // number of samplers
- *   player.samplerNames  // array of sampler name strings from .tapirmeta
- *   player.blockSize     // audio block size
- *
- * Samplers:
- *   Graphs that contain tapir.sampler ops export tapir_num_audio() and
- *   tapir_bind_audio_by_index(idx, ptr, len).  Use bindSamplerFromUrl() or
- *   bindSamplerFromArrayBuffer() to load a WAV file and bind it before (or
- *   while) the graph is playing.
- *
- *   player.bindSamplerFromUrl(idx, url) -> Promise<void>
- *     Fetch a WAV file, decode it, copy into WASM memory and bind.
- *   player.bindSamplerFromArrayBuffer(idx, arrayBuffer) -> void
- *     Decode an ArrayBuffer containing a WAV file and bind.
- *
- *   Supported WAV formats: 16-bit signed PCM or 32-bit IEEE-float PCM.  The
- *   samples are bound as stored (interleaved for multi-channel files).
- *
- * WASM math imports:
- *   The compiled TapIR WASM binary imports math functions (sinf, cosf, tanf,
- *   sqrtf, etc.) from the "env" module.  This module provides them from the
- *   standard JavaScript Math object.
- *
- * Memory layout:
- *   tapir_output and tapir_params are exported as WebAssembly.Global objects
- *   whose .value is the byte offset into WASM linear memory (exports.memory).
- *
- * malloc:
- *   TapIR graphs that use filters require a small heap for coefficient arrays.
- *   A simple bump allocator is provided; it initializes its pointer from the
- *   exported __heap_base symbol after instantiation.
- *
- * AudioWorklet:
- *   Audio processing runs in an AudioWorkletProcessor (dedicated audio thread).
- *   The WASM module is transferred to the worklet which instantiates its own
- *   copy.  Parameter / event / sampler changes are forwarded via MessagePort.
- *   Visualizer frames are rendered inside the worklet and posted back to the
- *   main thread as transferable ArrayBuffers.
- */
-
 "use strict";
 
 (function (root, factory) {
@@ -59,27 +8,9 @@
   }
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
 
-  // ---------------------------------------------------------------------------
-  // WASM import object builder
-  // ---------------------------------------------------------------------------
-
-  // Default arena size for the bump allocator: 256 MiB.  Large enough to
-  // hold multi-minute audio samples bound through `bindSamplerFromArrayBuffer`
-  // without overflowing the WASM linear memory and triggering the wasm-side
-  // "RuntimeError: index out of bounds" trap.  Configurable per-page via
-  // Tapdeck.create(wasmUrl, metaUrl, { arenaSize: <bytes> }).
   const DEFAULT_ARENA_BYTES = 256 * 1024 * 1024;
   const WASM_PAGE_BYTES     = 65536;
 
-  /**
-   * Grow the given WebAssembly.Memory so its buffer is at least *requiredBytes*
-   * long.  Returns the (possibly increased) byteLength.  Throws if grow() fails
-   * (e.g. when the host runs out of memory or the requested size exceeds the
-   * 4 GiB wasm32 limit).
-   *
-   * @param {WebAssembly.Memory} memory
-   * @param {number}             requiredBytes
-   */
   function growMemoryTo(memory, requiredBytes) {
     const have = memory.buffer.byteLength;
     if (have >= requiredBytes) return have;
@@ -93,38 +24,9 @@
     return memory.buffer.byteLength;
   }
 
-  /**
-   * Build the WebAssembly import object for a TapIR WASM module.
-   * Math functions are supplied from JavaScript's Math object.
-   *
-   * The bump allocator is *bounded* by the arena described in heapState:
-   * malloc throws a JS Error when an allocation would exceed heapState.end,
-   * surfacing the overflow at the call site instead of returning an
-   * out-of-bounds pointer that would later trap inside the wasm module with
-   * "RuntimeError: index out of bounds".  The allocator also tracks a peak
-   * usage high-water mark and an allocation count for instrumentation
-   * (exposed via Tapdeck.getAllocatorStats()).
-   *
-   * @param {object} heapState  Mutable bump-arena state.  Fields:
-   *                              ptr         current bump pointer (bytes)
-   *                              base        arena base = post-init __heap_base
-   *                              end         exclusive upper bound = base+arenaSize
-   *                              peak        max ptr ever observed
-   *                              allocCount  number of successful mallocs
-   *                              lastError   string|null (most recent OOM msg)
-   *                            Caller updates base/ptr/end after instantiation.
-   * @param {object} memState   Mutable object: { memory: WebAssembly.Memory|null }
-   *                            The caller sets memory from instance.exports.memory
-   *                            after instantiation so that memset/memcpy/memmove
-   *                            have access to the linear memory buffer.
-   */
   function makeTapIRImports(heapState, memState) {
     return {
       env: {
-        // ----------------------------------------------------------------
-        // malloc — instrumented, bounded bump allocator.
-        // The WASM ABI may pass i32 or i64 sizes; handle both.
-        // ----------------------------------------------------------------
         malloc(size) {
           const sz = typeof size === "bigint" ? Number(size) : size;
           if (!Number.isFinite(sz) || sz < 0) {
@@ -151,13 +53,8 @@
           if (next > (heapState.peak | 0)) heapState.peak = next;
           return ptr;
         },
-        free(_ptr) { /* bump allocator: no-op */ },
+        free(_ptr) { },
 
-        // ----------------------------------------------------------------
-        // C memory builtins — require access to WASM linear memory.
-        // memState.memory is populated from instance.exports.memory after
-        // WebAssembly.instantiate resolves.
-        // ----------------------------------------------------------------
         memset(dst, val, size) {
           const n = typeof size === "bigint" ? Number(size) : size;
           const d = typeof dst  === "bigint" ? Number(dst)  : dst;
@@ -181,15 +78,11 @@
           const s  = typeof src  === "bigint" ? Number(src)  : src;
           if (memState.memory && n > 0) {
             const mem = new Uint8Array(memState.memory.buffer);
-            // copyWithin handles overlapping regions correctly.
             mem.copyWithin(d, s, s + n);
           }
           return dst;
         },
 
-        // ----------------------------------------------------------------
-        // Math (single-precision names used by clang-generated LLVM IR)
-        // ----------------------------------------------------------------
         sinf: Math.sin.bind(Math),
         cosf: Math.cos.bind(Math),
         tanf: Math.tan.bind(Math),
@@ -216,9 +109,6 @@
         remainderf: (a, b) => a - Math.round(a / b) * b,
         fminf: Math.min.bind(Math),
         fmaxf: Math.max.bind(Math),
-        // Fused multiply-add (no native WASM op → emitted as a libcall by LLVM).
-        // JS has no single-rounding FMA; x*y+z matches the host's other math
-        // approximations (this is the preview host, not the bit-exact reference).
         fmaf: (x, y, z) => x * y + z,
         hypotf: Math.hypot.bind(Math),
         copysignf: (mag, sgn) => Math.abs(mag) * (sgn < 0 || (sgn === 0 && (1/sgn) === -Infinity) ? -1 : 1),
@@ -229,7 +119,6 @@
         acoshf: Math.acosh.bind(Math),
         atanhf: Math.atanh.bind(Math),
 
-        // Double-precision variants (occasionally emitted by LLVM)
         sin: Math.sin.bind(Math),
         cos: Math.cos.bind(Math),
         tan: Math.tan.bind(Math),
@@ -266,21 +155,11 @@
         acosh: Math.acosh.bind(Math),
         atanh: Math.atanh.bind(Math),
 
-        // ----------------------------------------------------------------
-        // TapIR runtime helpers — emitted as external function imports by
-        // tapir-compile when the corresponding op is not handled by the
-        // inline-runtime-functions code path.  Provide JS implementations
-        // here so the WASM module instantiates successfully.
-        // ----------------------------------------------------------------
-        // Principal branch W₀ of the Lambert W function (real input only).
-        // Uses Halley's iteration; converges to ~1e-7 in a handful of steps
-        // for the input range exercised by audio (typically 0…20).
         tapir_rt_lambert_w(x) {
           if (!isFinite(x)) return x;
           const minArg = -1.0 / Math.E;
           if (x < minArg) return NaN;
           if (x === 0)   return 0;
-          // Initial guess: log(x) for large x, otherwise x itself.
           let w = x < 1.0 ? x : Math.log(x);
           for (let i = 0; i < 32; i++) {
             const ew  = Math.exp(w);
@@ -296,27 +175,12 @@
     };
   }
 
-  // ---------------------------------------------------------------------------
-  // Minimal WAV decoder
-  // ---------------------------------------------------------------------------
-
-  /**
-   * Decode an ArrayBuffer containing a WAV file (PCM-16 or IEEE-float-32,
-   * mono or multi-channel) and return a Float32Array of all interleaved
-   * samples normalized to [-1, 1].
-   *
-   * Throws an Error if the buffer is not a valid/supported WAV.
-   *
-   * @param {ArrayBuffer} buf
-   * @returns {Float32Array}
-   */
   function decodeWavToFloat32(buf) {
     const dv = new DataView(buf);
 
-    // RIFF / WAVE header
-    if (dv.getUint32(0, false) !== 0x52494646)  // "RIFF"
+    if (dv.getUint32(0, false) !== 0x52494646)
       throw new Error("Not a RIFF file");
-    if (dv.getUint32(8, false) !== 0x57415645)  // "WAVE"
+    if (dv.getUint32(8, false) !== 0x57415645)
       throw new Error("Not a WAVE file");
 
     let audioFormat   = 0;
@@ -324,25 +188,20 @@
     let dataOffset    = 0;
     let dataSize      = 0;
 
-    // Walk chunk list starting after the 12-byte RIFF/WAVE header.
     let pos = 12;
     while (pos + 8 <= buf.byteLength) {
       const chunkId = dv.getUint32(pos, false);
       const chunkSz = dv.getUint32(pos + 4, true);
       pos += 8;
 
-      if (chunkId === 0x666d7420) {           // "fmt "
+      if (chunkId === 0x666d7420) {
         audioFormat   = dv.getUint16(pos,      true);
-        // numChannels at pos + 2 — not needed; all channels are decoded
-        // sampleRate  at pos + 4 — not needed for decode
         bitsPerSample = dv.getUint16(pos + 14, true);
-      } else if (chunkId === 0x64617461) {    // "data"
+      } else if (chunkId === 0x64617461) {
         dataOffset = pos;
-        // Tolerate a data chunk that claims more bytes than the file holds.
         dataSize   = Math.min(chunkSz, buf.byteLength - pos);
         break;
       }
-      // RIFF chunks are word-aligned: an odd-sized chunk has one pad byte.
       pos += chunkSz + (chunkSz & 1);
     }
 
@@ -359,22 +218,15 @@
     const out            = new Float32Array(totalSamples);
 
     if (audioFormat === 3) {
-      // IEEE 32-bit float — read via DataView to handle any byte alignment.
       for (let i = 0; i < totalSamples; i++)
         out[i] = dv.getFloat32(dataOffset + i * 4, true);
     } else {
-      // Signed 16-bit PCM — normalize to [-1, 1].
       for (let i = 0; i < totalSamples; i++)
         out[i] = dv.getInt16(dataOffset + i * 2, true) / 32767.0;
     }
 
     return out;
   }
-
-  // ---------------------------------------------------------------------------
-  // AudioWorklet processor source (embedded as a string; loaded via Blob URL).
-  // Must be fully self-contained — no references to outer-scope variables.
-  // ---------------------------------------------------------------------------
 
   const _TAPIR_WORKLET_CODE = `"use strict";
 
@@ -954,26 +806,12 @@ class TapIRProcessor extends AudioWorkletProcessor {
 registerProcessor("tapir-processor", TapIRProcessor);
 `;
 
-  // ---------------------------------------------------------------------------
-  // Tapdeck class
-  // ---------------------------------------------------------------------------
-
   class Tapdeck {
-    /**
-     * @param {WebAssembly.Instance} instance    Instantiated WASM module.
-     * @param {object}               meta         Parsed .tapirmeta JSON.
-     * @param {object}               heapState    Bump-allocator state { ptr }.
-     * @param {WebAssembly.Module}   [wasmModule] Compiled module (main-thread instance).
-     */
     constructor(instance, meta, heapState, wasmModule) {
       this._instance = instance;
       this.meta = meta;
       this._heapState = heapState;
       this._wasmModule = wasmModule || null;
-      // Raw WASM bytes, retained so start() can hand them to the AudioWorklet.
-      // The worklet compiles its own instance from these because Chromium/Edge
-      // cannot clone a WebAssembly.Module across the AudioWorklet message port
-      // (an ArrayBuffer clones fine).  Set by Tapdeck.create().
       this._wasmBytes = null;
 
       const e = instance.exports;
@@ -984,11 +822,9 @@ registerProcessor("tapir-processor", TapIRProcessor);
       this._outputPtr = e.tapir_output ? e.tapir_output.value : 0;
       this._paramsPtr = e.tapir_params ? e.tapir_params.value : 0;
 
-      // Int/bool/enum parameter support.
       this._numParamsI32 = e.tapir_num_params_i32 ? e.tapir_num_params_i32() : 0;
       this._paramsI32Ptr = e.tapir_params_i32 ? e.tapir_params_i32.value : 0;
 
-      // Event support (optional — only present when the graph uses event ops).
       this._numEvents     = e.tapir_num_events     ? e.tapir_num_events()     : 0;
       this._numEventsF32  = e.tapir_num_events_f32 ? e.tapir_num_events_f32() : 0;
       this._numEventsI32  = e.tapir_num_events_i32 ? e.tapir_num_events_i32() : 0;
@@ -997,43 +833,30 @@ registerProcessor("tapir-processor", TapIRProcessor);
       this._fireEventI32  = e.tapir_fire_event_int  || null;
       this._fireEventStruct = e.tapir_fire_event_struct || null;
 
-      // Meter support (optional — only present when the graph uses meter ops).
       this._numMeters    = e.tapir_num_meters    ? e.tapir_num_meters()    : 0;
       this._numMetersI32 = e.tapir_num_meters_i32 ? e.tapir_num_meters_i32() : 0;
       this._metersPtr    = e.tapir_meters    ? e.tapir_meters.value    : 0;
       this._metersI32Ptr = e.tapir_meters_i32 ? e.tapir_meters_i32.value : 0;
 
-      // Sampler support (optional — only present when the graph uses
-      // tapir.sampler ops).
       this._numSamplers = e.tapir_num_audio ? e.tapir_num_audio() : 0;
       this._bindSamplerByIndex = e.tapir_bind_audio_by_index || null;
       this._samplerNames = (meta.samplers || []).slice();
 
-      // Instability-check support (optional — only present when the graph was
-      // compiled with tapir-inject-instability-check).
       this._isStablePtr         = e.tapir_is_stable ? e.tapir_is_stable.value : 0;
       this._unstableCheckIdxPtr = e.tapir_unstable_check_idx
                                     ? e.tapir_unstable_check_idx.value : 0;
       this._instabilityCheckCount =
           e.tapir_instability_check_count ? e.tapir_instability_check_count() : 0;
 
-      // Visualizer support (optional — only present when compiled with
-      // --inject-visualizer).
-      // tapir_num_visualizers() returns the count; tapir_has_visualizer() is a
-      // backward-compat alias returning 1 if any visualizer is present.
       this._numVisualizers = e.tapir_num_visualizers ? e.tapir_num_visualizers()
                            : (e.tapir_has_visualizer && e.tapir_has_visualizer() !== 0 ? 1 : 0);
       this._hasVisualizer  = this._numVisualizers > 0;
-      // tapir_viz_width / tapir_viz_height take a visualizer index.
       this._vizW = this._hasVisualizer && e.tapir_viz_width  ? e.tapir_viz_width(0)  : 0;
       this._vizH = this._hasVisualizer && e.tapir_viz_height ? e.tapir_viz_height(0) : 0;
       this._vizOutputPtr = e.tapir_viz_output ? e.tapir_viz_output.value : 0;
       this._tapir_visualize = e.tapir_visualize || null;
       this._tapir_viz_width_fn  = e.tapir_viz_width  || null;
       this._tapir_viz_height_fn = e.tapir_viz_height || null;
-      // Rendering on this thread from a snapshot of the worklet's state (see
-      // _renderVizFromSnapshot).  Needs the snapshot API and the 8-bit
-      // output, both absent from modules built by older compilers.
       this._vizRgba8Fn   = e.tapir_visualize_rgba8 || null;
       this._vizRgba8Ptr  = e.tapir_viz_output_rgba8 ? e.tapir_viz_output_rgba8.value : 0;
       this._vizSnapLoad  = e.tapir_viz_snapshot_load || null;
@@ -1046,12 +869,9 @@ registerProcessor("tapir-processor", TapIRProcessor);
       this._audioCtx    = null;
       this._workletNode = null;
       this._workletReady = false;
-      this._startAbort  = null;   // abort callback while awaiting start()
-      this._starting    = false;  // true while start() is in flight
-      // idx -> ImageData; populated by vizData messages from the worklet.
+      this._startAbort  = null;
+      this._starting    = false;
       this._vizCache    = new Map();
-      // idx -> Float32Array; kept so samplers bound before start() can be
-      // replayed to the worklet after it initializes.
       this._samplerData = new Map();
       this._running     = false;
     }
@@ -1071,11 +891,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
     get numMeters()    { return this._numMeters; }
     get numMetersI32() { return this._numMetersI32; }
 
-    /**
-     * Set a float parameter by index.
-     * @param {number} idx   Parameter index (0-based).
-     * @param {number} value Float value.
-     */
     setParam(idx, value) {
       if (idx < 0 || idx >= this._numParams) return;
       const view = new Float32Array(this._memory.buffer);
@@ -1084,22 +899,12 @@ registerProcessor("tapir-processor", TapIRProcessor);
         this._workletNode.port.postMessage({ type: "setParam", idx, value });
     }
 
-    /**
-     * Get a float parameter by index.
-     * @param {number} idx  Parameter index (0-based).
-     * @returns {number}
-     */
     getParam(idx) {
       if (idx < 0 || idx >= this._numParams) return 0;
       const view = new Float32Array(this._memory.buffer);
       return view[(this._paramsPtr >> 2) + idx];
     }
 
-    /**
-     * Set an integer/boolean/enum parameter by index.
-     * @param {number} idx   Int-param index (0-based, separate from float idx).
-     * @param {number} value Integer value (0/1 for bool, enum index for enum).
-     */
     setParamInt(idx, value) {
       if (idx < 0 || idx >= this._numParamsI32) return;
       const view = new Int32Array(this._memory.buffer);
@@ -1108,37 +913,18 @@ registerProcessor("tapir-processor", TapIRProcessor);
         this._workletNode.port.postMessage({ type: "setParamInt", idx, value: value | 0 });
     }
 
-    /**
-     * Get an integer/boolean/enum parameter by index.
-     * @param {number} idx  Int-param index (0-based).
-     * @returns {number}
-     */
     getParamInt(idx) {
       if (idx < 0 || idx >= this._numParamsI32) return 0;
       const view = new Int32Array(this._memory.buffer);
       return view[(this._paramsI32Ptr >> 2) + idx];
     }
 
-    /**
-     * Read a float meter by index.
-     * @param {number} idx  Meter index (0-based).
-     * @returns {number}
-     */
     getMeter(idx) {
       if (idx < 0 || idx >= this._numMeters || !this._metersPtr) return 0;
       const view = new Float32Array(this._memory.buffer);
       return view[(this._metersPtr >> 2) + idx];
     }
 
-    /**
-     * Read one line of a line meter (tapir.line_meter): one voice's value.
-     * `meter` is the entry's "index" in the .tapirmeta "line_meters" array.
-     * Values arrive from the audio thread a few times a second per block
-     * rate, like the other meters; before the first arrives this reads 0.
-     * @param {number} meter  Line-meter index (0-based).
-     * @param {number} line   Line (voice) index (0-based).
-     * @returns {number}
-     */
     getLineMeter(meter, line) {
       const start = this._lineMeterStart, values = this._lineMeterValues;
       if (!start || !values || meter < 0 || meter + 1 >= start.length) return 0;
@@ -1146,33 +932,12 @@ registerProcessor("tapir-processor", TapIRProcessor);
       return line >= 0 && at < start[meter + 1] ? values[at] : 0;
     }
 
-    /**
-     * Read an integer/boolean/enum meter by index.
-     * @param {number} idx  Int-meter index (0-based).
-     * @returns {number}
-     */
     getMeterInt(idx) {
       if (idx < 0 || idx >= this._numMetersI32 || !this._metersI32Ptr) return 0;
       const view = new Int32Array(this._memory.buffer);
       return view[(this._metersI32Ptr >> 2) + idx];
     }
 
-    /**
-     * Fire a void event at a specific sample within the next audio block.
-     *
-     * The event is consumed exactly once — calling this before the next
-     * `tapir_process()` call causes the graph to see `fired=true` and
-     * `sample_offset=sampleOffset` in that block.  Calling it multiple times
-     * before the next process call retains only the most recent value (last
-     * wins), unless the event declares a queue (`"queue": N` in its
-     * `.tapirmeta` entry): then each call adds a firing, up to N a block,
-     * and a call beyond that replaces the last one.  The same holds for the
-     * float, int and struct forms.
-     *
-     * @param {number} idx          Void-event index (0-based).
-     * @param {number} [sampleOffset=0]  Sample within the block where the
-     *                                   event fires (0 = first sample).
-     */
     fireEvent(idx, sampleOffset = 0) {
       if (idx < 0 || idx >= this._numEvents) return;
       if (this._fireEvent) {
@@ -1182,13 +947,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
         this._workletNode.port.postMessage({ type: "fireEvent", idx, sampleOffset: sampleOffset | 0 });
     }
 
-    /**
-     * Fire a float-valued event at a specific sample within the next block.
-     *
-     * @param {number} idx           Float-event index (0-based).
-     * @param {number} sampleOffset  Sample offset within the block.
-     * @param {number} value         Float payload value.
-     */
     fireEventFloat(idx, sampleOffset, value) {
       if (idx < 0 || idx >= this._numEventsF32) return;
       if (this._fireEventF32) {
@@ -1198,15 +956,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
         this._workletNode.port.postMessage({ type: "fireEventFloat", idx, sampleOffset: sampleOffset | 0, value: +value });
     }
 
-    /**
-     * Fire an integer/boolean/enum event at a specific sample within the
-     * next block.
-     *
-     * @param {number} idx           Int-event index (0-based).
-     * @param {number} sampleOffset  Sample offset within the block.
-     * @param {number} value         Integer payload (0/1 for bool, enum index
-     *                                for enum).
-     */
     fireEventInt(idx, sampleOffset, value) {
       if (idx < 0 || idx >= this._numEventsI32) return;
       if (this._fireEventI32) {
@@ -1216,27 +965,11 @@ registerProcessor("tapir-processor", TapIRProcessor);
         this._workletNode.port.postMessage({ type: "fireEventInt", idx, sampleOffset: sampleOffset | 0, value: value | 0 });
     }
 
-    /**
-     * Fire a struct event at a specific sample within the next block.
-     *
-     * The *bytes* argument is a Uint8Array whose contents match the struct
-     * payload expected by the graph (same field order, natural C alignment,
-     * little-endian).  The caller is responsible for building the correct
-     * payload — typically via a DataView with setFloat32/setInt32 calls at
-     * the byte offsets listed in the .tapirmeta struct_fields array.
-     *
-     * @param {number}     idx           Int-event index (from struct event's
-     *                                   int_index in .tapirmeta).
-     * @param {number}     sampleOffset  Sample offset within the block.
-     * @param {Uint8Array} bytes         Packed struct payload bytes.
-     */
     fireEventStruct(idx, sampleOffset, bytes) {
       if (!this._fireEventStruct && !(this._workletNode && this._workletReady)) return;
       const byteLen = bytes.byteLength;
-      if (byteLen <= 0 || byteLen > 65536) return; // sanity check — struct payloads are small
+      if (byteLen <= 0 || byteLen > 65536) return;
       if (this._fireEventStruct) {
-        // Write the struct bytes into the main-thread WASM linear memory using
-        // the bump allocator and call the exported function.
         const mem       = this._memory;
         const aligned   = (byteLen + 7) & ~7;
         const heapState = this._heapState;
@@ -1263,8 +996,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
         this._fireEventStruct(idx | 0, sampleOffset | 0, BigInt(ptr), byteLen);
       }
       if (this._workletNode && this._workletReady) {
-        // Transfer a copy to the worklet so it can write the bytes into its
-        // own WASM linear memory before calling tapir_fire_event_struct.
         const copy = bytes.slice();
         this._workletNode.port.postMessage(
           { type: "fireEventStruct", idx, sampleOffset: sampleOffset | 0, bytes: copy },
@@ -1273,20 +1004,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
       }
     }
 
-    /**
-     * Create an HTML `<button>` element that fires the void event at index
-     * *idx* when clicked.  The button is appended to *container* (if given)
-     * and returned so the caller can style it.
-     *
-     * The click fires at sample offset 0 (beginning of the next block).
-     *
-     * @param {number}      idx        Void-event index (0-based).
-     * @param {string}      [label]    Button label.  Defaults to the event
-     *                                 name from the .tapirmeta if available,
-     *                                 otherwise "Trigger".
-     * @param {HTMLElement} [container] Parent element to append to.
-     * @returns {HTMLButtonElement}
-     */
     createEventButton(idx, label, container) {
       const evMeta  = (this.meta.events || [])[idx];
       const btnLabel = label
@@ -1298,18 +1015,7 @@ registerProcessor("tapir-processor", TapIRProcessor);
       return btn;
     }
 
-    /**
-     * Check whether the compiled graph has signaled instability.
-     * Returns null if the graph is stable, or an info object if unstable:
-     *   { checkIdx: number, graphName: string, params: number[] }
-     * Only meaningful when the graph was compiled with
-     * tapir-inject-instability-check.
-     * @returns {object|null}
-     */
     checkInstability() {
-      // When the AudioWorklet is running, instability is detected and reported
-      // inside the worklet.  The main-thread instance never calls tapir_process()
-      // in that mode, so its stability flag is never updated.
       if (this._workletNode) return null;
       if (!this._isStablePtr) return null;
       const i32View = new Int32Array(this._memory.buffer);
@@ -1320,7 +1026,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
         ? i32View[this._unstableCheckIdxPtr >> 2]
         : -1;
 
-      // Read the graph name from @tapir_instability_N_name (null-terminated).
       let graphName = "<unknown>";
       if (checkIdx >= 0) {
         const nameSym = "tapir_instability_" + checkIdx + "_name";
@@ -1335,7 +1040,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
         }
       }
 
-      // Collect all current parameter values.
       const params = [];
       for (let pi = 0; pi < this._numParams; pi++)
         params.push(this.getParam(pi));
@@ -1343,16 +1047,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
       return { checkIdx, graphName, params };
     }
 
-    /**
-     * Fetch a WAV file from a URL, decode it and bind it to sampler slot
-     * *idx* (see bindSamplerFromFloat32).
-     *
-     * The WAV must be 16-bit signed PCM or 32-bit IEEE-float PCM.
-     *
-     * @param {number}         idx  Sampler index (0-based).
-     * @param {string|URL}     url  URL of the WAV file to load.
-     * @returns {Promise<void>}
-     */
     async bindSamplerFromUrl(idx, url) {
       const resp = await fetch(url);
       if (!resp.ok)
@@ -1361,15 +1055,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
       this.bindSamplerFromArrayBuffer(idx, arrayBuffer);
     }
 
-    /**
-     * Decode a WAV ArrayBuffer and bind it to sampler slot *idx* (see
-     * bindSamplerFromFloat32).
-     *
-     * The WAV must be 16-bit signed PCM or 32-bit IEEE-float PCM.
-     *
-     * @param {number}      idx          Sampler index (0-based).
-     * @param {ArrayBuffer} arrayBuffer  ArrayBuffer containing a WAV file.
-     */
     bindSamplerFromArrayBuffer(idx, arrayBuffer) {
       if (idx < 0 || idx >= this._numSamplers)
         throw new RangeError(
@@ -1382,19 +1067,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
       this.bindSamplerFromFloat32(idx, samples);
     }
 
-    /**
-     * Bind raw Float32 samples (already at the graph's sample rate, mono
-     * unless the graph expects otherwise) to sampler slot *idx*.  Use this
-     * for host-generated data (e.g. a synthesized impulse response) or audio
-     * decoded via decodeAudioData rather than a WAV file.
-     *
-     * The samples are bound in the AudioWorklet's WASM instance (the one that
-     * renders audio), now if it is running and again on every start(); the
-     * main-thread instance is not touched.
-     *
-     * @param {number}       idx      Sampler index (0-based).
-     * @param {Float32Array} samples  Sample data (copied).
-     */
     bindSamplerFromFloat32(idx, samples) {
       if (idx < 0 || idx >= this._numSamplers)
         throw new RangeError(
@@ -1403,14 +1075,9 @@ registerProcessor("tapir-processor", TapIRProcessor);
       if (!this._bindSamplerByIndex)
         throw new Error("tapir_bind_audio_by_index not exported by this WASM module");
 
-      // Keep a copy so samplers bound before start() can be replayed to the
-      // worklet during initialization, and those bound after start() can be
-      // forwarded immediately.
       this._samplerData.set(idx, samples);
 
       if (this._workletNode && this._workletReady) {
-        // Transfer a copy to the worklet (transfer to avoid an extra copy of
-        // the backing buffer; slice() keeps the main-thread copy intact).
         const copy = samples.slice();
         this._workletNode.port.postMessage(
           { type: "bindSampler", idx, samples: copy },
@@ -1419,14 +1086,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
       }
     }
 
-    /**
-     * Start real-time audio output via an AudioWorkletNode.
-     * Requires a user gesture to satisfy browser autoplay policies.
-     * Returns a Promise that resolves once the worklet is ready and audio has
-     * begun.  Callers that do not need to await the start are free to ignore
-     * the returned Promise.
-     * @returns {Promise<void>}
-     */
     async start() {
       if (this._running || this._starting) return;
       this._stopRequested = false;
@@ -1438,8 +1097,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
       try {
         await this._startInternal();
       } catch (e) {
-        // Clean up any partially-initialized state so that a subsequent
-        // start() call can try again from a clean slate.
         this._startAbort = null;
         if (this._workletNode) {
           this._workletNode.port.onmessage = null;
@@ -1465,21 +1122,14 @@ registerProcessor("tapir-processor", TapIRProcessor);
         { sampleRate }
       );
 
-      // stop() during the awaits below (before the "ready" wait installs
-      // _startAbort) only sets _stopRequested; honor it at each step so
-      // playback does not begin after the caller asked to stop.
       const checkAborted = () => {
         if (this._stopRequested)
           throw new Error("[tapir] start() aborted by stop()");
       };
 
-      // Resume the context if it was created while suspended (e.g. before a
-      // user gesture in some browsers).  This is a no-op when already running.
       await this._audioCtx.resume();
       checkAborted();
 
-      // Load the inline worklet processor via a temporary Blob URL so that
-      // no separate .js file is required.
       const blob    = new Blob([_TAPIR_WORKLET_CODE], { type: "application/javascript" });
       const blobUrl = URL.createObjectURL(blob);
       try {
@@ -1495,15 +1145,9 @@ registerProcessor("tapir-processor", TapIRProcessor);
         outputChannelCount: [channels],
       });
 
-      // Connect the node and store the reference *before* sending "init".
-      // Some browsers only dispatch port messages on the audio thread once the
-      // node is part of the audio graph; connecting here avoids a deadlock
-      // where "init" is sent but the worklet never processes it.  stop() uses
-      // this._workletNode for cleanup even while init is in flight.
       workletNode.connect(this._audioCtx.destination);
       this._workletNode = workletNode;
 
-      // Collect current parameter values to seed the worklet's WASM instance.
       const initialParams = [];
       for (let i = 0; i < this._numParams; i++)
         initialParams.push(this.getParam(i));
@@ -1511,15 +1155,12 @@ registerProcessor("tapir-processor", TapIRProcessor);
       for (let i = 0; i < this._numParamsI32; i++)
         initialParamsI32.push(this.getParamInt(i));
 
-      // Wait for the worklet to instantiate its WASM copy and signal "ready".
-      // 10 s is generous; WASM instantiation typically completes in < 100 ms.
       await new Promise((resolve, reject) => {
         const timeout = setTimeout(
           () => reject(new Error("[tapir] AudioWorklet initialization timed out")),
           10000
         );
 
-        // Store an abort function so stop() can cancel the pending Promise.
         this._startAbort = () => {
           clearTimeout(timeout);
           reject(new Error("[tapir] start() aborted by stop()"));
@@ -1529,10 +1170,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
           const msg = ev.data;
           switch (msg.type) {
             case "hello":
-              // The processor is constructed and its port is listening, so it
-              // is now safe to send the init payload.  Posting it earlier (right
-              // after `new AudioWorkletNode`) races processor construction and
-              // is dropped by Chromium/Edge — only Firefox queues it.
               workletNode.port.postMessage({
                 type:            "init",
                 wasmBytes:       this._wasmBytes,
@@ -1551,7 +1188,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
               clearTimeout(timeout);
               this._startAbort    = null;
               this._workletReady  = true;
-              // Replay any sampler data that was bound before start().
               for (const [samplerIdx, samples] of this._samplerData) {
                 const copy = samples.slice();
                 workletNode.port.postMessage(
@@ -1559,13 +1195,10 @@ registerProcessor("tapir-processor", TapIRProcessor);
                   [copy.buffer]
                 );
               }
-              // Do NOT clear _samplerData so samplers are replayed on restart.
               resolve();
               break;
             case "error":
               if (this._workletReady) {
-                // Post-init failure (e.g. a sampler bind that exhausted the
-                // arena): there is no pending promise to reject.
                 console.error("[tapir] AudioWorklet error: " + msg.message);
                 break;
               }
@@ -1589,7 +1222,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
               this._renderVizFromSnapshot(msg.idx, msg.data);
               break;
             case "lineMeterData": {
-              // each meter's lines, one meter after another
               this._lineMeterValues = new Float32Array(msg.values);
               if (!this._lineMeterStart || this._lineMeterStart.length !== msg.lines.length + 1) {
                 this._lineMeterStart = [0];
@@ -1614,31 +1246,11 @@ registerProcessor("tapir-processor", TapIRProcessor);
             }
           }
         };
-
-        // The init payload is sent in response to the worklet's "hello"
-        // handshake above (see the "hello" case) rather than here, so it is
-        // never posted before the processor's port is listening.
       });
 
       this._running = true;
     }
 
-    /**
-     * Request a visualizer frame and return the most recently completed
-     * ImageData for visualizer index *idx*.
-     *
-     * The call is non-blocking: it asks the worklet for the state the
-     * visualizer draws from, which this thread renders when it arrives, and
-     * returns whatever was cached from the previous request (null on the very
-     * first call before any data has arrived).  Modules built without the
-     * snapshot API render inside the worklet and post pixels back.  In a
-     * requestAnimationFrame loop this produces smooth output with at most one
-     * frame of latency.
-     *
-     * Returns null if no visualizer is present or idx is out of range.
-     * @param {number} [idx=0]  Visualizer index (0-based).
-     * @returns {ImageData|null}
-     */
     visualize(idx = 0) {
       if (!this._hasVisualizer) return null;
       if (idx < 0 || idx >= this._numVisualizers) return null;
@@ -1647,18 +1259,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
       return this._vizCache.get(idx) || null;
     }
 
-    /**
-     * Render visualizer *idx* on this thread from a snapshot of the state the
-     * AudioWorklet's instance captured, and cache the frame for visualize().
-     *
-     * The worklet only copies the snapshot out (a few kilobytes); the pixel
-     * work, which takes milliseconds, happens here instead of between two
-     * audio callbacks.  If rendering throws, the worklet is told to render on
-     * its own thread instead.
-     *
-     * @param {number}      idx   Visualizer index.
-     * @param {ArrayBuffer} data  Bytes of the worklet's tapir_viz_snapshot.
-     */
     _renderVizFromSnapshot(idx, data) {
       if (!this._vizOffThread || data.byteLength !== this._vizSnapSize) return;
       const heapBefore = this._heapState.ptr;
@@ -1674,7 +1274,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
           this._workletNode.port.postMessage({ type: "vizOnAudioThread" });
         return;
       }
-      // Scratch the visualizer allocated is dead once the frame is drawn.
       this._heapState.ptr = heapBefore;
       const w = this._tapir_viz_width_fn  ? (this._tapir_viz_width_fn(idx)  | 0) : 0;
       const h = this._tapir_viz_height_fn ? (this._tapir_viz_height_fn(idx) | 0) : 0;
@@ -1686,15 +1285,12 @@ registerProcessor("tapir-processor", TapIRProcessor);
       this._vizCache.set(idx, new ImageData(u8, w, h));
     }
 
-    /** Stop real-time audio output. */
     stop() {
-      // start() is still in its early awaits: flag it (see _startInternal).
       if (this._starting && !this._startAbort) {
         this._stopRequested = true;
         return;
       }
       if (!this._running && !this._startAbort) return;
-      // If stop() is called while awaiting start(), abort the pending Promise.
       if (this._startAbort) {
         this._startAbort();
         this._startAbort = null;
@@ -1712,27 +1308,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
       this._running = false;
     }
 
-    /**
-     * Return a snapshot of the bump-arena instrumentation for the
-     * **main-thread** WASM instance.  Useful for diagnosing
-     * "RuntimeError: index out of bounds" failures originating from large
-     * sampler binds or other allocations: a `peak` close to `end` indicates
-     * the arena is too small and `arenaSize` should be increased via
-     * `Tapdeck.create(wasm, meta, { arenaSize: <bytes> })`.
-     *
-     * @returns {{
-     *   base: number,
-     *   ptr: number,
-     *   end: number,
-     *   peak: number,
-     *   used: number,
-     *   capacity: number,
-     *   free: number,
-     *   allocCount: number,
-     *   memoryBytes: number,
-     *   lastError: (string|null)
-     * }}
-     */
     getAllocatorStats() {
       const h = this._heapState;
       const memBytes = this._memory ? this._memory.buffer.byteLength : 0;
@@ -1750,25 +1325,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
       };
     }
 
-    // -------------------------------------------------------------------------
-    // Factory
-    // -------------------------------------------------------------------------
-
-    /**
-     * Load and instantiate a TapIR WASM graph.
-     *
-     * @param {string|URL} wasmUrl   URL of the .wasm file.
-     * @param {string|URL} metaUrl   URL of the .wasm.tapirmeta file.
-     *                               If omitted, "<wasmUrl>.tapirmeta" is used.
-     * @param {object}     [options]
-     * @param {number}     [options.arenaSize]  Size in bytes of the bump
-     *                     allocator's arena.  Defaults to 256 MiB
-     *                     ({@link DEFAULT_ARENA_BYTES}).  WASM linear memory
-     *                     is pre-grown to fit `__heap_base + arenaSize` so
-     *                     large `bindSamplerFromArrayBuffer` payloads do not
-     *                     trap with "RuntimeError: index out of bounds".
-     * @returns {Promise<Tapdeck>}
-     */
     static async create(wasmUrl, metaUrl, options) {
       if (!metaUrl) metaUrl = wasmUrl + ".tapirmeta";
       const opts      = options || {};
@@ -1776,36 +1332,23 @@ registerProcessor("tapir-processor", TapIRProcessor);
         ? opts.arenaSize
         : DEFAULT_ARENA_BYTES;
 
-      // Fetch metadata.
       const meta = await fetch(metaUrl).then((r) => {
         if (!r.ok) throw new Error(`Failed to fetch ${metaUrl}: ${r.status}`);
         return r.json();
       });
 
-      // Instrumented bump-arena state shared between the import object and
-      // the post-init fixup.  Bounds (base/end) and counters are populated
-      // once __heap_base is known.
       const heapState = {
-        ptr:        8 * 1024 * 1024, // provisional until __heap_base fixup
+        ptr:        8 * 1024 * 1024,
         base:       0,
-        end:        0,               // disabled until base is finalized
+        end:        0,
         peak:       0,
         allocCount: 0,
         lastError:  null,
       };
-      // Memory state: populated from instance.exports.memory after instantiation
-      // so that memset/memcpy/memmove have access to WASM linear memory.
       const memState = { memory: null };
 
       const importObj = makeTapIRImports(heapState, memState);
 
-      // Fetch the WASM bytes once.  We instantiate the main-thread instance
-      // from these bytes AND retain them to hand to the AudioWorklet at
-      // start() (see Tapdeck._wasmBytes): Chromium/Edge silently drop an
-      // AudioWorklet-port message carrying a WebAssembly.Module, but an
-      // ArrayBuffer clones fine, so the worklet compiles its own instance.
-      // (instantiateStreaming is skipped here because we need the bytes in
-      // hand; the module is small and this runs once at load.)
       const wasmBytes = await fetch(wasmUrl).then((r) => {
         if (!r.ok) throw new Error(`Failed to fetch ${wasmUrl}: ${r.status}`);
         return r.arrayBuffer();
@@ -1813,20 +1356,13 @@ registerProcessor("tapir-processor", TapIRProcessor);
       const { instance, module: wasmModule } =
         await WebAssembly.instantiate(wasmBytes, importObj);
 
-      // Fix up heap pointer from the exported __heap_base symbol.
       if (instance.exports.__heap_base) {
         heapState.ptr = instance.exports.__heap_base.value;
       }
-      // Populate the memory reference for memset/memcpy/memmove.
       if (instance.exports.memory) {
         memState.memory = instance.exports.memory;
       }
 
-      // Establish the arena bounds and pre-grow WASM linear memory so the
-      // entire arena (default 256 MiB) is backed up front.  This is what
-      // prevents large sampler binds from pushing the bump pointer past the
-      // initial 16 KiB linear memory and trapping with
-      // "RuntimeError: index out of bounds" inside the wasm module.
       heapState.base = heapState.ptr;
       heapState.peak = heapState.ptr;
       heapState.end  = heapState.base + arenaSize;
@@ -1834,7 +1370,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
         growMemoryTo(memState.memory, heapState.end);
       }
 
-      // Apply default parameter values from metadata.
       const player = new Tapdeck(instance, meta, heapState, wasmModule);
       player._wasmBytes = wasmBytes;
       player._arenaSize = arenaSize;
@@ -1846,7 +1381,6 @@ registerProcessor("tapir-processor", TapIRProcessor);
           player.setParam(idx, p.default !== undefined ? p.default : 0);
           if (p.float_index === undefined) floatIdx++;
         } else {
-          // int, bool, enum — use int_index if present, else sequential
           const idx = p.int_index !== undefined ? p.int_index : intIdx;
           player.setParamInt(idx, p.default !== undefined ? p.default : 0);
           if (p.int_index === undefined) intIdx++;

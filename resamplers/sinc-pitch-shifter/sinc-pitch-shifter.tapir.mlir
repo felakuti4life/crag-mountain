@@ -1,70 +1,10 @@
-// Sinc Pitch Shifter (two read-head, windowed-sinc resampler)
-//
-// Time-domain pitch shifter that transposes a mono signal by up to +/-2 octaves
-// WITHOUT changing its duration.  Input samples are streamed into a circular
-// delay buffer; a read pointer advances at the pitch ratio r = 2^(semitones/12)
-// while the write pointer advances at 1x, so the read/write gap (the delay)
-// ramps by (1 - r) each output sample.  When that gap sweeps past the buffer
-// span it wraps, which would click -- so TWO read heads offset by half the
-// window (1024 samples) are cross-faded with a Hann window whose two
-// lobes sum to unity, hiding the wrap.
-//
-// Each read head lands at a FRACTIONAL delay, reconstructed by the sinc
-// resampler: a 4-tap Hann-windowed sinc interpolation kernel
-//     y = sum_k x[n - (m + k)] * w(f - k) / sum_k w(f - k),   k in {-1,0,1,2}
-//     w(a) = sinc(a) * 0.5*(1 + cos((pi/2) a)),   sinc(a) = sin(pi a)/(pi a)
-// evaluated per output sample (m = floor(delay), f = frac(delay)).  The four
-// integer taps are read from independent single-sample-stepped ring buffers
-// (tapir.short_delay, feedback 0) fed the same input, so tap d returns x[n-d].
-//
-// Because the read pointer moves continuously the transposition is smooth
-// across block boundaries; the phase accumulator persists across tapir_process
-// blocks via tapir.line_load / tapir.line_store (group "pitch", slot 0).
-//
-// This is the classic real-time TIME-DOMAIN (granular / delay-line) approach to
-// pitch shifting -- the method behind hardware harmonizers and most guitar-pedal
-// "pitch"/"octave" effects -- built on windowed-sinc fractional resampling.  Its
-// character and limitations follow from that lineage:
-//
-//   * FORMANTS ARE NOT PRESERVED.  A resampler scales the whole spectrum, so
-//     large shifts give the "chipmunk" (up) / "monster" (down) timbre.  Use a
-//     phase vocoder or PSOLA if formant-independent shifting is required.
-//   * PITCH IS NOT SAMPLE-EXACT ON STEADY TONES.  Every crossfaded granular
-//     shifter has a residual, input-frequency-dependent tuning error (the two
-//     read heads are a fixed fraction of a period apart, so their splice pulls
-//     the phase unless the grain happens to be pitch-synchronous).  On a pure
-//     sine the transposition typically lands within a few percent of the ideal
-//     ratio and warbles gently; on rich program material it is far less audible.
-//     This graph is intended for musical transposition, doubling, detune, and
-//     harmony -- NOT for tuning-critical monophonic correction (use PSOLA for
-//     that).  Larger GRAIN windows reduce the tuning error at the cost of more
-//     transient smearing.
-//
-// Parameters:
-//   semitones  [-24, 24]  transposition in semitones      (default 0 = bypass)
-//   mix        [0, 1]     dry/wet blend (1 = fully shifted, 0 = dry)  (default 1)
-//
-// NOTE: the read-head buffers are 4096 samples; the crossfade window (grain) is
-// 2048 samples (~43 ms at 48 kHz).  The graph is pinned to mono at 48 kHz
-// (tapir.short_delay requires a single-channel per_sample body).  At semitones=0
-// the ratio is 1.0 and the output is the input delayed by half the grain window.
-//
-// Usage (after tapir.include):
-//   %out = tapir.subgraph_ref "sinc_pitch_shifter"(%in)
-//              : (!tapir.audio<f32, 48000, 1>) -> !tapir.audio<f32, 48000, 1>
-//
-//   tapir.include "standard-graphs/resamplers/sinc-pitch-shifter.tapir.mlir"
-//               as "sinc_pitch_shifter"
-
 module {
   tapir.graph name = "sinc_pitch_shifter" sample_rate = 48000 channels = 1 default_visualizer = "oscilloscope" {
   ^bb0(%in: !tapir.audio<f32, 48000, 1>):
 
-    // ---- parameters ----
     %semis = tapir.param "semitones" min = -24.0 max = 24.0 default = 0.0 unit = "st" : f32
     %mix   = tapir.param "mix"       min = 0.0   max = 1.0  default = 1.0 : f32
 
-    // ratio r = 2^(semitones / 12); phase increment per sample = 1 - r.
     %inv12   = arith.constant 0.0833333358 : f32
     %oct     = arith.mulf %semis, %inv12 : f32
     %ratio   = math.exp2 %oct : f32
@@ -72,13 +12,11 @@ module {
     %delta   = arith.subf %onef, %ratio : f32
     %mixdry  = arith.subf %onef, %mix : f32
 
-    // persistent read/write-gap phase accumulator (survives across blocks).
     %c0  = arith.constant 0 : index
     %ph0 = tapir.line_load %c0 group = "pitch" slot = 0 lines = 1 : index -> f32
 
     %shift, %phe = tapir.per_sample (%in) states (%ph0) {
       ^bb(%x: f32, %ph: f32):
-        // region-shared constants
         %pi     = arith.constant 3.14159265 : f32
         %halfpi = arith.constant 1.57079633 : f32
         %two    = arith.constant 2.0 : f32
@@ -92,12 +30,10 @@ module {
         %halfWr = arith.constant 1024.0 : f32
         %twoPiOverW = arith.constant 3.0679615758e-03 : f32
 
-        // head B delay = wrap(ph + W/2) into [0, W)
         %phB0  = arith.addf %ph, %halfWr : f32
         %phB_ge = arith.cmpf oge, %phB0, %Wr : f32
         %phB_s  = arith.subf %phB0, %Wr : f32
         %phB    = arith.select %phB_ge, %phB_s, %phB0 : f32
-        // ---- read head A: fractional delay = %ph ----
         %A_mi = arith.fptosi %ph : f32 to i32
         %A_mf = arith.sitofp %A_mi : i32 to f32
         %A_f  = arith.subf %ph, %A_mf : f32
@@ -171,7 +107,6 @@ module {
         %A_e1c  = arith.subf %one, %A_eco : f32
         %A_env  = arith.mulf %half, %A_e1c : f32
 
-        // ---- read head B: fractional delay = %phB ----
         %B_mi = arith.fptosi %phB : f32 to i32
         %B_mf = arith.sitofp %B_mi : i32 to f32
         %B_f  = arith.subf %phB, %B_mf : f32
@@ -245,17 +180,14 @@ module {
         %B_e1c  = arith.subf %one, %B_eco : f32
         %B_env  = arith.mulf %half, %B_e1c : f32
 
-        // cross-fade the two heads (Hann lobes sum to unity)
         %wetA = arith.mulf %A_env, %A_val : f32
         %wetB = arith.mulf %B_env, %B_val : f32
         %wet  = arith.addf %wetA, %wetB : f32
 
-        // dry/wet blend
         %wetm = arith.mulf %mix, %wet : f32
         %drym = arith.mulf %mixdry, %x : f32
         %out  = arith.addf %wetm, %drym : f32
 
-        // advance + wrap phase into [0, W)
         %ph1   = arith.addf %ph, %delta : f32
         %ge    = arith.cmpf oge, %ph1, %Wr : f32
         %ph1s  = arith.subf %ph1, %Wr : f32

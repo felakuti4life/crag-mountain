@@ -1,7 +1,3 @@
-// Lookahead Limiter
-//
-// Feed-forward peak limiter with delayed program path to allow predictive gain.
-
 module {
   tapir.graph name = "lookahead_limiter"
              sample_rate = 48000 channels = 1 default_visualizer = "compressor-viz" {

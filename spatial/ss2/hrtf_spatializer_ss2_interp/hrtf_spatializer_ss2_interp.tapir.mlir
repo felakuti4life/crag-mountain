@@ -1,52 +1,4 @@
-// HRTF Spatializer (SS2, k=3 linear-interpolation renderer)
-//
-// Graph-side linear-interpolation variant for SS2.  Mirror of
-// `hrtf_spatializer_cipic_interp.tapir.mlir`: the host computes three
-// (index, weight) tuples via `scripts.hrtf.lookup.linear_interp_positions(k=3)`
-// and binds them through the per-slot parameters declared below.  The
-// graph blends three concurrently-active HRIR rows so the host can move
-// the source between SS2 measurement points without the audible
-// "switching" artifact a single nearest-neighbor `position_index`
-// produces.
-//
-// External ABI is a strict superset of the runtime renderer:
-//
-//   * `azimuth_rad`, `elevation_rad`, `distance_m`  — same as before
-//   * `position_index_0/1/2` (i32, default 781) — IR rows in the pack
-//   * `weight_0/1/2` (f32, default 1/3)       — inverse-distance weights
-//
-// `azimuth_rad` / `elevation_rad` are kept declared for ABI parity; only
-// `distance_m` is applied here as an inverse-distance gain (SS2 IRs are
-// nominally 1.5 m source range only).  az/el are host-side hints used
-// to compute the (index, weight) tuples.
-//
-// Citation (CC-BY-4.0; see `third_party/hrtf_sets/ss2/LICENSE`):
-//   SS2 HRTF Dataset, Reality Labs Research / Meta.
-//   https://github.com/facebookresearch/SS2_HRTF
-//
-// Sample rate / IR length / partition budget all match the runtime
-// renderer (48 kHz native; ir_length = 256; num_partitions = 8 caps the
-// partition count so the full IR is covered down to 32-frame host blocks).
-//
-// The index defaults are the straight-ahead row of the committed SS2 pack
-// (781, `front_index` in spatial/hrtf_inline/manifest.json) with weights
-// 1/3 each, so an undriven binary renders the front HRIR at unity weight.
-//
-// position_index range:
-//   `max = 4095` matches the runtime renderer (covers the committed SS2
-//   pack's 1625 measurement points with comfortable headroom).
-//
-// Usage:
-//   tapir-compile \
-//     --inline-sampler-data hrir_ss2_interp_pack_L:<subject>_L.wav \
-//     --inline-sampler-data hrir_ss2_interp_pack_R:<subject>_R.wav \
-//     standard-graphs/spatial/ss2/hrtf_spatializer_ss2_interp.tapir.mlir
-//
-// `scripts/hrtf/render.py ss2 <subject_id> --mode interp` automates this
-// against a packed cache entry.
-
 module {
-  // Position visualizer — see naive reference template comment.
   tapir.include_visualizer "visualizers/spatial/position-combined.tapir.mlir"
                           as "position_combined"
 
@@ -170,7 +122,6 @@ module {
                     : (!tapir.audio<f32, 48000, 1>, !tapir.audio<f32, 48000, 1>)
                       -> !tapir.audio<f32, 48000, 2, subtype = "binaural">
 
-    // Position visualizer side-effect capture.
     tapir.visualizer_ref "position_combined"(%in, %azimuth, %elevation, %distance)
         : (!tapir.audio<f32, 48000, 1>, f32, f32, f32)
 

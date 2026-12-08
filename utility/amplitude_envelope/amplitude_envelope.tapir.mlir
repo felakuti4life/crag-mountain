@@ -1,28 +1,3 @@
-// Amplitude Envelope
-//
-// Applies an ADSR one-shot envelope to a mono audio signal.  The envelope
-// multiplies the input sample-by-sample to produce a shaped output.
-//
-// Parameters:
-//   attack_ms     [0, 10000] ms  — attack time  (default 10 ms)
-//   decay_ms      [0, 10000] ms  — decay time   (default 100 ms)
-//   sustain       [0, 1]         — sustain/decay target level (default 0.7)
-//   release_ms    [0, 10000] ms  — release time (default 200 ms)
-//
-// Events:
-//   trigger (void) — fire to start the ADSR attack phase
-//
-// Audio input:  !tapir.audio<f32, 0, 1> — mono signal to shape
-// Audio output: !tapir.audio<f32, 0, 1> — envelope-shaped output
-//
-// Usage (after tapir.include):
-//   %shaped = tapir.subgraph_ref "amplitude_envelope"(%dry)
-//                 : (!tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 1>
-//
-// Include this file:
-//   tapir.include "standard-graphs/utility/amplitude_envelope.tapir.mlir"
-//       as "amplitude_envelope"
-
 module {
   tapir.graph name = "amplitude_envelope" sample_rate = 0 channels = 1 {
   ^bb0(%input: !tapir.audio<f32, 0, 1>):
