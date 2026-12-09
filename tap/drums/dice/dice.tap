@@ -1,0 +1,328 @@
+// dice.tap: a drum machine that rolls its own patterns.
+//
+// Nobody programs the steps.  Every sixteenth has odds for each drum, set by
+// where it falls in the bar (a kick is all but certain on the one, a snare
+// on two and four, a hat on the eighths), and a die is rolled against them.
+// The die is `hash`: a number fixed by the step and the seed, so a seed is a
+// pattern, the pattern comes back every time round the loop, and a drum's
+// Density knob moves its odds without rolling anything again: turned up, the
+// hits that were nearly there arrive, and the ones already playing stay.
+//
+//   Seed, Roll   which pattern: a number to come back to, and a button for
+//                the next one
+//   Bars         how long the loop is before it comes round
+//   Mutate       how many steps are rolled afresh on each pass, for that
+//                pass only: 0 is a strict loop, 1 never plays the same bar
+//
+// The pattern is the one-line functions under "the pattern".  They are plain
+// arithmetic on `hash`, so the picture calls the same ones and shows what
+// will be played before it is: each cell holds a drum's odds as a bar and
+// its die as a dot, and it is a hit where the dot lands inside the bar.
+//
+// What is not part of the pattern uses the streams: `random` for the small
+// differences between one hit and the next, `wander` for where the hats sit,
+// and `pink`, `brown` and `dust` for the tape the whole thing is played off.
+
+meta { rate = 48000; channels = 2; visualizer = "dice"; }
+
+param tempo  = 118 [60..200]  "Tempo";
+param swing  = 0.2 [0..0.6]   "Swing";
+param seed: int = 7 [0..999]  "Seed";
+param bars: int = 2 [1..4]    "Bars";
+param mutate = 0.08 [0..1]    "Mutate";
+event roll "Roll" queue 2;
+
+param kick "Kick" {
+  density = 0.5   [0..1]           "Density";
+  tune    = 48hz  [30hz..90hz]     "Tune";
+  decay   = 320ms [80ms..1s]       "Decay";
+  level   = -2db  [-60db..6db]     "Level" : gain;
+}
+param snare "Snare" {
+  density = 0.5   [0..1]           "Density";
+  tune    = 185hz [120hz..300hz]   "Tune";
+  snap    = 0.6   [0..1]           "Snap";
+  decay   = 190ms [60ms..600ms]    "Decay";
+  level   = -5db  [-60db..6db]     "Level" : gain;
+}
+param hat "Hats" {
+  density = 0.6   [0..1]           "Density";
+  open    = 0.35  [0..1]           "Open";
+  tone    = 7khz  [3khz..12khz]    "Tone";
+  decay   = 45ms  [15ms..150ms]    "Decay";
+  level   = -9db  [-60db..6db]     "Level" : gain;
+}
+param tape   = 0.25 [0..1]         "Tape";
+param drive  = 0.3  [0..1]         "Drive";
+param volume = -6db [-60db..6db]   "Volume" : gain;
+
+// ---- the pattern --------------------------------------------------------------
+// Each is a function of the step `s`, counted in sixteenths from the start,
+// and of nothing that remembers: the graph asks them about the step being
+// played, and the picture about the steps to come.
+
+const KICK  = 0;                          // the die each decision reads: a lane
+const SNARE = 1;
+const HAT   = 2;
+const OPEN  = 3;                          // is this hat an open one
+const VEL   = 4;                          // how hard, for lanes VEL + KICK .. VEL + HAT
+
+// the odds of each drum at each sixteenth, with its Density at half
+kick_odds(s)  = if s % 16 == 0 then 1 else if s % 16 == 8 then 0.82
+                else if s % 16 == 10 || s % 16 == 3 then 0.4
+                else if s % 16 == 14 || s % 16 == 7 then 0.3
+                else if s % 4 == 0 then 0.22 else 0.08;
+snare_odds(s) = if s % 8 == 4 then 1 else if s % 16 == 0 then 0.02
+                else if s % 16 == 15 || s % 16 == 9 then 0.3
+                else if s % 2 == 1 then 0.16 else 0.07;
+hat_odds(s)   = if s % 2 == 0 then 0.86 else 0.42;
+open_odds(s)  = if s % 4 == 2 then 0.8 else if s % 2 == 1 then 0.12 else 0;
+
+// Density moves the odds: at 0 nothing plays, at 1 everything does
+odds(w, density) = clamp(w + 2 * density - 1, 0, 1);
+
+// With `mutate`, some steps are rolled afresh on this pass of the loop only
+fresh(s, mutate, pattern)     = hash(s * 8 + 5, pattern) < mutate;
+// the place a step's dice are read from: its place in the loop, or its own
+slot(s, len, mutate, pattern) = if fresh(s, mutate, pattern) then s + len else s % len;
+// the die for one decision at one step, 0..1
+die(s, lane, len, mutate, pattern) = hash(slot(s, len, mutate, pattern) * 8 + lane, pattern);
+// how hard a hit is, 0..1: its own die, and harder where the odds are high
+force(s, lane, w, len, mutate, pattern) =
+  0.3 + 0.4 * die(s, VEL + lane, len, mutate, pattern) + 0.3 * w;
+
+// ---- the clock ------------------------------------------------------------------
+// An eighth note is one turn of a phasor, and holds two sixteenths; swing
+// makes the first of them the longer.  Everything from here to the drums is
+// worked out per sample, so a hit starts on its sample.
+
+state rolls = 0;
+on roll { rolls = rolls + 1; }
+pattern = seed + 1000 * rolls;
+len     = 16 * bars;
+
+turn   = phasor(tempo / 30 * 1hz);
+eighth = if turn < turn' then eighth' + 1 else eighth';
+step   = 2 * eighth + (if turn >= 0.5 + swing / 3 then 1 else 0);
+going  = audio(1);
+tick   = step != step' || going' < 0.5;       // a new step, and the first sample
+
+kw = kick_odds(step);
+sw = snare_odds(step);
+hw = hat_odds(step);
+kick_on  = tick && die(step, KICK,  len, mutate, pattern) < odds(kw, kick.density);
+snare_on = tick && die(step, SNARE, len, mutate, pattern) < odds(sw, snare.density);
+hat_on   = tick && die(step, HAT,   len, mutate, pattern) < odds(hw, hat.density);
+hat_open = die(step, OPEN, len, mutate, pattern) < open_odds(step) * 2 * hat.open;
+
+// ---- the drums ------------------------------------------------------------------
+// Seconds since `trig` was last true; a long time before it ever was.
+def since(trig) {
+  t   = if trig then 0 else t' + 1 / sr;
+  was = if trig then 1 else was';
+  return if was > 0.5 then t else 100;
+}
+// `x` as it was when `trig` was last true.
+def latch(x, trig) {
+  y = if trig then x else y';
+  return y;
+}
+// 1 falling to 0.001 over `time`, from `t` seconds after a hit
+def ring(t, time) = exp(-6.9 * t / plain(time));
+
+// kick: a sine that falls on to its note, harder hits from higher up
+kt    = since(kick_on);
+kv    = latch(force(step, KICK, kw, len, mutate, pattern), kick_on);
+kf    = plain(kick.tune) * (1 + (2 + 5 * kv) * exp(-kt / 0.018) + 0.6 * exp(-kt / 0.09));
+kp    = if kick_on then 0 else kp' + kf / sr;
+kenv  = ring(kt, kick.decay) * kv;
+kick_sig = tanh(2.2 * sin(tau * kp) * kenv) * 0.8;
+
+// snare: two modes of a head, and the wires as noise; no two hits quite alike
+st    = since(snare_on);
+sv    = latch(force(step, SNARE, sw, len, mutate, pattern) * (if sw < 0.5 then 0.45 else 1), snare_on);
+vary  = random(snare_on, 11);
+sf    = plain(snare.tune) * (1 + 0.04 * (vary - 0.5)) * (1 + 0.5 * exp(-st / 0.008));
+sp    = if snare_on then 0 else sp' + sf / sr;
+head  = (sin(tau * sp) + 0.6 * sin(tau * 1.59 * sp)) * ring(st, 110ms);
+rattle = noise();
+wires = (svf(svf(rattle, 800hz).high, 6.5khz).low + 1.2 * svf(rattle, 2.6khz, 1.5).band) * ring(st, snare.decay * (0.8 + 0.4 * vary));
+senv  = ring(st, snare.decay) * sv;
+snare_sig = (head * (1 - 0.7 * snare.snap) * 0.6 + wires * snare.snap * 0.6) * sv * min(st / 0.0005, 1);
+
+// hats: six square waves that share no harmonics, and noise, through a band-pass.
+// An open hat is the same voice let ring, so the next hit shuts it.
+ht    = since(hat_on);
+hv    = latch(force(step, HAT, hw, len, mutate, pattern), hat_on);
+hlong = latch(if hat_open then 9 else 1, hat_on) * (0.85 + 0.3 * random(hat_on, 12));
+metal = square(205.3hz) + square(304.4hz) + square(369.6hz) + square(522.7hz) + square(540hz) + square(800hz);
+ringing = metal * 0.2 + noise() * 0.35;
+sizzle = svf(svf(ringing, hat.tone, 1.8).band, hat.tone * 0.8).high * 0.8;
+henv  = ring(ht, hat.decay * hlong) * hv;
+hat_sig = sizzle * henv * min(ht / 0.0003, 1) * 1.4;
+
+// the tape: hiss, a rumble, and a crackle that comes and goes
+hiss(seed: c)   = pink(noise(seed)) * 0.03 + brown(noise(seed + 2)) * 0.02;
+crackle = svf(dust(7hz) * (0.3 + 0.7 * random(tick, 13)), 2.2khz, 2).band * 0.5;
+bed   = stereo { l = hiss(1) + crackle, r = hiss(2) + crackle' } * tape;
+
+drums = pan(kick_sig * kick.level, 0.5) + pan(snare_sig * snare.level, 0.44)
+      + pan(hat_sig * hat.level, 0.62 + 0.12 * wander(0.23hz, 3));
+mix   = soft_clip(drums + bed, 1 + 5 * drive) * volume;
+
+out = mix;
+tap mix.l, mix.r, step, pattern, len, mutate, kick.density, snare.density, hat.density, hat.open -> dice;
+
+meter position    = (step % 16).peak [0..15] as "Step";
+meter kick_level  = kenv.peak  [0..1] as "Kick";
+meter snare_level = senv.peak  [0..1] as "Snare";
+meter hat_level   = henv.peak  [0..1] as "Hat";
+
+const TAPE = 464;                         // columns of tape in the picture, one every 9 ms
+
+// ---- the picture ----------------------------------------------------------------
+// The bar being played, as a grid: hats above, snare, kick below.  A cell
+// holds the odds of its drum there as a dim bar from the floor and the die
+// as a dot; where the dot lands inside the bar there is a hit, drawn as a
+// pad as tall as it is hard.  Turn a Density and the bars move under dots
+// that stay where they are.  A step rolled afresh on this pass has a mark
+// along its top, and an open hat has a tail.  Above the grid is the whole
+// loop in small, with the bar on show bracketed; below it the last four
+// seconds as a tape, each drum leaving a band of its own light.
+
+viz dice 512x256 (left, right, at, pat, loop, mut, kd, sd, hd, od) {
+  state glow[48] = 0;                     // the light a hit leaves in its cell: lane * 16 + column
+  state pulse[3] = 0;                     // and in its drum
+  state was = 0;                          // the step a frame ago, and one: 0 is none yet
+  state tk[TAPE] = 0;                     // the tape: each drum's light, column by column,
+  state ts[TAPE] = 0;
+  state th[TAPE] = 0;
+  state tv[TAPE] = 0;                     // and the level of the output
+  state head = 0;                         // the newest column
+  state owed = 0;                         // columns owed to the tape, and the part of one
+
+  sat(v)    = clamp(v, 0, 1);
+  add(a, b) = rgb(a.r + b.r, a.g + b.g, a.b + b.b);
+  ink(lane) = if lane == 0 then #ff9a3c else if lane == 1 then #ff4f7b else #3fd8ff;
+  w_of(lane, s) = if lane == 0 then kick_odds(s) else if lane == 1 then snare_odds(s) else hat_odds(s);
+  d_of(lane)    = if lane == 0 then kd[n - 1] else if lane == 1 then sd[n - 1] else hd[n - 1];
+
+  s   = floor(at[n - 1] + 0.5);
+  P   = pat[n - 1];
+  L   = max(loop[n - 1], 16);
+  M   = mut[n - 1];
+  bar = s - s % 16;                       // the first step of the bar on show
+  col = s % 16;
+
+  hits(lane, q)  = die(q, lane, L, M, P) < odds(w_of(lane, q), d_of(lane));
+  hard(lane, q)  = force(q, lane, w_of(lane, q), L, M, P) * (if lane == 1 && snare_odds(q) < 0.5 then 0.45 else 1);
+  opens(q)       = die(q, OPEN, L, M, P) < open_odds(q) * 2 * od[n - 1];
+
+  // the light fades, and the step that has just begun strikes its cells
+  for i in 0..48 { glow[i] = glow[i] * exp(-1 / (220ms * fps)); }
+  for i in 0..3  { pulse[i] = pulse[i] * exp(-1 / (140ms * fps)); }
+  if s + 1 != was {
+    for lane in [0, 1, 2] {
+      if hits(lane, s) {
+        glow[lane * 16 + col] = 1;
+        pulse[lane] = hard(lane, s);
+      }
+    }
+  }
+  was = s + 1;
+
+  fill(#07080c);
+
+  GX = 48;                                // the grid: sixteen columns of 29
+  CW = 29;
+  GY = 44;                                // three lanes of 36, 4 apart
+  LH = 36;
+
+  // the whole loop in small: three rows of dots, the bar on show bracketed
+  MW = 464 / L;
+  here = s % L;
+  for i in 0..L {
+    q  = s - here + i;
+    x0 = GX + i * MW;
+    for lane in [0, 1, 2] {
+      y0 = 10 + (2 - lane) * 6;
+      c  = if hits(lane, q) then ink(lane) * (if i == here then 1.6 else 0.6) else #12151c;
+      rect(x0 + 1 .. x0 + max(MW - 1, 2), y0 .. y0 + 4, if i == here && !hits(lane, q) then #3a4050 else c);
+    }
+  }
+  bx = GX + (here - col) * MW;
+  rect(bx .. bx + 16 * MW, 30 .. 31, #8a93a8);
+  rect(bx .. bx + 1, 8 .. 31, #8a93a8);
+  rect(bx + 16 * MW - 1 .. bx + 16 * MW, 8 .. 31, #8a93a8);
+
+  // the grid
+  for c in 0..16 {
+    q   = bar + c;
+    x0  = GX + c * CW;
+    now_here = c == col;
+    for lane in [0, 1, 2] {
+      y0   = GY + (2 - lane) * (LH + 4);
+      p    = odds(w_of(lane, q), d_of(lane));
+      d    = die(q, lane, L, M, P);
+      hit  = d < p;
+      v    = hard(lane, q);
+      g    = glow[lane * 16 + c];
+      back = if c % 4 == 0 then #12151d else #0c0e14;
+      rect(x0 + 1 .. x0 + CW - 1, y0 .. y0 + LH, add(if now_here then add(back, #10131a) else back, ink(lane) * (0.3 * g)));
+      // the odds, from the floor
+      rect(x0 + 1 .. x0 + CW - 1, y0 + LH - p * LH .. y0 + LH, ink(lane) * (if now_here then 0.3 else 0.17));
+      // a hit: a pad as tall as it is hard, lit while it sounds
+      if hit {
+        top = y0 + LH - 3 - v * (LH - 8);
+        rect(x0 + 5 .. x0 + CW - 5, top .. y0 + LH - 2, mix(ink(lane) * 0.75, #ffffff, sat(g)) * (0.8 + 0.6 * g));
+        rect(x0 + 5 .. x0 + CW - 5, top .. top + 1, mix(ink(lane), #ffffff, 0.6));
+        if lane == 2 && opens(q) { rect(x0 + CW - 5 .. x0 + CW + 8, top .. top + 3, #c8f6ff * (0.8 + 0.5 * g)); }
+      }
+      // the die
+      rect(x0 + CW / 2 - 1 .. x0 + CW / 2 + 2, y0 + LH - 3 - d * (LH - 4) .. y0 + LH - d * (LH - 4), if hit then #ffffff else #596173);
+      // rolled afresh on this pass
+      if fresh(q, M, P) { rect(x0 + 1 .. x0 + CW - 1, y0 .. y0 + 2, #c58bff); }
+    }
+    if now_here {
+      rect(x0 .. x0 + CW, GY - 3 .. GY - 1, #ffffff);
+      rect(x0 .. x0 + CW, GY + 3 * LH + 9 .. GY + 3 * LH + 11, #ffffff);
+    }
+  }
+
+  // a lamp and a name for each lane
+  for lane in [0, 1, 2] {
+    y0 = GY + (2 - lane) * (LH + 4);
+    rect(4 .. 42, y0 + LH - 6 .. y0 + LH - 2, mix(ink(lane) * 0.25, add(ink(lane), #606060), sat(pulse[lane] * 1.5)));
+  }
+  text(4, GY + 6, "HATS");
+  text(4, GY + LH + 10, "SNARE");
+  text(4, GY + 2 * LH + 14, "KICK");
+
+  // the tape: lay down the columns this frame has paid for, then draw them,
+  // each drum a band of its own light as tall as it was loud, added together
+  pk    = max(i < n) abs(0.5 * (left[i] + right[i]));
+  owed  = owed + 1 / (9ms * fps);
+  cols  = min(floor(owed), TAPE);
+  owed  = owed - floor(owed);
+  for j in 0..cols {
+    c = (head + 1 + j) % TAPE;
+    tk[c] = pulse[0];
+    ts[c] = pulse[1];
+    th[c] = pulse[2];
+    tv[c] = pk;
+  }
+  head = (head + cols) % TAPE;
+
+  MID = 211;
+  band(v, tall, dy) = sat(1 - dy / max(v * tall, 0.01)) ^ 0.7;
+  for x in 0..TAPE {
+    c   = (head + 1 + x) % TAPE;
+    far = 0.25 + 0.75 * (x / TAPE) ^ 1.5;                 // the oldest fade into the dark
+    for y in MID - 38 .. MID + 39 {
+      dy   = abs(y - MID);
+      body = add(add(ink(0) * band(tk[c], 38, dy), ink(1) * band(ts[c], 28, dy)), ink(2) * band(th[c], 16, dy));
+      core = if dy < 1 + sat(tv[c] * 3) * 30 then #2b3242 else #0a0c11;
+      px(GX + x, y, add(body * 0.85, core) * far);
+    }
+  }
+}

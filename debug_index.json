@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "gen_datetime": "2026-12-08 07:35 UTC",
-  "git_commit": "5366337",
+  "gen_datetime": "2026-12-09 04:02 UTC",
+  "git_commit": "68c54e4",
   "targets": [
     {
       "stem": "big_muff_full",
@@ -2279,6 +2279,17 @@
       "source": "webaudio-ports/grainbrain/grainbrain.tapir.mlir",
       "sources": "webaudio-ports/grainbrain/grainbrain.wasm.tapirsrc.json",
       "short_desc": ""
+    },
+    {
+      "stem": "dice",
+      "subdir": "tap/drums",
+      "name": "dice",
+      "wasm": "tap/drums/dice/dice.wasm",
+      "meta": "tap/drums/dice/dice.wasm.tapirmeta",
+      "debug": "tap/drums/dice/dice.wasm.tapirdebug.json",
+      "source": "tap/drums/dice/dice.tapir.mlir",
+      "sources": null,
+      "short_desc": "dice.tap: a drum machine that rolls its own patterns."
     },
     {
       "stem": "radio-voice",
