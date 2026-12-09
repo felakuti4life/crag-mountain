@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "gen_datetime": "2026-12-09 04:02 UTC",
-  "git_commit": "68c54e4",
+  "gen_datetime": "2026-12-09 19:03 UTC",
+  "git_commit": "1c67f46",
   "targets": [
     {
       "stem": "big_muff_full",
@@ -2325,6 +2325,50 @@
       "short_desc": "two-buses.tap: `as` gives each import its own set of global params, and"
     },
     {
+      "stem": "arp",
+      "subdir": "tap/sequencing",
+      "name": "arp",
+      "wasm": "tap/sequencing/arp/arp.wasm",
+      "meta": "tap/sequencing/arp/arp.wasm.tapirmeta",
+      "debug": "tap/sequencing/arp/arp.wasm.tapirdebug.json",
+      "source": "tap/sequencing/arp/arp.tapir.mlir",
+      "sources": null,
+      "short_desc": "arp.tap: an arpeggiator on a polyphonic synth."
+    },
+    {
+      "stem": "bassline",
+      "subdir": "tap/sequencing",
+      "name": "bassline",
+      "wasm": "tap/sequencing/bassline/bassline.wasm",
+      "meta": "tap/sequencing/bassline/bassline.wasm.tapirmeta",
+      "debug": "tap/sequencing/bassline/bassline.wasm.tapirdebug.json",
+      "source": "tap/sequencing/bassline/bassline.tapir.mlir",
+      "sources": null,
+      "short_desc": "bassline.tap: a step sequencer on a one-voice bass synth."
+    },
+    {
+      "stem": "ensemble",
+      "subdir": "tap/sequencing",
+      "name": "ensemble",
+      "wasm": "tap/sequencing/ensemble/ensemble.wasm",
+      "meta": "tap/sequencing/ensemble/ensemble.wasm.tapirmeta",
+      "debug": "tap/sequencing/ensemble/ensemble.wasm.tapirdebug.json",
+      "source": "tap/sequencing/ensemble/ensemble.tapir.mlir",
+      "sources": null,
+      "short_desc": "ensemble.tap: one conductor, five players."
+    },
+    {
+      "stem": "euclid",
+      "subdir": "tap/sequencing",
+      "name": "euclid",
+      "wasm": "tap/sequencing/euclid/euclid.wasm",
+      "meta": "tap/sequencing/euclid/euclid.wasm.tapirmeta",
+      "debug": "tap/sequencing/euclid/euclid.wasm.tapirdebug.json",
+      "source": "tap/sequencing/euclid/euclid.tapir.mlir",
+      "sources": null,
+      "short_desc": "euclid.tap: a drum machine set by three numbers."
+    },
+    {
       "stem": "spectral-vocoder",
       "subdir": "tap/spectral",
       "name": "spectral-vocoder",
@@ -2686,6 +2730,17 @@
       "source": "tap/visualizers/room/room.tapir.mlir",
       "sources": null,
       "short_desc": "room.tap: five speakers and a sub being folded down to two, seen from"
+    },
+    {
+      "stem": "score",
+      "subdir": "tap/visualizers",
+      "name": "score",
+      "wasm": "tap/visualizers/score/score.wasm",
+      "meta": "tap/visualizers/score/score.wasm.tapirmeta",
+      "debug": "tap/visualizers/score/score.wasm.tapirdebug.json",
+      "source": "tap/visualizers/score/score.tapir.mlir",
+      "sources": null,
+      "short_desc": "score.tap: what a clock and its players are doing, as a step grid that"
     },
     {
       "stem": "sieve",

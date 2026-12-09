@@ -1,0 +1,111 @@
+// arp.tap: an arpeggiator on a polyphonic synth.
+//
+// It plays the chord of the bar (changes.tap) one note at a time: `Tones` of
+// the chord (three is a triad, four adds the seventh, five the ninth),
+// stacked over `Octaves` octaves into a ladder, and a `Pattern` that walks
+// the ladder: up, down, up and back, or at random.  `Every` is how many of
+// the conductor's steps go by for each note, so one clock can drive a fast
+// arp and a slow one.  The walk starts again with each bar.
+//
+// `arp` takes the conductor's `step` event and turns each firing into a note
+// for its `voices` block: an event of its own, made with `event(...)` at the
+// firing's sample, carrying the pitch, how hard, and how long to hold.  The
+// conductor's event is a list of up to four firings a block, so the notes
+// are listed the same way, `note_at(step[0])` to `note_at(step[3])`.  There
+// is no note-off: a voice holds its note for the time the note says and is
+// done when it has faded, and notes that ring past the next one overlap,
+// which is why it is a poly synth.
+
+meta { rate = 48000; channels = 2; visualizer = "score"; }
+
+use conductor, tick from "conductor";
+use chord, tone, low from "changes";
+use "../visualizers/score";
+
+// What a voice is told when it is given a note.
+struct arp_note {
+  pitch:    float [0..127];
+  velocity: float [0..1];
+  hold:     float [0..10];                // seconds
+}
+
+graph arp() {
+  event step: tick queue 4;
+
+  param key: int = 57 [36..84]        "Key";       // the key note: 57 is A3
+  param mode    = minor | dorian | major           "Mode";
+  param changes = fall | rise | turn | drone       "Changes";
+
+  param pattern = up | down | updown | random      "Pattern";
+  param every: int = 1 [1..8]         "Every";     // steps to a note
+  param tones: int = 4 [3..5]         "Tones";
+  param octaves: int = 2 [1..4]       "Octaves";
+  param gate   = 0.6 [0.05..2]        "Gate";      // how much of its time a note is held
+  param accent = 0.4 [0..1]           "Accent";
+
+  param cutoff    = 700hz [100hz..8khz]  "Cutoff";
+  param resonance = 0.3   [0..1]         "Res";
+  param sweep     = 2.5   [0..5]         "Env";    // octaves a note opens the filter
+  param decay     = 250ms [20ms..2s]     "Decay";
+  param release   = 350ms [10ms..3s]     "Release";
+  param detune    = 9     [0..40]        "Detune"; // cents between the two saws
+  param spread    = 0.6   [0..1]         "Spread";
+  param level     = -10db [-60db..6db]   "Level" : gain;
+
+  // where on the ladder the `i`th note of the bar is, 0 the lowest rung
+  rungs = tones * octaves;
+  there(i, n) = match pattern {
+    up     => i % rungs,
+    down   => rungs - 1 - i % rungs,
+    updown => (if i % max(2 * rungs - 2, 1) < rungs then i % max(2 * rungs - 2, 1)
+               else 2 * rungs - 2 - i % max(2 * rungs - 2, 1)),
+    random => floor(rungs * hash(n, 41)),
+  };
+  note_at(s) = event(s.fired && s.step % every == 0, s.at, arp_note {
+    pitch    = key + low(chord(s.bar, changes))
+             + tone(chord(s.bar, changes), there(floor(s.step / every), s.count) % tones, mode)
+             + 12 * floor(there(floor(s.step / every), s.count) / tones),
+    velocity = 1 - accent * (if s.step % (every * s.division) == 0 then 0 else 0.4 + 0.6 * hash(s.count, 42)),
+    hold     = s.len * every * gate });
+
+  poly = voices(8, on = [note_at(step[0]), note_at(step[1]), note_at(step[2]), note_at(step[3])]) v {
+    // Seconds since the note began.  A voice is given its note for a whole
+    // block, but the note begins `v.at` samples into it: until then the
+    // voice waits, so the arp is in time to the sample.
+    run  = run' + audio(1);                         // samples this voice has run, with this one
+    done = done' + bs;                              // and to the end of this block
+    wait = v.trig && run - 1 - (done - bs) < v.at;  // not yet
+    t    = if wait then 0 else if wait' then 1 / sr else t' + 1 / sr;
+    held = if !wait && t < v.hold then 1 else 0;
+
+    aenv = gate_adsr(held, 2ms, 600ms, 0.6, release);
+    fenv = exp(-6.9 * t / plain(decay)) * v.velocity;
+    f    = voice_freq(v);
+    // two saws, started with the note
+    p1   = if wait then 0 else frac(p1' + f * 2 ^ (detune / 2400) / sr);
+    p2   = if wait then 0 else frac(p2' + f * 2 ^ (-detune / 2400) / sr);
+    osc  = if wait then 0 else 2 * (p1 + p2) - 2;
+    y    = svf(osc, cutoff * 2 ^ (sweep * fenv), 0.6 + 5 * resonance).low * aenv * v.velocity * 0.4;
+
+    out   = pan(y, voice_spread(v, 8, spread));
+    alive = v.age < v.hold || aenv.peak > 0.0005;
+
+    meter level  = aenv.peak [0..1] as "Level";
+    meter bright = fenv.peak [0..1] as "Bright";
+  }
+
+  out = poly * level;
+  out param sounding = poly.active [0..8];
+  out param env = (poly * level).l.peak [0..1];
+}
+
+param volume = -6db [-60db..6db] "Volume" : gain;
+
+clock = conductor() with { tempo = 118 };
+keys  = arp(step = clock.step);
+mix   = keys * volume;
+
+// the picture: the bar as a row of steps, and the arp in the first lane
+tap mix.l, mix.r, clock.position, clock.measure, clock.bar_steps, clock.beat_steps, keys.env, 0, 0, 0 -> score;
+
+out = mix;

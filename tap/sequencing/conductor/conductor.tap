@@ -1,0 +1,166 @@
+// conductor.tap: a clock that other graphs play from.
+//
+// `conductor` keeps time and makes no sound.  It counts steps (sixteenths,
+// to begin with), and at the sample each one starts it fires an event that
+// says where the music is: the step in the bar, the bar, the meter, and how
+// long the step will last.  A graph that plays in time takes that event and
+// does its own thing with it:
+//
+//   use conductor, tick from "conductor";
+//
+//   graph player() {
+//     event step: tick queue 4;          // what the conductor fires
+//     on step s { ... s.step, s.bar, s.len ... }
+//     ...
+//   }
+//   clock = conductor();
+//   out   = player(step = clock.step);   // any number of players, one clock
+//
+// It fires three events, each carrying a `tick`:
+//
+//   step   every step
+//   beat   the steps that begin a beat
+//   bar    the step that begins a bar
+//
+// and keeps a few numbers for whatever wants them once a block: `position`
+// (the step of the bar being played), `measure` (the bar), `period` (the
+// seconds in a step, for an echo that keeps time), and the meter as
+// `bar_steps` and `beat_steps`.
+//
+// The clock is worked out once a block, not once a sample: where the next
+// step falls is kept as a number of samples, and a step that starts inside
+// the block is fired at that sample (`at`).  A long block can hold several
+// steps, so each event is a list of up to four firings; what plays from them
+// (an `on` block, a `voices` block) takes each at its own sample, and the
+// music is the same whatever the block size.
+//
+// On its own this file is a metronome: `click` is the smallest player, a
+// tick on every beat, higher on the one and quiet on the steps between.
+//
+// A player compiled by itself (`tapc --graph player`) has `step` as a pin,
+// and a host routes a conductor's `clock.step` to it, as it would from
+// standard-graphs/sequencing/conductor.tapir.mlir.
+
+meta { rate = 48000; channels = 1; visualizer = "score"; }
+
+use "../visualizers/score";
+
+// Where the music is when a step starts.
+struct tick {
+  step:     int;                          // the step in the bar, from 0
+  bar:      int;                          // bars since the start
+  count:    int;                          // steps since the start
+  beats:    int;                          // the meter: beats in the bar,
+  division: int;                          // and steps in a beat
+  len:      float;                        // seconds until the next step
+}
+
+graph conductor() {
+  param tempo = 120 [40..240] "Tempo";
+  param swing = 0 [0..0.6]    "Swing";
+  param beats: int = 4 [1..8] "Beats";    // to the bar
+  param division: int = 4 [1..6] "Steps"; // to the beat
+  param run = on              "Run";      // off holds the clock where it is
+  event restart "Restart" queue 1;        // back to the first step of the first bar
+
+  // A step, in samples.  Swing makes the first of each pair the longer.
+  base     = 60 / tempo / division * sr;
+  size     = beats * division;
+  dur(s)   = base * (if s % 2 == 0 then 1 + 2 * swing / 3 else 1 - 2 * swing / 3);
+  after(s) = if s + 1 >= size then 0 else s + 1;
+  carry(s) = if s == 0 then 1 else 0;     // a step 0 begins a new bar
+
+  // The block starts with a step still to come: `s0`, `a0` samples in (it
+  // may be past the end of the block), in bar `b0`, the `c0`th step of all.
+  // The first block finds everything at 0: step 0 at sample 0.
+  a0 = if restart.fired then restart.at else wait';
+  s0 = if restart.fired then 0 else min(next', size - 1);
+  b0 = if restart.fired then 0 else bars';
+  c0 = if restart.fired then 0 else steps';
+  // It and the three after it, each firing if it starts inside the block.
+  f0 = run && a0 < bs;
+  a1 = a0 + dur(s0);   s1 = after(s0);   b1 = b0 + carry(s1);   f1 = f0 && a1 < bs;
+  a2 = a1 + dur(s1);   s2 = after(s1);   b2 = b1 + carry(s2);   f2 = f1 && a2 < bs;
+  a3 = a2 + dur(s2);   s3 = after(s2);   b3 = b2 + carry(s3);   f3 = f2 && a3 < bs;
+  a4 = a3 + dur(s3);   s4 = after(s3);   b4 = b3 + carry(s4);
+
+  // What is left for the next block.
+  fired = (if f0 then 1 else 0) + (if f1 then 1 else 0) + (if f2 then 1 else 0) + (if f3 then 1 else 0);
+  wait  = (if f3 then a4 else if f2 then a3 else if f1 then a2 else if f0 then a1 else a0)
+        - (if run then bs else 0);
+  next  = if f3 then s4 else if f2 then s3 else if f1 then s2 else if f0 then s1 else s0;
+  bars  = if f3 then b4 else if f2 then b3 else if f1 then b2 else if f0 then b1 else b0;
+  steps = c0 + fired;
+
+  at_step(f, a, s, b, c) = event(f, floor(a), tick {
+    step = s, bar = b, count = c, beats = beats, division = division, len = dur(s) / sr });
+  on_beat(s) = s % division == 0;
+
+  out event step: tick = [at_step(f0, a0, s0, b0, c0),     at_step(f1, a1, s1, b1, c0 + 1),
+                          at_step(f2, a2, s2, b2, c0 + 2), at_step(f3, a3, s3, b3, c0 + 3)];
+  out event beat: tick = [at_step(f0 && on_beat(s0), a0, s0, b0, c0),
+                          at_step(f1 && on_beat(s1), a1, s1, b1, c0 + 1),
+                          at_step(f2 && on_beat(s2), a2, s2, b2, c0 + 2),
+                          at_step(f3 && on_beat(s3), a3, s3, b3, c0 + 3)];
+  out event bar: tick  = [at_step(f0 && s0 == 0, a0, s0, b0, c0),
+                          at_step(f1 && s1 == 0, a1, s1, b1, c0 + 1),
+                          at_step(f2 && s2 == 0, a2, s2, b2, c0 + 2),
+                          at_step(f3 && s3 == 0, a3, s3, b3, c0 + 3)];
+
+  // the step being played as the block ends, and its bar
+  playing = if next == 0 then size - 1 else next - 1;
+  out param position = (if steps > 0 then playing else 0) [0..47];
+  out param measure  = (if next == 0 && steps > 0 then bars - 1 else bars) [0..1000000];
+  out param period   = base / sr [0..1];
+  out param bar_steps  = size [1..48];    // the meter, for a picture: steps in a bar,
+  out param beat_steps = division [1..6]; // and in a beat
+
+  out = audio(0);
+}
+
+// ---- what players share -------------------------------------------------------
+
+// Seconds since `n` last changed; a long time before it ever did.  A player
+// counts its hits in a `state`, and this turns the count into a time to
+// shape a sound from.
+def since(n) {
+  hit = n != n';
+  t   = if hit then 0 else t' + 1 / sr;
+  was = if hit then 1 else was';
+  return if was > 0.5 then t else 100;
+}
+// 1 falling to 0.001 over `time`, from `t` seconds after a hit
+def ring(t, time) = exp(-6.9 * t / plain(time));
+
+// A Euclidean rhythm: `hits` spread as evenly as they will go over `length`
+// steps, turned round by `turn`.  Is step `s` one of them?
+euclid(s, hits, length, turn) = ((s + turn) * hits) % length < hits;
+
+// ---- the smallest player ------------------------------------------------------
+
+graph click() {
+  event step: tick queue 4;
+  param beat_level = -6db  [-60db..0db] "Beats" : gain;
+  param step_level = -24db [-60db..0db] "Steps" : gain;
+
+  state n      = 0;                       // the clicks so far
+  state pitch  = 1khz;
+  state weight = 0;
+  on step s {
+    n      = n + 1;
+    pitch  = if s.step == 0 then 2khz else 1khz;
+    weight = if s.step % s.division == 0 then beat_level else step_level;
+  }
+  t   = since(n);
+  out = sin(tau * plain(pitch) * t) * ring(t, 30ms) * weight;
+  out param level = (ring(t, 120ms) * weight).peak [0..1];
+}
+
+clock = conductor();
+tock  = click(step = clock.step);
+
+// the picture: the bar as a row of steps, and the click in the first lane
+tap tock, tock, clock.position, clock.measure, clock.bar_steps, clock.beat_steps,
+    tock.level, 0, 0, 0 -> score;
+
+out = tock;

@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "sample_rate": 48000,
+  "channels": 2,
+  "parameters": [
+    {
+      "name": "volume",
+      "type": "float",
+      "min": -6.000000e+01,
+      "max": 6.000000e+00,
+      "default": -6.000000e+00,
+      "unit": "dB",
+      "float_index": 0,
+      "label": "Volume",
+      "subtype": "gain"
+    },
+    {
+      "name": "clock.tempo",
+      "type": "float",
+      "min": 4.000000e+01,
+      "max": 2.400000e+02,
+      "default": 1.180000e+02,
+      "float_index": 1,
+      "label": "Tempo"
+    },
+    {
+      "name": "clock.swing",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 6.000000e-01,
+      "default": 0.000000e+00,
+      "float_index": 2,
+      "label": "Swing"
+    },
+    {
+      "name": "clock.beats",
+      "type": "int",
+      "min": 1,
+      "max": 8,
+      "default": 4,
+      "int_index": 0,
+      "label": "Beats"
+    },
+    {
+      "name": "clock.division",
+      "type": "int",
+      "min": 1,
+      "max": 6,
+      "default": 4,
+      "int_index": 1,
+      "label": "Steps"
+    },
+    {
+      "name": "clock.run",
+      "type": "bool",
+      "default": 1,
+      "int_index": 2,
+      "label": "Run"
+    },
+    {
+      "name": "keys.key",
+      "type": "int",
+      "min": 36,
+      "max": 84,
+      "default": 57,
+      "int_index": 3,
+      "label": "Key"
+    },
+    {
+      "name": "keys.mode",
+      "type": "enum",
+      "values": ["minor", "dorian", "major"],
+      "default": 0,
+      "int_index": 4,
+      "label": "Mode"
+    },
+    {
+      "name": "keys.changes",
+      "type": "enum",
+      "values": ["fall", "rise", "turn", "drone"],
+      "default": 0,
+      "int_index": 5,
+      "label": "Changes"
+    },
+    {
+      "name": "keys.pattern",
+      "type": "enum",
+      "values": ["up", "down", "updown", "random"],
+      "default": 0,
+      "int_index": 6,
+      "label": "Pattern"
+    },
+    {
+      "name": "keys.every",
+      "type": "int",
+      "min": 1,
+      "max": 8,
+      "default": 1,
+      "int_index": 7,
+      "label": "Every"
+    },
+    {
+      "name": "keys.tones",
+      "type": "int",
+      "min": 3,
+      "max": 5,
+      "default": 4,
+      "int_index": 8,
+      "label": "Tones"
+    },
+    {
+      "name": "keys.octaves",
+      "type": "int",
+      "min": 1,
+      "max": 4,
+      "default": 2,
+      "int_index": 9,
+      "label": "Octaves"
+    },
+    {
+      "name": "keys.gate",
+      "type": "float",
+      "min": 5.000000e-02,
+      "max": 2.000000e+00,
+      "default": 6.000000e-01,
+      "float_index": 3,
+      "label": "Gate"
+    },
+    {
+      "name": "keys.accent",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 4.000000e-01,
+      "float_index": 4,
+      "label": "Accent"
+    },
+    {
+      "name": "keys.cutoff",
+      "type": "float",
+      "min": 1.000000e+02,
+      "max": 8.000000e+03,
+      "default": 7.000000e+02,
+      "unit": "hz",
+      "float_index": 5,
+      "label": "Cutoff"
+    },
+    {
+      "name": "keys.resonance",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 3.000000e-01,
+      "float_index": 6,
+      "label": "Res"
+    },
+    {
+      "name": "keys.sweep",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 5.000000e+00,
+      "default": 2.500000e+00,
+      "float_index": 7,
+      "label": "Env"
+    },
+    {
+      "name": "keys.decay",
+      "type": "float",
+      "min": 2.000000e+01,
+      "max": 2.000000e+03,
+      "default": 2.500000e+02,
+      "unit": "ms",
+      "float_index": 8,
+      "label": "Decay"
+    },
+    {
+      "name": "keys.release",
+      "type": "float",
+      "min": 1.000000e+01,
+      "max": 3.000000e+03,
+      "default": 3.500000e+02,
+      "unit": "ms",
+      "float_index": 9,
+      "label": "Release"
+    },
+    {
+      "name": "keys.detune",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 4.000000e+01,
+      "default": 9.000000e+00,
+      "float_index": 10,
+      "label": "Detune"
+    },
+    {
+      "name": "keys.spread",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 6.000000e-01,
+      "float_index": 11,
+      "label": "Spread"
+    },
+    {
+      "name": "keys.level",
+      "type": "float",
+      "min": -6.000000e+01,
+      "max": 6.000000e+00,
+      "default": -1.000000e+01,
+      "unit": "dB",
+      "float_index": 12,
+      "label": "Level",
+      "subtype": "gain"
+    }
+  ],
+  "samplers": [],
+  "inlined_samplers": [],
+  "texture_samplers": ["font"],
+  "events": [
+    {
+      "name": "clock.restart",
+      "type": "void",
+      "void_index": 0,
+      "queue": 1,
+      "label": "Restart"
+    }
+  ],
+  "meters": [
+    {
+      "name": "Output left",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 0
+    },
+    {
+      "name": "Output right",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 1
+    }
+  ],
+  "param_outputs": [
+    {
+      "name": "clock.position",
+      "type": "float",
+      "out_index": 0,
+      "min": 0.000000e+00,
+      "max": 4.700000e+01
+    },
+    {
+      "name": "clock.measure",
+      "type": "float",
+      "out_index": 1,
+      "min": 0.000000e+00,
+      "max": 1.000000e+06
+    },
+    {
+      "name": "clock.period",
+      "type": "float",
+      "out_index": 2,
+      "min": 0.000000e+00,
+      "max": 1.000000e+00
+    },
+    {
+      "name": "clock.bar_steps",
+      "type": "int",
+      "out_index": 0,
+      "min": 1,
+      "max": 48
+    },
+    {
+      "name": "clock.beat_steps",
+      "type": "int",
+      "out_index": 1,
+      "min": 1,
+      "max": 6
+    },
+    {
+      "name": "keys.sounding",
+      "type": "int",
+      "out_index": 2,
+      "min": 0,
+      "max": 8
+    },
+    {
+      "name": "keys.env",
+      "type": "float",
+      "out_index": 3,
+      "min": 0.000000e+00,
+      "max": 1.000000e+00
+    }
+  ],
+  "event_outputs": [
+    {
+      "name": "clock.step",
+      "type": "struct",
+      "fired_index": 0,
+      "value_index": -1,
+      "subtype": "tick",
+      "struct_type": "tick",
+      "struct_payload_bytes": 24,
+      "struct_out_byte_offset": 0,
+      "struct_fields": [
+        {"name": "step", "type": "i32", "offset": 0},
+        {"name": "bar", "type": "i32", "offset": 4},
+        {"name": "count", "type": "i32", "offset": 8},
+        {"name": "beats", "type": "i32", "offset": 12},
+        {"name": "division", "type": "i32", "offset": 16},
+        {"name": "len", "type": "f32", "offset": 20}
+      ],
+      "queue": 4
+    },
+    {
+      "name": "clock.beat",
+      "type": "struct",
+      "fired_index": 4,
+      "value_index": -1,
+      "subtype": "tick",
+      "struct_type": "tick",
+      "struct_payload_bytes": 24,
+      "struct_out_byte_offset": 96,
+      "struct_fields": [
+        {"name": "step", "type": "i32", "offset": 0},
+        {"name": "bar", "type": "i32", "offset": 4},
+        {"name": "count", "type": "i32", "offset": 8},
+        {"name": "beats", "type": "i32", "offset": 12},
+        {"name": "division", "type": "i32", "offset": 16},
+        {"name": "len", "type": "f32", "offset": 20}
+      ],
+      "queue": 4
+    },
+    {
+      "name": "clock.bar",
+      "type": "struct",
+      "fired_index": 8,
+      "value_index": -1,
+      "subtype": "tick",
+      "struct_type": "tick",
+      "struct_payload_bytes": 24,
+      "struct_out_byte_offset": 192,
+      "struct_fields": [
+        {"name": "step", "type": "i32", "offset": 0},
+        {"name": "bar", "type": "i32", "offset": 4},
+        {"name": "count", "type": "i32", "offset": 8},
+        {"name": "beats", "type": "i32", "offset": 12},
+        {"name": "division", "type": "i32", "offset": 16},
+        {"name": "len", "type": "f32", "offset": 20}
+      ],
+      "queue": 4
+    }
+  ],
+  "line_meters": [
+    {"name": "keys.poly.alive", "type": "bool", "index": 0, "lines": 8, "min": 0.000000e+00, "max": 1.000000e+00},
+    {"name": "keys.poly.gate", "type": "float", "index": 1, "lines": 8, "min": 0.000000e+00, "max": 1.000000e+00},
+    {"name": "keys.poly.age", "type": "float", "index": 2, "lines": 8, "min": 0.000000e+00, "max": 6.000000e+01, "unit": "s"},
+    {"name": "keys.poly.pitch", "type": "float", "index": 3, "lines": 8, "min": 0.000000e+00, "max": 1.270000e+02},
+    {"name": "keys.poly.velocity", "type": "float", "index": 4, "lines": 8, "min": 0.000000e+00, "max": 1.000000e+00},
+    {"name": "keys.poly.hold", "type": "float", "index": 5, "lines": 8, "min": 0.000000e+00, "max": 1.000000e+01},
+    {"name": "keys.poly.level", "type": "float", "index": 6, "lines": 8, "min": 0.000000e+00, "max": 1.000000e+00, "label": "Level"},
+    {"name": "keys.poly.bright", "type": "float", "index": 7, "lines": 8, "min": 0.000000e+00, "max": 1.000000e+00, "label": "Bright"}
+  ],
+  "visualizers": [
+    {"name": "score", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 5120}
+  ],
+  "has_visualizer": true,
+  "has_audio_output": true,
+  "viz_width": 512,
+  "viz_height": 256,
+  "compiled_with": "5366337"
+}

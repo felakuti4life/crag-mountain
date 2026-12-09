@@ -1,0 +1,87 @@
+// bassline.tap: a step sequencer on a one-voice bass synth.
+//
+// The line is not written down.  Which steps have a note is a Euclidean
+// rhythm (`Notes` of them in sixteen), and which note is the chord of the
+// bar (changes.tap): its root as a rule, another chord tone `Walk` of the
+// time, an octave up `Leap` of the time.  The one of a bar is always the
+// root.  Those choices are `hash` of the step count, so the line is the same
+// every time it is played and changes when the knobs do.
+//
+// `bass` takes the conductor's `step` event.  Its `on` block is the
+// sequencer: at a step with a note it sets the pitch, counts the note, and
+// works out how long to hold it from the length of the step (`s.len`), so
+// `Gate` is a part of a step whatever the tempo and the swing.  The synth
+// reads those states: a saw and a square an octave down, through a low-pass
+// that each note opens.
+
+meta { rate = 48000; channels = 1; visualizer = "score"; }
+
+use conductor, tick, since, euclid from "conductor";
+use chord, tone, low from "changes";
+use "../visualizers/score";
+
+graph bass() {
+  event step: tick queue 4;
+
+  param key: int = 33 [24..48]        "Key";       // the key note: 33 is A1
+  param mode    = minor | dorian | major           "Mode";
+  param changes = fall | rise | turn | drone       "Changes";
+
+  param notes: int = 10 [1..16]       "Notes";     // in every sixteen steps
+  param turn: int = 0 [0..15]         "Turn";
+  param walk  = 0.3  [0..1]           "Walk";
+  param leap  = 0.2  [0..1]           "Leap";
+  param gate  = 0.55 [0.1..1]         "Gate";      // how much of its step a note is held
+  param glide = 25ms [0ms..200ms]     "Glide";
+
+  param cutoff    = 220hz [60hz..2khz]   "Cutoff";
+  param resonance = 0.45  [0..1]         "Res";
+  param sweep     = 3     [0..5]         "Env";    // octaves a note opens the filter
+  param decay     = 220ms [40ms..1s]     "Decay";
+  param sub       = 0.5   [0..1]         "Sub";
+  param drive     = 0.4   [0..1]         "Drive";
+  param level     = -8db  [-60db..6db]   "Level" : gain;
+
+  state pitch  = 33;
+  state struck = 0;                       // the notes so far
+  state hold   = 0;                       // seconds this one is held
+  state vel    = 0;
+  on step s {
+    if euclid(s.count % 16, notes, 16, turn) {
+      g      = chord(s.bar, changes);
+      away   = s.step != 0 && hash(s.count, 21) < walk;
+      which  = if away then 1 + floor(3 * hash(s.count, 22)) else 0;
+      up     = s.step != 0 && hash(s.count, 23) < leap;
+      pitch  = key + low(g) + tone(g, which, mode) + (if up then 12 else 0);
+      struck = struck + 1;
+      hold   = s.len * gate;
+      vel    = if s.step % s.division == 0 then 1 else 0.75;
+    }
+  }
+
+  t     = since(struck);
+  held  = if t < hold then 1 else 0;
+  slide = 1 - exp(-1 / (max(plain(glide), 0.0005) * sr));
+  note  = note' + slide * (pitch - note');
+  freq  = mtof(note);
+
+  aenv  = gate_adsr(held, 2ms, 400ms, 0.7, 60ms, retrig = struck);
+  fenv  = exp(-6.9 * t / plain(decay)) * vel;
+  osc   = saw(freq) * (1 - 0.4 * sub) + square(freq / 2) * sub;
+  body  = svf(osc, cutoff * 2 ^ (sweep * fenv), 0.6 + 6 * resonance).low;
+  out   = tanh(body * (1 + 4 * drive)) / (1 + 2 * drive) * aenv * vel * level;
+
+  out param env   = aenv.peak [0..1];
+  out param sounding = note.peak [0..127];
+}
+
+param volume = -6db [-60db..6db] "Volume" : gain;
+
+clock = conductor() with { tempo = 118 };
+line  = bass(step = clock.step);
+mix   = line * volume;
+
+// the picture: the bar as a row of steps, and the bass in the first lane
+tap mix, mix, clock.position, clock.measure, clock.bar_steps, clock.beat_steps, line.env, 0, 0, 0 -> score;
+
+out = mix;

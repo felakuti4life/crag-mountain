@@ -1,0 +1,100 @@
+// euclid.tap: a drum machine set by three numbers.
+//
+// Each drum has a `Hits` knob: that many hits, spread as evenly as they will
+// go over the pattern (a Euclidean rhythm).  Four on sixteen steps is four on
+// the floor; five is a tresillo with a tail; eleven is most of a shaker part.
+// `Turn` moves a drum's pattern round against the others, which is where the
+// backbeat comes from: two hits turned by four steps.
+//
+// `kit` does not keep time.  It takes the conductor's `step` event, and an
+// `on` block asks of each step whether each drum plays it; a drum that does
+// counts the hit in a `state`, and the sound is shaped from the time since
+// that count last moved.  So the pattern is decided once a step, and the hit
+// still starts on its sample.
+
+meta { rate = 48000; channels = 2; visualizer = "score"; }
+
+use conductor, tick, since, ring, euclid from "conductor";
+use "../visualizers/score";
+
+graph kit() {
+  event step: tick queue 4;
+
+  param length: int = 16 [2..32] "Length";    // steps in the pattern
+  param accent = 0.4 [0..1]      "Accent";    // how much harder the beats are hit
+  param kick "Kick" {
+    hits: int = 4 [0..32]          "Hits";
+    turn: int = 0 [0..31]          "Turn";
+    tune  = 48hz  [30hz..90hz]     "Tune";
+    decay = 300ms [80ms..1s]       "Decay";
+    level = -2db  [-60db..6db]     "Level" : gain;
+  }
+  param snare "Snare" {
+    hits: int = 2 [0..32]          "Hits";
+    turn: int = 4 [0..31]          "Turn";
+    tune  = 185hz [120hz..300hz]   "Tune";
+    decay = 180ms [60ms..600ms]    "Decay";
+    level = -6db  [-60db..6db]     "Level" : gain;
+  }
+  param hat "Hats" {
+    hits: int = 11 [0..32]         "Hits";
+    turn: int = 0 [0..31]          "Turn";
+    tone  = 7khz  [3khz..12khz]    "Tone";
+    decay = 50ms  [15ms..300ms]    "Decay";
+    level = -7db  [-60db..6db]     "Level" : gain;
+  }
+
+  // the hits so far, and how hard the last one was
+  state kn = 0;   state kv = 0;
+  state sn = 0;   state sv = 0;
+  state hn = 0;   state hv = 0;
+  on step s {
+    at   = s.count % length;
+    hard = 1 - accent * (if s.step % s.division == 0 then 0 else 0.5 + 0.5 * hash(s.count, 31));
+    if euclid(at, kick.hits, length, kick.turn)   { kn = kn + 1;  kv = hard; }
+    if euclid(at, snare.hits, length, snare.turn) { sn = sn + 1;  sv = hard; }
+    if euclid(at, hat.hits, length, hat.turn)     { hn = hn + 1;  hv = hard; }
+  }
+
+  // kick: a sine that falls on to its note
+  kt   = since(kn);
+  kf   = plain(kick.tune) * (1 + (2 + 4 * kv) * exp(-kt / 0.018) + 0.6 * exp(-kt / 0.09));
+  kp   = if kt <= 0 then 0 else kp' + kf / sr;
+  kenv = ring(kt, kick.decay) * kv;
+  kick_sig = tanh(2.2 * sin(tau * kp) * kenv) * 0.8;
+
+  // snare: two modes of a head, and the wires as noise
+  st   = since(sn);
+  sf   = plain(snare.tune) * (1 + 0.5 * exp(-st / 0.008));
+  sp   = if st <= 0 then 0 else sp' + sf / sr;
+  head = (sin(tau * sp) + 0.6 * sin(tau * 1.59 * sp)) * ring(st, 110ms);
+  rattle = noise();
+  wires = (svf(svf(rattle, 800hz).high, 6.5khz).low + 1.2 * svf(rattle, 2.6khz, 1.5).band) * ring(st, snare.decay);
+  senv = ring(st, snare.decay) * sv;
+  snare_sig = (head * 0.35 + wires * 0.4) * sv * min(st / 0.0005, 1);
+
+  // hats: six square waves that share no harmonics, and noise, through a band-pass
+  ht   = since(hn);
+  metal = square(205.3hz) + square(304.4hz) + square(369.6hz) + square(522.7hz) + square(540hz) + square(800hz);
+  sizzle = svf(svf(metal * 0.2 + noise() * 0.35, hat.tone, 1.8).band, hat.tone * 0.8).high * 0.8;
+  henv = ring(ht, hat.decay * (0.6 + 0.8 * hv)) * hv;
+  hat_sig = sizzle * henv * min(ht / 0.0003, 1) * 1.4;
+
+  out = pan(kick_sig * kick.level, 0.5) + pan(snare_sig * snare.level, 0.44) + pan(hat_sig * hat.level, 0.64);
+
+  out param kick_level  = kenv.peak [0..1];
+  out param snare_level = senv.peak [0..1];
+  out param hat_level   = henv.peak [0..1];
+}
+
+param volume = -6db [-60db..6db] "Volume" : gain;
+
+clock = conductor() with { tempo = 118 };
+drums = kit(step = clock.step);
+mix   = soft_clip(drums, 1.5) * volume;
+
+// the picture: the bar as a row of steps, and a lane for each drum
+tap mix.l, mix.r, clock.position, clock.measure, clock.bar_steps, clock.beat_steps,
+    drums.kick_level, drums.snare_level, drums.hat_level, 0 -> score;
+
+out = mix;

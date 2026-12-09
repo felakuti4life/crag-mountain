@@ -1,0 +1,97 @@
+// ensemble.tap: one conductor, five players.
+//
+// Nothing here keeps time but `clock`.  Its events go to every player, and
+// each makes of them what it will:
+//
+//   drums   kit (euclid.tap), a Euclidean pattern per drum, from `step`
+//   line    bass (bassline.tap), a step sequencer on a bass synth, from `step`
+//   keys    arp (arp.tap), the chord of the bar, a note a step, from `step`
+//   bells   arp again, another instance: every third step, downwards, an
+//           octave up, so it runs across the beat and comes right at the bar
+//   pad     the whole chord, held, from `bar`
+//
+// Tempo, swing and the meter are the conductor's knobs, so there is one of
+// each and every player follows.  The key, the mode and the changes are this
+// file's: a player takes them as named arguments, which stand in for the
+// knobs it would have on its own, so all of them move together.  Everything
+// else about a player is still its own knob (`keys.cutoff`, `bells.cutoff`).
+//
+// The echo on the bells keeps time too: its length is three steps, from the
+// conductor's `period`.
+
+meta { rate = 48000; channels = 2; visualizer = "score"; }
+
+use conductor, tick from "conductor";
+use chord, tone, low from "changes";
+use kit from "euclid";
+use bass from "bassline";
+use arp, arp_note from "arp";
+use "../visualizers/score";
+
+// ---- a player for the bar: the chord, held --------------------------------------
+
+graph chords() {
+  event bar: tick queue 1;
+
+  param key: int = 57 [36..84]        "Key";
+  param mode    = minor | dorian | major           "Mode";
+  param changes = fall | rise | turn | drone       "Changes";
+  param gate    = 0.9   [0.1..1]      "Gate";      // how much of the bar it is held
+  param attack  = 400ms [5ms..2s]     "Attack";
+  param release = 900ms [50ms..4s]    "Release";
+  param cutoff  = 900hz [100hz..8khz] "Cutoff";
+  param level   = -18db [-60db..6db]  "Level" : gain;
+
+  // chord tone `k` at the start of the bar: four of them, four voices
+  tone_at(k) = event(bar.fired, bar.at, arp_note {
+    pitch    = key + low(chord(bar.bar, changes)) + tone(chord(bar.bar, changes), k, mode),
+    velocity = 1,
+    hold     = bar.len * bar.beats * bar.division * gate });
+
+  poly = voices(8, on = [tone_at(0), tone_at(1), tone_at(2), tone_at(3)]) v {
+    held = if v.age < v.hold then 1 else 0;
+    env  = gate_adsr(held, attack, 1s, 0.8, release, retrig = v.id);
+    f    = voice_freq(v);
+    y    = svf(saw(f * 1.004) + saw(f * 0.996) + tri(f * 2), cutoff * (0.5 + env), 0.8).low * env * 0.25;
+    out   = pan(y, voice_spread(v, 8, 0.8));
+    alive = v.age < v.hold || env.peak > 0.0005;
+  }
+  out = poly * level;
+  out param env = (poly * level).l.peak [0..1];
+}
+
+// ---- the band ------------------------------------------------------------------
+
+param key: int = 9 [0..11]                   "Key";      // 0 is C, 9 is A
+param mode    = minor | dorian | major       "Mode";
+param changes = fall | rise | turn | drone   "Changes";
+param echo    = 0.35 [0..0.9]                "Echo";
+param volume  = -6db [-60db..6db]            "Volume" : gain;
+
+clock = conductor() with { tempo = 118, swing = 0.15 };
+
+drums = kit(step = clock.step);
+line  = bass(step = clock.step, key = 24 + key, mode = mode, changes = changes) with { level = -5db };
+keys  = arp(step = clock.step, key = 48 + key, mode = mode, changes = changes)
+        with { level = -14db, cutoff = 500hz };
+bells = arp(step = clock.step, key = 60 + key, mode = mode, changes = changes)
+        with { every = 3, pattern = down, octaves = 1, gate = 0.3, decay = 120ms, cutoff = 1.8khz,
+               sweep = 1.5, release = 600ms, level = -18db };
+pad   = chords(bar = clock.bar, key = 48 + key, mode = mode, changes = changes);
+
+// an echo three steps long, on the bells
+time = min(clock.period * 3, 1.3) * 1s;
+el   = delay(bells.l + echo * er, time, max = 1.35s);
+er   = delay(bells.r + echo * el, time, max = 1.35s);
+wet  = stereo { l = el, r = er } * echo;
+
+band = drums + pan(line, 0.5) + keys + bells + wet + pad;
+mix  = soft_clip(band, 1.5) * volume;
+
+// the picture: the bar as a row of steps, and a lane each for the drums, the
+// bass, the two arps and the pad
+drum_level = max(drums.kick_level, max(drums.snare_level, drums.hat_level));
+tap mix.l, mix.r, clock.position, clock.measure, clock.bar_steps, clock.beat_steps,
+    drum_level, line.env, max(keys.env, bells.env) * 4, pad.env * 6 -> score;
+
+out = mix;

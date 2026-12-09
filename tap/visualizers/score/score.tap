@@ -1,0 +1,145 @@
+// score.tap: what a clock and its players are doing, as a step grid that
+// writes itself.
+//
+// Along the top is the bar being played, a cell a step, taller where a beat
+// begins, with the step of the moment lit; beside it four lamps count the
+// bars in fours.  Under it are four lanes, one for each player, over as many
+// whole bars as fit in 64 steps: as the playhead crosses a step, each lane
+// writes how loud its player was there, so a pattern draws itself on the
+// first pass and is redrawn on every pass after.  Along the foot is the
+// last five seconds of the output, the left side above the line and the
+// right below.
+//
+// It reads ten inputs: the output's two sides; the step of the bar being
+// played and the bar, and the meter as steps in a bar and steps in a beat
+// (the `position`, `measure`, `bar_steps` and `beat_steps` of the conductor
+// in ../sequencing/conductor.tap); and a level, 0..1, for each of four
+// lanes, with 0 for a lane nothing plays in.
+//
+//   use "../visualizers/score";
+//   tap mix.l, mix.r, clock.position, clock.measure, clock.bar_steps, clock.beat_steps,
+//       drums.level, bass.level, 0, 0 -> score;
+meta { rate = 48000; channels = 2; visualizer = "score"; }
+
+const COLS = 64;                          // steps the lanes have room for
+const TAPE = 464;                         // columns of tape along the foot, one every 11 ms
+
+viz score 512x256 (left, right, pos, bar, size, division, a, b, c, d) {
+  state cell[4 * COLS] = 0;               // how loud each lane was at each step on show
+  state lamp[4] = 0;                      // each lane now, falling
+  state was = 0;                          // the column a frame ago, and one: 0 is none yet
+  state tl[TAPE] = 0;                     // the tape: the peak of each side, column by column
+  state tr[TAPE] = 0;
+  state head = 0;                         // the newest column
+  state owed = 0;                         // columns owed to the tape, and the part of one
+
+  sat(v)    = clamp(v, 0, 1);
+  add(p, q) = rgb(p.r + q.r, p.g + q.g, p.b + q.b);
+  ink(lane) = if lane == 0 then #ff9a3c else if lane == 1 then #ff4f7b else if lane == 2 then #3fd8ff else #b78bff;
+
+  S    = clamp(floor(size[n - 1] + 0.5), 1, COLS);        // steps in a bar
+  D    = max(floor(division[n - 1] + 0.5), 1);            // and in a beat
+  P    = clamp(floor(pos[n - 1] + 0.5), 0, S - 1);        // the step being played
+  B    = floor(bar[n - 1] + 0.5);
+  bars = max(floor(COLS / S), 1);                         // whole bars on show
+  cols = bars * S;
+  col  = (B % bars) * S + P;
+
+  la = max(i < n) a[i];
+  lb = max(i < n) b[i];
+  lc = max(i < n) c[i];
+  ld = max(i < n) d[i];
+  now_at(lane) = sat(if lane == 0 then la else if lane == 1 then lb else if lane == 2 then lc else ld);
+
+  // a new step wipes its column, and every frame adds to it
+  if col + 1 != was {
+    for lane in [0, 1, 2, 3] { cell[lane * COLS + col] = 0; }
+  }
+  was = col + 1;
+  for lane in [0, 1, 2, 3] {
+    cell[lane * COLS + col] = max(cell[lane * COLS + col], now_at(lane));
+    lamp[lane] = max(now_at(lane), lamp[lane] * exp(-1 / (160ms * fps)));
+  }
+
+  fill(#07080c);
+
+  GX = 40;                                // the grid: 464 across
+  GW = 464;
+
+  // the bar: a cell a step, taller where a beat begins
+  BW = GW / S;
+  for i in 0..S {
+    x0   = GX + i * BW;
+    beat = i % D == 0;
+    rect(x0 + 1 .. x0 + max(BW - 1, 2), (if beat then 10 else 16) .. 34,
+         if i == P then #ffffff else if i < P then (if beat then #56607a else #2c3242) else (if beat then #2a3040 else #171a22));
+  }
+  // the bars, counted in fours
+  for k in 0..4 {
+    rect(6 + k * 7 .. 11 + k * 7, 22 .. 34, if B % 4 == k then #ffd66b else #23262e);
+  }
+  text(6, 10, "BAR");
+
+  // the lanes
+  CW = GW / cols;
+  LH = 34;
+  for lane in [0, 1, 2, 3] {
+    y0 = 48 + lane * (LH + 5);
+    for k in 0..cols {
+      x0   = GX + k * CW;
+      x1   = x0 + max(CW - 1, 2);
+      v    = cell[lane * COLS + k];
+      here = k == col;
+      back = if k % S == 0 then #181c27 else if (k % S) % D == 0 then #11141c else #0c0e14;
+      rect(x0 + 1 .. x1, y0 .. y0 + LH, if here then add(back, #141824) else back);
+      if v > 0.02 {
+        top = y0 + LH - 3 - v * (LH - 6);
+        rect(x0 + 1 .. x1, top .. y0 + LH, ink(lane) * (0.35 + 0.65 * v) * (if here then 1.5 else 1));
+        rect(x0 + 1 .. x1, top .. top + 1, mix(ink(lane), #ffffff, 0.6));
+      }
+    }
+    // the first step of each bar on show
+    for k in 0..bars { rect(GX + k * S * CW .. GX + k * S * CW + 1, y0 .. y0 + LH, #3a4050); }
+    rect(6 .. 32, y0 + LH - 8 .. y0 + LH - 2, mix(ink(lane) * 0.22, add(ink(lane), #505050), sat(lamp[lane] * 1.5)));
+  }
+  // the playhead
+  rect(GX + col * CW .. GX + col * CW + max(CW, 2), 43 .. 45, #ffffff);
+  rect(GX + col * CW .. GX + col * CW + max(CW, 2), 48 + 4 * (LH + 5) - 3 .. 48 + 4 * (LH + 5) - 1, #ffffff);
+
+  // the output: the last five seconds, left above the line and right below
+  pl   = max(i < n) abs(left[i]);
+  pr   = max(i < n) abs(right[i]);
+  owed = owed + 1 / (11ms * fps);
+  new  = min(floor(owed), TAPE);
+  owed = owed - floor(owed);
+  for j in 0..new {
+    tl[(head + 1 + j) % TAPE] = pl;
+    tr[(head + 1 + j) % TAPE] = pr;
+  }
+  head = (head + new) % TAPE;
+  MID = 228;
+  for x in 0..TAPE {
+    k   = (head + 1 + x) % TAPE;
+    far = 0.3 + 0.7 * x / TAPE;                           // the oldest fade into the dark
+    vline(GX + x, MID - sat(tl[k] * 1.5) * 22 .. MID, #6fe0c8 * far);
+    vline(GX + x, MID + 1 .. MID + 1 + sat(tr[k] * 1.5) * 22, #4aa7ff * far);
+  }
+  rect(GX .. GX + GW, MID .. MID + 1, #2c3242);
+}
+
+// ---- a test signal: a clock of its own, and four things that follow it ----------
+// (the examples in ../sequencing do this properly, with a conductor)
+
+turn  = phasor(8hz);                      // a sixteenth at 120
+step  = if turn < turn' then step' + 1 else step';
+blip(every, from) = exp(-12 * ((step - from) % every + turn) / every)
+                  * (if step >= from then 1 else 0);
+e0 = blip(4, 0);
+e1 = blip(8, 4);
+e2 = blip(3, 0);
+e3 = blip(16, 2);
+sig = (sine(110hz) * e0 + noise() * 0.3 * e1 + sine(880hz) * 0.4 * e2 + sine(330hz) * 0.5 * e3) * 0.4;
+both = stereo { l = sig, r = sig };
+
+tap both.l, both.r, step % 16, floor(step / 16), 16, 4, e0, e1, e2, e3 -> score;
+out = both;
