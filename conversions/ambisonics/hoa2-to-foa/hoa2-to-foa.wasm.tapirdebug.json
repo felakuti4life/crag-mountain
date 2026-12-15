@@ -313,7 +313,7 @@
       "id": 23,
       "op": "tapir.channel_join",
       "name": "",
-      "file": "/tmp/tmpybgd0vya/hoa2-to-foa.wrapper.mlir",
+      "file": "/tmp/tmpr537bcyg/hoa2-to-foa.wrapper.mlir",
       "line": 8,
       "col": 14,
       "graph_stack": [],
