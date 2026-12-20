@@ -1,0 +1,177 @@
+// wind.tap: the wind, and what the graphs in this folder share.
+//
+// Every graph here takes the same three things:
+//
+//   Wind direction       where the wind comes from, in degrees clockwise
+//                        from north, as a weather report gives it
+//   Wind force           its mean speed, in metres a second
+//   Listening direction  where the listener faces, or the microphone points,
+//                        on the same compass
+//
+// A graph that makes the sound of an object puts the object straight ahead
+// of the listener, so turning the listening direction walks the listener
+// round it: with the two directions equal the listener stands downwind of
+// the object and looks into the wind.
+//
+// The wind is not steady.  `gale` turns the mean speed and direction into
+// the speed and direction of the moment, with gusts and lulls that have the
+// spectrum of turbulence: power falling as f^(-5/3), the slowest eddy as
+// long as the wind takes to cross 50 metres.  A stronger wind therefore
+// gusts faster as well as harder.  Every graph is given the same `gale`, so
+// in a scene the whistle rises and the sign rattles on the same gust.
+//
+//   use gale, air_bed, ears from "wind";
+//
+//   w   = gale(wind.force, wind.direction, wind.gusts, 1);   // w.speed, w.from
+//   out = air_bed(w.speed, w.from, look = listen.direction);
+//
+// What is fast enough to hear is made from noise with the same spectrum
+// (`kolmogorov`, `flurry`), so the turbulence a graph hears is the
+// continuation of the gusts it follows.
+//
+// On its own this file is the wind with nothing in it: `air_bed`, the sound
+// the air makes on everything it passes, a little louder and brighter in
+// the ear that faces it.
+
+meta { rate = 48000; channels = 2; }
+
+// ---- air ----------------------------------------------------------------------
+const RHO      = 1.2;                     // density of air, kg/m3
+const SOUND    = 343;                     // speed of sound, m/s
+const SCALE    = 50;                      // length of the largest gust, m
+const NEAR     = 5;                       // the distance the sources are levelled for, m
+
+def rad(d)  = d * pi / 180;
+def cosd(d) = cos(d * pi / 180);
+def sind(d) = sin(d * pi / 180);
+// The Beaufort number of a wind speed in m/s: 4 a moderate breeze, 8 a gale, 12 a hurricane.
+def beaufort(u) = (max(u, 0) / 0.836) ^ (2 / 3);
+
+// ---- turbulence ---------------------------------------------------------------
+// Turbulence as a control signal: mean 0, variance 1, power falling as
+// f^(-5/3) from `rate` up to 64 times `rate`.  Seven octaves of `wander`,
+// each 2^(-1/3) the size of the one below.
+def turb(rate, seed: c = 0) =
+  (sum(k < 7) 2 ^ (-k / 3) * wander(rate * 2 ^ k, seed + 17 * k)) / 0.785;
+
+// The wind at a place.  `speed` is in m/s and never negative: its logarithm
+// is what wanders, so gusts stand further above the mean than lulls fall
+// below it, as they do.  `from` is in degrees and swings about `direction`
+// by roughly `gustiness` radians.  `gustiness` is the turbulence intensity:
+// 0.1 over open water, 0.2 over fields, 0.3 and more among buildings.
+struct air { speed: float; from: float; }
+def gale(force, direction, gustiness, seed: c = 0) {
+  slow = max(force, 0.5) / SCALE * 1hz;
+  return air {
+    speed = force * exp(gustiness * turb(slow, seed) - 0.5 * gustiness * gustiness),
+    from  = direction + 57 * gustiness * turb(0.6 * slow, seed + 500)
+  };
+}
+
+// White noise coloured to f^(-5/3) between 5 Hz and 5 kHz, within 1.5 dB:
+// six one-pole filters two octaves apart.  Its power per hertz at f is
+// f^(-5/3) whatever the sample rate.
+def kolmogorov(white = noise()) {
+  bank = onepole(white, 5hz) + 0.205 * onepole(white, 20hz) + 0.042 * onepole(white, 80hz)
+       + 0.00862 * onepole(white, 320hz) + 0.00177 * onepole(white, 1280hz) + 0.00036 * onepole(white, 5120hz);
+  return bank * 0.2374 * sqrt(sr);
+}
+
+// The part of the turbulence that is fast enough to hear, in m/s, in a wind
+// of `u` m/s: the spectrum of `gale`, carried on upwards from where its
+// gusts stop.  It scales with the wind of the moment, so a gust is rougher
+// as well as faster.
+def flurry(u, intensity, white = noise()) {
+  top  = 1.28 * max(u, 0.5) * 1hz;                       // where the gusts of `gale` stop
+  k    = kolmogorov(white);
+  return intensity * u * (max(u, 0.01) / SCALE) ^ (1 / 3) * 0.843 * (k - onepole(k, top));
+}
+
+// ---- on the way to the listener -------------------------------------------------
+// A level that rises quickly and falls slowly, for meters and gain control.
+def follow(x, up, down) {
+  a = abs(x);
+  y = y' + (if a > y' then 1 - exp(-1 / (up * sr)) else 1 - exp(-1 / (down * sr))) * (a - y');
+  return y;
+}
+
+// A rigid body between the source and the listener.  `turn` is how far round
+// the body the listener is from the side the sound leaves, in degrees: 0 in
+// front, 180 right behind.  `size` is the body's width in metres; sound
+// longer than that bends round it, and the rest is lost.
+def shadow(x, turn, size) {
+  hid = 0.5 - 0.5 * cosd(turn);
+  k   = hid * hid * (3 - 2 * hid);
+  return (1 - 0.3 * k) * lerp(x, onepole(x, SOUND / (2 * max(size, 0.02))), 0.9 * k);
+}
+
+// What the wind does to a sound that has `distance` metres to travel.
+// `down` is the angle between the way the wind blows and the way the sound
+// goes, in degrees: 0 for a listener downwind of the source.  The level
+// falls with distance (1 at `NEAR`), the air takes the top off, a listener
+// upwind is in the lee of the sound as the wind bends it upwards, and
+// turbulence on the way makes the level waver.
+def carry(x, down, distance, u, seed: c = 0) {
+  far     = max(distance, 1);
+  against = max(-cosd(down), 0);
+  lost    = 12 * tanh(far * u / 800) * against - 1.5 * tanh(far * u / 800) * max(cosd(down), 0);
+  waver   = min(5, 0.03 * far * (0.5 + against) * sqrt(max(u, 0) / 10)) * turb(0.25 * max(u, 1) * 1hz, seed + 900);
+  air     = lerp(x, onepole(x, min(20000, 400000 / far)), 0.8);
+  dull    = lerp(air, onepole(air, 2500hz), 0.7 * against * tanh(far * u / 800));
+  return dull * (NEAR / far) * (waver - lost).lin;
+}
+
+// A sound at `rel` degrees to the right of where the listener faces, as it
+// reaches the two ears: the far ear hears it up to 0.65 ms late and without
+// its top, and what is behind is duller in both.
+def ears(x, rel) {
+  s    = sind(rel);
+  back = max(-cosd(rel), 0);
+  x1   = lerp(x, onepole(x, 5khz), 0.45 * back);
+  late = 0.00065 * sr * abs(s);                       // in samples: `rel` may come from a graph's input
+  far  = delay(lerp(x1, onepole(x1, 1.6khz), 0.75 * abs(s)), late, max = 1ms, interp = linear) * (1 - 0.25 * abs(s));
+  near = x1 * (1 + 0.15 * abs(s));
+  return stereo { l = if s > 0 then far else near, r = if s > 0 then near else far };
+}
+
+// ---- the air itself --------------------------------------------------------------
+// The sound of the wind with nothing particular in it: every blade, twig
+// and edge it passes makes a little noise, each brighter and much louder as
+// the wind rises, and together they are a roar that opens upwards with the
+// speed, and a hiss above it where there are leaves.  `u` is the wind speed
+// and `from` its direction; the ear turned to the wind hears it a little
+// louder and brighter.
+graph air_bed(u, from) {
+  param look  = 0   [0..360] "Facing";
+  param cover = 0.4 [0..1]   "Cover";            // 0 bare ground, 1 woodland in leaf
+
+  v      = max(u, 0) / 10;
+  side   = sind(from - look);                    // 1 with the wind on the right ear
+  roar(seed: c, tilt) = svf(svf(pink(noise(seed)), (140 + 55 * u) * (1 + 0.25 * tilt) * 1hz, 0.6).low, 60hz).high;
+  hiss(seed: c)       = svf(svf(noise(seed), 2.4khz * (0.7 + 0.5 * v), 0.5).band, 7khz).low;
+  level  = v ^ 2.5 * 0.11;
+  rustle = cover * v ^ 3 * 0.035;
+  // a part both ears share, so the bed has a middle
+  mid    = roar(21, 0);
+  l      = (0.6 * mid + 0.8 * roar(22, -side)) * level * (1 - 0.2 * side) + hiss(24) * rustle;
+  r      = (0.6 * mid + 0.8 * roar(23, side))  * level * (1 + 0.2 * side) + hiss(25) * rustle;
+  out    = stereo { l = l, r = r };
+}
+
+// ---- on its own -------------------------------------------------------------------
+param wind "Wind" {
+  direction = 0    [0..360]  "Direction";
+  force     = 9    [0..40]   "Force";
+  gusts     = 0.22 [0..0.6]  "Gusts";
+}
+param listen "Listening" {
+  direction = 60   [0..360]  "Direction";
+}
+param volume = 0db [-60db..12db] "Volume" : gain;
+
+w   = gale(wind.force, wind.direction, wind.gusts, 1);
+bed = air_bed(w.speed, w.from, look = listen.direction);
+out = bed * volume;
+
+meter speed = w.speed.peak [0..60] as "Speed";
+meter scale = beaufort(w.speed.peak) [0..12] as "Beaufort";

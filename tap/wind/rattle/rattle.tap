@@ -1,0 +1,388 @@
+// rattle.tap: loose things knocking in the wind.
+//
+// A street sign on one slack bolt, a car's mirror glass in its housing, a
+// sash window in its frame, a door on its latch; a gate, a shutter, a
+// garage door, a sheet of tin roof, a scaffold tube, a wire fence, a chain,
+// the rope of a flagpole, a blind, a letterbox, a pane of a greenhouse, a
+// roof tile, the lid of a bin, a stand of bamboo.  Each is a thing with a
+// little room to move, and a rattle is that thing reaching the end of its
+// room: an impact, over and over.  The wind is never heard directly.  It
+// moves the thing at a few hertz, and each knock rings the thing at
+// hundreds or thousands.
+//
+//   the room     The thing sits against one stop, held by its weight or a
+//                spring, with a second stop a little way off.  Between them
+//                it is a mass on a soft mounting: it has a slow note of its
+//                own, far below hearing.  (A rope or a chain hangs free
+//                between its stops and swings at that note.)
+//   the wind     pushes as the square of its speed, three ways at once.  A
+//                steady lean, when it strikes the face at a slant.  A
+//                to-and-fro as eddies leave one edge and then the other,
+//                0.15 x speed / width times a second: 3 a second for a
+//                sign in a fresh breeze, 25 a second for a mirror on the
+//                motorway.  And the buffeting of the gusts themselves.
+//   the knock    Where the thing meets a stop it loses some of its speed
+//                and comes back with the rest, so one arrival is a run of
+//                knocks, each sooner and softer than the last.  A harder
+//                knock is shorter, and so brighter.
+//   the ring     What a knock sets off: ten partials of the thing's shape,
+//                and under them the clatter of all the partials too many to
+//                count, which is most of what a sheet of metal says.  Some
+//                things are several things (the slats of a blind, the links
+//                of a chain, a fence in its clamps), and go on chinking
+//                after the knock.
+//
+// That gives a rattle its three ages as the wind rises.  Below Holds To,
+// nothing but a knock in the gusts.  Above it the thing is lifted off its
+// stop on each swing and dropped back: a tapping in the rhythm of the
+// eddies.  At two or three times Holds To it crosses the whole room and
+// beats on both stops.  And a wind at a slant, strong enough, pins it to the
+// far stop and it is quiet again until a lull lets it go: which is why a
+// rattle so often comes at the start and the end of a gust and not at its
+// height.
+//
+//   Wind direction       square on to the face: the to-and-fro, a steady
+//                        rattle.  At a slant: the lean, and a rattle that
+//                        comes and goes.  Edge on: less of everything.
+//                        Round things (a pole, a chain) mind it less.
+//   Wind force           which of the three ages, how fast, how hard
+//   Listening direction  where the listener faces, with the thing straight
+//                        ahead.  A sign, a gate, a fence or a pane is a
+//                        plate in the open: loud in front and behind, thin
+//                        edge on.  Things set in a car or a wall are muffled
+//                        from behind it.  A pole, a tube, a chain or a cane
+//                        sounds the same all round.
+//
+// What a thing is made of is most of how it is told apart, and more by how
+// long it rings than by its pitch: a material rings for about the same
+// number of cycles whatever the note (steel two thousand, wood a hundred and
+// thirty, plastic seventy), so a partial of wood at 8 kHz is gone in a
+// sixtieth of a second where steel's lasts a quarter.  Size is the pitch,
+// and the pace: a bigger thing is lower and slower.  `Made Of` makes the
+// same thing, as stiff, of something else: of wood it comes out thicker and
+// lighter, so it is higher, duller and shorter, knocks faster, and the wind
+// lifts it sooner.
+//
+// Nothing here is a sample or an envelope.  The knocks are found by moving
+// the thing, sample by sample, and seeing when it arrives.
+
+meta { rate = 48000; channels = 2; }
+
+use gale, turb, shadow, carry, ears, cosd, sind, beaufort from "wind";
+
+// ---- what things are made of ------------------------------------------------------
+// LOSS    the share of its energy a partial loses each radian: it rings for
+//         2.2 / (LOSS x frequency) seconds, if nothing else stops it sooner
+// HARD    how short a knock on it is, against steel on steel (Hertz: stiffer
+//         is shorter, and reaches further up)
+// PITCH   the notes of the same thing made as stiff of this, against steel:
+//         E^(1/6) / sqrt(density)
+// WEIGHT  and its weight: density / E^(1/3)
+const LOSS = 0;  const HARD = 1;  const PITCH = 2;  const WEIGHT = 3;
+//                 loss     hard  pitch weight
+const STEEL     = [0.001,   1,    1,    1   ];
+const ALUMINIUM = [0.00326, 0.6,  1.42, 0.49];
+const GLASS     = [0.0015,  0.6,  1.48, 0.46];
+const CERAMIC   = [0.0055,  0.5,  1.34, 0.56];
+const WOOD      = [0.0163,  0.19, 2.28, 0.19];
+const PLASTIC   = [0.0293,  0.3,  1.25, 0.64];
+
+// ---- the things ---------------------------------------------------------------------
+// WIDTH    m, what the wind sees of it: sets the pace of the eddies
+// OWN      Hz, the note of its mounting (or of its swing)
+// DRAG     how soon that dies
+// STEADY   how much of the wind's push is the eddies' to-and-fro (the rest
+//          is buffeting)
+// LOCK     how far the eddies fall into step with the thing's own swing,
+//          as they do behind a rope or a cane: then it slaps in time
+// FLAT     1 a face the wind can lean on, 0 round
+// LEE      how sheltered it is from a wind behind its face
+// HOLDS    m/s, the wind that first lifts it off its stop
+// SITS     where it rests: -1.3 pressed on its stop, nearer 0 hanging free
+// SPRING   how lively its knocks are, against Bounce
+// NEAR FAR how loud a knock is on the stop it rests on, and on the other
+// PARTS    how much it is several loose things and not one
+// LOW      Hz, its lowest partial that is heard
+// RINGS    s, how long its mounting and the air let it ring
+// DAMP     its loss against the plain material's: putty and a frame add to
+//          it, a thin sheet hung free has less
+// TOP      Hz, how far up a knock of speed 1 reaches
+// DENSE    how much of it is clatter and not notes
+// SCATTER  how much it goes on chinking after a knock,
+// GRAIN    how many chinks a second,
+// SHIVER   and for how long, s
+// PLATE    1 it stands in the open and sounds to both sides, thin edge on
+// BODY     m, the width of what it is set in and is hidden by from behind;
+//          0 for a thing that sounds all round
+// LOUD     how loud
+const WIDTH = 0;  const OWN = 1;  const DRAG = 2;  const STEADY = 3;  const LOCK = 4;  const FLAT = 5;
+const LEE = 6;  const HOLDS = 7;  const SITS = 8;  const SPRING = 9;  const NEAR = 10;  const FAR = 11;
+const PARTS = 12;  const LOW = 13;  const RINGS = 14;  const DAMP = 15;  const TOP = 16;  const DENSE = 17;
+const SCATTER = 18;  const GRAIN = 19;  const SHIVER = 20;  const PLATE = 21;  const BODY = 22;  const LOUD = 23;
+//                 width  own  drag  steady  lock  flat  lee  holds  sits  spring  near  far  parts  low   rings  damp  top    dense  scatter  grain  shiver  plate  body  loud
+const SIGN      = [0.6,   7,   0.04, 0.75,   0,    1,    0,   7,     -1.3, 1,      1,    1,   0,     230,  0.45,  1,    8000,  0.5,   0,       700,   0.1,    1,     0.6,  0.7];  // 0.6 m of aluminium sheet on a post
+const MIRROR    = [0.18,  30,  0.08, 0.6,    0,    1,    0.5, 7,     -1.3, 1,      1,    1,   0,     420,  0.05,  1,    2500,  0,     0,       700,   0.1,    0,     1.8,  1];  // a car's mirror glass in its plastic shell
+const WINDOW    = [2.5,   12,  0.1,  0.25,   0,    1,    0.5, 7,     -1.3, 1,      1,    1,   0,     150,  0.14,  7,    3500,  0,     0,       700,   0.1,    0,     6,    1];  // a sash in its wooden frame
+const DOOR      = [4,     9,   0.12, 0.2,    0,    1,    0.5, 7,     -1.3, 1,      1,    1,   0,     85,   0.09,  1,    1800,  0,     0,       700,   0.1,    0,     6,    1];  // a wooden door on its latch
+const GATE      = [1.2,   28,  0.06, 0.4,    0,    0.7,  0,   6,     -1.3, 1.3,    1,    1,   0,     95,   0.45,  1,    12000, 0.35,  0.15,    300,   0.3,    1,     0.3,  0.7];  // a tubular steel gate on its latch
+const SHUTTER   = [0.5,   0.7, 0.05, 0.3,    0,    1,    0.5, 6,     -1.3, 0.7,    1,    1.6, 0,     95,   0.7,   0.7,  9000,  0.8,   0,       700,   0.1,    0,     6,    1.4];  // a wooden shutter off its hook, between frame and wall
+const GARAGE    = [2.4,   0.9, 0.1,  0.15,   0,    1,    0.6, 9,     -1.3, 0.5,    1,    1,   0,     188,  1.1,   1.5,  5000,  1.3,   0.1,     300,   0.3,    0,     6,    0.6];  // a steel garage door in its tracks
+const ROOF      = [1,     3,   0.08, 0.3,    0,    1,    0.3, 9,     -1.3, 0.8,    1.3,  0.6, 0.4,   72,   0.55,  1,    4000,  1.0,   0.25,    600,   0.3,    0,     4,    0.8];  // a corrugated steel sheet with a fixing gone
+const SCAFFOLD  = [0.4,   1.8, 0.08, 0.2,    0,    0.3,  0,   10,    -1.1, 0.9,    1,    1,   0,     380,  2,     1,    5000,  0.03,  0,       700,   0.1,    0,     0,    1.6];  // a steel scaffold tube loose in its coupler
+const FENCE     = [0.5,   3.5, 0.06, 0.2,    0,    0.6,  0,   6,     -1.1, 1.1,    1,    1,   1,     870,  0.9,   1,    9000,  0.5,   0.35,    500,   0.5,    1,     0.3,  0.5];  // steel mesh panels in their clamps
+const CHAIN     = [0.08,  2.5, 0.06, 0.2,    0.7,  0.3,  0,   5,     0.3,  0.6,    0.3,  1,   1,     2400, 0.25,  6,    14000, 1.2,   1.2,     250,   0.6,    0,     0,    0.5];  // a steel chain hanging against a post
+const FLAGPOLE  = [0.1,   2.6, 0.05, 0.6,    1,    0.4,  0,   5,     0.5,  0.5,    0,    1,   0,     700,  0.6,   0.5,  5000,  0.5,   0,       700,   0.1,    0,     0,    1.4];  // the rope and its clip on a hollow aluminium pole
+const BLIND     = [0.25,  4,   0.08, 0.2,    0.3,  1,    0.7, 3,     -0.9, 0.9,    0.8,  1,   1,     1250, 0.4,   0.4,  9000,  1.5,   0.3,     250,   0.25,   0,     6,    0.25];  // aluminium slats at an open window
+const LETTERBOX = [0.25,  4,   0.1,  0.1,    0,    1,    0.7, 9,     -1.3, 0.9,    1.4,  0.4, 0,     850,  0.4,   1,    10000, 1.4,   0,       700,   0.1,    0,     4,    0.3];  // a sprung steel flap in a door
+const PANE      = [0.6,   3,   0.08, 0.2,    0,    1,    0.2, 8,     -1.3, 1.2,    1,    1,   0,     700,  0.8,   1,    7000,  0.35,  0,       700,   0.1,    1,     0.6,  0.5];  // a pane of a greenhouse in its clips
+const TILE      = [0.3,   3,   0.1,  0.2,    0,    1,    0.5, 17,    -1.3, 1.3,    1.3,  0.7, 0.4,   560,  0.25,  1,    8000,  0.8,   0,       700,   0.1,    0,     6,    0.7];  // clay roof tiles lifting on their nibs
+const BIN       = [0.6,   1.0, 0.15, 0.2,    0,    0.4,  0.2, 11,    -1.3, 0.4,    1.4,  0.5, 0,     235,  0.5,   1,    900,   0.9,   0,       700,   0.1,    0,     0.8,  2.2];  // the lid of a plastic wheeled bin
+const BAMBOO    = [0.3,   3,   0.04, 0.3,    0.6,  0.2,  0,   4,     -0.2, 1,      1,    1,   0.9,   620,  0.32,  0.25, 2800,  1.2,   0,       700,   0.1,    0,     0,    0.3];  // bamboo canes knocking together
+
+// What each rings at, as multiples of its lowest note, and how strongly.
+// A sheet with free edges (the sign, and the flap, the tile and the pane
+// with their own strengths); a plastic shell with a glass in it; a pane in
+// a wooden frame; a slab with a metal latch; a frame of tube; a board; a
+// pressed steel panel; a corrugated sheet; a long tube far up its series of
+// bending notes, which is where a scaffold tube and a flagpole are heard
+// (a bar's notes go as 3.01^2, 5^2, 7^2, ...: these are the 11^2 to 29^2
+// and the 21^2 to 39^2); a mesh; links; a thin slat; a hollow box; a cane.
+const PLATE_F  = [1, 1.47, 1.81, 2.6, 3.38, 4.56, 5.42, 6.9, 8.3, 10.7];
+const SIGN_G   = [0.4, 0.6, 0.8, 0.9, 0.8, 0.9, 0.8, 0.7, 0.6, 0.5];
+const FLAP_G   = [1, 0.5, 0.4, 0.5, 0.8, 0.7, 0.4, 0.3, 0.2, 0.15];
+const TILE_G   = [0.5, 0.7, 0.9, 1, 0.8, 0.7, 0.5, 0.4, 0.3, 0.2];
+const PANE_G   = [0.3, 0.4, 0.5, 0.7, 1, 0.6, 0.8, 0.5, 0.5, 0.3];
+const MIRROR_F = [1, 1.62, 2.3, 3.1, 4.2, 5.3, 6.9, 8.2, 10.5, 13];
+const MIRROR_G = [1, 0.8, 0.6, 0.5, 0.35, 0.3, 0.2, 0.2, 0.12, 0.1];
+const WINDOW_F = [1, 1.52, 2.1, 2.95, 4.3, 6.2, 8.8, 11.9, 15.6, 21];
+const WINDOW_G = [1, 0.7, 0.5, 0.4, 0.3, 0.35, 0.4, 0.3, 0.25, 0.15];
+const DOOR_F   = [1, 1.9, 3.1, 5.2, 8.2, 13, 21, 36, 47, 58];
+const DOOR_G   = [1, 0.7, 0.4, 0.3, 0.35, 0.15, 0.1, 0.12, 0.15, 0.1];
+const GATE_F   = [1, 2.1, 3.9, 5.1, 7.1, 10, 13.2, 16.7, 20, 23.6];
+const GATE_G   = [0.6, 0.8, 0.6, 0.9, 1, 0.8, 0.7, 0.6, 0.6, 0.5];
+const BOARD_F  = [1, 2.37, 4.1, 5.7, 8.2, 10.9, 14, 18, 23, 30];
+const BOARD_G  = [1, 1, 0.8, 0.9, 0.8, 0.8, 0.6, 0.5, 0.4, 0.3];
+const PANEL_F  = [1, 2.24, 3.3, 4.55, 6.23, 7.48, 8.6, 11, 13.9, 15.6];
+const PANEL_G  = [0.9, 0.7, 0.6, 0.75, 0.7, 0.75, 1, 0.6, 1, 0.65];
+const SHEET_F  = [1, 1.8, 2.8, 3.4, 4.6, 6.1, 8.3, 11.5, 16, 23];
+const SHEET_G  = [1, 1, 0.7, 0.5, 0.5, 0.4, 0.4, 0.35, 0.3, 0.25];
+const TUBE_F   = [1, 1.4, 1.86, 2.39, 2.98, 3.64, 4.36, 5.16, 6.02, 6.95];
+const TUBE_G   = [0.5, 0.8, 1, 0.6, 0.5, 0.4, 0.3, 0.25, 0.2, 0.15];
+const POLE_F   = [1, 1.2, 1.42, 1.65, 1.91, 2.18, 2.47, 2.78, 3.1, 3.45];
+const POLE_G   = [0.45, 0.45, 0.55, 0.5, 0.6, 1, 0.9, 0.7, 0.5, 0.4];
+const MESH_F   = [1, 1.16, 1.34, 1.51, 1.9, 2.6, 3.4, 4.6, 6.1, 8.2];
+const MESH_G   = [0.7, 0.8, 0.9, 0.8, 1, 0.8, 0.7, 0.6, 0.5, 0.4];
+const LINKS_F  = [1, 1.19, 1.47, 1.82, 2.2, 2.7, 3.1, 3.7, 4.3, 5.1];
+const LINKS_G  = [0.6, 0.8, 1, 0.9, 1, 0.8, 0.9, 0.7, 0.6, 0.5];
+const SLAT_F   = [0.3, 1, 1.6, 2.42, 2.81, 3.4, 4, 4.86, 5.6, 6.6];
+const SLAT_G   = [0.2, 0.6, 0.3, 0.35, 0.5, 0.3, 0.45, 0.5, 0.3, 0.2];
+const BOX_F    = [1, 1.45, 2.17, 2.52, 3.25, 3.7, 4.6, 5.6, 6.8, 8.9];
+const BOX_G    = [1, 0.5, 0.35, 0.3, 0.2, 0.2, 0.12, 0.1, 0.06, 0.05];
+const CANE_F   = [1, 1.19, 1.36, 2.76, 3.4, 5.4, 7.1, 8.93, 11, 13.3];
+const CANE_G   = [1, 0.8, 0.7, 0.6, 0.35, 0.35, 0.15, 0.2, 0.1, 0.1];
+
+// A thing with room to move.  Its place runs from -1, the stop it rests on,
+// to 1, the stop across the gap.  `push` is the force on it, in units of
+// what its mounting gives when it is a whole gap from the middle.  `own` is
+// the mounting's note and `drag` its damping.  At a stop the thing turns
+// back with `bounce` of the speed it came with.  `near` and `far` are that
+// speed, for one sample, when it meets one stop or the other: 1 is the
+// speed of a free swing from stop to stop.  It starts at `rest`, where it
+// lies in still air, and not in the middle of its room: else every start
+// would be a knock that no wind made.
+struct knocks { near: float; far: float; place: float; }
+def loose(push, own, drag, bounce, rest) {
+  w    = tau * own / sr;
+  up   = min(up' + 1, 2);                 // up' is 0 on the first sample only
+  v1   = v' + w * w * (push - x') - 2 * drag * w * v';
+  x1   = if up' > 0 then x' + v1 else clamp(rest, -1, 1);
+  met  = abs(x1) > 1;
+  x    = clamp(x1, -1, 1);
+  v    = if up' > 0 then (if met then -bounce * v1 else v1) else 0;
+  hard = abs(v1) / w;
+  told = met && hard > 0.03;              // resting on a stop is not a knock
+  return knocks {
+    near  = if told && x1 < 0 then hard else 0,
+    far   = if told && x1 > 0 then hard else 0,
+    place = x
+  };
+}
+
+// A knock as the thing feels it: a harder one is over sooner (Hertz), so it
+// reaches further up, and the hardest give a little, so they are not as
+// loud as their speed.  `top` is how far up a knock of speed 1 reaches.
+def blow(hit, top) {
+  held = if hit > 0 then hit else held';
+  edge = clamp(top * max(held, 0.02) ^ 0.4, 80, 16000);
+  return onepole(onepole(hit / (1 + hit / 3), edge), edge);
+}
+
+// What is left of a knock `t` seconds on: it falls 60 dB in that time.
+def linger(hit, t) {
+  keep = 1 - 6.908 / (max(t, 0.002) * sr);     // 10 ^ (-3 / samples), near enough
+  left = max(hit, left' * keep);
+  return left;
+}
+
+graph rattle(u, from) {
+  param thing    = sign | mirror | window | door
+                 | gate | shutter | garage | roof | scaffold | fence | chain
+                 | flagpole | blind | letterbox | pane | tile | bin | bamboo;
+  param made     = built | steel | aluminium | glass | ceramic | wood | plastic;
+  param look     = 0    [0..360]    "Heard Facing";
+  param distance = 5    [1..200]    "Distance m";
+  param faces    = 350  [0..360]    "Faces";         // the way the thing's face looks
+  param holds    = 0    [0..40]     "Holds To";      // the wind, m/s, that first lifts it off its stop; 0 is the thing's own
+  param slack    = 0.5  [0..1]      "Slack";         // how much room it has
+  param bounce   = 0.5  [0..0.9]    "Bounce";        // how much of its speed a knock gives back
+  param scale    = 1    [0.4..2.5]  "Size";          // bigger is slower and lower
+  param ring     = 1    [0.2..4]    "Ring";          // how long it sounds
+
+  def of(i: c) {
+    return match thing {
+      sign => SIGN[i], mirror => MIRROR[i], window => WINDOW[i], door => DOOR[i],
+      gate => GATE[i], shutter => SHUTTER[i], garage => GARAGE[i], roof => ROOF[i],
+      scaffold => SCAFFOLD[i], fence => FENCE[i], chain => CHAIN[i], flagpole => FLAGPOLE[i],
+      blind => BLIND[i], letterbox => LETTERBOX[i], pane => PANE[i], tile => TILE[i],
+      bin => BIN[i], bamboo => BAMBOO[i]
+    };
+  }
+  // what it is made of as built, and what it is made of now
+  def born(i: c) {
+    return match thing {
+      sign => ALUMINIUM[i], mirror => PLASTIC[i], window => GLASS[i], door => WOOD[i],
+      gate => STEEL[i], shutter => WOOD[i], garage => STEEL[i], roof => STEEL[i],
+      scaffold => STEEL[i], fence => STEEL[i], chain => STEEL[i], flagpole => ALUMINIUM[i],
+      blind => ALUMINIUM[i], letterbox => STEEL[i], pane => GLASS[i], tile => CERAMIC[i],
+      bin => PLASTIC[i], bamboo => WOOD[i]
+    };
+  }
+  def stuff(i: c) {
+    return match made {
+      built => born(i), steel => STEEL[i], aluminium => ALUMINIUM[i], glass => GLASS[i],
+      ceramic => CERAMIC[i], wood => WOOD[i], plastic => PLASTIC[i]
+    };
+  }
+  pitch  = stuff(PITCH) / born(PITCH);
+  weight = stuff(WEIGHT) / born(WEIGHT);
+  loss   = stuff(LOSS) * of(DAMP);
+
+  // A heavier thing swings slower on the same mounting and needs more wind
+  // (the wind's push goes as its speed squared, so the wind as the root of
+  // the weight); and what holds it steals less of its ring.
+  width  = scale * of(WIDTH);
+  own    = of(OWN) * (1.5 - slack) / scale / sqrt(weight) * 1hz;
+  lift   = (if holds > 0 then holds else of(HOLDS)) * sqrt(weight);
+  low    = of(LOW) * pitch / scale;
+  rings  = of(RINGS) * ring * clamp(sqrt(weight), 0.6, 1.6);
+  top    = of(TOP) * stuff(HARD) / born(HARD);
+  steady = of(STEADY);
+  spring = clamp(bounce * of(SPRING), 0, 0.92);
+
+  // The wind on the face.  `slant` is its angle off the face: 0 square on.
+  slant  = from - faces;
+  behind = max(-cosd(slant), 0);
+  here   = max(u, 0) * (1 + 0.12 * turb(max(u, 1) / max(width, 0.1) * 0.5hz, 411)) * (1 - of(LEE) * behind);
+  load   = 0.3 * (here / lift) * (here / lift);
+  lean   = 0.9 * sind(2 * slant) * of(FLAT);
+  square = lerp(1, 0.2 + 0.8 * abs(cosd(slant)), of(FLAT));
+
+  // The three pushes.  The eddies keep rough time, not strict.
+  beat   = lerp(0.15 * here / width * 1hz, own, of(LOCK)) * (1 + 0.25 * (1 - of(LOCK)) * wander(0.4 * here / width * 1hz, 412));
+  swing  = sin(tau * phasor(beat)) * (0.8 + 0.45 * wander(0.3 * here / width * 1hz, 413));
+  buffet = turb(max(here, 1) / width * 0.7hz, 414);
+  push   = of(SITS) + load * (lean + square * (steady * swing + (1 - steady) * 1.1 * buffet));
+
+  // A thing of parts is three loose things in the one wind, each a little
+  // slower than the last and with a draught of its own.  (The `if`s below
+  // on a thing's own numbers are for a caller that fixes `thing`: what that
+  // thing has none of is then never worked out.)
+  one    = loose(push, own, of(DRAG), spring, of(SITS));
+  two    = loose(push + 0.35 * load * wander(2.3hz, 422), 0.83 * own, of(DRAG), spring, of(SITS));
+  three  = loose(push + 0.35 * load * wander(3.1hz, 423), 0.66 * own, of(DRAG), spring, of(SITS));
+  parts  = of(PARTS);
+
+  // The stop it rests on is the softer of the two: a seal, a bush, paint.
+  nears  = one.near + (if parts > 0 then parts * (two.near + three.near) else 0);
+  fars   = one.far  + (if parts > 0 then parts * (two.far + three.far) else 0);
+  hit    = of(NEAR) * blow(nears, 0.6 * top) + 1.4 * of(FAR) * blow(fars, top);
+
+  // A thing of many parts goes on chinking after a knock: small knocks at
+  // random, fewer and fainter as the shake dies away (Cook's shakers).
+  struck = max(max(one.near * of(NEAR), one.far * of(FAR)),
+               if parts > 0 then parts * max(max(two.near * of(NEAR), two.far * of(FAR)), max(three.near * of(NEAR), three.far * of(FAR))) else 0);
+  given  = struck / (1 + struck / 3);
+  spark  = noise(421);
+  chink  = if abs(spark) > 1 - of(GRAIN) / sr then spark * linger(given, of(SHIVER)) else 0;
+  drive  = hit + (if of(SCATTER) > 0 then 0.25 * of(SCATTER) * onepole(chink, top) else 0);
+
+  // What the knock rings.  A partial stops when its mounting and the air
+  // stop it (`rings`, whatever its note) or when what it is made of does
+  // (so many cycles, whatever its note), whichever is sooner.
+  //
+  // Ten partials are the ones that can be told apart.  A sheet or a panel
+  // has hundreds more, too close to count, and a knock wakes a different
+  // handful each time: so round every other one of the ten goes a crowd of
+  // its neighbours, which is noise in a band, dying as the partial does.
+  // The crowd is the clatter of a thing; the partials are its note.
+  t60(f) = rings / (1 + f * loss * rings / 2.2);
+  def tone(k: c) {
+    return clamp(low * (match thing {
+      sign => PLATE_F[k], mirror => MIRROR_F[k], window => WINDOW_F[k], door => DOOR_F[k],
+      gate => GATE_F[k], shutter => BOARD_F[k], garage => PANEL_F[k], roof => SHEET_F[k],
+      scaffold => TUBE_F[k], fence => MESH_F[k], chain => LINKS_F[k], flagpole => POLE_F[k],
+      blind => SLAT_F[k], letterbox => PLATE_F[k], pane => PLATE_F[k], tile => PLATE_F[k],
+      bin => BOX_F[k], bamboo => CANE_F[k]
+    }), 30, 16000);
+  }
+  def share(k: c) {
+    return match thing {
+      sign => SIGN_G[k], mirror => MIRROR_G[k], window => WINDOW_G[k], door => DOOR_G[k],
+      gate => GATE_G[k], shutter => BOARD_G[k], garage => PANEL_G[k], roof => SHEET_G[k],
+      scaffold => TUBE_G[k], fence => MESH_G[k], chain => LINKS_G[k], flagpole => POLE_G[k],
+      blind => SLAT_G[k], letterbox => FLAP_G[k], pane => PANE_G[k], tile => TILE_G[k],
+      bin => BOX_G[k], bamboo => CANE_G[k]
+    };
+  }
+  def partial(k: c) {
+    f = tone(k);
+    q = clamp(t60(f) * f / 2.2, 1.2, 2000);
+    return share(k) * svf(drive, f, q).band * sr / (tau * f);
+  }
+  def crowd(k: c) {
+    f = tone(k);
+    return share(k) * onepole(svf(noise(440 + k) * linger(given, t60(f)), f, 4).band, 2 * f) / sqrt(0.333 * tau * f / sr);
+  }
+  sound  = ((sum(k < 10) partial(k)) + (if of(DENSE) > 0 then 2.1 * of(DENSE) * (sum(j < 5) crowd(2 * j)) else 0)) * of(LOUD);
+
+  // Round the thing.  `turned` is the listener's angle off its face.
+  turned = look + 180 - faces;
+  open   = sound * sqrt(0.1 + 0.9 * cosd(turned) * cosd(turned));
+  around = if of(BODY) > 0 then shadow(sound, turned, of(BODY)) else sound;
+  heard  = lerp(around, open, of(PLATE)) * (0.4 + 1.2 * slack);
+
+  out = carry(heard, look - from, distance, u, 7) * 0.04;
+
+  out param knock = struck.peak [0..8];
+  out param reach = (0.5 + 0.5 * one.place).peak [0..1];
+}
+
+// ---- on its own -------------------------------------------------------------------
+param wind "Wind" {
+  direction = 0     [0..360]  "Direction";
+  force     = 12    [0..40]   "Force";
+  gusts     = 0.25  [0..0.6]  "Gusts";
+}
+param listen "Listening" {
+  direction = 170   [0..360]  "Direction";
+}
+param volume = 0db [-60db..12db] "Volume" : gain;
+
+w     = gale(wind.force, wind.direction, wind.gusts, 1);
+obj = rattle(w.speed, w.from, look = listen.direction);
+out   = ears(obj * volume, 0);
+
+meter speed = w.speed.peak [0..60]            as "Speed";
+meter scale = beaufort(w.speed.peak) [0..12]  as "Beaufort";
+meter knock = obj.knock [0..8]        as "Knock";
+meter reach = obj.reach [0..1]        as "Reach";

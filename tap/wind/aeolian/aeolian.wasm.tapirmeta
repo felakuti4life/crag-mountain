@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "sample_rate": 48000,
+  "channels": 2,
+  "parameters": [
+    {
+      "name": "wind.direction",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 3.600000e+02,
+      "default": 0.000000e+00,
+      "float_index": 0,
+      "label": "Direction"
+    },
+    {
+      "name": "wind.force",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 4.000000e+01,
+      "default": 1.200000e+01,
+      "float_index": 1,
+      "label": "Force"
+    },
+    {
+      "name": "wind.gusts",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 6.000000e-01,
+      "default": 2.000000e-01,
+      "float_index": 2,
+      "label": "Gusts"
+    },
+    {
+      "name": "listen.direction",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 3.600000e+02,
+      "default": 7.000000e+01,
+      "float_index": 3,
+      "label": "Direction"
+    },
+    {
+      "name": "volume",
+      "type": "float",
+      "min": -6.000000e+01,
+      "max": 1.200000e+01,
+      "default": 0.000000e+00,
+      "unit": "dB",
+      "float_index": 4,
+      "label": "Volume",
+      "subtype": "gain"
+    },
+    {
+      "name": "bars.distance",
+      "type": "float",
+      "min": 1.000000e+00,
+      "max": 2.000000e+02,
+      "default": 5.000000e+00,
+      "float_index": 5,
+      "label": "Distance m"
+    },
+    {
+      "name": "bars.thick",
+      "type": "float",
+      "min": 5.000000e-01,
+      "max": 6.000000e+01,
+      "default": 6.000000e+00,
+      "float_index": 6,
+      "label": "Thickness mm"
+    },
+    {
+      "name": "bars.spread",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 6.000000e-01,
+      "default": 4.000000e-02,
+      "float_index": 7,
+      "label": "Spread"
+    },
+    {
+      "name": "bars.length",
+      "type": "float",
+      "min": 1.000000e-01,
+      "max": 5.000000e+01,
+      "default": 1.200000e+00,
+      "float_index": 8,
+      "label": "Length m"
+    },
+    {
+      "name": "bars.tilt",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 9.000000e+01,
+      "default": 0.000000e+00,
+      "float_index": 9,
+      "label": "Tilt"
+    },
+    {
+      "name": "bars.runs",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.800000e+02,
+      "default": 9.000000e+01,
+      "float_index": 10,
+      "label": "Runs"
+    },
+    {
+      "name": "bars.above",
+      "type": "float",
+      "min": -2.000000e+01,
+      "max": 2.000000e+01,
+      "default": 0.000000e+00,
+      "float_index": 11,
+      "label": "Above m"
+    },
+    {
+      "name": "bars.ring",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 12,
+      "label": "Ring"
+    },
+    {
+      "name": "bars.keynote",
+      "type": "float",
+      "min": 1.000000e+01,
+      "max": 4.000000e+02,
+      "default": 5.500000e+01,
+      "unit": "hz",
+      "float_index": 13,
+      "label": "Note"
+    }
+  ],
+  "samplers": [],
+  "inlined_samplers": [],
+  "texture_samplers": [],
+  "events": [
+  ],
+  "meters": [
+    {
+      "name": "speed",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 6.000000e+01,
+      "float_index": 0,
+      "label": "Speed"
+    },
+    {
+      "name": "scale",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.200000e+01,
+      "float_index": 1,
+      "label": "Beaufort"
+    },
+    {
+      "name": "pitch",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 2.000000e+04,
+      "float_index": 2,
+      "label": "Pitch Hz"
+    },
+    {
+      "name": "note",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 3,
+      "label": "Note Heard"
+    },
+    {
+      "name": "octave",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 4,
+      "label": "Octave Heard"
+    },
+    {
+      "name": "Output left",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 5
+    },
+    {
+      "name": "Output right",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 6
+    }
+  ],
+  "param_outputs": [
+    {
+      "name": "bars.pitch",
+      "type": "float",
+      "out_index": 0,
+      "min": 0.000000e+00,
+      "max": 2.000000e+04
+    },
+    {
+      "name": "bars.note",
+      "type": "float",
+      "out_index": 1,
+      "min": 0.000000e+00,
+      "max": 1.000000e+00
+    },
+    {
+      "name": "bars.octave",
+      "type": "float",
+      "out_index": 2,
+      "min": 0.000000e+00,
+      "max": 1.000000e+00
+    }
+  ],
+  "groups": [
+    {"name": "wind", "label": "Wind"},
+    {"name": "listen", "label": "Listening"}
+  ],
+  "has_visualizer": true,
+  "has_audio_output": true,
+  "viz_width": 1024,
+  "viz_height": 512,
+  "compiled_with": "3434fb8"
+}

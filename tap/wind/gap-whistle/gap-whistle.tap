@@ -1,0 +1,134 @@
+// gap-whistle.tap: wind whistling across a gap with a hollow behind it.
+//
+// A door that does not quite meet its frame, the slot round a truck's
+// mirror, a window left on the latch, the neck of a bottle: an opening with
+// air moving across it and a cavity behind.  It is the same instrument as a
+// flute.
+//
+//   the sheet    Air that leaves the upstream edge of the opening crosses it
+//                as a thin sheet.  A ripple put on the sheet at that edge
+//                rides across at about half the wind's speed, and takes
+//                width / (0.5 U) to arrive: a delay.
+//   the hollow   When the ripple reaches the far edge it tips the sheet into
+//                the opening or out of it, which pumps the air behind: a
+//                resonator, tuned by the size of the hollow and its neck.
+//   the loop     The hollow breathing in and out is what ripples the sheet
+//                at the upstream edge.  Round it goes, and it sounds when
+//                the ripple arrives in step with the hollow: when the delay
+//                is 3/4 of a period (one ripple on the way), or 1 3/4 (two),
+//                or 2 3/4.  Those are Rossiter's cavity modes; in terms of
+//                the wind it is frequency x width / U = 0.37, 0.87, 1.4.
+//
+// So the pitch is the hollow's and the wind only chooses whether it speaks.
+// As the wind rises the whistle comes in with two ripples on the way, drops
+// out, and comes back louder with one.  Inside each of those stages the
+// pitch is pulled up a little as the wind rises, further for a leaky hollow
+// (a low Sharpness) than for a tight one, and a gust that takes the wind
+// through a stage makes the whistle swell, bend upwards and vanish.
+// Nothing here is an oscillator: there is a delay, a filter and a `tanh`,
+// and noise to start it, so what does not whistle still hisses in tune.
+//
+//   Wind direction       Only the wind along the face crosses the gap.  Wind
+//                        square on to the face does not; wind from behind
+//                        reaches it weak and torn.
+//   Wind force           chooses the stage: see above
+//   Listening direction  where the listener faces, with the gap straight
+//                        ahead.  In front of the face the hollow is heard
+//                        alone, nearly a pure tone.  Along the face the
+//                        edge is heard as well, with its overtones: the
+//                        whistle is buzzier there.  Behind the body it is
+//                        dull.
+//
+// The defaults are a door seal: recordings of draughty doors whistle at 0.9
+// to 1.2 kHz.  To have another whistle, set Width and Tune: 8 mm and 620 Hz
+// is a window on the latch, 25 mm and 180 Hz a bottle or a pipe end, 4 mm and 3 kHz the slot of a
+// mirror housing at motorway speed (a car is a wind of its own: 30 m/s from
+// dead ahead, and no gusts).
+
+meta { rate = 48000; channels = 2; }
+
+use gale, shadow, carry, ears, rad, cosd, sind, beaufort from "wind";
+
+graph gap_whistle(u, from) {
+  param look     = 0     [0..360]      "Heard Facing";
+  param distance = 5     [1..200]      "Distance m";
+  param facing   = 90    [0..360]      "Faces";         // the way the face with the gap in it looks
+  param width    = 5.5   [1..60]       "Width mm";      // across the opening, the way the air crosses it
+  param tune     = 950hz [60hz..6khz]  "Tune";          // the note of the hollow behind
+  param sharp    = 25    [2..60]       "Sharpness";     // its Q: a tight cavity high, a leaky one low
+  param edge     = 0.5   [0..1]        "Edge";          // how keen the far edge is: how readily it speaks
+  param breath   = 0.4   [0..1]        "Breath";        // how much of the wind's own noise gets in
+  param body     = 0.9   [0.05..4]     "Body m";        // the width of what the gap is in
+
+  // The wind along the face.  `strike` is the wind's angle to the face: 0
+  // straight at it, 90 along it, 180 from behind.  Past 90 the face is in
+  // the lee, and what reaches the gap is a third as fast, and torn.
+  strike = rad(from - facing);
+  lee    = 0.5 - 0.5 * tanh(3 * cos(strike) + 1.5);
+  across = max(u, 0) * sqrt(sin(strike) * sin(strike) + 0.02) * (1 - 0.65 * lee);
+
+  // The sheet: its delay, in samples, unsteady by a few percent because the
+  // air that carries the ripple is itself turbulent (more so in the lee).
+  // That is what makes the higher stages rougher than the first.
+  shake  = onepole(noise(81), 150hz) * 9 * (0.03 + 0.08 * lee);
+  ride   = width / 1000 / (0.5 * max(across, 0.3)) * (1 + shake);
+  trip   = min(ride, 0.058) * sr;
+
+  // How hard the air can drive the hollow goes as the square of its speed.
+  push   = max((across / 10) * (across / 10), 0.00001);
+  gain   = 1.8 + 3.4 * edge;
+  wild   = pink(noise(82)) * 15 * breath * (1 + 2 * lee);
+
+  // The loop.  The far edge answers a ripple one way more readily than the
+  // other, which is where the octave above comes from.
+  sheet  = delay(swell, trip, max = 60ms, interp = linear);
+  tip    = push * (tanh(gain * sheet / push + 0.6) - 0.537 + 0.12 * wild);
+  hollow = svf(tip, tune, sharp);
+  swell  = hollow.low / sharp;               // the pressure in the hollow
+
+  // What leaves.  The opening breathes: a source without direction, heard
+  // all round the face.  What goes through it is the hollow's own air and
+  // some of the sheet's, which is not a sine; and air leaves an opening as
+  // a jet but comes back in from all round, so the breath out is not the
+  // mirror of the breath in, which is the octave in a loud whistle.  The
+  // edge is pushed to and fro along the face: a source heard along the
+  // face, not in front of it.
+  rim    = tip - onepole(tip, 0.5 * tune);
+  flow   = hollow.band / sharp;
+  jet    = flow * flow / push;
+  mouth  = flow + 0.3 * rim + 0.45 * (jet - onepole(jet, 0.25 * tune));
+  aside  = look + 180 - facing;              // the listener's angle off the face: 0 in front
+  beside = sind(aside) * (if sin(strike) > 0 then 1 else -1);    // +1 along the face on the side the wind comes from
+  heard  = mouth + 0.7 * beside * rim;
+
+  out = carry(shadow(heard, aside, body), look - from, distance, u, 3) * 0.08;
+
+  out param speaking = follow_tone(mouth).peak [0..4];
+  out param crossing = across.peak [0..60];
+}
+
+// the level of the tone, for a meter
+def follow_tone(x) {
+  y = y' + 0.002 * (abs(x) - y');
+  return y;
+}
+
+// ---- on its own -------------------------------------------------------------------
+param wind "Wind" {
+  direction = 0    [0..360]  "Direction";
+  force     = 13   [0..40]   "Force";
+  gusts     = 0.2  [0..0.6]  "Gusts";
+}
+param listen "Listening" {
+  direction = 240  [0..360]  "Direction";
+}
+param volume = 0db [-60db..12db] "Volume" : gain;
+
+w     = gale(wind.force, wind.direction, wind.gusts, 1);
+door  = gap_whistle(w.speed, w.from, look = listen.direction);
+out   = ears(door * volume, 0);
+
+meter speed    = w.speed.peak [0..60]            as "Speed";
+meter scale    = beaufort(w.speed.peak) [0..12]  as "Beaufort";
+meter crossing = door.crossing [0..60]           as "Across Gap";
+meter tone     = door.speaking [0..4]            as "Whistle";

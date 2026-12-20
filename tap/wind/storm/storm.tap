@@ -1,0 +1,112 @@
+// storm.tap: a street in a gale, from the graphs in this folder.
+//
+// One wind, and everything in the street answering it.  The listener stands
+// on the pavement.
+//
+//   east, 6 m      a lorry parked nose to the north.  Its cab door does not
+//                  quite shut (`gap_whistle`), a mirror is loose in its
+//                  housing (`rattle`), and it carries an aerial (`aeolian`).
+//   north-west     a road sign on one slack bolt, 14 m off (`rattle`)
+//   west, 10 m     a house with a sash window loose in its frame (`rattle`)
+//   south, 25 m    telephone wires across the road, 6 m up, humming
+//                  (`aeolian`, with Ring up: the wires hold their own notes)
+//   everywhere     the air itself (`air_bed`)
+//
+// Every one of them is given the same `gale`, so they share its gusts: the
+// door's whistle swells, bends and cuts out as the mirror starts to buzz
+// and the wires climb a step.
+//
+//   Wind direction       Each thing has its own best wind.  From the north
+//                        the wind runs along the lorry: the door sings and
+//                        the mirror buzzes.  From the west the lorry's side
+//                        takes it square on and the door only hisses, but
+//                        the sign swings round to beating.  The wires want
+//                        it from the north or south, and say nothing to a
+//                        wind along them.
+//   Wind force           Nothing here is simply louder in more wind.  The
+//                        whistle has its stages, the rattles their three
+//                        ages, the wires their overtones.
+//   Listening direction  where the listener faces: what is to the left and
+//                        the right, and which ear the wind is in.
+//
+// Microphone puts a recorder where the listener stands, pointing the same
+// way, and then the wind on its capsules is most of what there is
+// (`wind_mic`): the street is heard through the gaps between the thumps.
+
+meta { rate = 48000; channels = 2; }
+
+use gale, air_bed, ears, beaufort from "wind";
+use wind_mic from "mic-wind";
+use gap_whistle from "gap-whistle";
+use aeolian from "aeolian";
+use rattle from "rattle";
+
+param wind "Wind" {
+  direction = 0     [0..360]  "Direction";
+  force     = 13    [0..40]   "Force";
+  gusts     = 0.22  [0..0.6]  "Gusts";
+}
+param listen "Listening" {
+  direction  = 40   [0..360]  "Direction";
+  microphone = off            "Microphone";
+}
+param mix "Mix" {
+  air      = 0db   [-60db..12db]  "Air";
+  whistles = -6db  [-60db..12db]  "Whistles";
+  rattles  = 3db   [-60db..12db]  "Rattles";
+  wires    = 6db   [-60db..12db]  "Wires";
+}
+param volume = 6db [-60db..12db] "Volume" : gain;
+
+w = gale(wind.force, wind.direction, wind.gusts, 1);
+
+// Where each thing is: the compass bearing from the listener to it.  A
+// graph is told that bearing as `look`, so it knows which side of the thing
+// the listener is on; `ears` is told how far round from the listener's nose
+// it is.
+const LORRY  = 90;
+const SIGN   = 320;
+const HOUSE  = 265;
+const WIRES  = 180;
+
+bed    = air_bed(w.speed, w.from, look = listen.direction);
+
+// (`thing` by number: 0 a sign, 1 a mirror, 2 a window, 3 a door, and on
+// through the list in rattle.tap; `made` 0 is what the thing is built of.)
+
+door   = gap_whistle(w.speed, w.from, look = LORRY - 6, distance = 6, facing = 270, body = 2.4)
+           with { width = 5.5, tune = 950hz, sharp = 25 };
+aerial = aeolian(w.speed, w.from, look = LORRY + 8, distance = 6.5, tilt = 0, above = 1.5, length = 0.9, ring = 0)
+           with { thick = 4, spread = 0.02 };
+mirror = rattle(w.speed, w.from, look = LORRY - 14, distance = 6.2, thing = 1, made = 0, faces = 0)
+           with { holds = 10, slack = 0.35, bounce = 0.45 };
+sign   = rattle(w.speed, w.from, look = SIGN, distance = 14, thing = 0, made = 0, faces = 350)
+           with { holds = 7, slack = 0.6, bounce = 0.5 };
+sash   = rattle(w.speed, w.from, look = HOUSE, distance = 10, thing = 2, made = 0, faces = 100)
+           with { holds = 8, slack = 0.5, bounce = 0.4 };
+wires  = aeolian(w.speed, w.from, look = WIRES, distance = 25, tilt = 90, runs = 90, above = 6, length = 40)
+           with { thick = 5, spread = 0.08, ring = 0.85, keynote = 38hz };
+
+def placed(x, bearing) = ears(x, bearing - listen.direction);
+
+street = bed * mix.air
+       + placed(door, LORRY - 6) * mix.whistles
+       + placed(aerial, LORRY + 8) * mix.whistles
+       + placed(mirror, LORRY - 14) * mix.rattles
+       + placed(sign, SIGN) * mix.rattles
+       + placed(sash, HOUSE) * mix.rattles
+       + placed(wires, WIRES) * mix.wires;
+
+mic = wind_mic(street.l, street.r, w.speed, w.from, look = listen.direction, gusts = wind.gusts);
+
+// The last thing before the output gives way gently, so a hurricane is
+// loud and not broken.
+def ceiling(x) = x / (1 + x ^ 4) ^ 0.25;
+heard = (if listen.microphone then mic else street) * volume;
+out   = stereo { l = ceiling(heard.l), r = ceiling(heard.r) };
+
+meter speed   = w.speed.peak [0..60]            as "Speed";
+meter scale   = beaufort(w.speed.peak) [0..12]  as "Beaufort";
+meter whistle = door.speaking [0..4]            as "Door";
+meter knock   = max(max(sign.knock, mirror.knock), sash.knock) [0..8] as "Knocks";
+meter hum     = wires.pitch [0..20000]          as "Wires Hz";

@@ -1,0 +1,632 @@
+{
+  "schema_version": 1,
+  "sample_rate": 48000,
+  "channels": 2,
+  "parameters": [
+    {
+      "name": "wind.direction",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 3.600000e+02,
+      "default": 0.000000e+00,
+      "float_index": 0,
+      "label": "Direction"
+    },
+    {
+      "name": "wind.force",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 4.000000e+01,
+      "default": 1.300000e+01,
+      "float_index": 1,
+      "label": "Force"
+    },
+    {
+      "name": "wind.gusts",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 6.000000e-01,
+      "default": 2.200000e-01,
+      "float_index": 2,
+      "label": "Gusts"
+    },
+    {
+      "name": "listen.direction",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 3.600000e+02,
+      "default": 4.000000e+01,
+      "float_index": 3,
+      "label": "Direction"
+    },
+    {
+      "name": "listen.microphone",
+      "type": "bool",
+      "default": 0,
+      "int_index": 0,
+      "label": "Microphone"
+    },
+    {
+      "name": "mix.air",
+      "type": "float",
+      "min": -6.000000e+01,
+      "max": 1.200000e+01,
+      "default": 0.000000e+00,
+      "unit": "dB",
+      "float_index": 4,
+      "label": "Air"
+    },
+    {
+      "name": "mix.whistles",
+      "type": "float",
+      "min": -6.000000e+01,
+      "max": 1.200000e+01,
+      "default": -6.000000e+00,
+      "unit": "dB",
+      "float_index": 5,
+      "label": "Whistles"
+    },
+    {
+      "name": "mix.rattles",
+      "type": "float",
+      "min": -6.000000e+01,
+      "max": 1.200000e+01,
+      "default": 3.000000e+00,
+      "unit": "dB",
+      "float_index": 6,
+      "label": "Rattles"
+    },
+    {
+      "name": "mix.wires",
+      "type": "float",
+      "min": -6.000000e+01,
+      "max": 1.200000e+01,
+      "default": 6.000000e+00,
+      "unit": "dB",
+      "float_index": 7,
+      "label": "Wires"
+    },
+    {
+      "name": "volume",
+      "type": "float",
+      "min": -6.000000e+01,
+      "max": 1.200000e+01,
+      "default": 6.000000e+00,
+      "unit": "dB",
+      "float_index": 8,
+      "label": "Volume",
+      "subtype": "gain"
+    },
+    {
+      "name": "bed.cover",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 4.000000e-01,
+      "float_index": 9,
+      "label": "Cover"
+    },
+    {
+      "name": "door.width",
+      "type": "float",
+      "min": 1.000000e+00,
+      "max": 6.000000e+01,
+      "default": 5.500000e+00,
+      "float_index": 10,
+      "label": "Width mm"
+    },
+    {
+      "name": "door.tune",
+      "type": "float",
+      "min": 6.000000e+01,
+      "max": 6.000000e+03,
+      "default": 9.500000e+02,
+      "unit": "hz",
+      "float_index": 11,
+      "label": "Tune"
+    },
+    {
+      "name": "door.sharp",
+      "type": "float",
+      "min": 2.000000e+00,
+      "max": 6.000000e+01,
+      "default": 2.500000e+01,
+      "float_index": 12,
+      "label": "Sharpness"
+    },
+    {
+      "name": "door.edge",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.000000e-01,
+      "float_index": 13,
+      "label": "Edge"
+    },
+    {
+      "name": "door.breath",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 4.000000e-01,
+      "float_index": 14,
+      "label": "Breath"
+    },
+    {
+      "name": "aerial.thick",
+      "type": "float",
+      "min": 5.000000e-01,
+      "max": 6.000000e+01,
+      "default": 4.000000e+00,
+      "float_index": 15,
+      "label": "Thickness mm"
+    },
+    {
+      "name": "aerial.spread",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 6.000000e-01,
+      "default": 2.000000e-02,
+      "float_index": 16,
+      "label": "Spread"
+    },
+    {
+      "name": "aerial.runs",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.800000e+02,
+      "default": 9.000000e+01,
+      "float_index": 17,
+      "label": "Runs"
+    },
+    {
+      "name": "aerial.keynote",
+      "type": "float",
+      "min": 1.000000e+01,
+      "max": 4.000000e+02,
+      "default": 5.500000e+01,
+      "unit": "hz",
+      "float_index": 18,
+      "label": "Note"
+    },
+    {
+      "name": "mirror.holds",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 4.000000e+01,
+      "default": 1.000000e+01,
+      "float_index": 19,
+      "label": "Holds To"
+    },
+    {
+      "name": "mirror.slack",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 3.500000e-01,
+      "float_index": 20,
+      "label": "Slack"
+    },
+    {
+      "name": "mirror.bounce",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 9.000000e-01,
+      "default": 4.500000e-01,
+      "float_index": 21,
+      "label": "Bounce"
+    },
+    {
+      "name": "mirror.scale",
+      "type": "float",
+      "min": 4.000000e-01,
+      "max": 2.500000e+00,
+      "default": 1.000000e+00,
+      "float_index": 22,
+      "label": "Size"
+    },
+    {
+      "name": "mirror.ring",
+      "type": "float",
+      "min": 2.000000e-01,
+      "max": 4.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 23,
+      "label": "Ring"
+    },
+    {
+      "name": "sign.holds",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 4.000000e+01,
+      "default": 7.000000e+00,
+      "float_index": 24,
+      "label": "Holds To"
+    },
+    {
+      "name": "sign.slack",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 6.000000e-01,
+      "float_index": 25,
+      "label": "Slack"
+    },
+    {
+      "name": "sign.bounce",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 9.000000e-01,
+      "default": 5.000000e-01,
+      "float_index": 26,
+      "label": "Bounce"
+    },
+    {
+      "name": "sign.scale",
+      "type": "float",
+      "min": 4.000000e-01,
+      "max": 2.500000e+00,
+      "default": 1.000000e+00,
+      "float_index": 27,
+      "label": "Size"
+    },
+    {
+      "name": "sign.ring",
+      "type": "float",
+      "min": 2.000000e-01,
+      "max": 4.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 28,
+      "label": "Ring"
+    },
+    {
+      "name": "sash.holds",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 4.000000e+01,
+      "default": 8.000000e+00,
+      "float_index": 29,
+      "label": "Holds To"
+    },
+    {
+      "name": "sash.slack",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.000000e-01,
+      "float_index": 30,
+      "label": "Slack"
+    },
+    {
+      "name": "sash.bounce",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 9.000000e-01,
+      "default": 4.000000e-01,
+      "float_index": 31,
+      "label": "Bounce"
+    },
+    {
+      "name": "sash.scale",
+      "type": "float",
+      "min": 4.000000e-01,
+      "max": 2.500000e+00,
+      "default": 1.000000e+00,
+      "float_index": 32,
+      "label": "Size"
+    },
+    {
+      "name": "sash.ring",
+      "type": "float",
+      "min": 2.000000e-01,
+      "max": 4.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 33,
+      "label": "Ring"
+    },
+    {
+      "name": "wires.thick",
+      "type": "float",
+      "min": 5.000000e-01,
+      "max": 6.000000e+01,
+      "default": 5.000000e+00,
+      "float_index": 34,
+      "label": "Thickness mm"
+    },
+    {
+      "name": "wires.spread",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 6.000000e-01,
+      "default": 8.000000e-02,
+      "float_index": 35,
+      "label": "Spread"
+    },
+    {
+      "name": "wires.ring",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 8.500000e-01,
+      "float_index": 36,
+      "label": "Ring"
+    },
+    {
+      "name": "wires.keynote",
+      "type": "float",
+      "min": 1.000000e+01,
+      "max": 4.000000e+02,
+      "default": 3.800000e+01,
+      "unit": "hz",
+      "float_index": 37,
+      "label": "Note"
+    },
+    {
+      "name": "mic.size",
+      "type": "float",
+      "min": 3.000000e+00,
+      "max": 1.500000e+02,
+      "default": 1.200000e+01,
+      "float_index": 38,
+      "label": "Size mm"
+    },
+    {
+      "name": "mic.spacing",
+      "type": "float",
+      "min": 5.000000e+00,
+      "max": 5.000000e+02,
+      "default": 1.700000e+02,
+      "float_index": 39,
+      "label": "Spacing mm"
+    },
+    {
+      "name": "mic.body",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.000000e-01,
+      "float_index": 40,
+      "label": "Body"
+    },
+    {
+      "name": "mic.shelter",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 4.000000e-01,
+      "float_index": 41,
+      "label": "Shelter"
+    },
+    {
+      "name": "mic.pattern",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 42,
+      "label": "Directional"
+    },
+    {
+      "name": "mic.overload",
+      "type": "float",
+      "min": 1.000000e+02,
+      "max": 1.500000e+02,
+      "default": 1.260000e+02,
+      "float_index": 43,
+      "label": "Overload dB"
+    },
+    {
+      "name": "mic.lowcut",
+      "type": "float",
+      "min": 1.000000e+01,
+      "max": 3.000000e+02,
+      "default": 6.000000e+01,
+      "unit": "hz",
+      "float_index": 44,
+      "label": "Low Cut"
+    },
+    {
+      "name": "mic.agc",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 45,
+      "label": "Auto Gain"
+    },
+    {
+      "name": "mic.record",
+      "type": "float",
+      "min": -1.200000e+01,
+      "max": 3.000000e+01,
+      "default": 0.000000e+00,
+      "float_index": 46,
+      "label": "Record Level dB"
+    }
+  ],
+  "samplers": [],
+  "inlined_samplers": [],
+  "texture_samplers": [],
+  "events": [
+  ],
+  "meters": [
+    {
+      "name": "speed",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 6.000000e+01,
+      "float_index": 0,
+      "label": "Speed"
+    },
+    {
+      "name": "scale",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.200000e+01,
+      "float_index": 1,
+      "label": "Beaufort"
+    },
+    {
+      "name": "whistle",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 4.000000e+00,
+      "float_index": 2,
+      "label": "Door"
+    },
+    {
+      "name": "knock",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 8.000000e+00,
+      "float_index": 3,
+      "label": "Knocks"
+    },
+    {
+      "name": "hum",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 2.000000e+04,
+      "float_index": 4,
+      "label": "Wires Hz"
+    },
+    {
+      "name": "Output left",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 5
+    },
+    {
+      "name": "Output right",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 6
+    }
+  ],
+  "param_outputs": [
+    {
+      "name": "door.speaking",
+      "type": "float",
+      "out_index": 0,
+      "min": 0.000000e+00,
+      "max": 4.000000e+00
+    },
+    {
+      "name": "door.crossing",
+      "type": "float",
+      "out_index": 1,
+      "min": 0.000000e+00,
+      "max": 6.000000e+01
+    },
+    {
+      "name": "aerial.pitch",
+      "type": "float",
+      "out_index": 2,
+      "min": 0.000000e+00,
+      "max": 2.000000e+04
+    },
+    {
+      "name": "aerial.note",
+      "type": "float",
+      "out_index": 3,
+      "min": 0.000000e+00,
+      "max": 1.000000e+00
+    },
+    {
+      "name": "aerial.octave",
+      "type": "float",
+      "out_index": 4,
+      "min": 0.000000e+00,
+      "max": 1.000000e+00
+    },
+    {
+      "name": "mirror.knock",
+      "type": "float",
+      "out_index": 5,
+      "min": 0.000000e+00,
+      "max": 8.000000e+00
+    },
+    {
+      "name": "mirror.reach",
+      "type": "float",
+      "out_index": 6,
+      "min": 0.000000e+00,
+      "max": 1.000000e+00
+    },
+    {
+      "name": "sign.knock",
+      "type": "float",
+      "out_index": 7,
+      "min": 0.000000e+00,
+      "max": 8.000000e+00
+    },
+    {
+      "name": "sign.reach",
+      "type": "float",
+      "out_index": 8,
+      "min": 0.000000e+00,
+      "max": 1.000000e+00
+    },
+    {
+      "name": "sash.knock",
+      "type": "float",
+      "out_index": 9,
+      "min": 0.000000e+00,
+      "max": 8.000000e+00
+    },
+    {
+      "name": "sash.reach",
+      "type": "float",
+      "out_index": 10,
+      "min": 0.000000e+00,
+      "max": 1.000000e+00
+    },
+    {
+      "name": "wires.pitch",
+      "type": "float",
+      "out_index": 11,
+      "min": 0.000000e+00,
+      "max": 2.000000e+04
+    },
+    {
+      "name": "wires.note",
+      "type": "float",
+      "out_index": 12,
+      "min": 0.000000e+00,
+      "max": 1.000000e+00
+    },
+    {
+      "name": "wires.octave",
+      "type": "float",
+      "out_index": 13,
+      "min": 0.000000e+00,
+      "max": 1.000000e+00
+    },
+    {
+      "name": "mic.pinned",
+      "type": "float",
+      "out_index": 14,
+      "min": 0.000000e+00,
+      "max": 1.000000e+00
+    },
+    {
+      "name": "mic.gain",
+      "type": "float",
+      "out_index": 15,
+      "min": 0.000000e+00,
+      "max": 3.200000e+01
+    }
+  ],
+  "groups": [
+    {"name": "wind", "label": "Wind"},
+    {"name": "listen", "label": "Listening"},
+    {"name": "mix", "label": "Mix"}
+  ],
+  "has_visualizer": true,
+  "has_audio_output": true,
+  "viz_width": 1024,
+  "viz_height": 512,
+  "compiled_with": "3434fb8"
+}

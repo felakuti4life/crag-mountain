@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "gen_datetime": "2026-12-16 23:31 UTC",
-  "git_commit": "1ef8712",
+  "gen_datetime": "2026-12-20 00:14 UTC",
+  "git_commit": "890e393",
   "targets": [
     {
       "stem": "big_muff_full",
@@ -2895,6 +2895,83 @@
       "source": "tap/voices/poly-synth/poly-synth.tapir.mlir",
       "sources": null,
       "short_desc": "poly-synth.tap: an eight-voice synth written with voices(n)."
+    },
+    {
+      "stem": "aeolian",
+      "subdir": "tap/wind",
+      "name": "aeolian",
+      "wasm": "tap/wind/aeolian/aeolian.wasm",
+      "meta": "tap/wind/aeolian/aeolian.wasm.tapirmeta",
+      "debug": "tap/wind/aeolian/aeolian.wasm.tapirdebug.json",
+      "source": "tap/wind/aeolian/aeolian.tapir.mlir",
+      "sources": null,
+      "short_desc": "aeolian.tap: wind singing on bars and wires."
+    },
+    {
+      "stem": "gap-whistle",
+      "subdir": "tap/wind",
+      "name": "gap-whistle",
+      "wasm": "tap/wind/gap-whistle/gap-whistle.wasm",
+      "meta": "tap/wind/gap-whistle/gap-whistle.wasm.tapirmeta",
+      "debug": "tap/wind/gap-whistle/gap-whistle.wasm.tapirdebug.json",
+      "source": "tap/wind/gap-whistle/gap-whistle.tapir.mlir",
+      "sources": null,
+      "short_desc": "gap-whistle.tap: wind whistling across a gap with a hollow behind it."
+    },
+    {
+      "stem": "mic-wind",
+      "subdir": "tap/wind",
+      "name": "mic-wind",
+      "wasm": "tap/wind/mic-wind/mic-wind.wasm",
+      "meta": "tap/wind/mic-wind/mic-wind.wasm.tapirmeta",
+      "debug": "tap/wind/mic-wind/mic-wind.wasm.tapirdebug.json",
+      "source": "tap/wind/mic-wind/mic-wind.tapir.mlir",
+      "sources": null,
+      "short_desc": "mic-wind.tap: what a microphone makes of a strong wind."
+    },
+    {
+      "stem": "rattle",
+      "subdir": "tap/wind",
+      "name": "rattle",
+      "wasm": "tap/wind/rattle/rattle.wasm",
+      "meta": "tap/wind/rattle/rattle.wasm.tapirmeta",
+      "debug": "tap/wind/rattle/rattle.wasm.tapirdebug.json",
+      "source": "tap/wind/rattle/rattle.tapir.mlir",
+      "sources": null,
+      "short_desc": "rattle.tap: loose things knocking in the wind."
+    },
+    {
+      "stem": "storm",
+      "subdir": "tap/wind",
+      "name": "storm",
+      "wasm": "tap/wind/storm/storm.wasm",
+      "meta": "tap/wind/storm/storm.wasm.tapirmeta",
+      "debug": "tap/wind/storm/storm.wasm.tapirdebug.json",
+      "source": "tap/wind/storm/storm.tapir.mlir",
+      "sources": null,
+      "short_desc": "storm.tap: a street in a gale, from the graphs in this folder."
+    },
+    {
+      "stem": "wind-harp",
+      "subdir": "tap/wind",
+      "name": "wind-harp",
+      "wasm": "tap/wind/wind-harp/wind-harp.wasm",
+      "meta": "tap/wind/wind-harp/wind-harp.wasm.tapirmeta",
+      "debug": "tap/wind/wind-harp/wind-harp.wasm.tapirdebug.json",
+      "source": "tap/wind/wind-harp/wind-harp.tapir.mlir",
+      "sources": null,
+      "short_desc": "wind-harp.tap: strings that the wind plays."
+    },
+    {
+      "stem": "wind",
+      "subdir": "tap/wind",
+      "name": "wind",
+      "wasm": "tap/wind/wind/wind.wasm",
+      "meta": "tap/wind/wind/wind.wasm.tapirmeta",
+      "debug": "tap/wind/wind/wind.wasm.tapirdebug.json",
+      "source": "tap/wind/wind/wind.tapir.mlir",
+      "sources": null,
+      "short_desc": "wind.tap: the wind, and what the graphs in this folder share."
     }
   ]
 }
