@@ -6,7 +6,7 @@
   ],
   "samplers": [],
   "inlined_samplers": [],
-  "texture_samplers": [],
+  "texture_samplers": ["font"],
   "events": [
   ],
   "meters": [
@@ -18,9 +18,13 @@
       "float_index": 0
     }
   ],
+  "visualizers": [
+    {"name": "tap_level_meter_scope", "width": 256, "height": 128, "audio_capture": "pcm", "audio_buf_elems": 512},
+    {"name": "tap_level_meter_meter", "width": 128, "height": 256, "audio_capture": "pcm", "audio_buf_elems": 512}
+  ],
   "has_visualizer": true,
   "has_audio_output": true,
   "viz_width": 1024,
   "viz_height": 512,
-  "compiled_with": "3434fb8"
+  "compiled_with": "ecc806b"
 }

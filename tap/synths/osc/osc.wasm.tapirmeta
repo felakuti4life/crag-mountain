@@ -44,11 +44,12 @@
     }
   ],
   "visualizers": [
-    {"name": "strobe", "width": 512, "height": 256, "audio_capture": "pcm", "audio_buf_elems": 512}
+    {"name": "strobe", "width": 512, "height": 256, "audio_capture": "pcm", "audio_buf_elems": 512},
+    {"name": "tap_osc_strobe", "width": 512, "height": 256, "audio_capture": "pcm", "audio_buf_elems": 512}
   ],
   "has_visualizer": true,
   "has_audio_output": true,
   "viz_width": 512,
   "viz_height": 256,
-  "compiled_with": "3434fb8"
+  "compiled_with": "ecc806b"
 }

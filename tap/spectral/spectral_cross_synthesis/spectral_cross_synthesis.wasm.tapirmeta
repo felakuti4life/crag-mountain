@@ -35,11 +35,12 @@
     }
   ],
   "visualizers": [
-    {"name": "iris", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 1536}
+    {"name": "iris", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 1536},
+    {"name": "tap_spectral_cross_synthesis_iris", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 1536}
   ],
   "has_visualizer": true,
   "has_audio_output": true,
   "viz_width": 512,
   "viz_height": 256,
-  "compiled_with": "3434fb8"
+  "compiled_with": "ecc806b"
 }
