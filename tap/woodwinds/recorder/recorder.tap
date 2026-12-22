@@ -1,0 +1,148 @@
+// recorder.tap: an alto recorder.
+//
+// A jet from a windway across a window onto an edge, and a pipe open at
+// both ends (`flue_pipe` in breath.tap).  The windway is fixed: the player
+// has the breath and nothing else, and everything a recorder does comes
+// from that.
+//
+// Each note has a breath that suits it, more for the higher notes (about
+// 0.1 kPa at the bottom and one at the top).  Blown harder than that the
+// note goes sharp, by a sixth of a tone before it breaks; blown more gently
+// it goes flat and then stops.  So "Dynamic" moves the pitch more than the
+// loudness, which is the recorder's own trouble: its players shade
+// fingerings to play soft in tune.
+//
+// The window is small against the bore, and the air driven through it at
+// each cycle sheds eddies at the edge.  That loss grows with the sound and
+// holds it down before the jet is ever cut clean, so the tone is close to
+// a sine with a little of the third harmonic.  "Chiff" is the knock the
+// pipe gets when the jet first arrives.
+//
+// The registers: up to the G sharp an octave and a bit above middle C a
+// note is the lowest way its fingering can sound; from the A up the thumb
+// hole is pinched open half way along and the same pipe sounds an octave
+// higher.  A recorder has no lips to help, so its breath does everything:
+// "Overblow" up and a low note goes sharp and then cracks to the octave,
+// down and it goes flat and stops.
+meta { rate = 48000; channels = 2; }
+
+use "utility/music_note";
+use flue_pipe, lap_flue, node_flue, walls, fingers, gusts, leak, puff, player, heard, swayed, loudness from "breath";
+use ears from "../wind/wind";
+
+def recorder_mode(k) = if k < 80.5 then 1 else 2;
+def recorder_hz(k)   = 440 * 2 ^ ((k - 69) / 12);
+def recorder_keep(k) = walls(recorder_hz(k), recorder_mode(k) * 343 / (2 * recorder_hz(k)), 0.004);
+
+// Where the thumb hole stands: half way, for the octave.
+def recorder_node(k) = node_flue(recorder_hz(k) * (if k < 80.5 then 2 else 1), 0.015);
+
+// The jet's pull on the pitch at the breath below, measured and taken out.
+def recorder_tune(k) {
+  j = (k - 65) / 12;
+  return ((-8.539 * j + 6.54) * j + 3.097) * j - 7.534 + (if k > 80.5 then (18 * (j - 1.333) + 10.9) * (j - 1.333) + 2 else 0);
+}
+
+// breath: kPa.  note: the key fingered.  tongue: 1 while the tongue stops
+// the air.  bend: cents, for a finger shading a hole.  throat: the mouth
+// behind the windway, added to "Edge Offset": the air does not come out of
+// it the same way twice.
+graph recorder(breath, note, tongue, bend, throat) {
+  param look     = 0      [0..360]       "Heard From";      // round from the front of the player
+  param distance = 1      [0.3..30]      "Distance m";
+  param window   = 4      [2..8]         "Window mm";       // windway to edge
+  param lean     = 0.2    [-1..1]        "Edge Offset";     // how far off the jet's middle the edge stands
+  param force    = 0      [-1..1]        "Overblow";        // the breath against what the note wants: an eighth as hard to eight times
+  param thumb    = 0      [-1..1]        "Thumb Hole";      // up pinches it open on a low note, down shuts it on a high one
+  param hiss     = 0.018  [0..1]         "Breath Noise";    // the jet's roughness, heard through the pipe
+  param air      = 0.19   [0..1]         "Air";             // and the part of it that never goes in
+  param chiff    = 0.6    [0..4]         "Chiff";
+  param keys     = 0.2    [0..1]         "Finger Noise";
+  param finger   = 12     [3..80]        "Finger ms";       // how long a change of fingering takes
+  param trim     = 0      [-200..200]    "Trim";            // cents
+
+  fg    = fingers(note, finger / 1000, 39);
+  cents = trim + audio(bend);
+  lap   = lap_flue(recorder_hz(fg.now), recorder_mode(fg.now), recorder_keep(fg.now), 4khz, 0.015, recorder_tune(fg.now) + cents);
+  was   = lap_flue(recorder_hz(fg.was), recorder_mode(fg.was), recorder_keep(fg.was), 4khz, 0.015, recorder_tune(fg.was) + cents);
+  vent  = clamp(lerp(if fg.was < 80.5 then 0 else 1, if fg.now < 80.5 then 0 else 1, fg.share) + thumb, 0, 1);
+  pop   = 16 * keys * onepole(fg.knock, 2khz);
+  open  = (1 - tongue) * (1 - tongue);
+  gusty = gusts(0.3, 1hz, 26);                                    // a recorder's air is not even: nothing stands between it and the breath
+  // A note two octaves up takes twelve times the breath, and a jet's air grows faster than its breath.  But
+  // a recorder's note grows up its range about as fast as its air does: in players' lines the two stay 30 to
+  // 39 dB apart from the bottom to the top.  This pipe's note grows less than that, so its air is set by the
+  // note to keep the two as far apart as players' are: 9 dB less of it for each octave up.
+  thin  = 2 ^ ((77 - onepole(audio(note), 12hz)) * 0.13);
+  p     = flue_pipe(breath * 8 ^ audio(force) * open, recorder_hz(fg.now), lap, was, fg.share, recorder_node(fg.now), recorder_node(fg.was), 0.5 * vent, 600hz,
+                    window / 1000, 3, lean + audio(throat), 0.04, 0.17, 0.015, 0.3, chiff, hiss * gusty * min(thin, 1), 4khz, recorder_keep(fg.now), pop, 0, 21);
+  low   = 42 * air * leak(breath, tongue, 150hz, 1600hz, 27);       // the low rush of the windway
+  out   = heard(p.out + (0.01 * air * p.wind + low) * thin * (gusty + 10 * puff(tongue)), look, 0.02, distance) * 0.0022;   // the air spits as the tongue lets it go
+
+  out param sounding = (loudness(p.mouth) / 100).peak [0..1];
+  out param ride     = p.ride.peak [0..1];
+}
+
+// The breath a player gives a note.  A recorder has one right breath for
+// each note and little room either side of it.
+def recorder_breath(loud, note) = 0.09 * 2 ^ (1.7 * (note - 65) / 12) * (0.8 + (if note > 80.5 then 0.25 + 0.15 * (1 - loud) else 0) + 0.4 * loud);
+
+event note_on:  music_note midi note_on;
+event note_off: music_note midi note_off;
+
+param play "Player" {
+  blow    = off               "Blow";
+  note    = 72   [65..91]     "Note" : int;
+  dynamic = 0.5  [0..1]       "Dynamic";
+  swell   = 0.5  [0..1]       "Swell" midi cc 11;           // the dynamic, moved while a note is held
+  tongue  = 0.5  [0..1]       "Tongue";                     // 0 a breath attack, 1 a hard "t"
+  vibrato = 0.25 [0..1]       "Vibrato" midi cc 1;
+  rate    = 4.5  [3..8]       "Vibrato Hz";
+  delay   = 0.1  [0..2]       "Vibrato After";              // seconds into a note before the vibrato comes
+  bend    = 0    [-1..1]      "Bend" midi bend;             // a semitone either way, for a finger shading a hole
+  flutter = 0    [0..1]       "Flutter";                    // the tongue rolled: "rrr"
+  growl   = 0    [0..1]       "Growl";                      // the player's voice in the breath
+  life    = 0.5  [0..1]       "Unsteadiness";               // how far the breath, the lips and the tongue are from a machine's: 0 is the machine
+  breaths = 0.5  [0..1]       "Breaths";                    // the breath taken between phrases
+}
+param listen "Listening" {
+  from     = 30  [0..360]     "Heard From";
+  distance = 1   [0.3..30]    "Distance m";
+  place    = 0   [-90..90]    "Stands At";
+}
+param volume = 0db [-60db..12db] "Volume" : gain;
+
+state pitch  = 72;    // the key that sounds
+state level  = 0.5;   // how hard it was struck
+state gate   = 0;     // 1 while it is held
+state played = 0;     // 1 once a keyboard has been heard from
+
+// A key pressed while another is down is a slur; a key pressed after a gap
+// is tongued.
+on note_on n {
+  if n.velocity > 0 {
+    pitch  = n.pitch;
+    level  = n.velocity;
+    gate   = 1;
+    played = 1;
+  } else if n.pitch == pitch {
+    gate = 0;
+  }
+}
+on note_off n {
+  if n.pitch == pitch { gate = 0; }
+}
+
+held = if played > 0 then gate else (if play.blow then 1 else 0);
+key  = if played > 0 then pitch else play.note;
+loud = clamp((if played > 0 then level else play.dynamic) * (0.5 + play.swell), 0, 1);
+b    = player(held, key, 0.05, 0.0035, 0.085, 0, play.tongue, play.vibrato, play.rate, play.delay, 0.5 * play.flutter, 0.4 * play.growl, 1.3 * play.life, 0.3, 0.09 * (0.5 + loud), 1);   // nothing stands between a recorder and the breath: it shows every unsteadiness
+kpa  = onepole(recorder_breath(clamp(loud + 0.08 * b.swell, 0, 1), key), 12hz) * b.blow;   // the player's swells are dynamics: a recorder has few, and each moves the pitch
+c    = recorder(kpa * (1 + 0.14 * b.sway + 0.04 * b.shake + 0.08 * b.stir), key, b.seal, 100 * play.bend + 26 * b.sway, 0.08 * b.throat + 0.15 * b.sway,   // half of a recorder's vibrato is a finger over a hole
+        look = listen.from, distance = listen.distance);
+gasp = b.gasp * play.breaths / max(listen.distance, 0.3);
+out  = ears(swayed(c + 0.0064 * gasp, 2 * play.life, 71) * volume, listen.place);
+
+meter breath   = kpa.peak [0..2]    as "Breath kPa";
+meter sounding = c.sounding [0..1]     as "In The Pipe";
+meter ride     = c.ride [0..1]       as "Jet Ride";

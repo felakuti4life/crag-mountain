@@ -26,5 +26,5 @@
   "has_audio_output": true,
   "viz_width": 384,
   "viz_height": 192,
-  "compiled_with": "ecc806b"
+  "compiled_with": "5b4e733"
 }

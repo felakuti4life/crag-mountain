@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "gen_datetime": "2026-12-21 02:44 UTC",
-  "git_commit": "5b4e733",
+  "gen_datetime": "2026-12-22 06:53 UTC",
+  "git_commit": "1622bbb",
   "targets": [
     {
       "stem": "big_muff_full",
@@ -2972,6 +2972,94 @@
       "source": "tap/wind/wind/wind.tapir.mlir",
       "sources": null,
       "short_desc": "wind.tap: the wind, and what the graphs in this folder share."
+    },
+    {
+      "stem": "breath",
+      "subdir": "tap/woodwinds",
+      "name": "breath",
+      "wasm": "tap/woodwinds/breath/breath.wasm",
+      "meta": "tap/woodwinds/breath/breath.wasm.tapirmeta",
+      "debug": "tap/woodwinds/breath/breath.wasm.tapirdebug.json",
+      "source": "tap/woodwinds/breath/breath.tapir.mlir",
+      "sources": null,
+      "short_desc": "breath.tap: what the woodwinds here share."
+    },
+    {
+      "stem": "clarinet",
+      "subdir": "tap/woodwinds",
+      "name": "clarinet",
+      "wasm": "tap/woodwinds/clarinet/clarinet.wasm",
+      "meta": "tap/woodwinds/clarinet/clarinet.wasm.tapirmeta",
+      "debug": "tap/woodwinds/clarinet/clarinet.wasm.tapirdebug.json",
+      "source": "tap/woodwinds/clarinet/clarinet.tapir.mlir",
+      "sources": null,
+      "short_desc": "clarinet.tap: a clarinet in B flat."
+    },
+    {
+      "stem": "flute",
+      "subdir": "tap/woodwinds",
+      "name": "flute",
+      "wasm": "tap/woodwinds/flute/flute.wasm",
+      "meta": "tap/woodwinds/flute/flute.wasm.tapirmeta",
+      "debug": "tap/woodwinds/flute/flute.wasm.tapirdebug.json",
+      "source": "tap/woodwinds/flute/flute.tapir.mlir",
+      "sources": null,
+      "short_desc": "flute.tap: a concert flute."
+    },
+    {
+      "stem": "oboe",
+      "subdir": "tap/woodwinds",
+      "name": "oboe",
+      "wasm": "tap/woodwinds/oboe/oboe.wasm",
+      "meta": "tap/woodwinds/oboe/oboe.wasm.tapirmeta",
+      "debug": "tap/woodwinds/oboe/oboe.wasm.tapirdebug.json",
+      "source": "tap/woodwinds/oboe/oboe.tapir.mlir",
+      "sources": null,
+      "short_desc": "oboe.tap: an oboe."
+    },
+    {
+      "stem": "recorder",
+      "subdir": "tap/woodwinds",
+      "name": "recorder",
+      "wasm": "tap/woodwinds/recorder/recorder.wasm",
+      "meta": "tap/woodwinds/recorder/recorder.wasm.tapirmeta",
+      "debug": "tap/woodwinds/recorder/recorder.wasm.tapirdebug.json",
+      "source": "tap/woodwinds/recorder/recorder.tapir.mlir",
+      "sources": null,
+      "short_desc": "recorder.tap: an alto recorder."
+    },
+    {
+      "stem": "saxophone",
+      "subdir": "tap/woodwinds",
+      "name": "saxophone",
+      "wasm": "tap/woodwinds/saxophone/saxophone.wasm",
+      "meta": "tap/woodwinds/saxophone/saxophone.wasm.tapirmeta",
+      "debug": "tap/woodwinds/saxophone/saxophone.wasm.tapirdebug.json",
+      "source": "tap/woodwinds/saxophone/saxophone.tapir.mlir",
+      "sources": null,
+      "short_desc": "saxophone.tap: an alto saxophone."
+    },
+    {
+      "stem": "slide-whistle",
+      "subdir": "tap/woodwinds",
+      "name": "slide-whistle",
+      "wasm": "tap/woodwinds/slide-whistle/slide-whistle.wasm",
+      "meta": "tap/woodwinds/slide-whistle/slide-whistle.wasm.tapirmeta",
+      "debug": "tap/woodwinds/slide-whistle/slide-whistle.wasm.tapirdebug.json",
+      "source": "tap/woodwinds/slide-whistle/slide-whistle.tapir.mlir",
+      "sources": null,
+      "short_desc": "slide-whistle.tap: a slide whistle."
+    },
+    {
+      "stem": "probe",
+      "subdir": "tap/woodwinds/measure",
+      "name": "probe",
+      "wasm": "tap/woodwinds/measure/probe/probe.wasm",
+      "meta": "tap/woodwinds/measure/probe/probe.wasm.tapirmeta",
+      "debug": "tap/woodwinds/measure/probe/probe.wasm.tapirdebug.json",
+      "source": "tap/woodwinds/measure/probe/probe.tapir.mlir",
+      "sources": null,
+      "short_desc": "probe.tap: the player of breath.tap with nothing to play on, for measuring."
     }
   ]
 }

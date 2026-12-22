@@ -1,0 +1,67 @@
+// probe.tap: the player of breath.tap with nothing to play on, for measuring.
+// `see` chooses what comes out, left and right:
+//   0  the breath in kPa / 10 (as a saxophone would be given it), and the
+//      tongue's seal
+//   1  the vibrato's sway, and the lips' wander / 4
+//   2  the breath taken in, and the breath's envelope
+//   3  the player's swell / 10 (dB), and the share of the breath blown
+//   4  the dynamic's stir / 4, and the breath's shake / 4
+//   5  the throat's wander / 4, and what is left of the dynamic as a note
+//      is let go
+//   6  how far down a note that was let go should be by now, dB, and the
+//      mark of a note's start
+meta { rate = 48000; channels = 2; }
+
+use "utility/music_note";
+use player from "../breath";
+
+event note_on:  music_note midi note_on;
+event note_off: music_note midi note_off;
+
+param play "Player" {
+  blow    = off               "Blow";
+  note    = 60   [0..127]     "Note" : int;
+  dynamic = 0.5  [0..1]       "Dynamic";
+  swell   = 0.5  [0..1]       "Swell";
+  tongue  = 0.5  [0..1]       "Tongue";
+  vibrato = 0    [0..1]       "Vibrato";
+  rate    = 5    [3..8]       "Vibrato Hz";
+  delay   = 0.2  [0..2]       "Vibrato After";
+  tend    = 0    [-3..3]      "Tends";
+  flutter = 0    [0..1]       "Flutter";
+  growl   = 0    [0..1]       "Growl";
+  life    = 0.5  [0..1]       "Unsteadiness";
+  thirst  = 0.07 [0..1]       "Thirst";
+  taper   = 0.45 [0..1]       "Taper";
+  see     = 0    [0..6]       "See" : int;
+}
+
+state pitch  = 60;
+state level  = 0.5;
+state gate   = 0;
+state played = 0;
+
+on note_on n {
+  if n.velocity > 0 {
+    pitch  = n.pitch;
+    level  = n.velocity;
+    gate   = 1;
+    played = 1;
+  } else if n.pitch == pitch {
+    gate = 0;
+  }
+}
+on note_off n {
+  if n.pitch == pitch { gate = 0; }
+}
+
+held = if played > 0 then gate else (if play.blow then 1 else 0);
+loud = clamp((if played > 0 then level else play.dynamic) * (0.5 + play.swell), 0, 1);
+b    = player(held, pitch, 0.06, 0.02, 0.1, play.taper, play.tongue, play.vibrato, play.rate, play.delay, play.flutter, play.growl, play.life, play.tend, play.thirst * (0.5 + loud), 1, 1);
+dyn  = clamp(loud + 0.073 * (b.swell + 2 * b.stir), 0, 1) * b.wane;
+kpa  = onepole(1.7 + 5.3 * dyn * dyn, 12hz) * b.blow;
+s    = play.see;
+out  = stereo {
+  l = if s == 0 then kpa / 10 else (if s == 1 then b.sway else (if s == 2 then b.gasp else (if s == 3 then b.swell / 10 else (if s == 4 then b.stir / 4 else (if s == 5 then b.throat / 4 else b.shut))))),
+  r = if s == 0 then b.seal else (if s == 1 then b.lip / 4 else (if s == 2 then b.held else (if s == 3 then b.blow else (if s == 4 then b.shake / 4 else (if s == 5 then b.wane else b.start)))))
+};
