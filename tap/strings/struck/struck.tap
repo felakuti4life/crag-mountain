@@ -1,0 +1,203 @@
+// struck.tap: what the struck strings here share.
+//
+// A piano, a hammered dulcimer and a clavichord are one string hit three
+// ways: by a soft thing that bounces off, by a hard thing that bounces off,
+// and by a blade that stays.  The strings are the waveguide of bow.tap with
+// what a bowed string can do without: stiffness, because these strings are
+// thick and nothing holds their partials to a common period, and a felt.
+//
+//   begins         a 1 on the sample a voice's note starts at
+//   edge           the samples a gate opens and shuts on
+//   felt           the push of something that is squeezed: leather, wood
+//   packed_felt    the same for the thick felt of a piano, which lets go smoothly
+//   allpass,       the stiffness of a steel string: the high partials
+//   stiffness,     travel faster, so they are sharp, and a low note's
+//   stiff_turn     beginning is a chirp
+//   struck_string  a hammer thrown at a string
+//   hammered       the same with a piano's felt, and what the string's far end feels
+//   tangent_string a string whose end is a blade under somebody's finger
+//   open_string    a string nobody touches, answering the others
+//
+// The strings of one note end on one bridge.  Each is given the bridge's
+// movement and gives back the wave that comes to it; whoever has them adds
+// the waves up as a force and moves the bridge by it.  Struck together they
+// push together and the bridge takes a lot from them, so the note falls
+// fast; they are never quite in tune, and once they have drifted apart they
+// push against each other and the bridge takes next to nothing.  That is
+// the two-stage decay of a piano, and it is not put in anywhere: it is what
+// two or three strings on a bridge do (Weinreich, 1977).
+//
+// Waves are of velocity, in m/s, and forces in N, as in bow.tap.
+meta { rate = 48000; channels = 2; }
+
+use end_loss, end_turn, ring_keep, note_hz from "bow";
+use ears from "../wind/wind";
+
+// A 1 on the sample a voice's note belongs to, and 0 everywhere else.  `id`
+// and `at` are the voice's own: a voice that is taken from one note for
+// another keeps its strings as they were moving, and only the hammer is new.
+// (The `audio` is so that it counts samples.  A value that comes once a
+// block counts blocks, and its last sample is the last block's.)  A host
+// that puts the note past the end of its block gets it at the start of the
+// next, and not never.
+def begins(id, at) {
+  seen = max(seen', audio(id));
+  t    = if seen > seen' then 0 else min(t' + audio(1), 1000000);
+  owed = if seen > seen' then 1 else (if hit' > 0 then 0 else owed');
+  hit  = if owed > 0 && t >= at then 1 else 0;
+  return hit;
+}
+
+// 1 on the sample a gate opens, -1 on the one it shuts.
+def edge(gate) {
+  kept = if gate > 0.5 then audio(1) else min(kept', 0);
+  return kept - kept';
+}
+
+// ---- what hits -----------------------------------------------------------------------
+
+// The force of something squeezed by `deep` metres: stiff * x ^ curve.  Wood
+// on steel has a curve of about 1.5, and felt one of 2.5 to 3, because felt
+// is packed harder the more it is pressed: that is why a piano played loud
+// is brighter and not only louder.  Felt also gives way: held where it is,
+// it pushes a little less hard (`lossy`, 0 to 1) after half a millisecond, so
+// it pushes harder going in than coming out, and that is where some of the
+// blow goes.  `yield_` is how far one newton moves the two things apart in one
+// sample, and the force has to agree with that movement: worked out from
+// where they were a sample ago, a stiff hammer would blow up.  So x is what
+// is left of `deep` after the force has done its work, found by two steps of
+// Newton's method from a guess that is never too small.
+def felt(deep, stiff, curve, lossy, yield_) {
+  k  = stiff * yield_;
+  d  = max(deep, 0) + k * lossy * gave';
+  x0 = min(d, (d / k) ^ (1 / curve));
+  x1 = max(x0 - (x0 + k * x0 ^ curve - d) / (1 + curve * k * x0 ^ (curve - 1)), 0);
+  x2 = max(x1 - (x1 + k * x1 ^ curve - d) / (1 + curve * k * x1 ^ (curve - 1)), 0);
+  gave = gave' + (1 - exp(-1 / (0.0005 * sr))) * ((if deep > 0 then x2 ^ curve else 0) - gave');
+  return if deep > 0 then max(deep - x2, 0) / yield_ else 0;
+}
+
+// Thick felt.  `felt` remembers how hard it was pressed, and so it comes off
+// the string while it is still a little way in: the push stops at a corner.
+// On a dulcimer's hammer that corner is a tick among other ticks.  On a
+// piano's it is part of what made a soft note too bright; the rest was the
+// noise of the key.  This one loses its energy by the way it is going, pushing
+// `1 + lossy` as hard going in and `1 - lossy` as hard coming out, and the
+// push goes to nothing as the felt does.
+def packed_felt(deep, stiff, curve, lossy, yield_) {
+  rush = (x2' - (x2')') * sr;                           // how fast it is being squeezed, m/s
+  k  = stiff * yield_ * (1 + lossy * rush / (abs(rush) + 0.3));
+  d  = max(deep, 0);
+  x0 = min(d, (d / k) ^ (1 / curve));
+  x1 = max(x0 - (x0 + k * x0 ^ curve - d) / (1 + curve * k * x0 ^ (curve - 1)), 0);
+  x2 = max(x1 - (x1 + k * x1 ^ curve - d) / (1 + curve * k * x1 ^ (curve - 1)), 0);
+  return if deep > 0 then max(deep - x2, 0) / yield_ else 0;
+}
+
+// ---- stiffness -----------------------------------------------------------------------
+
+// Partial n of a stiff string is at n * f0 * sqrt(1 + B * n * n).  In a loop
+// that means the high partials get round sooner.  An allpass filter holds up
+// the low ones and lets the high ones through, and leaves every level alone;
+// four alike in the loop, and a delay line shortened by what they hold up,
+// follow B closely enough up to the partials that matter.  `a` is between 0
+// (no stiffness: four plain samples of delay) and -1.
+def allpass(x, a) {
+  y = a * (x - y') + x';
+  return y;
+}
+def stiffness(x, a) = allpass(allpass(allpass(allpass(x, a), a), a), a);
+
+// How long the four take over a wave of f Hz, in samples.
+def stiff_turn(f, a) {
+  w = tau * f / sr;
+  return 4 * (1 - 2 * atan2(a * sin(w), 1 + a * cos(w)) / w);
+}
+
+// ---- the strings ---------------------------------------------------------------------
+
+// One struck string.  The hammer stands `at` of the way along it, so the
+// line is in pieces: `near`, from the hammer to the string's far end and
+// back, and one way and the other between the hammer and the bridge.  Where
+// `strike` is 1 the hammer touches the string going at `blow` m/s, and from
+// then on it is a mass (`mass`, kg) that only the felt pushes on.  Whether it
+// leaves at once, is thrown back by the wave that returns from the near end,
+// or lies on a bass string for half a period is up to the numbers.  `go` is 0
+// for a string the hammer misses; that hammer is sent the other way, or it
+// would fly on through the string and be metres past it when the voice is next
+// given a note.  `lap` is the whole round trip in samples, less what the
+// losses and the stiffness take; whole samples go in the delay lines and the
+// rest in one more allpass, so the tuning costs no brightness.
+def struck_string(bridge, strike, blow, go, lap, at, a, keep, dull, z, mass, stiff, curve, lossy) {
+  wire = thrown(bridge, strike, blow, go, lap, at, a, keep, dull, z, mass, stiff, curve, lossy, 0);
+  return wire.in;
+}
+
+// The same under a piano's felt.  `in` is the wave that comes to the bridge
+// and `end` the one that comes to the other end, where the string goes round
+// a pin or a bar that is part of the iron frame.  The hammer stands close to
+// that end, so the frame is struck well before the bridge is.
+def hammered(bridge, strike, blow, go, lap, at, a, keep, dull, z, mass, stiff, curve, lossy) =
+  thrown(bridge, strike, blow, go, lap, at, a, keep, dull, z, mass, stiff, curve, lossy, 1);
+
+struct ends { in: float; end: float; }
+
+def thrown(bridge, strike, blow, go, lap, at, a, keep, dull, z, mass, stiff, curve, lossy, thick: c) {
+  first  = if strike > 0 then 1 else 0;
+  near   = max(floor(at * lap + 0.5), 1);
+  half   = max(floor(0.5 * (lap - near) - 0.5), 1);
+  rest   = max(floor(lap - near - half - 0.5), 1);
+  part   = lap - near - half - rest;
+  home   = -delay(down, near, max = 1024);
+  back   = delay(bridge - in, half, max = 1024);
+  free   = home + back;                                 // how the string would move if the hammer were not there
+  rise   = rise' + 0.5 * hit' / (z * sr) + free / sr;     // where the string is, and
+  fly    = if first > 0 then (if go > 0 then blow else -1) else fly' - hit' / (mass * sr);
+  swing  = if first > 0 then rise else swing' + fly / sr;     // where the hammer is
+  slack  = 0.5 / (z * sr) + 1 / (mass * sr * sr);
+  hit    = if go > 0 then (if thick > 0 then packed_felt(swing - rise, stiff, curve, lossy, slack) else felt(swing - rise, stiff, curve, lossy, slack)) else 0;
+  down   = back + 0.5 * hit / z;
+  up     = home + 0.5 * hit / z;
+  in     = end_loss(stiffness(allpass(delay(up, rest, max = 1024), (1 - part) / (1 + part)), a), keep, dull);
+  return ends { in = in, end = -home };
+}
+
+// A string whose far end is a thing that moves: the blade of a clavichord,
+// which strikes the string, stays, and is from then on where the string
+// ends.  `moves` is how fast the blade goes, m/s, and is all that ever
+// happens to the string.  The blade weighs forty times what the string can
+// push on in a cycle, so the string is not asked what it thinks of it.
+def tangent_string(bridge, moves, lap, a, keep, dull) {
+  half   = max(floor(0.5 * lap), 1);
+  part   = lap - half;
+  home   = delay(bridge - in, half, max = 2048);
+  up     = moves - home;
+  in     = end_loss(stiffness(delay(up, part, max = 2048, interp = linear), a), keep, dull);
+  return in;
+}
+
+// A string that nobody strikes: it answers whatever the bridge brings it,
+// if its damper is `up` (1 off, 0 down, and a grazing one between), and
+// takes `secs` to fall by 60 dB.
+def open_string(shake, hz, up, secs) {
+  gone = onepole(audio(if up > 0.05 then ring_keep(hz, secs * up) else ring_keep(hz, 0.15)), 15hz);
+  wave = end_loss(delay(shake * up + wave, sr / hz - end_turn(hz, 0.1), max = 1024, interp = linear), gone, 0.1);
+  return wave;
+}
+
+// ---- on its own: one wire on a plank, hit now and then ------------------------------
+param every  = 0.8  [0.2..4]      "Every s";
+param note   = 57   [36..84]      "Note";
+param hammer = 0.5  [0..1]        "Felt To Wood";
+param speed  = 2    [0.2..5]      "Hammer m/s";
+param at     = 0.12 [0.02..0.5]   "Strikes At";
+param stiff  = 0.7  [0..0.95]     "Stiffness";
+param volume = 0db [-60db..12db] "Volume" : gain;
+
+beat = phasor(1 / every);
+hz   = note_hz(note);
+wire = struck_string(0, if beat < beat' then 1 else 0, speed, 1, sr / hz - end_turn(hz, 0.02) - stiff_turn(hz, -stiff), at, -stiff, ring_keep(hz, 5), 0.02, 0.8, 0.004,
+                     200000000 * lerp(1, 0.4, hammer), lerp(2.7, 1.5, hammer), 0.3);
+out  = ears(1.6 * (wire - wire') * volume, 0);
+
+meter force = abs(1.6 * wire).peak [0..20] as "On The Bridge N";

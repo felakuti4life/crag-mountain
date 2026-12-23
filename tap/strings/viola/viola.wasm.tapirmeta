@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "sample_rate": 48000,
+  "channels": 2,
+  "parameters": [
+    {
+      "name": "play.bow",
+      "type": "bool",
+      "default": 0,
+      "int_index": 0,
+      "label": "Bow"
+    },
+    {
+      "name": "play.note",
+      "type": "float",
+      "min": 4.800000e+01,
+      "max": 9.300000e+01,
+      "default": 6.200000e+01,
+      "float_index": 0,
+      "label": "Note",
+      "subtype": "int"
+    },
+    {
+      "name": "play.dynamic",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.000000e-01,
+      "float_index": 1,
+      "label": "Dynamic"
+    },
+    {
+      "name": "play.swell",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.000000e-01,
+      "float_index": 2,
+      "midi": {"type": "cc", "number": 11, "channel": 0},
+      "label": "Swell"
+    },
+    {
+      "name": "play.bite",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 4.000000e-01,
+      "float_index": 3,
+      "label": "Bite"
+    },
+    {
+      "name": "play.lift",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 4.000000e-01,
+      "float_index": 4,
+      "label": "Lift"
+    },
+    {
+      "name": "play.bloom",
+      "type": "float",
+      "min": -1.000000e+00,
+      "max": 1.000000e+00,
+      "default": 4.500000e-01,
+      "float_index": 5,
+      "label": "Bloom"
+    },
+    {
+      "name": "play.turn",
+      "type": "float",
+      "min": 1.000000e+01,
+      "max": 1.200000e+02,
+      "default": 4.500000e+01,
+      "float_index": 6,
+      "label": "Turn ms"
+    },
+    {
+      "name": "play.leave",
+      "type": "float",
+      "min": 1.000000e+01,
+      "max": 6.000000e+02,
+      "default": 1.000000e+02,
+      "float_index": 7,
+      "label": "Leave ms"
+    },
+    {
+      "name": "play.plan",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 8.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 8,
+      "label": "Stroke s"
+    },
+    {
+      "name": "play.point",
+      "type": "float",
+      "min": -1.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 9,
+      "label": "Bow Point"
+    },
+    {
+      "name": "play.weight",
+      "type": "float",
+      "min": -1.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 10,
+      "label": "Weight"
+    },
+    {
+      "name": "play.vibrato",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.000000e-01,
+      "float_index": 11,
+      "midi": {"type": "cc", "number": 1, "channel": 0},
+      "label": "Vibrato"
+    },
+    {
+      "name": "play.rate",
+      "type": "float",
+      "min": 3.000000e+00,
+      "max": 8.000000e+00,
+      "default": 5.100000e+00,
+      "float_index": 12,
+      "label": "Vibrato Hz"
+    },
+    {
+      "name": "play.delay",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 2.000000e+00,
+      "default": 7.000000e-02,
+      "float_index": 13,
+      "label": "Vibrato After"
+    },
+    {
+      "name": "play.bend",
+      "type": "float",
+      "min": -1.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 14,
+      "midi": {"type": "bend", "channel": 0},
+      "label": "Bend"
+    },
+    {
+      "name": "play.slide",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 15,
+      "label": "Slide"
+    },
+    {
+      "name": "play.string",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 4.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 16,
+      "label": "String",
+      "subtype": "int"
+    },
+    {
+      "name": "play.bare",
+      "type": "bool",
+      "default": 0,
+      "int_index": 1,
+      "label": "Open Strings"
+    },
+    {
+      "name": "play.pizz",
+      "type": "bool",
+      "default": 0,
+      "int_index": 2,
+      "label": "Pizzicato"
+    },
+    {
+      "name": "play.bounce",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 17,
+      "label": "Off The String"
+    },
+    {
+      "name": "play.tremolo",
+      "type": "bool",
+      "default": 0,
+      "int_index": 3,
+      "label": "Tremolo"
+    },
+    {
+      "name": "play.life",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.000000e-01,
+      "float_index": 18,
+      "label": "Unsteadiness"
+    },
+    {
+      "name": "listen.from",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 3.600000e+02,
+      "default": 0.000000e+00,
+      "float_index": 19,
+      "label": "Heard From"
+    },
+    {
+      "name": "listen.distance",
+      "type": "float",
+      "min": 3.000000e-01,
+      "max": 3.000000e+01,
+      "default": 1.000000e+00,
+      "float_index": 20,
+      "label": "Distance m"
+    },
+    {
+      "name": "listen.place",
+      "type": "float",
+      "min": -9.000000e+01,
+      "max": 9.000000e+01,
+      "default": 0.000000e+00,
+      "float_index": 21,
+      "label": "Stands At"
+    },
+    {
+      "name": "volume",
+      "type": "float",
+      "min": -6.000000e+01,
+      "max": 1.200000e+01,
+      "default": 0.000000e+00,
+      "unit": "dB",
+      "float_index": 22,
+      "label": "Volume",
+      "subtype": "gain"
+    },
+    {
+      "name": "c.wood",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 3.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 23,
+      "label": "Bridge Gives"
+    },
+    {
+      "name": "c.grip",
+      "type": "float",
+      "min": 3.000000e-01,
+      "max": 1.200000e+00,
+      "default": 8.000000e-01,
+      "float_index": 24,
+      "label": "Rosin"
+    },
+    {
+      "name": "c.rough",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 8.000000e-02,
+      "float_index": 25,
+      "label": "Bow Noise"
+    },
+    {
+      "name": "c.touch",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 6.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 26,
+      "label": "Harmonic",
+      "subtype": "int"
+    },
+    {
+      "name": "c.drone",
+      "type": "float",
+      "min": -1.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 27,
+      "label": "Drone",
+      "subtype": "int"
+    },
+    {
+      "name": "c.mute",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 28,
+      "label": "Mute"
+    },
+    {
+      "name": "c.thump",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 3.000000e-01,
+      "float_index": 29,
+      "label": "Finger Noise"
+    },
+    {
+      "name": "c.finger",
+      "type": "float",
+      "min": 2.000000e+00,
+      "max": 6.000000e+01,
+      "default": 6.000000e+00,
+      "float_index": 30,
+      "label": "Finger ms"
+    },
+    {
+      "name": "c.trim",
+      "type": "float",
+      "min": -1.000000e+02,
+      "max": 1.000000e+02,
+      "default": 0.000000e+00,
+      "float_index": 31,
+      "label": "Trim"
+    }
+  ],
+  "samplers": [],
+  "inlined_samplers": [],
+  "texture_samplers": [],
+  "events": [
+    {
+      "name": "note_on",
+      "type": "struct",
+      "subtype": "music_note",
+      "int_index": 0,
+      "struct_type": "music_note",
+      "struct_payload_bytes": 8,
+      "struct_fields": [
+        {"name": "pitch", "type": "f32", "offset": 0, "min": 0.000000e+00, "max": 1.270000e+02},
+        {"name": "velocity", "type": "f32", "offset": 4, "min": 0.000000e+00, "max": 1.000000e+00}
+      ],
+      "queue": 8,
+      "midi": {"type": "note_on", "channel": 0}
+    },
+    {
+      "name": "note_off",
+      "type": "struct",
+      "subtype": "music_note",
+      "int_index": 1,
+      "struct_type": "music_note",
+      "struct_payload_bytes": 8,
+      "struct_fields": [
+        {"name": "pitch", "type": "f32", "offset": 0, "min": 0.000000e+00, "max": 1.270000e+02},
+        {"name": "velocity", "type": "f32", "offset": 4, "min": 0.000000e+00, "max": 1.000000e+00}
+      ],
+      "queue": 8,
+      "midi": {"type": "note_off", "channel": 0}
+    }
+  ],
+  "meters": [
+    {
+      "name": "speed",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.500000e+00,
+      "float_index": 0,
+      "label": "Bow m/s"
+    },
+    {
+      "name": "press",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 5.000000e+00,
+      "float_index": 1,
+      "label": "Bow N"
+    },
+    {
+      "name": "place",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 2,
+      "label": "Along The Bow"
+    },
+    {
+      "name": "Output left",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 3
+    },
+    {
+      "name": "Output right",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 4
+    }
+  ],
+  "param_outputs": [
+    {
+      "name": "c.on_bridge",
+      "type": "float",
+      "out_index": 0,
+      "min": 0.000000e+00,
+      "max": 1.000000e+01
+    }
+  ],
+  "groups": [
+    {"name": "play", "label": "Player"},
+    {"name": "listen", "label": "Listening"}
+  ],
+  "has_visualizer": true,
+  "has_audio_output": true,
+  "viz_width": 1024,
+  "viz_height": 512,
+  "compiled_with": "5b4e733"
+}

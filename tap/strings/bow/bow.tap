@@ -1,0 +1,443 @@
+// bow.tap: what the bowed strings here share.
+//
+// The woodwinds next door are a reed or a jet at one end of a delay line.
+// A bowed string is two delay lines with a stick of horsehair between them:
+// the hair grips the string and carries it along, the string pulls loose and
+// flies back, and the corner that the slip leaves in it runs to the nut and
+// home again and tells the hair when to let go next time.  This file has
+// that, the four strings on one bridge, the box under the bridge, and the
+// arm.
+//
+//   rubbed         rosin: how hard hair holds a string that moves under it
+//   yields         a thing that gives when pushed, and rings: the bridge
+//   ringing, body  the box: some forty resonances, and which way each one looks
+//   thicket        the box above them, where there are too many to count
+//   end_loss,      what is lost where a string ends, and how much longer that
+//   end_turn       makes the trip
+//   note_hz,       a key as a frequency; a time to die away as a loss each trip
+//   ring_keep
+//   string_wave    one string, bowed, plucked, stopped, slid on, touched for a
+//                  harmonic, or only answering the others
+//   bridge_force   four of them on one bridge
+//   pick_string,   which string a hand would take a note on
+//   of_string
+//   left_hand      a finger that lands near its note and rocks: the vibrato
+//   shaped         how a note swells and ebbs between its ends
+//   fingered_at,   an arm: how a bow starts, travels, stops and turns, leans,
+//   bowing         bounces, runs short, and leaves the string
+//
+// The left hand and the arm are what a player adds, and were made from what
+// players do.  The slow wandering under them and the way to the listener are
+// those of ../woodwinds/breath.tap: a bow arm wanders much as a breath does.
+//
+// Waves on a string are of velocity, in m/s, and what pushes on it is in N.
+// `z` is how heavy a string feels, kg/s: the force it takes to move it at
+// one metre a second.  Nothing sounds until something is done to a string,
+// and every way of doing it wrong that a beginner finds is there to be
+// found.  README.md has the physics, the measurements and what is left out.
+meta { rate = 48000; channels = 2; }
+
+use fingers, drift, stirring, trembling, quivering from "../woodwinds/breath";
+use ears from "../wind/wind";
+
+// ---- rosin -----------------------------------------------------------------------------
+
+// Hair on a string, one sample at a time.  `go` is how fast the string would
+// slip under the hair if the hair had no hold on it at all, and `most` the
+// weight on the hair as a change of speed, so that both are in m/s.  While
+// the hold is enough the string goes with the hair and nothing slips; when it
+// is not, the difference is slip.  What comes back is how much of `go` the
+// hair took out.
+//
+// Rosin is a glass that melts at about blood heat, and slipping heats it.  So
+// the hold is not a curve of the speed: it falls from `grip` towards `slide`
+// as the rosin warms (`melt`: how much slip, as weight times distance, warms it)
+// and comes back as it cools (`cool`, ms).  That is why the string goes on
+// slipping once it has started and is caught again as soon as it slows, and it
+// is why a real bow makes the round, slightly late corner that it does (Smith
+// and Woodhouse, 2000).
+def rubbed(go, most, grip, slide, melt, cool) {
+  m    = abs(go);
+  warm = warm' * exp(-1000 / (cool * sr)) + 1000 * soft' * slip' / (melt * sr);
+  soft = slide + (grip - slide) * exp(-warm);
+  slip = max(m - most * soft, 0);
+  return (m - slip) * (if go > 0 then 1 else -1);
+}
+
+// ---- things that ring ------------------------------------------------------------------
+
+// A mass on a spring, pushed with a force: how fast it moves.
+def yields(push, f: c, q: c, mass: c) {
+  r = exp(-pi * f / (q * sr));
+  y = 2 * r * cos(tau * f / sr) * y' - r * r * (y')' + (push - push') / (mass * sr);
+  return y;
+}
+
+// The same, for something that is only listened to.
+def ringing(x, f: c, q: c) {
+  r = exp(-pi * f / (q * sr));
+  y = 2 * r * cos(tau * f / sr) * y' - r * r * (y')' + x;
+  return y;
+}
+
+// The box.  `force` is what the strings do to the bridge; `HZ`, `Q` and
+// `SING` are the box's resonances, how sharp each is, and how loud, with a
+// sign, because neighbours that push air opposite ways leave a hole
+// between them.  Below `floor` it is too small to move any air.  Low
+// resonances send their sound all round.  Above about 900 Hz each has its own
+// directions, so `look` (degrees round from the front) changes the tone by
+// changing which of them are heard: a violin that turns away is not quieter,
+// it is a different colour.
+def pattern(k: c) = frac(k * 0.618034);
+def body(force, HZ, Q, SING, floor: c, look) =
+  svf(sum(k < HZ.len) SING[k] * (if HZ[k] < 900 then 1 else 1 + 1.2 * (cos(tau * (pattern(k) + look / 360 * (1 + k % 3))) - cos(tau * pattern(k)))) * ringing(force - (force')', HZ[k], Q[k]), floor, 0.7071).high;
+
+// Higher up a box has a resonance every fifty hertz or so, far too many to
+// be told apart or written down, and the last few in `HZ` are broad because each
+// stands for a crowd.  A crowd is not smooth, though: it is a thicket of peaks
+// and holes, and a vibrato that sweeps through it makes every high
+// harmonic flicker.  What a thicket does in time is ring for a few
+// milliseconds, every which way, and that is easily had: a few echoes, each
+// weaker than the one before.  They change what a harmonic does when it
+// moves, and hardly how loud the highs are.  `size`: 1 is a violin's box.
+def thicket(x, size: c) {
+  h = svf(x, 1200 / size, 0.7071).high;
+  e = 0.9 * delay(h, 0.0011 * size * sr, max = 2048) - 0.8 * delay(h, 0.0023 * size * sr, max = 2048) + 0.75 * delay(h, 0.0037 * size * sr, max = 2048)
+    - 0.65 * delay(h, 0.0059 * size * sr, max = 2048) + 0.5 * delay(h, 0.0083 * size * sr, max = 2048) - 0.35 * delay(h, 0.0119 * size * sr, max = 2048);
+  return x - h + (h + e) * 0.6;
+}
+
+// ---- the end of a string ---------------------------------------------------------------
+
+// A trip along the string and back costs it a little of everything (`keep`)
+// and a little more of what is above 3 kHz (`dull`, 0 to 1).
+def end_loss(x, keep, dull) = keep * lerp(x, onepole(x, 3khz), dull);
+
+// How long that holds up a wave of f Hz, in samples: the string has to be so much shorter.
+def end_turn(f, dull) {
+  b = exp(-tau * 3000 / sr);
+  w = tau * f / sr;
+  d = 1 - 2 * b * cos(w) + b * b;
+  return atan2(dull * (1 - b) * b * sin(w) / d, 1 - dull + dull * (1 - b) * (1 - b * cos(w)) / d) / w;
+}
+
+def note_hz(k) = 440 * 2 ^ ((k - 69) / 12);
+
+// What is left after one trip, if a note of f Hz takes `secs` to fall by 60 dB.
+def ring_keep(f, secs) = exp(-6.9 / (f * secs));
+
+// ---- one string ------------------------------------------------------------------------
+
+// The bow stands `point` of the way along, counted from the bridge, and cuts
+// the string in two: `near`, between bow and bridge, and the rest, up to the
+// finger.  What comes home from either side is added up, the rosin says what
+// the hair does about it, and the answer goes out both ways.
+//
+//   bridge  how fast the bridge moves, m/s: it moves every string's end
+//   mine    1 if this is the string being played
+//   note    the key stopped on it; `cents` above that
+//   press   the bow's weight, N; `speed`, m/s; `pull`, N, a finger plucking
+//   finger  how long a finger takes to land, s; `slide_`, how long it takes to
+//           get there if it stays on the string and slides
+//   touch   2 to 6: a finger laid on the string, not pressed, at a half to a
+//           sixth of its length: the harmonic
+//   open, z, zt, tight   the open string's key, how heavy it feels sideways
+//           and in twist, and how many cents sharp it is tuned.  A string being
+//           bowed goes a little flat, and there is no finger on an open one to put it right
+//   long, top  s: how long a stopped string rings, low down and high up; and
+//           `long_open` and `top_open`, with no finger on it
+//
+// The hair turns the string round its own axis as well as sideways, and that
+// wave goes five times as fast and dies at once.  It is what makes a bowed
+// string steady: it swallows the small slips that would otherwise grow.
+//
+// A string that has not been played for a tenth of a second is let go,
+// and rings open with whatever the bridge brings it.
+def ease(t) = t * t * (3 - 2 * t);
+
+const DAMPS = 0.4;                                   // what a finger half down takes out of the string, each trip
+def string_wave(bridge, mine, note, cents, press, speed, pull, point, finger, slide_, touch, open: c, z: c, zt: c, tight: c, long, long_open, top, top_open, grip, slide, melt, cool, rough, seed: c) {
+  up0   = min(up0' + 1, 2);
+  away  = if mine > 0 then 0 else (if up0' > 0 then min(away' + 1 / sr, 10) else 10);
+  key   = if mine > 0 then audio(note) else (if away > 0.1 then open else key');
+  bare  = if abs(key - open) < 0.3 then 1 else 0;
+
+  // The left hand.  While a finger lands the string ends in two places at once.
+  fg    = fingers(key, finger, seed);
+  since = if up0' > 0 then (if abs(fg.now - fg.now') > 0.01 && mine' > 0 then 0 else min(since' + 1 / sr, 10)) else 10;
+  glide = if since < slide_ then 100 * (fg.was - fg.now) * (1 - ease(since / max(slide_, 0.001))) else 0;
+  bent  = 2 ^ (-(cents * mine * (1 - bare) + tight * bare) / 1200);
+  hz1   = note_hz(fg.now);
+  hz0   = note_hz(fg.was);
+  dull  = 1 - ring_keep(hz1, lerp(top, top_open, bare));
+  keep  = ring_keep(hz1, lerp(long, long_open, bare)) * (if away > 0.1 && away < 0.13 then 0.8 else 1)      // the finger comes off
+          * (1 - DAMPS * 4 * fg.share * (1 - fg.share) * mine);                                                             // flesh, until it is down
+  lap1  = (sr / hz1 - end_turn(hz1, dull)) * bent * 2 ^ (-glide / 1200);
+  lap0  = (sr / hz0 - end_turn(hz0, dull)) * bent;
+  near  = max(onepole(point * lap1, 40hz), 1);
+  part  = if touch > 1.5 then lap1 / max(touch, 1) else 1;          // from the touch to the finger and back
+  light = if touch > 1.5 then 0.25 * mine else 0;
+
+  back  = delay(bridge - a, near, max = 2048, interp = linear);
+  far0  = delay(up, max(lap0 - near - part, 1), max = 2048, interp = linear);
+  far1  = delay(up, max(lap1 - near - part, 1), max = 2048, interp = linear);
+  went  = lerp(far0, far1, fg.share);
+  over  = -end_loss(delay(past, part, max = 2048, interp = linear), keep, dull);
+  there = (1 - light) * (went + over);                              // how the string moves under the touch
+  past  = there - over;
+  home  = there - went;
+  tb    = -0.8 * delay(ta, max(near / 5.2, 1), max = 512, interp = linear);
+  tn    = -0.8 * delay(tc, max((lap1 - near) / 5.2, 1), max = 512, interp = linear);
+
+  // The hair.  Its weight is a little uneven from one hair to the next, and
+  // that is the breath in the tone.
+  y     = 0.5 / z + 0.5 / zt;
+  n     = press * (1 + rough * min(abs(speed) / 0.12, 1) * (noise(seed) - onepole(noise(seed), 500hz)));      // a bow that stands is silent
+  f     = rubbed(speed - (back + home + tb + tn), n * y, grip, slide, melt, cool) / y + pull;
+  a     = home + f * 0.5 / z;
+  up    = back + f * 0.5 / z;
+  ta    = tn + f * 0.5 / zt;
+  tc    = tb + f * 0.5 / zt;
+  return a;
+}
+
+// Four strings on one bridge.  Whatever one of them does moves the bridge
+// (`gives`: how much, 1 as it is), and the bridge moves the other three: an
+// open string an octave or a fifth from the note rings with it, and takes some of
+// it away.  `drone` puts the bow on the next string down (-1) or up (1) as
+// well.  `thump` is anything else that knocks on the bridge.  Comes back as
+// the force on the bridge, N.
+def bridge_force(sel, drone, note, cents, press, speed, pull, point, finger, slide_, touch, gives, tight: c, OPEN, Z, ZT, MHZ, MQ, MM, long, long_open, top, top_open, grip, rough, thump, seed: c) {
+  bridge = gives * (sum(k < MHZ.len) yields(force', MHZ[k], MQ[k], MM[k]));
+  def one(k: c) {
+    mine  = if abs(audio(sel) - k) < 0.5 then 1 else 0;
+    also  = if drone != 0 then (if abs(audio(sel) + drone - k) < 0.5 then 1 else 0) else 0;
+    share = onepole(max(mine, 0.6 * also), 25hz);
+    return string_wave(bridge, mine, note, cents, share * press, speed, mine * pull, point, finger, slide_, touch, OPEN[k], Z[k], ZT[k], tight, long, long_open, top, top_open, grip, 0.3, 0.1, 0.07, rough, seed + 10 * k);
+  }
+  force = (sum(k < 4) 2 * Z[k] * one(k)) - (sum(k < 4) Z[k]) * bridge + thump;
+  return force;
+}
+
+// The string a hand would play a note on, 0 to 3: the highest one that is
+// lower than the note, or the open string itself if `bare`.  `want`, 1 to 4,
+// overrules it: the same note further up a lower string.
+def pick_string(note, want, bare, OPEN) {
+  low = if bare then 0.3 else -0.3;
+  own = (if note > OPEN[1] - low then 1 else 0) + (if note > OPEN[2] - low then 1 else 0) + (if note > OPEN[3] - low then 1 else 0);
+  return if want > 0 then want - 1 else own;
+}
+def of_string(sel, A) = if sel < 0.5 then A[0] else (if sel < 1.5 then A[1] else (if sel < 2.5 then A[2] else A[3]));
+
+// ---- the left hand ---------------------------------------------------------------------
+
+struct hand { cents: float; width: float; }
+
+// Where the finger is, in cents from the note, and how wide it is rocking.
+//
+// A vibrato is not a wobble that is switched on.  Three thousand notes of a
+// violinist's (README.md) say what it is.  A note shorter than a fifth of a
+// second has none.  The hand lets the note speak and starts to rock after
+// `late` seconds or so; it is at half its width at once and at all of it
+// after a quarter of a second.  It starts fast and settles: `rate` is what
+// it comes down to in a long note, and a short note, which is all beginning,
+// is a fifth quicker.  Loud is wider and a little quicker than soft.  No two
+// turns are of one size or one length.  It rocks back from the note first,
+// two times in three.  From one slurred note to the next the hand checks and
+// goes on, and when the key is let go it stops while the string still sounds.
+//
+//   width    cents either way, at a middling dynamic, with `vibrato` at 0.5
+//   vibrato  0 none, 1 twice as wide as usual
+//
+// And a finger comes down near the note, not on it, and is put right by ear
+// within a tenth of a second.
+//
+// Without a `plan` (s, as for the bow) it cannot tell a short note from a long
+// one, and after several short ones it waits a little longer to see.
+def left_hand(gate, note, loud, vibrato, width, rate, late, plan, life, seed: c) {
+  up    = min(up' + 1, 2);
+  g     = audio(gate);
+  k     = audio(note);
+  start = if g > g' then 1 else 0;
+  moved = if up' > 0 then (if abs(k - k') > 0.01 then g else 0) else 0;
+  fresh = max(start, moved);
+  age   = if fresh > 0 then 0 else min(age' + 1 / sr, 30);
+  slow  = random(fresh, seed + 1);
+  wait  = late * (0.5 + 3.5 * slow * slow) + (if stress > 0 || plan > 0 then 0 else 0.22 * clamp((0.45 - usual) / 0.25, 0, 1));
+  sung  = if fresh > 0 then 0 else sung' + g / sr;
+  usual = if fresh > 0 then (if up' > 0 && sung' > 0 then (usual' * clamp(sung', 0.05, 1.5)) ^ 0.5 else 0.7) else (if up' > 0 then usual' else 0.7);      // how long notes have been
+  tone  = if fresh > 0 then lerp(tone', audio(loud), 0.4) else tone';
+  stress = if fresh > 0 then (if audio(loud) > tone' + 0.1 then 1 else 0) else stress';
+  much  = if g > 0 then (if fresh > 0 then 0.45 * much' else (if age > wait then much' + (1 - exp(-1 / (0.09 * sr))) * (1 - much') else much' * exp(-1 / (0.05 * sr))))
+          else much' * exp(-1 / (0.07 * sr));
+  idle  = if much < 0.02 then 1 else 0;
+  hz    = rate * (1 + 0.24 * exp(-age / 0.5)) * (1 + 0.1 * (loud - 0.5)) * (1 + 0.3 * life * (2 * random(round_, seed + 2) - 1));
+  round_ = if turn' > 1 then 1 else 0;
+  turn  = if idle > 0 then (if random(fresh, seed + 3) < 0.67 then 0 else 0.5) else (if turn' > 1 then turn' - 1 else turn') + hz / sr;
+  size  = onepole(1 + 0.42 * life * (2 * random(round_, seed + 4) - 1), 12hz) * exp(0.8 * life * (2 * random(fresh, seed + 5) - 1));
+  wide  = 2 * vibrato * width * (0.8 + 0.4 * loud) * size * much;
+  miss  = 18 * life * (2 * random(fresh, seed + 6) - 1) * exp(-age / 0.1);
+  return hand { cents = miss - wide * sin(tau * turn), width = wide };
+}
+
+// ---- the shape of a note ---------------------------------------------------------------
+
+// A bow that starts at one speed and keeps it is an organ.  A player's gets off
+// at half speed, bides a tenth of a second, draws out to the middle of the
+// note, and lets it sink.  This is that, in dB either side of the dynamic that
+// was asked for: seven or so up in half a second, three down again in the
+// second after it; struck harder, it swells sooner and less.  A slurred note
+// does a smaller one of its own inside the stroke's, a third of a second long.
+// `plan` is how long the stroke will be, s, and puts the crest where it belongs
+// in it; at 0 it goes by the strokes before.  `bloom` is how much, 0.5 what is
+// usual, and below 0 it is the other way about: struck, and left to die.
+def shaped(gate, note, bloom, hard, plan, life, seed: c) {
+  up    = min(up' + 1, 2);
+  g     = audio(gate);
+  k     = audio(note);
+  start = if g > g' then 1 else 0;
+  moved = if up' > 0 then (if abs(k - k') > 0.01 then g else 0) else 0;
+  t     = if start > 0 then 0 else min(t' + g / sr, 30);          // (what is let go does not swell any more)
+  u     = if max(start, moved) > 0 then 0 else min(u' + g / sr, 30);
+  usual = if up' < 1 then 1 else (if start > 0 && t' > 0 then (usual' * clamp(t', 0.05, 2)) ^ 0.5 else usual');      // how long strokes have been
+  lasts = if start > 0 || up' < 1 then (if plan > 0 then audio(plan) else usual) else lasts';                            // and this one, it supposes
+  crest = max(min(lerp(0.6, 0.22, hard), 0.4 * lasts), 0.1) * (1 + life * (2 * random(start, seed + 1) - 1) * 0.6);
+  tall  = lerp(1.1, 0.55, hard) * (1 + life * (2 * random(start, seed + 2) - 1));
+  small = 1 + 1.5 * life * (2 * random(max(start, moved), seed + 3) - 1);
+  swept = clamp((lasts - 0.08) / 0.3, 0, 1);                                         // a quick one is all there from the start
+  arch  = lerp(1.15, ease(clamp((t - 0.06) / max(crest - 0.06, 0.05), 0, 1)), swept) - 0.3 * ease(clamp((t - crest - 0.35) / 1.3, 0, 1));
+  inner = ease(clamp((u - 0.05) / 0.25, 0, 1)) - ease(clamp((u - 0.35) / 0.6, 0, 1));
+  dies  = exp(-t / 0.16) - 0.35;
+  b     = 2 * bloom;
+  return onepole(if bloom > 0 then b * (7 * tall * (arch - 0.55) + 2.5 * small * inner * (if t > u + 0.001 then 1 else 0)) else -9 * b * dies, 9hz);
+}
+
+// ---- the arm ---------------------------------------------------------------------------
+
+struct stroke { speed: float; press: float; point: float; pull: float; place: float; way: float; since: float; }
+
+// What a right arm does with a gate and a wish.  `speed`, `press` and `point`
+// are what the player means the bow to do in the middle of the note, and
+// this is how it gets there and back.
+//
+//   plan        s: how long this stroke has to last, from whoever knows, so that
+//               the bow is shared out from its beginning; 0 if nobody does
+//   start       s: how long the bow takes to come to speed out of silence
+//   bite        0 to 1: how much weight is on the string before the bow moves,
+//               and how much too fast it goes when it does
+//   turn        s: how long it takes to turn from one stroke to the next
+//   leave       s: how long it takes over the end of a note.  A short note is
+//               ended sooner
+//   lift        0 to 1: at the end the bow stops on the string and stills it
+//               (0), or comes away from it as it slows (0.4), or while it is still
+//               going (1), and the string rings on
+//   thrown      0 to 1: thrown at the string, so that it bounces off again
+//   tremolo     0 or more: the bow turns ten times a second or so
+//   pizz        a finger instead of the bow; `press` is then its pull, N
+//   reach       how long the bow is, m
+//
+// A bow is not a breath: it runs out.  `place` is where along it the string is,
+// 0 at the frog and 1 at the tip.  The first stroke is down, every new
+// note turns the bow round, and a rest lets it start where it likes.  A player
+// has seen the next note coming and has a bow ready for it.  When it gets
+// short they save it: slower, and nearer the bridge to be heard as well.  A
+// loud bow that is saved leans less too, or the note goes flat; a soft one has
+// no weight to spare, and would let the string jump up to its octave.
+// Only when there is none left is it turned in the middle of a note.
+//
+// A bow that is moving has to stop before it can go the other way: it brakes
+// (a cellist's took 40 ms), stands, and gets off again.  Slurred, it goes on,
+// and only eases while the finger lands.  The hand changes the note as the
+// bow stands, so a note joined to another is as late as that (25 ms at a
+// `turn` of 45): `fingered_at` is the note to have a finger on now, and what
+// `bowing` is to be given as `note`.
+const BRAKES = 0.55;                                 // of a turn is stopping, and the rest getting off again
+const CLOSE  = 0.06;                                 // s: notes nearer than this are one stroke turned into the next
+def fingered_at(gate, note, turn, pizz) {
+  up    = min(up' + 1, 2);
+  g     = audio(gate);
+  hit   = if g > g' then 1 else 0;
+  quiet = if g > 0 then 0 else min(quiet' + 1 / sr, 20);
+  brake = if hit > 0 then (if up' > 0 && quiet' < CLOSE && !pizz then 1 else 0) else max(brake' - 1 / (BRAKES * turn * sr), 0);
+  key   = if up' > 0 && brake > 0 then key' else audio(note);
+  return key;
+}
+def bowing(gate, note, speed, press, point, plan, start, bite, turn, leave, lift, thrown, tremolo, pizz, reach, life, seed: c) {
+  up    = min(up' + 1, 2);
+  g     = audio(gate);
+  hit   = if g > g' then 1 else 0;
+  quiet = if g > 0 then 0 else min(quiet' + 1 / sr, 20);
+  gap   = if hit > 0 then quiet' else gap';
+  shy   = phasor(2 * 10.5 * (1 + 0.15 * life * drift(1hz, seed + 60)));
+  flick = if tremolo > 0 then (if shy < shy' then g else 0) else 0;
+  spent = if g > 0 && brake' <= 0 && since' > 0.1 then (if way' > 0 then (if place' > 0.97 then 1 else 0) else (if place' < 0.03 then 1 else 0)) else 0;
+  ask   = max(max(hit, flick), spent);
+  kind  = if ask > 0 then hit else kind';
+  stops = if tremolo > 0 then 0.01 else BRAKES * turn;
+  brake = if ask > 0 then (if up' > 0 && quiet' < CLOSE && !pizz then 1 else 0) else max(brake' - 1 / (stops * sr), 0);
+  go    = if ask > 0 then (if brake > 0 then 0 else 1) else (if brake' > 0 && brake <= 0 then 1 else 0);
+  way   = if up' < 1 then 1
+          else if go > 0 then (if kind > 0 && gap > 0.15 then (if place' > 0.7 then -1 else (if place' < 0.3 then 1 else -way')) else -way')
+          else way';
+  since = if go > 0 then 0 else min(since' + 1 / sr, 20);
+  begun = if go > 0 && kind > 0 then 0 else min(begun' + 1 / sr, 20);
+  fresh = if go > 0 && kind > 0 then (if gap > 0.08 then 1 else 0) else fresh';     // from silence, and not from another note
+  ever  = if hit > 0 then 1 else ever';
+  key   = audio(note);
+  slur  = if up' > 0 && abs(key - key') > 0.01 && since > 0.03 then g else 0;
+  dab   = if slur > 0 then 1 else dab' * exp(-1 / (0.035 * sr));
+
+  // The end of it: the bow slows and lightens together, so that the string goes on singing.
+  sung  = if g > 0 then begun else sung';
+  left  = leave * clamp(sung / 0.4, 0.3, 1);
+  ebb   = exp(-quiet / max(left, 0.004));
+  stays = clamp(1 - 2.5 * lift, 0, 1);
+
+  // How fast it goes.
+  dash  = 1 + 0.5 * bite * bite * exp(-begun / 0.08);
+  means = if hit > 0 || up' < 1 then (if plan > 0 then clamp(0.55 * reach / (plan * max(audio(speed), 0.01)), 0.55, 1) else 1) else means';      // so slow that the bow lasts the note
+  saves = onepole(means * clamp(room' * reach / ((if plan > 0 then 0.2 else 0.9) * means * max(speed, 0.01)), 0.7, 1), 5hz);      // and what is left has always to do for a while yet
+  aim   = way * speed * saves * ever * dash * (if g > 0 then 1 - 0.45 * dab else (if thrown > 0 then 1 else lerp(ebb, ebb * ebb, stays)));
+  quick = if g > 0 then (if begun < 0.25 && fresh > 0 then start else (if tremolo > 0 then 0.012 else turn * lerp(0.5, 0.2, bite))) else 0.008;
+  from  = if ask > 0 then abs(v') else from';
+  v     = if up' < 1 then 0 else if brake > 0 then way' * from * sin(0.5 * pi * brake) else v' + (1 - exp(-1 / (quick * sr))) * (aim - v');
+  stand = if up' < 1 then 0.15 else (if go > 0 && kind > 0 then (if way > 0 then min(place', 0.15) else max(place', 0.85)) else (if g > 0 then place' else lerp(place', 0.5, 0.3 / sr)));
+  place = clamp(stand + v / (reach * sr), 0, 1);
+  room  = if way > 0 then 1 - place else place;
+
+  // How hard it leans.
+  stood = if quiet < 0.15 then lerp(0.6, 1, ebb) else 0.6 * exp(-(quiet - 0.15) / 0.03);
+  off_  = clamp((ebb - 0.5 * lift) / (1 - 0.5 * lift), 0, 1);     // it lets go while it is still moving
+  lean  = if g > 0 then 1 - 0.3 * dab else lerp(off_, stood, stays);
+  sinks = if begun < 0.25 && fresh > 0 then lerp(start, 0.004, clamp(2 * bite, 0, 1)) else 0.008;
+  p     = if up' > 0 then p' + (1 - exp(-1 / (sinks * sr))) * (press * ever * lean - p') else 0;
+  going = clamp(abs(v) / max(0.6 * speed, 0.01), 0, 1);
+  hop   = if thrown > 0 then (if since < 0.05 + 0.04 * thrown then sin(pi * since / (0.05 + 0.04 * thrown)) else 0) else 1;
+  kick  = 1 + bite * exp(-begun / 0.05);
+  shake = 1 + life * ((0.16 + 0.1 * held) * drift(0.8hz, seed + 61) + 0.22 * trembling(seed + 62));
+  arco  = if pizz then 0 else 1;
+  tug   = if pizz && ever > 0 && begun < 0.012 then press * begun / 0.012 else 0;      // 12 ms to draw it aside, and then let go
+  held  = ease(clamp((min(since, begun) - 0.15) / 0.5, 0, 1));                         // a stroke is begun with care, and wanders once it is under way
+  hue   = 2 ^ clamp(1.2 * life * held * stirring(seed + 64), -0.4, 0.4);          // nearer the bridge and heavier, or the other way: another colour
+  return stroke {
+    speed = v * hue ^ 0.6 * (1 + life * (0.07 * drift(0.7hz, seed + 63) + 0.07 * trembling(seed + 65) + 0.06 * quivering(seed + 66))) * arco,
+    press = p * saves ^ (2.7 * clamp(speed - 0.12, 0, 0.3)) * lerp(0.65 + 0.3 * bite, 1, going) * hop * kick * shake * hue ^ -0.6 * arco,
+    point = point * saves ^ 0.5 * hue * (1 + life * 0.25 * trembling(seed + 67)),
+    pull  = onepole(tug, 1.8khz),                      // (a fingertip rolls off the string, and does not let go of it all at once)
+    place = place, way = way, since = since
+  };
+}
+
+// ---- on its own: a string on a plank, and a bow that never turns ----------------------
+param note   = 50    [36..84]      "Note";
+param speed  = 0.2   [0..1]        "Bow m/s";
+param press  = 0.6   [0..5]        "Bow N";
+param point  = 0.1   [0.02..0.4]   "Bow At";
+param grip   = 0.8   [0.3..1.2]    "Rosin";
+param rough  = 0.05  [0..1]        "Bow Noise";
+param volume = 0db [-60db..12db]   "Volume" : gain;
+
+wire = string_wave(0, 1, note, 0, onepole(audio(press), 20hz), onepole(audio(speed), 20hz), 0, point, 0.006, 0, 0, 0, 0.3, 0.8, 0, 1, 1, 0.1, 0.1, grip, 0.3, 0.1, 0.07, rough, 40);
+out  = ears(0.6 * (wire - onepole(wire, 100hz)) * volume, 0);
+
+meter force = abs(0.6 * wire).peak [0..3] as "On The Bridge N";

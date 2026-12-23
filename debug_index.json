@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "gen_datetime": "2026-12-22 06:53 UTC",
-  "git_commit": "1622bbb",
+  "gen_datetime": "2026-12-23 20:45 UTC",
+  "git_commit": "98c529b",
   "targets": [
     {
       "stem": "big_muff_full",
@@ -2378,6 +2378,105 @@
       "source": "tap/spectral/spectral-vocoder/spectral-vocoder.tapir.mlir",
       "sources": null,
       "short_desc": "A vocoder without a filter bank: the carrier takes the spectral envelope of"
+    },
+    {
+      "stem": "bow",
+      "subdir": "tap/strings",
+      "name": "bow",
+      "wasm": "tap/strings/bow/bow.wasm",
+      "meta": "tap/strings/bow/bow.wasm.tapirmeta",
+      "debug": "tap/strings/bow/bow.wasm.tapirdebug.json",
+      "source": "tap/strings/bow/bow.tapir.mlir",
+      "sources": null,
+      "short_desc": "bow.tap: what the bowed strings here share."
+    },
+    {
+      "stem": "cello",
+      "subdir": "tap/strings",
+      "name": "cello",
+      "wasm": "tap/strings/cello/cello.wasm",
+      "meta": "tap/strings/cello/cello.wasm.tapirmeta",
+      "debug": "tap/strings/cello/cello.wasm.tapirdebug.json",
+      "source": "tap/strings/cello/cello.tapir.mlir",
+      "sources": null,
+      "short_desc": "cello.tap: a cello, C2 to C6."
+    },
+    {
+      "stem": "clavichord",
+      "subdir": "tap/strings",
+      "name": "clavichord",
+      "wasm": "tap/strings/clavichord/clavichord.wasm",
+      "meta": "tap/strings/clavichord/clavichord.wasm.tapirmeta",
+      "debug": "tap/strings/clavichord/clavichord.wasm.tapirdebug.json",
+      "source": "tap/strings/clavichord/clavichord.tapir.mlir",
+      "sources": null,
+      "short_desc": "clavichord.tap: a clavichord, C2 to F6."
+    },
+    {
+      "stem": "double-bass",
+      "subdir": "tap/strings",
+      "name": "double-bass",
+      "wasm": "tap/strings/double-bass/double-bass.wasm",
+      "meta": "tap/strings/double-bass/double-bass.wasm.tapirmeta",
+      "debug": "tap/strings/double-bass/double-bass.wasm.tapirdebug.json",
+      "source": "tap/strings/double-bass/double-bass.tapir.mlir",
+      "sources": null,
+      "short_desc": "double-bass.tap: a double bass, E1 to G4, at the pitch it sounds."
+    },
+    {
+      "stem": "dulcimer",
+      "subdir": "tap/strings",
+      "name": "dulcimer",
+      "wasm": "tap/strings/dulcimer/dulcimer.wasm",
+      "meta": "tap/strings/dulcimer/dulcimer.wasm.tapirmeta",
+      "debug": "tap/strings/dulcimer/dulcimer.wasm.tapirdebug.json",
+      "source": "tap/strings/dulcimer/dulcimer.tapir.mlir",
+      "sources": null,
+      "short_desc": "dulcimer.tap: a hammered dulcimer, G2 to G6; or a santur, a khim, a yangqin."
+    },
+    {
+      "stem": "piano",
+      "subdir": "tap/strings",
+      "name": "piano",
+      "wasm": "tap/strings/piano/piano.wasm",
+      "meta": "tap/strings/piano/piano.wasm.tapirmeta",
+      "debug": "tap/strings/piano/piano.wasm.tapirdebug.json",
+      "source": "tap/strings/piano/piano.tapir.mlir",
+      "sources": null,
+      "short_desc": "piano.tap: a grand piano, A0 to C8."
+    },
+    {
+      "stem": "struck",
+      "subdir": "tap/strings",
+      "name": "struck",
+      "wasm": "tap/strings/struck/struck.wasm",
+      "meta": "tap/strings/struck/struck.wasm.tapirmeta",
+      "debug": "tap/strings/struck/struck.wasm.tapirdebug.json",
+      "source": "tap/strings/struck/struck.tapir.mlir",
+      "sources": null,
+      "short_desc": "struck.tap: what the struck strings here share."
+    },
+    {
+      "stem": "viola",
+      "subdir": "tap/strings",
+      "name": "viola",
+      "wasm": "tap/strings/viola/viola.wasm",
+      "meta": "tap/strings/viola/viola.wasm.tapirmeta",
+      "debug": "tap/strings/viola/viola.wasm.tapirdebug.json",
+      "source": "tap/strings/viola/viola.tapir.mlir",
+      "sources": null,
+      "short_desc": "viola.tap: a viola, C3 to A6."
+    },
+    {
+      "stem": "violin",
+      "subdir": "tap/strings",
+      "name": "violin",
+      "wasm": "tap/strings/violin/violin.wasm",
+      "meta": "tap/strings/violin/violin.wasm.tapirmeta",
+      "debug": "tap/strings/violin/violin.wasm.tapirdebug.json",
+      "source": "tap/strings/violin/violin.tapir.mlir",
+      "sources": null,
+      "short_desc": "violin.tap: a violin, G3 to E7."
     },
     {
       "stem": "mono-retrigger",

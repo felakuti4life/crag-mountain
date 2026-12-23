@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "sample_rate": 48000,
+  "channels": 2,
+  "parameters": [
+    {
+      "name": "note",
+      "type": "float",
+      "min": 3.600000e+01,
+      "max": 8.400000e+01,
+      "default": 5.000000e+01,
+      "float_index": 0,
+      "label": "Note"
+    },
+    {
+      "name": "speed",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 2.000000e-01,
+      "float_index": 1,
+      "label": "Bow m/s"
+    },
+    {
+      "name": "press",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 5.000000e+00,
+      "default": 6.000000e-01,
+      "float_index": 2,
+      "label": "Bow N"
+    },
+    {
+      "name": "point",
+      "type": "float",
+      "min": 2.000000e-02,
+      "max": 4.000000e-01,
+      "default": 1.000000e-01,
+      "float_index": 3,
+      "label": "Bow At"
+    },
+    {
+      "name": "grip",
+      "type": "float",
+      "min": 3.000000e-01,
+      "max": 1.200000e+00,
+      "default": 8.000000e-01,
+      "float_index": 4,
+      "label": "Rosin"
+    },
+    {
+      "name": "rough",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.000000e-02,
+      "float_index": 5,
+      "label": "Bow Noise"
+    },
+    {
+      "name": "volume",
+      "type": "float",
+      "min": -6.000000e+01,
+      "max": 1.200000e+01,
+      "default": 0.000000e+00,
+      "unit": "dB",
+      "float_index": 6,
+      "label": "Volume",
+      "subtype": "gain"
+    }
+  ],
+  "samplers": [],
+  "inlined_samplers": [],
+  "texture_samplers": [],
+  "events": [
+  ],
+  "meters": [
+    {
+      "name": "force",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 3.000000e+00,
+      "float_index": 0,
+      "label": "On The Bridge N"
+    },
+    {
+      "name": "Output left",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 1
+    },
+    {
+      "name": "Output right",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 2
+    }
+  ],
+  "has_visualizer": true,
+  "has_audio_output": true,
+  "viz_width": 1024,
+  "viz_height": 512,
+  "compiled_with": "5b4e733"
+}
