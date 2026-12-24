@@ -1,82 +1,50 @@
-// violin.tap: a violin, G3 to E7.
-//
-// Four strings, a bridge that gives, a box, and a bow (bow.tap has all of
-// them).  What is here is what makes them a violin: how heavy each string
-// is, where the bridge gives, the box's resonances, and what a violinist's
-// arm does for a dynamic.
-//
-// Nothing puts the tone in.  Played softly the bow goes slowly, near the
-// fingerboard, and hardly leans; played loud it goes fast, nearer the
-// bridge, and leans hard, and the string's corner gets sharper: that is the
-// brightness of a forte.  "Dynamic" moves the three together, as a player does.
-// "Weight" and "Bow Point" move one alone, and then it goes wrong the way
-// it goes wrong: too light and the note jumps to the octave and whistles, too
-// heavy and it goes flat, grates and cracks, too near the bridge and it is
-// all glass (sul ponticello), over the fingerboard and it is a flute.
-//
-// The box was measured from outside: how loud each harmonic of a real violin
-// is, over its whole range, against the same notes of this one with no
-// box.  README.md has how, and how near it comes.
-meta { rate = 48000; channels = 2; }
+meta { rate = 48000; channels = 2; visualizer = "fiddle"; }
 
 use "utility/music_note";
 use bridge_force, body, thicket, pick_string, of_string, note_hz, left_hand, shaped, fingered_at, bowing from "bow";
 use player, fingers, swayed, heard, loudness from "../woodwinds/breath";
+use fiddle, swung, too_heavy, too_light, where_bow, where_lean, box_lines from "bow";
 use ears from "../wind/wind";
+use sat, turns, sign_of, ramp, bell, speck, add from "../wind/wind";
 
-// The strings, lowest first (G3 D4 A4 E5): the open note, how heavy
-// it feels sideways and in twist (kg/s), and how many cents sharp it is tuned.
 const OPEN  = [55, 62, 69, 76];
 const Z     = [0.345, 0.2, 0.19, 0.177];
 const ZT    = [0.9, 0.6, 0.55, 0.6];
 const TIGHT = 10;
 
-// Where the bridge gives: the lowest resonances of the box, as the strings
-// feel them, and the broad hill of the bridge itself (Hz, sharpness, kg).
 const MHZ   = [275, 405, 460, 550, 2500];
 const MQ    = [30,  30,  40,  45,  3];
 const MM    = [0.69, 0.29, 0.115, 0.087, 0.0035];
 
-// The box as it is heard: its resonances, how sharp each is, and how loud.
 const HZ   = [279, 435, 464, 529, 611, 699, 737, 781, 878, 939, 992, 1084, 1190, 1295, 1391, 1474, 1658, 1738, 1851, 2025, 2184, 2352, 2576, 2701, 3012, 3220, 3405, 3704, 4134, 4387, 4709, 5222, 6163, 7063, 8948, 11184];
 const Q    = [20, 25, 35, 35, 24, 28, 26, 23, 22, 27, 28, 32, 28, 24, 32, 24, 28, 30, 29, 22, 32, 28, 29, 23, 28, 30, 30, 22, 25, 23, 24, 8, 7, 6, 5, 4];
 const SING = [-0.203, 0.255, 0.176, 0.485, -0.0802, -0.0835, -0.126, 0.182, -0.141, -0.549, 0.0918, 0.0426, -0.0567, 0.318, -0.131, -0.411, 0.617, 0.242, 0.379, -1.06, -0.632, 0.761, 1.73, 2.03, 2.13, 1.33, 1.87, 1.95, 3.31, -3.98, -1.74, -3.7, -3.32, -4.49, 7.33, -12.2];
 
-// note: the key stopped.  string: which string, 0 to 3.  speed: m/s, down
-// bow positive.  press: the bow's weight, N.  point: where it stands, as a
-// share of the string counted from the bridge.  pull: a plucking finger, N.
-// bend: cents.
 graph violin(note, string, speed, press, point, pull, bend) {
-  param look     = 0      [0..360]       "Heard From";      // round from the front of the box
+  param look     = 0      [0..360]       "Heard From";
   param distance = 1      [0.3..30]      "Distance m";
-  param wood     = 1      [0..3]         "Bridge Gives";    // 0 is a string on a rock
+  param wood     = 1      [0..3]         "Bridge Gives";
   param grip     = 0.8    [0.3..1.2]     "Rosin";
   param rough    = 0.08   [0..1]         "Bow Noise";
-  param touch    = 0      [0..6]         "Harmonic" : int;  // 2 to 6: a finger laid at a half to a sixth of what is stopped
-  param drone    = 0      [-1..1]        "Drone" : int;     // the bow on the next string down or up as well
+  param touch    = 0      [0..6]         "Harmonic" : int;
+  param drone    = 0      [-1..1]        "Drone" : int;
   param mute     = 0      [0..1]         "Mute";
   param thump    = 0.3    [0..1]         "Finger Noise";
-  param finger   = 6      [2..60]        "Finger ms";       // how long a finger takes to land
-  param slide    = 0      [0..1]         "Slide s";         // and how long to get there, if it stays on the string
-  param trim     = 0      [-100..100]    "Trim";            // cents
+  param finger   = 6      [2..60]        "Finger ms";
+  param slide    = 0      [0..1]         "Slide s";
+  param trim     = 0      [-100..100]    "Trim";
 
-  // The harder a bow leans the later the string lets go, and the flatter the note:
-  // `ear` is the player's finger, which goes up by as much.
   fg    = fingers(note, finger / 1000, 51);
   leans = min(audio(press) * audio(point) / (1.4 * of_string(string, Z) * max(abs(audio(speed)), 0.02)), 1);
   heeds = if audio(press) > 0.02 then heeds' + (1 - exp(-1 / (0.05 * sr))) * (leans - heeds') else heeds';
   ear   = 0.0433 * note_hz(note) * heeds - 2.5 - 0.0000091 * note_hz(note) * note_hz(note);
   force = bridge_force(string, drone, note, audio(bend) + trim + ear, press, speed, pull, point, finger / 1000, slide, touch, wood, TIGHT, OPEN, Z, ZT, MHZ, MQ, MM,
                        0.8, 2.5, 0.1, 0.3, grip, rough, 0.2 * thump * onepole(fg.knock, 900hz), 40);
-  damped = lerp(force, 1.2 * onepole(force, 800hz), mute);           // a mute is a weight on the bridge
+  damped = lerp(force, 1.2 * onepole(force, 800hz), mute);
   out   = heard(thicket(body(damped, HZ, Q, SING, 230hz, look), 1), look, 0.1, distance) * 0.0016;
   out param on_bridge = loudness(force).peak [0..10];
 }
 
-// What a player's arm does for a dynamic of 0 to 1: how fast the bow goes,
-// where it stands, and how hard it leans.  The weight goes with what the string
-// needs: more the faster the bow and the nearer the bridge, more on a heavy
-// string, and a little more up high.
 def violin_speed(loud) = 0.1 * 6.5 ^ loud;
 def violin_point(loud) = 0.14 * 0.45 ^ loud;
 def violin_press(loud, note, sel) = (0.27 * (0.75 + 0.75 * loud) + 0.01 * max(audio(note) - 86, 0) * (1 - loud)) * 4 * of_string(sel, Z) * violin_speed(loud) / violin_point(loud);
@@ -85,27 +53,27 @@ event note_on:  music_note midi note_on;
 event note_off: music_note midi note_off;
 
 param play "Player" {
-  bow     = off               "Bow";                // without a keyboard: plays the note of "Note"
+  bow     = off               "Bow";
   note    = 69   [55..100]    "Note" : int;
   dynamic = 0.5  [0..1]       "Dynamic";
-  swell   = 0.5  [0..1]       "Swell" midi cc 11;   // the dynamic, moved while the note lasts
-  bite    = 0.4  [0..1]       "Bite";               // how much weight is on the string before the bow moves
-  lift    = 0.4  [0..1]       "Lift";               // 0 stops on the string, 1 comes off and lets it ring
-  bloom   = 0.5  [-1..1]      "Bloom";              // how far a note swells once it has begun; below 0 it is struck and dies away
-  turn    = 30   [10..120]    "Turn ms";            // how long the bow takes to change direction
-  leave   = 100  [10..600]    "Leave ms";           // and to leave a note
-  plan    = 0    [0..8]       "Stroke s";           // how long the bow is meant to last; 0 sees no further than the key
-  point   = 0    [-1..1]      "Bow Point";          // -1 at the bridge, 1 over the fingerboard
-  weight  = 0    [-1..1]      "Weight";             // a quarter of what is right, to four times
+  swell   = 0.5  [0..1]       "Swell" midi cc 11;
+  bite    = 0.4  [0..1]       "Bite";
+  lift    = 0.4  [0..1]       "Lift";
+  bloom   = 0.5  [-1..1]      "Bloom";
+  turn    = 30   [10..120]    "Turn ms";
+  leave   = 100  [10..600]    "Leave ms";
+  plan    = 0    [0..8]       "Stroke s";
+  point   = 0    [-1..1]      "Bow Point";
+  weight  = 0    [-1..1]      "Weight";
   vibrato = 0.5  [0..1]       "Vibrato" midi cc 1;
-  rate    = 5.5  [3..8]       "Vibrato Hz";         // what it settles to; it begins a fifth faster
-  delay   = 0.07 [0..2]       "Vibrato After";      // s, more or less
-  bend    = 0    [-1..1]      "Bend" midi bend;     // two semitones either way
-  slide   = 0    [0..1]       "Slide";              // slurred notes: the finger stays on the string and travels
-  string  = 0    [0..4]       "String" : int;       // 0 as a player would, 1 to 4 from the lowest
-  bare    = off               "Open Strings";       // use them where there is one
+  rate    = 5.5  [3..8]       "Vibrato Hz";
+  delay   = 0.07 [0..2]       "Vibrato After";
+  bend    = 0    [-1..1]      "Bend" midi bend;
+  slide   = 0    [0..1]       "Slide";
+  string  = 0    [0..4]       "String" : int;
+  bare    = off               "Open Strings";
   pizz    = off               "Pizzicato";
-  bounce  = 0    [0..1]       "Off The String";     // spiccato
+  bounce  = 0    [0..1]       "Off The String";
   tremolo = off               "Tremolo";
   life    = 0.5  [0..1]       "Unsteadiness";
 }
@@ -120,7 +88,7 @@ state pitch  = 69;
 state level  = 0.5;
 state gate   = 0;
 state played = 0;
-state joined = 0;         // the last note was still held when this one came
+state joined = 0;
 
 on note_on n {
   if n.velocity > 0 {
@@ -145,7 +113,7 @@ hard = clamp(play.bite + 0.6 * (loud - 0.5), 0, 1);
 now  = fingered_at(held, key, play.turn / 1000, play.pizz);
 rise = shaped(held, now, play.bloom, hard, play.plan, play.life, 80);
 dyn  = onepole(clamp(loud + rise / 22 + 0.045 * (0.6 * p.swell + 0.8 * p.stir), 0, 1.15), 14hz);
-lean = onepole(clamp(loud + 0.5 * rise / 22 + 0.045 * (0.6 * p.swell + 0.8 * p.stir), 0, 1.15), 14hz);     // the weight does not follow the speed all the way
+lean = onepole(clamp(loud + 0.5 * rise / 22 + 0.045 * (0.6 * p.swell + 0.8 * p.stir), 0, 1.15), 14hz);
 sel  = pick_string(now, play.string, play.bare, OPEN);
 b    = bowing(held, now, violin_speed(dyn),
               if play.pizz then (0.8 + 6.5 * loud) * of_string(sel, Z) ^ 0.6 else violin_press(lean, now, sel) * 4 ^ play.weight,
@@ -155,6 +123,7 @@ h    = left_hand(held, now, loud, play.vibrato, 20 * 2 ^ ((audio(now) - 57) / 44
 c    = violin(now, sel, b.speed, b.press, b.point, b.pull, h.cents + 200 * play.bend + 3 * p.lip,
               look = listen.from, distance = listen.distance, slide = 0.4 * play.slide * joined.peak);
 out  = ears(swayed(c, play.life, 71) * volume, listen.place);
+tap c * volume, sel, now, b.speed, b.press, b.point, b.pull, b.place, h.cents, if play.pizz then 1 else 0, 55, 7, of_string(sel, Z), 0 -> fiddle;
 
 meter speed  = abs(b.speed).peak [0..1.5] as "Bow m/s";
 meter press  = b.press.peak [0..5]        as "Bow N";

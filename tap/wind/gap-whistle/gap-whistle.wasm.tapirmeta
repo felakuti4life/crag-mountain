@@ -126,7 +126,7 @@
   ],
   "samplers": [],
   "inlined_samplers": [],
-  "texture_samplers": [],
+  "texture_samplers": ["font"],
   "events": [
   ],
   "meters": [
@@ -191,15 +191,26 @@
       "out_index": 1,
       "min": 0.000000e+00,
       "max": 6.000000e+01
+    },
+    {
+      "name": "door.waves",
+      "type": "float",
+      "out_index": 2,
+      "min": 0.000000e+00,
+      "max": 2.000000e+01
     }
   ],
   "groups": [
     {"name": "wind", "label": "Wind"},
     {"name": "listen", "label": "Listening"}
   ],
+  "visualizers": [
+    {"name": "hollow", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 2048},
+    {"name": "tap_gap_whistle_hollow", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 2048}
+  ],
   "has_visualizer": true,
   "has_audio_output": true,
-  "viz_width": 1024,
-  "viz_height": 512,
+  "viz_width": 512,
+  "viz_height": 256,
   "compiled_with": "5b4e733"
 }

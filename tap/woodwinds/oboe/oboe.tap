@@ -1,72 +1,46 @@
-// oboe.tap: an oboe.
-//
-// A reed on a cone, as the saxophone is (`reed_cone` in breath.tap), but
-// the cone is narrow, the holes are small and send the wave back up to
-// 1.4 kHz, and the reed is a double one with a higher note of its own.
-// The narrow bore loses more to its walls and takes more breath: an oboe
-// is blown harder than any of the others here.
-//
-// As on the saxophone the lip follows the breath, so the tone hardly
-// changes from soft to loud, which is true of the instrument, and the low
-// notes do not break.
-//
-// The registers: up to the C above middle C a note is the lowest way its
-// bore can sound, and above that the second way of a bore an octave
-// lower, with the octave hole open half way along.
-meta { rate = 48000; channels = 2; }
+meta { rate = 48000; channels = 2; visualizer = "marsh"; }
 
 use "utility/music_note";
 use reed_cone, lap_open, walls, fingers, gusts, leak, spit, player, mouthed, heard, swayed, loudness from "breath";
 use ears from "../wind/wind";
+use sat, turns, ramp, bell, speck, add from "../wind/wind";
 
 def oboe_mode(k) = if k < 72.5 then 1 else 2;
 def oboe_hz(k)   = 440 * 2 ^ ((k - 69) / 12);
 def oboe_keep(k) = walls(oboe_hz(k), max(oboe_mode(k) * 343 / (2 * oboe_hz(k)) - 0.14, 0.01), 0.006);
 
-// The reed's pull on the pitch, measured register by register and taken out.
 def oboe_tune(k) {
   j = (k - 58) / 12;
   return if k < 72.5 then ((5.493 * j - 12.85) * j + 35.409) * j - 11.075 else (8.95 * (j - 1.25) + 7.82) * (j - 1.25) + 5.4;
 }
 
-// A reed that swings wider plays flatter, the more the shorter the tube: cents to put back for
-// each e-fold the slit is from a mezzo-forte's, measured note by note as the tuning was.
 def oboe_pull(k, loose) = loose * (if k < 72.5 then (if loose < 0 then 10 + 3.5 * (k - 58) else 17 + 4.7 * (k - 58))
                                    else (if loose < 0 then 36 + 0.27 * (k - 74) * (k - 74) else 60 + 0.62 * (k - 74) * (k - 74)));
 
-// breath: kPa.  note: the key fingered.  tongue: 1
-// while the tongue is on the reed.  bend: cents.  jaw: the jaw, added to
-// "Bite": a player's is never quite still.  aim: the breath the lips are
-// set for, kPa: the one that was meant, without its tremors, its vibrato,
-// or its coming and going at the ends of a note.  throat: the mouth behind
-// the reed, about 1 either way as its shape changes.  ease: how far the
-// note should have died away by now, dB (`shut` of the player): the breath
-// and what would hold the reed shut fall together by so much, and the reed
-// goes on beating as they do.
 graph oboe(breath, note, tongue, bend, jaw, aim, throat, ease) {
-  param look     = 0      [0..360]       "Heard From";      // round from where the bell points
+  param look     = 0      [0..360]       "Heard From";
   param distance = 1      [0.3..30]      "Distance m";
-  param soft     = 2.5    [1.5..4]         "Softest kPa";     // the least breath the lip will follow
+  param soft     = 2.5    [1.5..4]         "Softest kPa";
   param gape     = 1.6    [1..2.4  ]       "Reed Opening";
-  param bite     = 0      [-1..1]        "Bite";            // the jaw: up closes the tip and sharpens, down opens it and flattens
-  param hold     = 1      [0.05..1.5]    "Lip On Reed";     // how much of the reed's own ringing the lip takes out
-  param force    = 0      [-1..1]        "Overblow";        // the breath against what the lip was set for: half as hard to twice
+  param bite     = 0      [-1..1]        "Bite";
+  param hold     = 1      [0.05..1.5]    "Lip On Reed";
+  param force    = 0      [-1..1]        "Overblow";
   param holes    = 1400hz [800hz..3khz]  "Holes";
-  param air      = 0.01   [0..0.5]       "Air";             // the roughness of the air, through the slit and round it
-  param register = 0      [-1..1]        "Octave Key";      // up opens the octave hole on a low note, down shuts it on a high one
+  param air      = 0.01   [0..0.5]       "Air";
+  param register = 0      [-1..1]        "Octave Key";
   param keys     = 0.35   [0..1]         "Key Noise";
-  param finger   = 10     [3..80]        "Finger ms";       // how long a change of fingering takes
-  param mouth    = 0.5    [0..1]         "Mouth";           // how much the player's mouth, behind the reed, moves the tone about
-  param trim     = 0      [-100..100]    "Trim";            // cents
+  param finger   = 10     [3..80]        "Finger ms";
+  param mouth    = 0.5    [0..1]         "Mouth";
+  param trim     = 0      [-100..100]    "Trim";
 
   fg    = fingers(note, finger / 1000, 35);
   grip  = audio(bite) + audio(jaw);
-  hard  = max(audio(aim), soft);                            // what the lip is set for: the breath that was meant, not its tremors
-  loose = 0.4 * log(hard / 4.2) * clamp((90 - audio(note)) / 8, 0, 1);   // louder, the lips let the reed swing wider: that is where the edge in the tone comes from (not at the very top, where a reed that wide would not hold its note)
-  cents = trim + audio(bend) + oboe_pull(audio(note), loose);   // (and the pitch it would cost is the player's to hold)
-  lip   = hard / 0.45 * (1 - 0.4 * grip);                    // the pressure that shuts the reed, kept at a little over twice the breath
-  wide  = gape * exp(loose) * (1 - 0.3 * grip) * max(1 - 0.6 * audio(jaw), 0.1);   // lips that move open and shut the slit more than lips that are set
-  tip   = onepole(min(2 * 0.14 * sr / 343, 0.3 * sr / oboe_hz(fg.now)), 60hz);       // the missing point, as a trip in samples
+  hard  = max(audio(aim), soft);
+  loose = 0.4 * log(hard / 4.2) * clamp((90 - audio(note)) / 8, 0, 1);
+  cents = trim + audio(bend) + oboe_pull(audio(note), loose);
+  lip   = hard / 0.45 * (1 - 0.4 * grip);
+  wide  = gape * exp(loose) * (1 - 0.3 * grip) * max(1 - 0.6 * audio(jaw), 0.1);
+  tip   = onepole(min(2 * 0.14 * sr / 343, 0.3 * sr / oboe_hz(fg.now)), 60hz);
   lap   = lap_open(oboe_hz(fg.now), oboe_mode(fg.now), oboe_keep(fg.now), holes, oboe_tune(fg.now) + cents);
   was   = lap_open(oboe_hz(fg.was), oboe_mode(fg.was), oboe_keep(fg.was), holes, oboe_tune(fg.was) + cents);
   near  = max(lap / max(oboe_mode(fg.now), 2) - tip, 2);
@@ -75,12 +49,12 @@ graph oboe(breath, note, tongue, bend, jaw, aim, throat, ease) {
   pop   = 3.5 * keys * onepole(fg.knock, 1500hz);
   rough = noise(13);
   hiss  = air * (2.8 * svf(svf(rough, 2200hz, 0.8).band, 3200hz, 0.7).low + 0.11 * onepole(rough, 8khz));
-  fade  = exp(-0.1151 * onepole(audio(ease), 50hz));                       // a note let go: `ease` dB down
-  stop  = max(audio(tongue), 0.9 * oboe_shut(fg.now) * (1 - sqrt(fade)));    // the lips close on the reed, short of where it would give up
+  fade  = exp(-0.1151 * onepole(audio(ease), 50hz));
+  stop  = max(audio(tongue), 0.9 * oboe_shut(fg.now) * (1 - sqrt(fade)));
   r     = reed_cone(breath * fade * 2 ^ audio(force), lap, was, fg.share, tip, near, nearw, 0.5 * vent, max(400, 0.6 * oboe_hz(fg.now)), stop, oboe_keep(fg.now),
                     lip * fade, wide, 3000 * (1 + 0.4 * grip), 0.5 * (1 - 0.7 * grip) * hold, holes, hiss, pop, 13);
   clack = 0.25 * keys * fg.knock * (onepole(noise(35 + 1), 5khz) - onepole(noise(35 + 1), 2khz));
-  stray = 4.2 * air * gusts(0.5, 3hz, 17) * fade * leak(sqrt(4.5 * max(breath, 0)), audio(tongue), 1khz, 2600hz, 14);   // the air that goes round the reed: it does not beat with it, comes in gusts and hardly grows with the note
+  stray = 4.2 * air * gusts(0.5, 3hz, 17) * fade * leak(sqrt(4.5 * max(breath, 0)), audio(tongue), 1khz, 2600hz, 14);
   tick  = 0.025 * breath * spit(tongue, 15);
   said  = mouthed(r.out, 550hz, 1400hz, mouth, throat, 8 * audio(jaw));
   out   = heard(said + clack + stray + tick, look, 0.04, distance) * 0.021;
@@ -89,12 +63,9 @@ graph oboe(breath, note, tongue, bend, jaw, aim, throat, ease) {
   out param opening  = r.open.peak [0..1.5];
 }
 
-// How far the lips can close on the reed before a soft note gives up.  As a
-// note dies away they close most of the way there, and the tone darkens.
 def oboe_shut(note) =
   if note < 73 then 0.6 else max(0.41 - 0.0185 * (note - 73), 0.05);
 
-// The breath a player gives a note.
 def oboe_breath(loud, note) = 2.6 + 6.4 * loud * loud;
 
 event note_on:  music_note midi note_on;
@@ -104,16 +75,16 @@ param play "Player" {
   blow    = off               "Blow";
   note    = 69   [58..91]     "Note" : int;
   dynamic = 0.5  [0..1]       "Dynamic";
-  swell   = 0.5  [0..1]       "Swell" midi cc 11;           // the dynamic, moved while a note is held
-  tongue  = 0.5  [0..1]       "Tongue";                     // 0 a breath attack, 1 a hard "t"
+  swell   = 0.5  [0..1]       "Swell" midi cc 11;
+  tongue  = 0.5  [0..1]       "Tongue";
   vibrato = 0.5  [0..1]       "Vibrato" midi cc 1;
   rate    = 4.95 [3..8]       "Vibrato Hz";
-  delay   = 0.05 [0..2]       "Vibrato After";              // seconds into a note before the vibrato comes
-  bend    = 0    [-1..1]      "Bend" midi bend;             // the jaw, or the lips rolled: down further than up
-  flutter = 0    [0..1]       "Flutter";                    // the tongue rolled: "rrr"
-  growl   = 0    [0..1]       "Growl";                      // the player's voice in the breath
-  life    = 0.5  [0..1]       "Unsteadiness";               // how far the breath, the lips and the tongue are from a machine's: 0 is the machine
-  breaths = 0.5  [0..1]       "Breaths";                    // the breath taken between phrases
+  delay   = 0.05 [0..2]       "Vibrato After";
+  bend    = 0    [-1..1]      "Bend" midi bend;
+  flutter = 0    [0..1]       "Flutter";
+  growl   = 0    [0..1]       "Growl";
+  life    = 0.5  [0..1]       "Unsteadiness";
+  breaths = 0.5  [0..1]       "Breaths";
 }
 param listen "Listening" {
   from     = 30  [0..360]     "Heard From";
@@ -122,13 +93,11 @@ param listen "Listening" {
 }
 param volume = 0db [-60db..12db] "Volume" : gain;
 
-state pitch  = 69;    // the key that sounds
-state level  = 0.5;   // how hard it was struck
-state gate   = 0;     // 1 while it is held
-state played = 0;     // 1 once a keyboard has been heard from
+state pitch  = 69;
+state level  = 0.5;
+state gate   = 0;
+state played = 0;
 
-// A key pressed while another is down is a slur; a key pressed after a gap
-// is tongued.
 on note_on n {
   if n.velocity > 0 {
     pitch  = n.pitch;
@@ -148,13 +117,93 @@ key  = if played > 0 then pitch else play.note;
 loud = clamp((if played > 0 then level else play.dynamic) * (0.5 + play.swell), 0, 1);
 b    = player(held, key, 0.05, 0.014, 0.16, 0.55, play.tongue, play.vibrato, play.rate, play.delay, play.flutter, play.growl, play.life, 0, 0.078 * (0.5 + loud), 1, 1);
 want = onepole(oboe_breath(clamp(loud + 0.09 * (b.swell + 0.6 * b.stir + 0.4 * b.shake), 0, 1) * b.wane, key), 12hz);
-kpa  = want * b.blow;   // the player's swells are dynamics
-part = 0.08 + 0.16 * b.dice;                               // an oboist's vibrato is the breath's and the lips': more of the one on this note, more of the other on the next
+kpa  = want * b.blow;
+part = 0.08 + 0.16 * b.dice;
 c    = oboe(kpa * (1 + clamp(part * b.sway, -0.13, 0.13)), key, b.seal, (23 - 78 * part) * b.sway + 50 * play.bend * (if play.bend < 0 then 1 else 0.4), 0.04 * b.lip, want, b.throat, b.shut,
         look = listen.from, distance = listen.distance);
 gasp = b.gasp * play.breaths / max(listen.distance, 0.3);
 out  = ears(swayed(c + 0.003 * gasp, play.life, 71) * volume, listen.place);
+tap c * volume, key, kpa, c.opening, b.sway -> marsh;
 
 meter breath   = kpa.peak [0..18]    as "Breath kPa";
 meter sounding = c.sounding [0..12]    as "In The Mouthpiece";
 meter reed     = c.opening [0..1.5]  as "Reed";
+
+const STEMS = 16;
+
+viz marsh 512x256 (heard, note, press, opening, sway) {
+  state tall[STEMS] = 0;
+  state bow[STEMS] = 0;
+  state clock = 0;
+
+  hz    = oboe_hz(note[n - 1]);
+  win(i) = 0.5 - 0.5 * cos(tau * i / n);
+  re(k) = sum(i < n) win(i) * heard[i] * cos(tau * k * hz * i / sr);
+  im(k) = sum(i < n) win(i) * heard[i] * sin(tau * k * hz * i / sr);
+  loud  = smooth(sat((db(max(max(i < n) abs(heard[i]), 0.00001)) + 54) / 46), 15ms, 140ms);
+  puff_ = smooth(sat(press[n - 1] / 9), 20ms, 80ms);
+  rock  = smooth(sway[n - 1], 10ms, 10ms);
+  clock = clock + 1 / fps;
+  for k in 0..STEMS {
+    a = re(k + 1);
+    b = im(k + 1);
+    v = if hz * (k + 1) < sr / 2 then sat((db(4 * sqrt(a * a + b * b) / n + 0.000001) + 74) / 62) else 0;
+    tall[k] = if v > tall[k] then lerp(tall[k], v, 1 - exp(-1 / (25ms * fps))) else max(v, tall[k] * exp(-1 / (260ms * fps)));
+    bow[k]  = 7 * sin(clock * 0.8 + k * 0.7) * 0.25 + 9 * rock;
+  }
+
+  SHORE = 176;
+  SX    = 256;
+  SY    = 92;
+  gape_ = 4 + 26 * sat(opening[n - 1].smooth(20ms, 60ms) / 1.2) * (0.35 + 0.65 * puff_);
+  for y in 0..H {
+    for x in 0..W {
+      wet  = if y > SHORE then 1 else 0;
+      yy   = if wet > 0 then 2 * SHORE - y + 3 * sin(y * 0.9 + clock * 2.4 + x * 0.02) * (y - SHORE) / 40 else y;
+      dawn = mix(mix(#1a3a44, #5a8a78, sat(yy / 120)), #f4c890, ramp(90, SHORE, yy));
+      dx   = (x - SX) / 74;
+      lens = gape_ * max(1 - dx * dx, 0);
+      e    = abs(yy - SY) - lens;
+      cane = 1 - dx * dx * 0.86;
+      blade = (if e > 0 && e < 9 * cane && abs(dx) < 1.04 then 1 else 0);
+      eye  = if e < 0 && abs(dx) < 1 then 1 else 0;
+      rays = #ffd890 * ((0.10 + 0.5 * loud) * exp(-max(sqrt((dx * 60) ^ 2 + (yy - SY) ^ 2) - 20, 0) / 60));
+      fibre = 0.82 + 0.18 * sin(dx * 90);
+      sky  = if blade > 0 then mix(#e8c070, #8a5a20, sat(e / 10)) * fibre else if eye > 0 then mix(#e89848, #fff4cc, 0.15 + 0.85 * loud * sat(1.15 - 0.5 * dx * dx)) else add(dawn, rays);
+      hill = SHORE - 14 - 8 * sin(x * 0.013 + 0.6) - 3 * sin(x * 0.041);
+      land = if yy > hill then mix(#2c5450, #1c3a3c, sat((yy - hill) / 20)) else sky;
+      fog  = bell((yy - SHORE + 6) / 15) * (0.5 + 0.3 * sin(x * 0.012 + clock * 0.2 + 1.5 * sin(x * 0.006)));
+      seen = mix(land, #f0dcc0, 0.55 * fog);
+      px(x, y, if wet > 0 then seen * (0.66 - 0.25 * (y - SHORE) / 80) else seen);
+    }
+  }
+
+  for c in 0..46 {
+    bx = c * 11.6 + 5 * speck(c, 1);
+    t0 = 16 + 26 * speck(c, 2);
+    for q in 0..floor(t0) {
+      rect(bx + (4 * sin(clock * 0.7 + c) + 5 * rock) * (q / t0) ^ 2 .. bx + 1 + (4 * sin(clock * 0.7 + c) + 5 * rock) * (q / t0) ^ 2, SHORE + 8 - q .. SHORE + 9 - q, #244038);
+    }
+  }
+
+  for k in 0..STEMS {
+    x0  = 30 + k * 30.2;
+    h   = 12 + 142 * tall[k];
+    ink = mix(mix(#3a5230, #7a9a48, tall[k]), #fff0b0, 0.6 * tall[k] * loud);
+    for q in 0..floor(h) {
+      t = q / h;
+      x = x0 + bow[k] * t * t;
+      rect(x - 1 .. x + 1.4, SHORE + 18 - q .. SHORE + 19 - q, ink * (0.6 + 0.4 * t));
+      if q < 52 { rect(x0 - 1 + 2 * sin(q * 0.8 + clock * 3) .. x0 + 1 + 2 * sin(q * 0.8 + clock * 3), SHORE + 19 + q * 0.9 .. SHORE + 20 + q * 0.9, mix(ink * 0.5, #203c3c, q / 52)); }
+    }
+    tx = x0 + bow[k];
+    ty = SHORE + 18 - h;
+    head_ = 8 + 15 * tall[k];
+    for q in 0..floor(head_) {
+      w = 3.4 * sqrt(max(1 - (2 * q / head_ - 1) ^ 4, 0));
+      rect(tx - w .. tx + w, ty - 2 + q .. ty - 1 + q, mix(#5a3014, #ffb850, tall[k] * loud) * (0.75 + 0.25 * (q % 2)));
+    }
+    rect(tx - 0.5 .. tx + 0.7, ty - 9 .. ty - 2, #6a4a20);
+  }
+  text(10, 8, "HARMONICS 1 TO 16, A CANE EACH");
+}

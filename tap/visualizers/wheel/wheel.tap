@@ -1,53 +1,26 @@
-// wheel.tap: the harmony a polyphonic synth is playing, as a figure.
-//
-// The twelve notes stand round a wheel a fifth apart, so notes that sound
-// well together are neighbours: a major or minor chord is a small triangle
-// on one side of the wheel, and a dissonance reaches across it.  Each voice
-// is a light at its note's place, further out the higher its octave, as
-// large as its envelope and whiter the more its filter is open; a glide is
-// seen to travel.  Lines join the voices whose keys are down, so a chord is
-// drawn as its shape.  The lights leave trails, and a note begins with a
-// flash.  The light at the hub is the loudness of the whole.
-//
-// Either side is one side of the output as a wave running down the frame,
-// drawn in the colours of the notes being played, with its level below.
-//
-// It reads the two sides of the output, and the voices of a voices(...)
-// block bound to `poly` whose voice has two meters, both 0..1:
-//
-//   level   the envelope that shapes the voice's loudness
-//   bright  how open or bright the voice is: a filter envelope, as a rule
-//
-// To use it from a synth:
-//
-//   use "../../visualizers/wheel";
-//   tap mix.l, mix.r -> wheel;           // for a mono synth: tap mix, mix -> wheel;
 meta { rate = 48000; channels = 2; visualizer = "wheel"; }
 
 use "utility/music_note";
 
-const SIDE = 240;                         // the wheel's own picture, a square of this many cells
+const SIDE = 240;
 
 viz wheel 512x256 (left, right) {
-  state tr[SIDE * SIDE] = 0;              // the trails: red, green and blue
+  state tr[SIDE * SIDE] = 0;
   state tg[SIDE * SIDE] = 0;
   state tb[SIDE * SIDE] = 0;
-  state spin = 0;                         // for the hub's rays
+  state spin = 0;
 
   sat(v)  = clamp(v, 0, 1);
   frac(v) = v - floor(v);
   add(a, b) = rgb(a.r + b.r, a.g + b.g, a.b + b.b);
   hue(h)  = rgb(sat(abs(frac(h) * 6 - 3) - 1), sat(2 - abs(frac(h) * 6 - 2)), sat(2 - abs(frac(h) * 6 - 4)));
 
-  // a voice's place: seven steps round the wheel for every semitone, which
-  // puts fifths side by side, and a radius that grows with the octave
   turn(p)  = tau * (p * 7 / 12) - tau / 4;
   reach(p) = 34 + 76 * sat((p - 24) / 84);
   vx(i)    = SIDE / 2 + reach(poly[i].pitch) * cos(turn(poly[i].pitch));
   vy(i)    = SIDE / 2 + reach(poly[i].pitch) * sin(turn(poly[i].pitch));
   tone(i)  = mix(hue(poly[i].pitch / 12), #ffffff, 0.5 * poly[i].bright);
 
-  // the trails fade
   keep = exp(-1 / (0.35s * fps));
   for c in 0..SIDE * SIDE {
     tr[c] = tr[c] * keep;
@@ -55,7 +28,6 @@ viz wheel 512x256 (left, right) {
     tb[c] = tb[c] * keep;
   }
 
-  // the lines of the chord: between every two voices whose keys are down
   for i in 0..poly.max {
     for j in 0..i {
       if poly[i].gate > 0.5 && poly[j].gate > 0.5 && poly[i].alive > 0.5 && poly[j].alive > 0.5 {
@@ -71,7 +43,6 @@ viz wheel 512x256 (left, right) {
     }
   }
 
-  // the voices: a round light each, and a wider one for the moment a note begins
   for i in 0..poly.max {
     if poly[i].alive > 0.5 {
       flash = sat(1 - poly[i].age / 90ms);
@@ -95,7 +66,6 @@ viz wheel 512x256 (left, right) {
     }
   }
 
-  // the whole, and the colour of what is sounding
   loud = smooth(max(i < n) max(abs(left[i]), abs(right[i])), 5ms, 250ms);
   sr_  = sum(i < poly.max) tone(i).r * poly[i].level * poly[i].alive;
   sg_  = sum(i < poly.max) tone(i).g * poly[i].level * poly[i].alive;
@@ -106,7 +76,6 @@ viz wheel 512x256 (left, right) {
 
   fill(#04050a);
 
-  // the wheel, in the middle of the frame
   X0 = (W - SIDE) / 2;
   Y0 = (H - SIDE) / 2;
   for y in 0..SIDE {
@@ -114,9 +83,7 @@ viz wheel 512x256 (left, right) {
       dx = x - SIDE / 2;
       dy = y - SIDE / 2;
       d  = sqrt(dx * dx + dy * dy);
-      // rings where the octaves change, and the rim
       ring = abs(d - 34) < 0.6 || abs(d - 72) < 0.6 || abs(d - 110) < 0.6;
-      // the hub: a soft light with slow rays
       rays = 0.6 + 0.4 * cos(6 * (dx * cos(spin) + dy * sin(spin)) / max(d, 1));
       hub  = (0.25 + 2.2 * loud) * exp(-d / (7 + 26 * loud)) * rays;
       back = if ring then #161b2a else if d < 110 then #080a12 else #04050a;
@@ -125,7 +92,6 @@ viz wheel 512x256 (left, right) {
     }
   }
 
-  // the spokes and the names of the notes, a fifth apart
   for s in 0..12 {
     a = tau * s / 12 - tau / 4;
     for r in 0..12 {
@@ -148,7 +114,6 @@ viz wheel 512x256 (left, right) {
   text(lx(10) - 8, ly(10), "A#");
   text(lx(11), ly(11), "F");
 
-  // either side of the output, as a wave running down the frame
   el = sat(1 + db(max(smooth(max(i < n) abs(left[i]), 1ms, 150ms), 0.000001)) / 48);
   er = sat(1 + db(max(smooth(max(i < n) abs(right[i]), 1ms, 150ms), 0.000001)) / 48);
   for y in 8..H - 22 {
@@ -173,7 +138,6 @@ viz wheel 512x256 (left, right) {
   text(W - 12, 4, "R");
 }
 
-// something to look at: a tune that plays itself, on a small synth
 step  = floor(plain(now) * 6);
 tick  = step != step';
 pent(d)   = if d == 0 then 0 else if d == 1 then 3 else if d == 2 then 5 else if d == 3 then 7 else 10;

@@ -1,23 +1,3 @@
-// prophet-rev2.tap: an eight-voice synth after the Sequential Prophet Rev2.
-//
-// Each voice is two DCOs (saw, triangle, saw+triangle, pulse) with hard sync,
-// a sub-octave square and noise into a Curtis low-pass, then a VCA; a filter
-// envelope, an amp envelope and an LFO modulate them.  Voices are spread
-// across the stereo field.
-//
-// The filter is the part of the Rev2 that is analog.  Its PA397 chip is a
-// descendant of the Curtis CEM3397: four OTA integrator stages in a row with
-// a feedback path for resonance, switchable between two and four poles.
-// `ota_lowpass` in kit.tap models that; here it is driven hard enough that a
-// full mixer saturates the first stage, and, as on the Rev2, the four-pole
-// mode self-oscillates at full resonance while the two-pole mode cannot.
-//
-// Play it with `note_on` and `note_off` (a music_note; pitch is a MIDI note
-// number, velocity 0..1).  Up to eight note-ons and eight note-offs a block.
-//
-// Not modelled: the aux envelope, LFOs 2-4 and the modulation matrix, unison,
-// the second layer, the sequencers, the arpeggiator and the effects.
-
 use "kit";
 use "../../visualizers/roll";
 
@@ -26,37 +6,33 @@ meta { channels = 2; visualizer = "roll"; }
 event note_on:  music_note;
 event note_off: music_note;
 
-// Params are grouped: each group is one box on the default panel, and a member
-// is named "<group>.<member>" by the host.  The strings are display labels.
-// See face/examples/prophet-rev2.face for the panel laid out by hand.
-
 param osc1 "Oscillator 1" {
   shape = saw | tri | sawtri | pulse  "Shape";
   semi: int = 0 [-24..24]             "Semi";
-  fine  = 0   [-50..50]               "Fine";      // cents
+  fine  = 0   [-50..50]               "Fine";
   pw    = 0.5 [0.02..0.98]            "PW";
 }
 param osc2 "Oscillator 2" {
   shape = saw | tri | sawtri | pulse  "Shape";
   semi: int = 0 [-24..24]             "Semi";
-  fine  = 6   [-50..50]               "Fine";      // cents
+  fine  = 6   [-50..50]               "Fine";
   pw    = 0.5 [0.02..0.98]            "PW";
 }
 param mixer "Mixer" {
-  balance = 0.5 [0..1]                "Osc 1/2";   // 0 is osc 1 only, 1 is osc 2 only
-  sub     = 0   [0..1]                "Sub";       // square, an octave under osc 1
+  balance = 0.5 [0..1]                "Osc 1/2";
+  sub     = 0   [0..1]                "Sub";
   noise   = 0   [0..1]                "Noise";
-  sync    = off                       "Sync";      // osc 1 restarts with osc 2
-  slop    = 3   [0..50]               "Slop";      // oscillator drift, cents
+  sync    = off                       "Sync";
+  slop    = 3   [0..50]               "Slop";
   glide   = 0ms [0ms..3s] pow 3       "Glide";
 }
 param filter "Filter" {
   cutoff       = 500hz [20hz..20khz]  "Cutoff";
   resonance    = 0.25  [0..1]         "Res";
   four_pole    = on                   "4-Pole";
-  key_track    = 0.5   [0..1]         "Key";       // 1 follows the keyboard exactly
-  audio_mod    = 0     [0..1]         "Audio";     // osc 1 modulates the cutoff
-  env_amount   = 4     [-8..8]        "Env";       // filter envelope depth, octaves
+  key_track    = 0.5   [0..1]         "Key";
+  audio_mod    = 0     [0..1]         "Audio";
+  env_amount   = 4     [-8..8]        "Env";
   env_velocity = 0.5   [0..1]         "Vel";
   attack       = 2ms   [1ms..10s]     "A";
   decay        = 600ms [1ms..10s]     "D";
@@ -75,8 +51,8 @@ param amp "Amp" {
 param lfo "LFO" {
   rate   = 5hz [0.02hz..40hz]         "Rate";
   shape  = tri | saw | square | random "Shape";
-  pitch  = 0 [0..12]                  "Pitch";     // semitones
-  cutoff = 0 [0..4]                   "Cutoff";    // octaves
+  pitch  = 0 [0..12]                  "Pitch";
+  cutoff = 0 [0..4]                   "Cutoff";
   pw     = 0 [0..0.48]                "PW";
 }
 
@@ -95,13 +71,9 @@ def osc(shape, p, dt, w) = match shape {
   pulse  => pulse_shape(p, dt, w)
 };
 
-// One voice.  `reset = never`: a voice picks up where its last note left
-// it, so the oscillators run free and a glide starts from the note the voice
-// played before.
 poly = voices(8, on = note_on, off = note_off, reset = never) v {
   note = glide(v.pitch, mixer.glide) + lfo.pitch * lfo_s;
 
-  // osc 2 is the sync master
   dt2 = mtof(note + osc2.semi + osc2.fine / 100 + drift(mixer.slop)) / sr;
   dt1 = mtof(note + osc1.semi + osc1.fine / 100 + drift(mixer.slop)) / sr;
   p2  = ramp(dt2);
@@ -114,7 +86,6 @@ poly = voices(8, on = note_on, off = note_off, reset = never) v {
   fenv  = voice_adsr(v, filter.attack, filter.decay, filter.sustain, filter.release);
   depth = filter.env_amount * (1 - filter.env_velocity + filter.env_velocity * v.velocity);
   oct   = depth * fenv + filter.key_track * (note - 60) / 12 + lfo.cutoff * lfo_s + 3 * filter.audio_mod * o1;
-  // two poles of feedback cannot oscillate, so only the four-pole mode sings
   k     = if filter.four_pole then 4.3 * filter.resonance else 3 * filter.resonance;
   two   = if filter.four_pole then 0 else 1;
   y     = ota_lowpass(mix, filter.cutoff * 2 ^ oct, k, two, drive = 0.7);
@@ -122,16 +93,13 @@ poly = voices(8, on = note_on, off = note_off, reset = never) v {
   aenv = voice_adsr(v, amp.attack, amp.decay, amp.sustain, amp.release);
   out  = pan(y * aenv * (1 - amp.velocity + amp.velocity * v.velocity), voice_place(v, 8, amp.spread));
 
-  // the voice is free again once the amp envelope has run out
   alive = v.gate > 0.5 || aenv.peak > 0.0001;
 
-  // what a picture of the voices reads: see tap/examples/visualizers
   meter level  = aenv.peak [0..1] as "Level";
   meter bright = fenv.peak [0..1] as "Filter";
 }
 
 master = poly * amp.volume;
 
-// the picture: a piano roll of what the voices play
 tap master.l, master.r -> roll;
 out = master;

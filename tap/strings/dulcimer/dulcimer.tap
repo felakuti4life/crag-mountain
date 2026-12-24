@@ -1,28 +1,10 @@
-// dulcimer.tap: a hammered dulcimer, G2 to G6; or a santur, a khim, a yangqin.
-//
-// A flat box with wires across it, a pair to each note, and two small
-// wooden beaters held in the fingers.  It is the piano's hammer and string
-// (struck.tap) with everything that was put into a piano to tame it left
-// out: the beaters are hard, so the note starts with all its partials; the
-// wires are thin, so those partials are nearly harmonic; and there are no
-// dampers, so what has been played goes on sounding under what is played
-// next.  Twelve strings that were not struck stand for the rest.
-//
-// The wires of the treble bridge run on over it, and the part on the other
-// side is a string too, tuned a fifth above (a fourth, low down), which
-// nobody has struck and which rings with the note.
-//
-// A player's hands do two things a key cannot.  "Roll" keeps the beaters
-// going on a held note, one hand and then the other, never quite even; and
-// "Bounce" lets one beater fall and drop as it will, each hop shorter and
-// softer than the last.  Every blow falls on wires that are still moving.
-meta { rate = 48000; channels = 2; }
+meta { rate = 48000; channels = 2; visualizer = "two_beaters"; }
 
 use "utility/music_note";
 use struck_string, stiff_turn, open_string, begins from "struck";
 use end_turn, ring_keep, note_hz, body from "bow";
+use sat, turns, bell, speck from "../wind/wind";
 
-// The box: its resonances, how sharp each is, and how much it is heard.
 const HZ   = [115, 198, 270, 334, 380, 383, 458, 500, 531, 614, 670, 734, 814, 865, 966, 1137, 1226, 1306, 1455, 1581, 1724, 1931, 2164, 2478, 2681, 3000, 3298, 3638, 3900, 4522, 4725, 5376, 5846, 6291, 7420, 7791];
 const Q    = [14, 20, 22, 24, 28, 26, 23, 22, 27, 28, 32, 28, 24, 32, 24, 28, 30, 29, 22, 32, 28, 29, 23, 28, 30, 30, 22, 25, 23, 24, 24, 25, 23, 30, 27, 23];
 const SING = [-0.00291, -0.0111, -0.00635, 0.0287, -0.0336, 0.0833, -0.0783, -0.265, 0.254, -0.294, -0.596, -0.484, -0.295, -0.245, -0.264, 0.483, 0.768, 0.842, 0.589, 0.422, 0.459, 0.401, 0.518, -1.27, -3.16, -5.61, -6.62, 5.07, -9.44, 4.84, 3.74, -8.33, -5.66, -2.6, 3.02, -4.44];
@@ -34,19 +16,19 @@ event note_on:  music_note queue 8 midi note_on;
 event note_off: music_note queue 8 midi note_off;
 
 param play "Player" {
-  strike  = off               "Strike";            // without a keyboard: holds the key of "Note" down
+  strike  = off               "Strike";
   note    = 62   [36..96]     "Note" : int;
   dynamic = 0.6  [0.02..1]    "Dynamic";
-  roll    = 0    [0..16]      "Roll" midi cc 1;    // blows a second while a key is held
-  bounce  = 0    [0..1]       "Bounce";            // a beater left to drop: how high the first hop is
-  palm    = 0    [0..1]        "Palm";              // a hand laid on the wires when a key is let go
+  roll    = 0    [0..16]      "Roll" midi cc 1;
+  bounce  = 0    [0..1]       "Bounce";
+  palm    = 0    [0..1]        "Palm";
 }
 param make "Dulcimer" {
-  hammer = 1     [0.01..20]   "Beater" log;        // 1 is bare wood; 0.03 has leather on it
-  spot   = 0.08  [0.02..0.5]  "Strikes At";        // how far along the wire
+  hammer = 1     [0.01..20]   "Beater" log;
+  spot   = 0.08  [0.02..0.5]  "Strikes At";
   board  = 1     [0..5]       "Board Gives";
   ring   = 1     [0.1..5]     "Ring";
-  tune   = 1     [0..20]      "Out Of Tune";       // the two wires of a note
+  tune   = 1     [0..20]      "Out Of Tune";
   knock  = 1     [0..4]       "Knock";
   others = 1     [0..4]       "Other Strings";
 }
@@ -59,7 +41,6 @@ param volume = 0db [-60db..12db] "Volume" : gain;
 hand   = music_note { pitch = play.note, velocity = play.dynamic };
 down   = if play.strike then 1 else 0;
 
-// Seven keys a block, and the hand on "Strike".
 key(i) = event(note_on[i].fired, note_on[i].at, music_note { pitch = note_on[i].pitch, velocity = note_on[i].velocity });
 up(i)  = event(note_off[i].fired, note_off[i].at, music_note { pitch = note_off[i].pitch, velocity = note_off[i].velocity });
 
@@ -74,7 +55,6 @@ strings = voices(16, on = [key(0), key(1), key(2), key(3), key(4), key(5), key(6
   keep   = ring_keep(hz, make.ring * 22 * exp(-0.02 * (k - 60))) * (1 - palmed * (1 - ring_keep(hz, 0.15)));
   lap    = sr / hz - end_turn(hz, dull) - stiff_turn(hz, a);
 
-  // The beaters: the first blow, and then how long to the next and how hard.
   first  = begins(v.id, v.at);
   n      = if first > 0 then 0 else (if strike' > 0 then n' + 1 else n');
   gap    = sr * (if play.bounce > 0 then (0.05 + 0.13 * play.bounce) * 0.86 ^ n else (if play.roll > 0.5 then (1 + 0.12 * (random_at(n + 0.5) - 0.5)) / play.roll else 100));
@@ -82,7 +62,7 @@ strings = voices(16, on = [key(0), key(1), key(2), key(3), key(4), key(5), key(6
   strike = if first > 0 then 1 else (if v.gate > 0.5 && wait > gap && gap > 0.025 * sr then 1 else 0);
   blow   = 3.5 * v.velocity ^ 0.85 * (if n < 0.5 then 1 else (if play.bounce > 0 then 0.8 ^ n else 0.75 + 0.3 * random_at(n)));
 
-  fades  = 7 * exp(0.02 * (k - 62)) * exp(0.45 * (2 * frac(k * 0.618034) - 1));         // dB a second into the box
+  fades  = 7 * exp(0.02 * (k - 62)) * exp(0.45 * (2 * frac(k * 0.618034) - 1));
   gives  = make.board * fades / (17.37 * hz * 2 * z);
   bridge = gives * force / (1 + gives * 2 * z);
   off_by = make.tune * 0.0009 * (0.5 + frac(k * 0.618));
@@ -96,13 +76,150 @@ strings = voices(16, on = [key(0), key(1), key(2), key(3), key(4), key(5), key(6
   side   = listen.width * clamp((k - 66) / 20, -1, 1);
   out    = stereo { l = heard * (1 - 0.5 * side), r = heard * (1 + 0.5 * side) };
   alive  = v.age < 50ms || force.peak > 0.0005;
+  meter level = ((force.peak + 0.00001).db + 44) / 70 [0..1];
+  meter hit   = (hits.peak / 3.5) [0..1];
 }
 
 both  = 0.5 * (strings.l + strings.r);
 rings = 0.006 * make.others * sum(k < OPEN.len) open_string(both, note_hz(OPEN[k]), 1 - play.palm, 7);
 left  = body(strings.l + rings, HZ, Q, SING, 90hz, 0);
 right = body(strings.r + rings, HZ, Q, SING, 90hz, 40 * listen.width);
-out   = stereo { l = left, r = right } * (0.0003 * volume / max(listen.distance, 0.3));
+said  = stereo { l = left, r = right } * (0.0003 * volume / max(listen.distance, 0.3));
+out   = said;
+tap said.l, said.r, audio(play.palm) -> two_beaters;
 
 meter playing = strings.active [0..16] as "Courses Ringing";
 meter board   = abs(both).peak [0..30] as "On The Bridge N";
+
+const COURSES = 13;
+def bass_row(k)   = sat((61 - k) / 25);
+def treble_row(k) = sat((k - 62) / 34);
+def side_left(v)  = 118 - 92 * v;
+def side_right(v) = 394 + 92 * v;
+
+viz two_beaters 512x256 (left, right, palm) {
+  state clock = 0;
+  state hx[2] = 0;
+  state hy[2] = 0;
+  state up[2] = 0;
+
+  TOP  = 22;
+  FOOT = 234;
+  row(k) = if k < 61.5 then 0.04 + 0.92 * bass_row(k) else 0.94 - 0.9 * treble_row(k);
+  yy(k)  = TOP + 14 + row(k) * (FOOT - TOP - 28);
+  tx(v)  = lerp(side_left(v), side_right(v), 0.4);
+  bx(v)  = lerp(side_left(v), side_right(v), 0.86);
+  clock  = clock + 1 / fps;
+  loud   = smooth(sat((db(max(max(i < n) max(abs(left[i]), abs(right[i])), 0.00001)) + 50) / 42), 10ms, 200ms);
+  still  = palm[n - 1];
+
+  for i in 0..strings.max {
+    if strings[i].alive > 0.5 && strings[i].hit > 0.25 {
+      k = strings[i].pitch;
+      v = row(k);
+      h = if k < 61.5 then 1 else 0;
+      hx[h] = (if k < 61.5 then bx(v) - 40 else tx(v) + 34);
+      hy[h] = yy(k);
+      up[h] = 0;
+    }
+  }
+  for h in 0..2 { up[h] = min(up[h] + 1 / fps, 9); }
+
+  for y in 0..H {
+    v  = (y - TOP) / (FOOT - TOP);
+    l  = side_left(v);
+    r  = side_right(v);
+    hot = sum(i < strings.max) strings[i].alive * sat(strings[i].level) * bell((y - yy(strings[i].pitch)) / 13);
+    for x in 0..W {
+      in_  = if v > 0 && v < 1 && x > l && x < r then 1 else 0;
+      ins  = min(min(y - TOP, FOOT - y), min(x - l, r - x) * 0.92);
+      table = mix(#152420, #0a1210, 0.5 + 0.5 * sin(x * 0.03 + 5 * speck(floor(x / 64), 3) + y * 0.004)) * (0.7 + 0.3 * sin(x * 0.9 + 3 * sin(y * 0.02)));
+      grain = 0.5 + 0.5 * sin(y * 1.15 + 1.6 * sin(x * 0.012));
+      edge_ = if ins < 13 then 1 else 0;
+      block = mix(#6a3216, #3a180a, sat(ins / 13)) * (0.8 + 0.2 * sin(x * 0.7 + y * 0.3));
+      cy   = 152;
+      cx   = if x < 256 then 158 else 330;
+      d    = sqrt((x - cx) ^ 2 + (y - cy) ^ 2);
+      ang  = (x - cx) * (y - cy) * ((x - cx) ^ 2 - (y - cy) ^ 2) / max(d ^ 4, 1);
+      rose = if d < 21 then (if abs(d - 19) < 1.6 || abs(d - 11 - 14 * ang) < 1.7 || d < 3 then 1 else 0) else 0;
+      hole = if d < 21 && rose < 1 then 1 else 0;
+      wave = 0.5 + 0.5 * sin(sqrt((x - 256) ^ 2 * 0.4 + (y - 130) ^ 2) * 0.22 - clock * 8);
+      top_ = mix(#a86a30, #e8b468, 0.3 + 0.5 * grain) * (0.62 + 0.3 * loud * wave + 0.35 * sat(hot));
+      b1   = abs(x - lerp(l, r, 0.4));
+      b2   = abs(x - lerp(l, r, 0.86));
+      br   = min(b1, b2);
+      bridge = if br < 4 then 1 else 0;
+      shade = if br < 9 && br >= 4 then 0.72 else 1;
+      pins = if ins > 4 && ins < 9 && x % 2 < 2 && y % 7 < 3 && (x - l < 14 || r - x < 14) then 1 else 0;
+      base = if in_ < 1 then table * (if y > TOP + 8 && x > l - 8 && x < r + 14 && y < FOOT + 10 then 0.45 else 1)
+             else if pins > 0 then #dfe4ea
+             else if edge_ > 0 then block
+             else if bridge > 0 then mix(#f4e0b0, #7a4a22, br / 4)
+             else if hole > 0 then #1c0c06
+             else if rose > 0 then #7a4018
+             else top_ * shade;
+      px(x, y, base);
+    }
+  }
+
+  for c in 0..COURSES * 2 {
+    trb = if c < COURSES then 1 else 0;
+    j   = if trb > 0 then c else c - COURSES;
+    k   = if trb > 0 then 62 + j * 34 / (COURSES - 1) else 61 - j * 25 / (COURSES - 1);
+    y   = yy(k);
+    v   = (y - TOP) / (FOOT - TOP);
+    rect(side_left(v) + 9 .. side_right(v) - 9, y - 1 .. y, if trb > 0 then #c8ccd0 else #c08c50);
+    rect(side_left(v) + 9 .. side_right(v) - 9, y + 1 .. y + 2, #5a3a20);
+  }
+  for i in 0..strings.max {
+    if strings[i].alive > 0.5 {
+      k  = strings[i].pitch;
+      y  = yy(k);
+      v  = (y - TOP) / (FOOT - TOP);
+      x0 = side_left(v) + 9;
+      x1 = side_right(v) - 9;
+      xb = if k > 61.5 then tx(v) else bx(v);
+      a  = 6 * sat(strings[i].level) ^ 0.7;
+      lamp = if k > 61.5 then #fff4d0 else #ffc070;
+      for x in x0..x1 {
+        s = if x < xb then (x - x0) / (xb - x0) else (x - xb) / (x1 - xb);
+        m = if x < xb then (if k > 61.5 then 0.75 else 1) else (if k > 61.5 then 1 else 0.3);
+        w = a * m * sin(pi * s);
+        vline(x, y - w - 1 .. y + w + 1, mix(lamp * 0.6, lamp, sat(0.3 + 0.12 * a + 0.3 * sin(clock * 30 + s * 9))));
+      }
+      if strings[i].hit > 0.05 {
+        for q in 0..12 {
+          u = 1 - strings[i].hit;
+          g = tau * q / 12;
+          px((if k > 61.5 then tx(v) + 34 else bx(v) - 40) + cos(g) * (4 + 16 * u), y + sin(g) * (3 + 10 * u), #fff8dc);
+        }
+      }
+    }
+  }
+  if still > 0.05 {
+    for y in 0..70 { for x in 0..60 {
+      d = ((x - 30) / 28) ^ 2 + ((y - 34) / 32) ^ 2;
+      if d < 1 { px(20 + 60 * still + x, 96 + y, mix(#f0b898, #8a5040, d)); }
+    } }
+  }
+
+  for h in 0..2 {
+    sx  = if h > 0 then 452 else 236;
+    away = sat(up[h] / 0.10) * 26 * (1 - 0.35 * sat((up[h] - 0.2) / 0.6));
+    x1  = lerp(if hx[h] < 1 then (if h > 0 then 372 else 214) else hx[h], if h > 0 then 372 else 214, sat((up[h] - 0.25) * 1.6));
+    y1  = lerp(if hx[h] < 1 then 150 else hy[h], 150, sat((up[h] - 0.25) * 1.6)) + away * 0.35;
+    x2  = sx;
+    y2  = 262;
+    for q in 0..150 {
+      t = q / 150;
+      x = lerp(x1, x2, t);
+      y = lerp(y1, y2, t) - 16 * sin(pi * t) * (away / 26);
+      rect(x + away * 0.4 .. x + 3 + away * 0.4, y + 3 + away * 0.5 .. y + 6 + away * 0.5, #2a1408);
+      rect(x - 1 .. x + 2, y - 1 .. y + 2, mix(#ffe4b0, #9a5a28, sat(t * 0.5 + 0.2)));
+    }
+    for y in 0..13 { for x in 0..21 {
+      d = ((x - 10) / 10) ^ 2 + ((y - 6) / 6) ^ 2;
+      if d < 1 { px(x1 - 10 + x, y1 - 6 + y, mix(#fff0c8, #a8602c, d)); }
+    } }
+  }
+}

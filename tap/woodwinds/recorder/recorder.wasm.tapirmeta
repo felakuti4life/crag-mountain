@@ -344,9 +344,13 @@
     {"name": "play", "label": "Player"},
     {"name": "listen", "label": "Listening"}
   ],
+  "visualizers": [
+    {"name": "woodcut", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 3072},
+    {"name": "tap_recorder_woodcut", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 3072}
+  ],
   "has_visualizer": true,
   "has_audio_output": true,
-  "viz_width": 1024,
-  "viz_height": 512,
+  "viz_width": 512,
+  "viz_height": 256,
   "compiled_with": "5b4e733"
 }

@@ -226,11 +226,17 @@
     {"name": "strings.gate", "type": "float", "index": 1, "lines": 16, "min": 0.000000e+00, "max": 1.000000e+00},
     {"name": "strings.age", "type": "float", "index": 2, "lines": 16, "min": 0.000000e+00, "max": 6.000000e+01, "unit": "s"},
     {"name": "strings.pitch", "type": "float", "index": 3, "lines": 16, "min": 0.000000e+00, "max": 1.270000e+02},
-    {"name": "strings.velocity", "type": "float", "index": 4, "lines": 16, "min": 0.000000e+00, "max": 1.000000e+00}
+    {"name": "strings.velocity", "type": "float", "index": 4, "lines": 16, "min": 0.000000e+00, "max": 1.000000e+00},
+    {"name": "strings.level", "type": "float", "index": 5, "lines": 16, "min": 0.000000e+00, "max": 1.000000e+00},
+    {"name": "strings.hit", "type": "float", "index": 6, "lines": 16, "min": 0.000000e+00, "max": 1.000000e+00}
+  ],
+  "visualizers": [
+    {"name": "two_beaters", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 1536},
+    {"name": "tap_dulcimer_two_beaters", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 1536}
   ],
   "has_visualizer": true,
   "has_audio_output": true,
-  "viz_width": 1024,
-  "viz_height": 512,
+  "viz_width": 512,
+  "viz_height": 256,
   "compiled_with": "5b4e733"
 }

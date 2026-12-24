@@ -1,39 +1,16 @@
-// strobe.tap: an oscillator on a strobe tuner.
-//
-// The pitch is measured from the wave itself (the time from its first
-// rising zero crossing in the block to its last, over the cycles between),
-// and set against the nearest note.  The disc is lit in bands, finer ring by
-// ring, and turns by how far the pitch is from that note: it stands still
-// and goes green when the oscillator is in tune, drifts to the right when
-// it is sharp and to the left when it is flat, a full turn a second at half
-// a semitone out.  The note it is nearest to is the lamp lit on the rim.
-//
-// On the right are the frequency in hertz, how many cents sharp or flat it
-// is, and one cycle of the wave, stretched to fit whatever its pitch.
-//
-// It wants at least two cycles in a block, so with blocks of 512 samples at
-// 48 kHz it reads down to 190 Hz; below that it keeps what it last read.
-//
-// To use it from another graph:
-//
-//   use "../visualizers/strobe";
-//   tap signal -> strobe;
 meta { rate = 48000; channels = 1; visualizer = "strobe"; }
 
 viz strobe 512x256 {
-  state first = 0;                        // where the first rising crossing was, in samples
-  state last = 0;                         // and the last
-  state count = 0;                        // how many there were
-  state freq = 0;                         // the pitch, in hertz
-  state spin = 0;                         // how far the disc has turned, in turns
-  state armed = 0;                        // 1 once the wave has been well below zero
+  state first = 0;
+  state last = 0;
+  state count = 0;
+  state freq = 0;
+  state spin = 0;
+  state armed = 0;
 
   sat(v)  = clamp(v, 0, 1);
   frac(v) = v - floor(v);
 
-  // find the crossings, each placed between its two samples.  A crossing
-  // counts only after the wave has been well below zero, so a wave that
-  // dithers about zero on its way up is counted once.
   peak  = max(i < n) abs(in[i]);
   count = 0;
   armed = 0;
@@ -54,12 +31,11 @@ viz strobe 512x256 {
   }
   known = freq > 1;
   note  = 69 + 12 * log2(max(freq, 1) / 440);
-  near  = floor(note + 0.5);              // the nearest note
+  near  = floor(note + 0.5);
   cents = (note - near) * 100;
   spin  = frac(spin + cents * 0.02 / fps);
-  tuned = sat(1 - abs(cents) / 4);        // 1 when within a cent or so, 0 from four cents out
+  tuned = sat(1 - abs(cents) / 4);
 
-  // the angle of a point, 0..1 clockwise from the top (see bloom.tap)
   at1(t)       = t * (0.7854 + 0.273 * (1 - t));
   oct(x, y)    = at1(min(abs(x), abs(y)) / max(max(abs(x), abs(y)), 0.001)) / pi;
   turnof(x, y) = if abs(x) > abs(y) then 0.5 - oct(x, y) else oct(x, y);
@@ -68,7 +44,7 @@ viz strobe 512x256 {
 
   CX = 128;
   CY = H / 2;
-  R  = 100;                               // the disc
+  R  = 100;
   lamp = mix(#ffb030, #40ff90, tuned);
 
   for y in 0..H {
@@ -77,13 +53,12 @@ viz strobe 512x256 {
       dy = y - CY + 0.5;
       d  = sqrt(dx * dx + dy * dy);
       u  = round_(dx, dy);
-      // five rings from the hub outwards, each with twice the bands of the one inside it
       ring = clamp(floor((d - 18) / 16.4), 0, 4);
       segs = 6 * 2 ^ ring;
-      wide = tau * d / segs;              // a band and its gap, in pixels along the ring
+      wide = tau * d / segs;
       band = sat(0.5 + (0.25 - abs(frac((u - spin) * segs) - 0.5)) * wide);
-      seam = sat(abs(frac((d - 18) / 16.4) - 0.5) * 16.4 - 1) ;        // 0 in the gap between two rings
-      glass = sat(1 - abs(d - R * 0.55) / R);                          // brighter half way out
+      seam = sat(abs(frac((d - 18) / 16.4) - 0.5) * 16.4 - 1) ;
+      glass = sat(1 - abs(d - R * 0.55) / R);
       on_  = band * sat((0.5 - abs(frac((d - 18) / 16.4) - 0.5)) * 16.4 - 1) * (if known then 0.35 + 0.65 * sat(loud * 6) else 0.1);
       disc = mix(#0d0b08, lamp, on_ * (0.6 + 0.4 * glass));
       hub  = mix(#1a1610, lamp, 0.5 * sat(1 - d / 16) * sat(loud * 6));
@@ -92,7 +67,6 @@ viz strobe 512x256 {
       px(x, y, if d < 16 then hub else if d < R then disc else rgb(back.r + rim.r, back.g + rim.g, back.b + rim.b));
     }
   }
-  // the twelve notes round the rim, and a lamp at the one that is nearest
   nx(s) = CX + 114 * sin(tau * s / 12);
   ny(s) = CY - 114 * cos(tau * s / 12);
   pc    = near - 12 * floor(near / 12);
@@ -115,7 +89,6 @@ viz strobe 512x256 {
     rect(lx - 2 .. lx + 3, ly - 2 .. ly + 3, mix(lamp, #ffffff, 0.5));
   }
 
-  // the frequency: five figures, a point and a tenth
   rect(256 .. W, 0 .. H, #07070b);
   vline(256, 0 .. H, #262230);
   shown = min(freq, 99999.9);
@@ -146,13 +119,12 @@ viz strobe 512x256 {
   text(456, DY + 34, "HZ");
   text(276, 6, "FREQUENCY");
 
-  // cents: flat to the left, sharp to the right, 50 either way
   MX = 384;
   MY = 96;
   text(276, MY - 14, "FLAT");
   text(456, MY - 14, "SHARP");
   for k in 0..201 {
-    c5 = k - 100;                         // half cents from the middle
+    c5 = k - 100;
     tick = c5 % 20 == 0;
     rect(MX + c5 .. MX + c5 + 1, MY + (if tick then 0 else 6) .. MY + 14,
          if tick then #5a5468 else if c5 % 4 == 0 then #24212e else #07070b);
@@ -164,7 +136,6 @@ viz strobe 512x256 {
   }
   rect(MX .. MX + 1, MY - 5 .. MY + 26, #dfe6ff);
 
-  // one cycle of the wave, from its first rising crossing
   SX = 272;
   SW_ = 224;
   ZY = 190;
@@ -173,7 +144,7 @@ viz strobe 512x256 {
   gain  = 44 / max(loud, 0.02);
   s(t)  = lerp(in[floor(t)], in[floor(t) + 1], t - floor(t));
   rect(SX .. SX + SW_, ZY .. ZY + 1, #1e1b28);
-  for x in 0..SW_ {                       // its glow, then the wave over it
+  for x in 0..SW_ {
     y0 = ZY - clamp(s(from + x * cycle / SW_) * gain, -50, 50);
     y1 = ZY - clamp(s(from + (x + 1) * cycle / SW_) * gain, -50, 50);
     rect(SX + x - 1 .. SX + x + 2, min(y0, y1) - 2 .. max(y0, y1) + 3, lamp * 0.22);
@@ -186,10 +157,7 @@ viz strobe 512x256 {
   text(SX, 132, "ONE CYCLE");
 }
 
-// something to look at: an oscillator that is tuned by a slow hand, from a
-// third of a semitone flat, through in tune, to as far sharp, and whose wave
-// grows a second harmonic and loses it again
-bend = 0.33 * sine(0.07hz);               // semitones from A
+bend = 0.33 * sine(0.07hz);
 f    = 440hz * 2 ^ (bend / 12);
 edge = 0.5 + 0.5 * sine(0.19hz);
 sig  = (sine(f) + 0.45 * edge * sine(2 * f)) * 0.4;

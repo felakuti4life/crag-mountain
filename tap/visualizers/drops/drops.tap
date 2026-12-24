@@ -1,39 +1,19 @@
-// drops.tap: plucked strings as drops falling into a pond at night.
-//
-// Every note is a drop.  It falls where its pitch puts it, low notes on the
-// left and high ones on the right, and the ring it makes travels outwards
-// for as long as the string rings, as tall as the string is loud and the
-// colour of the note's place in the octave, with smaller rings following
-// inside it.  Rings from different notes cross and add, as they do on
-// water.  The pond is seen from its bank, so the rings are flattened and
-// the far ones small.  The moon lights the water more the louder the whole
-// is, and its reflection is broken up by every ring that passes through it.
-//
-// It reads the two sides of the output, and the voices of a voices(...)
-// block bound to `strings` whose voice has one meter:
-//
-//   level  how loudly the string is ringing, 0..1
-//
-// To use it from another graph:
-//
-//   use "../visualizers/drops";
-//   tap mix.l, mix.r -> drops;
 meta { rate = 48000; channels = 2; visualizer = "drops"; }
 
 use "utility/music_note";
 
-const MOST = 16;                          // the most voices it draws
+const MOST = 16;
 
 viz drops 512x256 (left, right) {
-  state shimmer = 0;                      // the water never quite stands still
-  state vx[MOST] = 0;                     // each drop: where it fell,
+  state shimmer = 0;
+  state vx[MOST] = 0;
   state vy[MOST] = 0;
-  state vs[MOST] = 0;                     // how near it is (1 over its scale),
-  state vf[MOST] = 0;                     // how far its ring has travelled,
-  state vr[MOST] = 0;                     // and its colour times its height
+  state vs[MOST] = 0;
+  state vf[MOST] = 0;
+  state vr[MOST] = 0;
   state vg[MOST] = 0;
   state vb[MOST] = 0;
-  state ar = 0;                           // the sum of the rings at the pixel being drawn
+  state ar = 0;
   state ag = 0;
   state ab = 0;
 
@@ -41,25 +21,18 @@ viz drops 512x256 (left, right) {
   frac(v) = v - floor(v);
   hue(h)  = rgb(sat(abs(frac(h) * 6 - 3) - 1), sat(2 - abs(frac(h) * 6 - 2)), sat(2 - abs(frac(h) * 6 - 4)));
 
-  SHORE = 76;                             // where the far bank is
-  MX    = 404;                            // the moon
+  SHORE = 76;
+  MX    = 404;
   MY    = 34;
   loud  = smooth(max(i < n) max(abs(left[i]), abs(right[i])), 5ms, 400ms);
   shimmer = shimmer + 1 / fps;
 
-  // where a note's drop falls: across by pitch, C2 to C6; near or far by
-  // its place in the octave, so the notes of a chord do not land in a row
   dx_(i)  = 36 + sat((strings[i].pitch - 36) / 48) * (W - 72);
   dy_(i)  = SHORE + 26 + frac(strings[i].pitch * 7 / 12) * (H - SHORE - 50);
-  // the pond is seen at a slant: a ring is 2.6 times as wide as it is tall,
-  // and everything is smaller the further off it is
   scale(i) = 0.45 + 0.55 * (dy_(i) - SHORE) / (H - SHORE);
-  // the ring: its front 90 pixels a second from the drop, as tall as the
-  // string is loud (over 66 dB)
   front(i) = 4 + 90 * strings[i].age / 1s;
   tall(i)  = strings[i].alive * sat(1 + db(max(strings[i].level, 0.000001)) / 66) / (1 + front(i) / 400);
 
-  // what the pixels need of each drop, worked out once a frame
   for i in 0..strings.max {
     vx[i] = dx_(i);
     vy[i] = dy_(i);
@@ -73,7 +46,6 @@ viz drops 512x256 (left, right) {
   for y in 0..H {
     for x in 0..W {
       if y < SHORE {
-        // the sky: stars, the moon and its halo, the far bank as a dark line of trees
         mdx  = x - MX + 0.5;
         mdy  = y - MY + 0.5;
         md   = sqrt(mdx * mdx + mdy * mdy);
@@ -88,9 +60,7 @@ viz drops 512x256 (left, right) {
                else rgb(night.r + halo.r, night.g + halo.g, night.b + halo.b);
         px(x, y, sky);
       } else {
-        // the water: every ring's height here, in its own colour
-        far  = (y - SHORE) / (H - SHORE);                  // 0 at the far bank, 1 at the viewer's feet
-        // sharp ahead of a ring's front, trailing ripples behind it
+        far  = (y - SHORE) / (H - SHORE);
         ar = 0;
         ag = 0;
         ab = 0;
@@ -106,13 +76,11 @@ viz drops 512x256 (left, right) {
         hr   = ar;
         hg   = ag;
         hb   = ab;
-        h    = (hr + hg + hb) / 2;                         // the height itself, near enough
+        h    = (hr + hg + hb) / 2;
         deep = mix(#0a1436, #02030a, far);
-        // the moon's path on the water, pushed about by the rings and by a slow swell
         sway = 5 * sin(y * 0.33 + shimmer * 2.2) * far + 26 * h;
         path = exp(-((x - MX + sway) / (5 + 26 * far)) ^ 2) * (0.5 + 0.5 * sin(y * 1.9 + shimmer * 4 + x * 0.05)) ^ 2;
         moon = #cfd8ff * (path * (0.25 + 0.9 * loud));
-        // a crest catches the moon; a trough is darker than still water
         glint = sat(h * 1.6) ^ 2;
         dip  = 1 + 0.8 * clamp(h, -0.6, 0);
         px(x, y, rgb((deep.r + moon.r) * dip + 1.4 * max(hr, 0) + glint,
@@ -122,7 +90,6 @@ viz drops 512x256 (left, right) {
     }
   }
 
-  // each drop as it falls, for the first tenth of a second of its note
   for i in 0..strings.max {
     fell = strings[i].age / 100ms;
     if strings[i].alive > 0.5 && fell < 1 {
@@ -134,7 +101,6 @@ viz drops 512x256 (left, right) {
   }
 }
 
-// something to look at: a slow tune on six plucked strings
 step  = floor(plain(now) * 2.5);
 tick  = step != step';
 pent(d)  = if d == 0 then 0 else if d == 1 then 2 else if d == 2 then 4 else if d == 3 then 7 else 9;

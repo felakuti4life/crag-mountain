@@ -1,38 +1,15 @@
-// globe.tap: where a first-order ambisonic signal says the sound is, as
-// light on a glass globe round the listener.
-//
-// The listener is at the middle of the globe, facing away from the viewer,
-// who stands behind and a little above: ahead is into the picture, left is
-// left, up is up.  From the four channels the direction the sound arrives
-// from is worked out (the three figure-of-eight channels, each against the
-// omni one), and the globe is lit there: a patch of light on its skin, the
-// colour of gold on the near side and of ice where it shines through from
-// the far side, with a beam from the listener out to it and the trail of
-// where it has been.  The lines on the globe are the horizon, the circles of
-// height every 30 degrees, and the meridians every 30 degrees round.
-//
-// On the right are the four channels, the omni one as a level and the other
-// three as how far they lean towards one end of their axis or the other.
-//
-// It reads four signals, a channel each, in the order of the foa layout:
-// w (omni), y (left), z (up), x (ahead).
-//
-// To use it from another graph:
-//
-//   use "../visualizers/globe";
-//   tap b.w, b.y, b.z, b.x -> globe;
 meta { rate = 48000; channels = 4; visualizer = "globe"; }
 
-const TRAIL = 48;                         // places remembered, one every 30 ms
+const TRAIL = 48;
 
 viz globe 512x256 (w, y, z, x) {
-  state tx[TRAIL] = 0;                    // where the sound was: ahead, left, up
+  state tx[TRAIL] = 0;
   state ty[TRAIL] = 0;
   state tz[TRAIL] = 0;
-  state tv[TRAIL] = 0;                    // and how loud
+  state tv[TRAIL] = 0;
   state head = 0;
   state drift = 0;
-  state dx_ = 0;                          // the direction now, smoothed
+  state dx_ = 0;
   state dy_ = 0;
   state dz_ = 0;
 
@@ -40,7 +17,6 @@ viz globe 512x256 (w, y, z, x) {
   frac(v) = v - floor(v);
   lv(v)   = sat(1 + db(max(v, 0.000001)) / 48);
 
-  // the direction: each figure-of-eight channel against the omni one
   ax   = mean(i < n) w[i] * x[i];
   ay   = mean(i < n) w[i] * y[i];
   az   = mean(i < n) w[i] * z[i];
@@ -53,7 +29,7 @@ viz globe 512x256 (w, y, z, x) {
     dz_ = lerp(dz_, az / size, ease);
   }
   dn = max(sqrt(dx_ * dx_ + dy_ * dy_ + dz_ * dz_), 0.001);
-  sx = if dn > 0.01 then dx_ / dn else 1;   // ahead, until there is something to hear
+  sx = if dn > 0.01 then dx_ / dn else 1;
   sy = dy_ / dn;
   sz = dz_ / dn;
 
@@ -67,36 +43,30 @@ viz globe 512x256 (w, y, z, x) {
     tv[head] = loud;
   }
 
-  // the view: from behind and 24 degrees above.  A point (ahead, left, up)
-  // lands `right` across and `down` down the screen, `near` towards the viewer.
-  CT = 0.9135;                            // cos and sin of the tilt
+  CT = 0.9135;
   ST = 0.4067;
-  R  = 112;                               // the globe's radius
+  R  = 112;
   CX = 190;
   CY = H / 2;
   right(a, l, u) = -l;
   down(a, l, u)  = -(u * CT + a * ST);
   near(a, l, u)  = u * ST - a * CT;
 
-  // the angle round the listener of a point, 0..1 (see bloom.tap)
   at1(t)       = t * (0.7854 + 0.273 * (1 - t));
   oct(p, q)    = at1(min(abs(p), abs(q)) / max(max(abs(p), abs(q)), 0.001)) / pi;
   turnof(p, q) = if abs(p) > abs(q) then 0.5 - oct(p, q) else oct(p, q);
-  // the lines of the globe at a point of its skin: the horizon brightest
   lines(a, l, u) = max(max(sat(1 - abs(u) * 40),
                            0.5 * sat(1 - abs(abs(u) - 0.5) * 50)),
                        max(0.5 * sat(1 - abs(abs(u) - 0.866) * 50),
                            0.45 * sat(1 - abs(frac(turnof(a, l) * 6 + 0.5) - 0.5) * 22 * sqrt(max(1 - u * u, 0.001)))));
-  // the light of the sound on the skin at a point
   spot(a, l, u)  = exp(14 * (a * sx + l * sy + u * sz - 1));
 
   for py in 0..H {
     for qx in 0..384 {
-      u0 = (qx - CX + 0.5) / R;           // across and down, in radii
+      u0 = (qx - CX + 0.5) / R;
       v0 = (py - CY + 0.5) / R;
       rr = u0 * u0 + v0 * v0;
-      nz = sqrt(max(1 - rr, 0));          // how far the skin stands towards the viewer here
-      // the near and the far skin behind this pixel, as (ahead, left, up)
+      nz = sqrt(max(1 - rr, 0));
       na = -v0 * ST - nz * CT;
       nu = -v0 * CT + nz * ST;
       fa = -v0 * ST + nz * CT;
@@ -118,10 +88,9 @@ viz globe 512x256 (w, y, z, x) {
     }
   }
 
-  // the trail, oldest first, then the beam and the sound itself
   for k in 0..TRAIL {
     c    = (head + 1 + k) % TRAIL;
-    age  = k / TRAIL;                     // 0 the oldest, 1 the newest
+    age  = k / TRAIL;
     px_  = CX + R * right(tx[c], ty[c], tz[c]);
     py_  = CY + R * down(tx[c], ty[c], tz[c]);
     front = near(tx[c], ty[c], tz[c]) > 0;
@@ -130,12 +99,11 @@ viz globe 512x256 (w, y, z, x) {
   }
   ex = CX + R * right(sx, sy, sz);
   ey = CY + R * down(sx, sy, sz);
-  ahead = near(sx, sy, sz) < 0;           // on the far side of the globe
+  ahead = near(sx, sy, sz) < 0;
   for k in 0..60 {
     t = k / 60;
     px(lerp(CX, ex, t), lerp(CY, ey, t), (if ahead then #8fe4ff else #ffe7a0) * (0.15 + 0.85 * loud) * (0.3 + 0.7 * t));
   }
-  // the listener: a head seen from behind
   for dy in 0..9 {
     for dx in 0..9 {
       d = sqrt((dx - 4) ^ 2 + (dy - 4) ^ 2);
@@ -155,7 +123,6 @@ viz globe 512x256 (w, y, z, x) {
   text(8, CY - 4, "LEFT");
   text(CX + R + 12, CY - 4, "RIGHT");
 
-  // the four channels
   rect(384 .. W, 0 .. H, #06070c);
   vline(384, 0 .. H, #1f2740);
   lw = lv(smooth(max(i < n) abs(w[i]), 2ms, 300ms));
@@ -175,10 +142,8 @@ viz globe 512x256 (w, y, z, x) {
   }
 }
 
-// something to look at: a sound that goes round the listener and up and
-// down as it goes, encoded as encode-foa.tap does it
-az_  = tau * phasor(0.22hz);              // round, to the left
-el_  = 0.9 * sine(0.31hz);                // up and down, in radians
+az_  = tau * phasor(0.22hz);
+el_  = 0.9 * sine(0.31hz);
 src  = (saw(220hz) + saw(330hz)).lpf(2khz) * (0.35 + 0.65 * (0.5 + 0.5 * sine(1.7hz))) * 0.4;
 b    = foa {
   w = src,

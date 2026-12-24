@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "gen_datetime": "2026-12-23 20:45 UTC",
-  "git_commit": "98c529b",
+  "gen_datetime": "2026-12-23 22:57 UTC",
+  "git_commit": "57b619d",
   "targets": [
     {
       "stem": "big_muff_full",
@@ -2289,7 +2289,7 @@
       "debug": "tap/drums/dice/dice.wasm.tapirdebug.json",
       "source": "tap/drums/dice/dice.tapir.mlir",
       "sources": null,
-      "short_desc": "dice.tap: a drum machine that rolls its own patterns."
+      "short_desc": ""
     },
     {
       "stem": "radio-voice",
@@ -2300,7 +2300,7 @@
       "debug": "tap/graphs/radio-voice/radio-voice.wasm.tapirdebug.json",
       "source": "tap/graphs/radio-voice/radio-voice.tapir.mlir",
       "sources": null,
-      "short_desc": "radio-voice.tap: a voice-over chain built from the graphs in dynamics.tap."
+      "short_desc": ""
     },
     {
       "stem": "stereo-ducker",
@@ -2311,7 +2311,7 @@
       "debug": "tap/graphs/stereo-ducker/stereo-ducker.wasm.tapirdebug.json",
       "source": "tap/graphs/stereo-ducker/stereo-ducker.tapir.mlir",
       "sources": null,
-      "short_desc": "stereo-ducker.tap: one ducker per channel, sharing the global knobs."
+      "short_desc": ""
     },
     {
       "stem": "two-buses",
@@ -2322,7 +2322,7 @@
       "debug": "tap/graphs/two-buses/two-buses.wasm.tapirdebug.json",
       "source": "tap/graphs/two-buses/two-buses.tapir.mlir",
       "sources": null,
-      "short_desc": "two-buses.tap: `as` gives each import its own set of global params, and"
+      "short_desc": ""
     },
     {
       "stem": "arp",
@@ -2333,7 +2333,7 @@
       "debug": "tap/sequencing/arp/arp.wasm.tapirdebug.json",
       "source": "tap/sequencing/arp/arp.tapir.mlir",
       "sources": null,
-      "short_desc": "arp.tap: an arpeggiator on a polyphonic synth."
+      "short_desc": ""
     },
     {
       "stem": "bassline",
@@ -2344,7 +2344,7 @@
       "debug": "tap/sequencing/bassline/bassline.wasm.tapirdebug.json",
       "source": "tap/sequencing/bassline/bassline.tapir.mlir",
       "sources": null,
-      "short_desc": "bassline.tap: a step sequencer on a one-voice bass synth."
+      "short_desc": ""
     },
     {
       "stem": "ensemble",
@@ -2355,7 +2355,7 @@
       "debug": "tap/sequencing/ensemble/ensemble.wasm.tapirdebug.json",
       "source": "tap/sequencing/ensemble/ensemble.tapir.mlir",
       "sources": null,
-      "short_desc": "ensemble.tap: one conductor, five players."
+      "short_desc": ""
     },
     {
       "stem": "euclid",
@@ -2366,7 +2366,7 @@
       "debug": "tap/sequencing/euclid/euclid.wasm.tapirdebug.json",
       "source": "tap/sequencing/euclid/euclid.tapir.mlir",
       "sources": null,
-      "short_desc": "euclid.tap: a drum machine set by three numbers."
+      "short_desc": ""
     },
     {
       "stem": "spectral-vocoder",
@@ -2377,7 +2377,7 @@
       "debug": "tap/spectral/spectral-vocoder/spectral-vocoder.wasm.tapirdebug.json",
       "source": "tap/spectral/spectral-vocoder/spectral-vocoder.tapir.mlir",
       "sources": null,
-      "short_desc": "A vocoder without a filter bank: the carrier takes the spectral envelope of"
+      "short_desc": ""
     },
     {
       "stem": "bow",
@@ -2388,7 +2388,7 @@
       "debug": "tap/strings/bow/bow.wasm.tapirdebug.json",
       "source": "tap/strings/bow/bow.tapir.mlir",
       "sources": null,
-      "short_desc": "bow.tap: what the bowed strings here share."
+      "short_desc": ""
     },
     {
       "stem": "cello",
@@ -2399,7 +2399,7 @@
       "debug": "tap/strings/cello/cello.wasm.tapirdebug.json",
       "source": "tap/strings/cello/cello.tapir.mlir",
       "sources": null,
-      "short_desc": "cello.tap: a cello, C2 to C6."
+      "short_desc": ""
     },
     {
       "stem": "clavichord",
@@ -2410,7 +2410,7 @@
       "debug": "tap/strings/clavichord/clavichord.wasm.tapirdebug.json",
       "source": "tap/strings/clavichord/clavichord.tapir.mlir",
       "sources": null,
-      "short_desc": "clavichord.tap: a clavichord, C2 to F6."
+      "short_desc": ""
     },
     {
       "stem": "double-bass",
@@ -2421,7 +2421,7 @@
       "debug": "tap/strings/double-bass/double-bass.wasm.tapirdebug.json",
       "source": "tap/strings/double-bass/double-bass.tapir.mlir",
       "sources": null,
-      "short_desc": "double-bass.tap: a double bass, E1 to G4, at the pitch it sounds."
+      "short_desc": ""
     },
     {
       "stem": "dulcimer",
@@ -2432,7 +2432,7 @@
       "debug": "tap/strings/dulcimer/dulcimer.wasm.tapirdebug.json",
       "source": "tap/strings/dulcimer/dulcimer.tapir.mlir",
       "sources": null,
-      "short_desc": "dulcimer.tap: a hammered dulcimer, G2 to G6; or a santur, a khim, a yangqin."
+      "short_desc": ""
     },
     {
       "stem": "piano",
@@ -2443,7 +2443,7 @@
       "debug": "tap/strings/piano/piano.wasm.tapirdebug.json",
       "source": "tap/strings/piano/piano.tapir.mlir",
       "sources": null,
-      "short_desc": "piano.tap: a grand piano, A0 to C8."
+      "short_desc": ""
     },
     {
       "stem": "struck",
@@ -2454,7 +2454,7 @@
       "debug": "tap/strings/struck/struck.wasm.tapirdebug.json",
       "source": "tap/strings/struck/struck.tapir.mlir",
       "sources": null,
-      "short_desc": "struck.tap: what the struck strings here share."
+      "short_desc": ""
     },
     {
       "stem": "viola",
@@ -2465,7 +2465,7 @@
       "debug": "tap/strings/viola/viola.wasm.tapirdebug.json",
       "source": "tap/strings/viola/viola.tapir.mlir",
       "sources": null,
-      "short_desc": "viola.tap: a viola, C3 to A6."
+      "short_desc": ""
     },
     {
       "stem": "violin",
@@ -2476,7 +2476,7 @@
       "debug": "tap/strings/violin/violin.wasm.tapirdebug.json",
       "source": "tap/strings/violin/violin.tapir.mlir",
       "sources": null,
-      "short_desc": "violin.tap: a violin, G3 to E7."
+      "short_desc": ""
     },
     {
       "stem": "mono-retrigger",
@@ -2487,7 +2487,7 @@
       "debug": "tap/synths/mono-retrigger/mono-retrigger.wasm.tapirdebug.json",
       "source": "tap/synths/mono-retrigger/mono-retrigger.tapir.mlir",
       "sources": null,
-      "short_desc": "mono-retrigger.tap: a one-voice synth whose envelope starts over on every"
+      "short_desc": ""
     },
     {
       "stem": "arp-2600",
@@ -2498,7 +2498,7 @@
       "debug": "tap/synths/poly/arp-2600/arp-2600.wasm.tapirdebug.json",
       "source": "tap/synths/poly/arp-2600/arp-2600.tapir.mlir",
       "sources": null,
-      "short_desc": "arp-2600.tap: a four-voice synth after the ARP 2600."
+      "short_desc": ""
     },
     {
       "stem": "dx7",
@@ -2509,7 +2509,7 @@
       "debug": "tap/synths/poly/dx7/dx7.wasm.tapirdebug.json",
       "source": "tap/synths/poly/dx7/dx7.tapir.mlir",
       "sources": null,
-      "short_desc": "dx7.tap: a sixteen-voice, six-operator FM synth after the Yamaha DX7."
+      "short_desc": ""
     },
     {
       "stem": "jupiter-8",
@@ -2520,7 +2520,7 @@
       "debug": "tap/synths/poly/jupiter-8/jupiter-8.wasm.tapirdebug.json",
       "source": "tap/synths/poly/jupiter-8/jupiter-8.tapir.mlir",
       "sources": null,
-      "short_desc": "jupiter-8.tap: an eight-voice synth after the Roland Jupiter-8."
+      "short_desc": ""
     },
     {
       "stem": "prophet-rev2",
@@ -2531,7 +2531,7 @@
       "debug": "tap/synths/poly/prophet-rev2/prophet-rev2.wasm.tapirdebug.json",
       "source": "tap/synths/poly/prophet-rev2/prophet-rev2.tapir.mlir",
       "sources": null,
-      "short_desc": "prophet-rev2.tap: an eight-voice synth after the Sequential Prophet Rev2."
+      "short_desc": ""
     },
     {
       "stem": "bloom",
@@ -2542,7 +2542,7 @@
       "debug": "tap/visualizers/bloom/bloom.wasm.tapirdebug.json",
       "source": "tap/visualizers/bloom/bloom.tapir.mlir",
       "sources": null,
-      "short_desc": "bloom.tap: the spectrum as a flower, and its past as rings around it."
+      "short_desc": ""
     },
     {
       "stem": "comets",
@@ -2553,7 +2553,7 @@
       "debug": "tap/visualizers/comets/comets.wasm.tapirdebug.json",
       "source": "tap/visualizers/comets/comets.tapir.mlir",
       "sources": null,
-      "short_desc": "comets.tap: forty lights on springs, and the trails they leave."
+      "short_desc": ""
     },
     {
       "stem": "corona",
@@ -2564,7 +2564,7 @@
       "debug": "tap/visualizers/corona/corona.wasm.tapirdebug.json",
       "source": "tap/visualizers/corona/corona.tapir.mlir",
       "sources": null,
-      "short_desc": "corona.tap: the level as an eclipse."
+      "short_desc": ""
     },
     {
       "stem": "drops",
@@ -2575,7 +2575,7 @@
       "debug": "tap/visualizers/drops/drops.wasm.tapirdebug.json",
       "source": "tap/visualizers/drops/drops.tapir.mlir",
       "sources": null,
-      "short_desc": "drops.tap: plucked strings as drops falling into a pond at night."
+      "short_desc": ""
     },
     {
       "stem": "embers",
@@ -2586,7 +2586,7 @@
       "debug": "tap/visualizers/embers/embers.wasm.tapirdebug.json",
       "source": "tap/visualizers/embers/embers.tapir.mlir",
       "sources": null,
-      "short_desc": "embers.tap: sparks off a fire."
+      "short_desc": ""
     },
     {
       "stem": "funnel",
@@ -2597,7 +2597,7 @@
       "debug": "tap/visualizers/funnel/funnel.wasm.tapirdebug.json",
       "source": "tap/visualizers/funnel/funnel.tapir.mlir",
       "sources": null,
-      "short_desc": "funnel.tap: dynamic range going into a compressor and coming out."
+      "short_desc": ""
     },
     {
       "stem": "globe",
@@ -2608,7 +2608,7 @@
       "debug": "tap/visualizers/globe/globe.wasm.tapirdebug.json",
       "source": "tap/visualizers/globe/globe.tapir.mlir",
       "sources": null,
-      "short_desc": "globe.tap: where a first-order ambisonic signal says the sound is, as"
+      "short_desc": ""
     },
     {
       "stem": "gonio",
@@ -2619,7 +2619,7 @@
       "debug": "tap/visualizers/gonio/gonio.wasm.tapirdebug.json",
       "source": "tap/visualizers/gonio/gonio.tapir.mlir",
       "sources": null,
-      "short_desc": "gonio.tap: a stereo signal on a goniometer, the screen a mastering room"
+      "short_desc": ""
     },
     {
       "stem": "harp",
@@ -2630,7 +2630,7 @@
       "debug": "tap/visualizers/harp/harp.wasm.tapirdebug.json",
       "source": "tap/visualizers/harp/harp.tapir.mlir",
       "sources": null,
-      "short_desc": "harp.tap: a polyphonic synth as a harp that plays itself."
+      "short_desc": ""
     },
     {
       "stem": "horizon",
@@ -2641,7 +2641,7 @@
       "debug": "tap/visualizers/horizon/horizon.wasm.tapirdebug.json",
       "source": "tap/visualizers/horizon/horizon.tapir.mlir",
       "sources": null,
-      "short_desc": "horizon.tap: the spectrum as a mountain range at sunset."
+      "short_desc": ""
     },
     {
       "stem": "iris",
@@ -2652,7 +2652,7 @@
       "debug": "tap/visualizers/iris/iris.wasm.tapirdebug.json",
       "source": "tap/visualizers/iris/iris.tapir.mlir",
       "sources": null,
-      "short_desc": "iris.tap: two sounds and what was made of them, as an eye."
+      "short_desc": ""
     },
     {
       "stem": "kaleido",
@@ -2663,7 +2663,7 @@
       "debug": "tap/visualizers/kaleido/kaleido.wasm.tapirdebug.json",
       "source": "tap/visualizers/kaleido/kaleido.tapir.mlir",
       "sources": null,
-      "short_desc": "kaleido.tap: the waveform in a kaleidoscope."
+      "short_desc": ""
     },
     {
       "stem": "knee",
@@ -2674,7 +2674,7 @@
       "debug": "tap/visualizers/knee/knee.wasm.tapirdebug.json",
       "source": "tap/visualizers/knee/knee.tapir.mlir",
       "sources": null,
-      "short_desc": "knee.tap: the curve a compressor is really following."
+      "short_desc": ""
     },
     {
       "stem": "ladder",
@@ -2685,7 +2685,7 @@
       "debug": "tap/visualizers/ladder/ladder.wasm.tapirdebug.json",
       "source": "tap/visualizers/ladder/ladder.tapir.mlir",
       "sources": null,
-      "short_desc": "ladder.tap: what a MIDI effect does to the notes it is played."
+      "short_desc": ""
     },
     {
       "stem": "lanes",
@@ -2696,7 +2696,7 @@
       "debug": "tap/visualizers/lanes/lanes.wasm.tapirdebug.json",
       "source": "tap/visualizers/lanes/lanes.tapir.mlir",
       "sources": null,
-      "short_desc": "lanes.tap: every voice of a polyphonic synth, a lane each."
+      "short_desc": ""
     },
     {
       "stem": "level-meter",
@@ -2707,7 +2707,7 @@
       "debug": "tap/visualizers/level-meter/level-meter.wasm.tapirdebug.json",
       "source": "tap/visualizers/level-meter/level-meter.tapir.mlir",
       "sources": null,
-      "short_desc": "level-meter.tap: a peak / RMS meter with a peak-hold line, and a small"
+      "short_desc": ""
     },
     {
       "stem": "mirror",
@@ -2718,7 +2718,7 @@
       "debug": "tap/visualizers/mirror/mirror.wasm.tapirdebug.json",
       "source": "tap/visualizers/mirror/mirror.tapir.mlir",
       "sources": null,
-      "short_desc": "mirror.tap: what an effect did to a sound, as two spectrograms back to back."
+      "short_desc": ""
     },
     {
       "stem": "nebula",
@@ -2729,7 +2729,7 @@
       "debug": "tap/visualizers/nebula/nebula.wasm.tapirdebug.json",
       "source": "tap/visualizers/nebula/nebula.tapir.mlir",
       "sources": null,
-      "short_desc": "nebula.tap: clouds that move with the sound."
+      "short_desc": ""
     },
     {
       "stem": "needle",
@@ -2740,7 +2740,7 @@
       "debug": "tap/visualizers/needle/needle.wasm.tapirdebug.json",
       "source": "tap/visualizers/needle/needle.tapir.mlir",
       "sources": null,
-      "short_desc": "needle.tap: a gain-reduction meter with a needle, lit from behind."
+      "short_desc": ""
     },
     {
       "stem": "neon",
@@ -2751,7 +2751,7 @@
       "debug": "tap/visualizers/neon/neon.wasm.tapirdebug.json",
       "source": "tap/visualizers/neon/neon.tapir.mlir",
       "sources": null,
-      "short_desc": "neon.tap: a scope drawn as a glowing tube."
+      "short_desc": ""
     },
     {
       "stem": "orbit",
@@ -2762,7 +2762,7 @@
       "debug": "tap/visualizers/orbit/orbit.wasm.tapirdebug.json",
       "source": "tap/visualizers/orbit/orbit.tapir.mlir",
       "sources": null,
-      "short_desc": "orbit.tap: the signal as a curve in space."
+      "short_desc": ""
     },
     {
       "stem": "phosphor",
@@ -2773,7 +2773,7 @@
       "debug": "tap/visualizers/phosphor/phosphor.wasm.tapirdebug.json",
       "source": "tap/visualizers/phosphor/phosphor.tapir.mlir",
       "sources": null,
-      "short_desc": "phosphor.tap: an XY scope whose screen remembers."
+      "short_desc": ""
     },
     {
       "stem": "prism",
@@ -2784,7 +2784,7 @@
       "debug": "tap/visualizers/prism/prism.wasm.tapirdebug.json",
       "source": "tap/visualizers/prism/prism.tapir.mlir",
       "sources": null,
-      "short_desc": "prism.tap: the sound as white light, and a prism that splits it."
+      "short_desc": ""
     },
     {
       "stem": "ridges",
@@ -2795,7 +2795,7 @@
       "debug": "tap/visualizers/ridges/ridges.wasm.tapirdebug.json",
       "source": "tap/visualizers/ridges/ridges.tapir.mlir",
       "sources": null,
-      "short_desc": "ridges.tap: the last two seconds as a stack of ridge lines."
+      "short_desc": ""
     },
     {
       "stem": "ripple",
@@ -2806,7 +2806,7 @@
       "debug": "tap/visualizers/ripple/ripple.wasm.tapirdebug.json",
       "source": "tap/visualizers/ripple/ripple.tapir.mlir",
       "sources": null,
-      "short_desc": "ripple.tap: the waveform as rings on water."
+      "short_desc": ""
     },
     {
       "stem": "roll",
@@ -2817,7 +2817,7 @@
       "debug": "tap/visualizers/roll/roll.wasm.tapirdebug.json",
       "source": "tap/visualizers/roll/roll.tapir.mlir",
       "sources": null,
-      "short_desc": "roll.tap: a polyphonic synth as a piano roll that writes itself."
+      "short_desc": ""
     },
     {
       "stem": "room",
@@ -2828,7 +2828,7 @@
       "debug": "tap/visualizers/room/room.wasm.tapirdebug.json",
       "source": "tap/visualizers/room/room.tapir.mlir",
       "sources": null,
-      "short_desc": "room.tap: five speakers and a sub being folded down to two, seen from"
+      "short_desc": ""
     },
     {
       "stem": "score",
@@ -2839,7 +2839,7 @@
       "debug": "tap/visualizers/score/score.wasm.tapirdebug.json",
       "source": "tap/visualizers/score/score.tapir.mlir",
       "sources": null,
-      "short_desc": "score.tap: what a clock and its players are doing, as a step grid that"
+      "short_desc": ""
     },
     {
       "stem": "sieve",
@@ -2850,7 +2850,7 @@
       "debug": "tap/visualizers/sieve/sieve.wasm.tapirdebug.json",
       "source": "tap/visualizers/sieve/sieve.tapir.mlir",
       "sources": null,
-      "short_desc": "sieve.tap: what an effect lets through, band by band, as sparks falling"
+      "short_desc": ""
     },
     {
       "stem": "skyline",
@@ -2861,7 +2861,7 @@
       "debug": "tap/visualizers/skyline/skyline.wasm.tapirdebug.json",
       "source": "tap/visualizers/skyline/skyline.tapir.mlir",
       "sources": null,
-      "short_desc": "skyline.tap: the spectrum as a city at night, and its reflection in the"
+      "short_desc": ""
     },
     {
       "stem": "solo",
@@ -2872,7 +2872,7 @@
       "debug": "tap/visualizers/solo/solo.wasm.tapirdebug.json",
       "source": "tap/visualizers/solo/solo.tapir.mlir",
       "sources": null,
-      "short_desc": "solo.tap: a one-voice synth as a sun that rises with every note."
+      "short_desc": ""
     },
     {
       "stem": "squeeze",
@@ -2883,7 +2883,7 @@
       "debug": "tap/visualizers/squeeze/squeeze.wasm.tapirdebug.json",
       "source": "tap/visualizers/squeeze/squeeze.tapir.mlir",
       "sources": null,
-      "short_desc": "squeeze.tap: what a compressor did to the last five seconds."
+      "short_desc": ""
     },
     {
       "stem": "stages",
@@ -2894,7 +2894,7 @@
       "debug": "tap/visualizers/stages/stages.wasm.tapirdebug.json",
       "source": "tap/visualizers/stages/stages.tapir.mlir",
       "sources": null,
-      "short_desc": "stages.tap: a signal at four places along a chain, one above the other."
+      "short_desc": ""
     },
     {
       "stem": "strobe",
@@ -2905,7 +2905,7 @@
       "debug": "tap/visualizers/strobe/strobe.wasm.tapirdebug.json",
       "source": "tap/visualizers/strobe/strobe.tapir.mlir",
       "sources": null,
-      "short_desc": "strobe.tap: an oscillator on a strobe tuner."
+      "short_desc": ""
     },
     {
       "stem": "swarm",
@@ -2916,7 +2916,7 @@
       "debug": "tap/visualizers/swarm/swarm.wasm.tapirdebug.json",
       "source": "tap/visualizers/swarm/swarm.tapir.mlir",
       "sources": null,
-      "short_desc": "swarm.tap: the grains of a granulator as fireflies over the sound they"
+      "short_desc": ""
     },
     {
       "stem": "terrain",
@@ -2927,7 +2927,7 @@
       "debug": "tap/visualizers/terrain/terrain.wasm.tapirdebug.json",
       "source": "tap/visualizers/terrain/terrain.tapir.mlir",
       "sources": null,
-      "short_desc": "terrain.tap: the spectrum laid down as land, seen from just above it."
+      "short_desc": ""
     },
     {
       "stem": "tide",
@@ -2938,7 +2938,7 @@
       "debug": "tap/visualizers/tide/tide.wasm.tapirdebug.json",
       "source": "tap/visualizers/tide/tide.tapir.mlir",
       "sources": null,
-      "short_desc": "tide.tap: a voice making room for itself in the music, as an island in a"
+      "short_desc": ""
     },
     {
       "stem": "waterfall",
@@ -2949,7 +2949,7 @@
       "debug": "tap/visualizers/waterfall/waterfall.wasm.tapirdebug.json",
       "source": "tap/visualizers/waterfall/waterfall.tapir.mlir",
       "sources": null,
-      "short_desc": "waterfall.tap: a spectrogram that scrolls, with the spectrum of the moment"
+      "short_desc": ""
     },
     {
       "stem": "wheel",
@@ -2960,7 +2960,7 @@
       "debug": "tap/visualizers/wheel/wheel.wasm.tapirdebug.json",
       "source": "tap/visualizers/wheel/wheel.tapir.mlir",
       "sources": null,
-      "short_desc": "wheel.tap: the harmony a polyphonic synth is playing, as a figure."
+      "short_desc": ""
     },
     {
       "stem": "grain-cloud",
@@ -2971,7 +2971,7 @@
       "debug": "tap/voices/grain-cloud/grain-cloud.wasm.tapirdebug.json",
       "source": "tap/voices/grain-cloud/grain-cloud.tapir.mlir",
       "sources": null,
-      "short_desc": "grain-cloud.tap: a granulator whose grain count is a run-time number."
+      "short_desc": ""
     },
     {
       "stem": "pluck",
@@ -2982,7 +2982,7 @@
       "debug": "tap/voices/pluck/pluck.wasm.tapirdebug.json",
       "source": "tap/voices/pluck/pluck.tapir.mlir",
       "sources": null,
-      "short_desc": "pluck.tap: plucked strings, six voices with a delay line each."
+      "short_desc": ""
     },
     {
       "stem": "poly-synth",
@@ -2993,7 +2993,7 @@
       "debug": "tap/voices/poly-synth/poly-synth.wasm.tapirdebug.json",
       "source": "tap/voices/poly-synth/poly-synth.tapir.mlir",
       "sources": null,
-      "short_desc": "poly-synth.tap: an eight-voice synth written with voices(n)."
+      "short_desc": ""
     },
     {
       "stem": "aeolian",
@@ -3004,7 +3004,7 @@
       "debug": "tap/wind/aeolian/aeolian.wasm.tapirdebug.json",
       "source": "tap/wind/aeolian/aeolian.tapir.mlir",
       "sources": null,
-      "short_desc": "aeolian.tap: wind singing on bars and wires."
+      "short_desc": ""
     },
     {
       "stem": "gap-whistle",
@@ -3015,7 +3015,7 @@
       "debug": "tap/wind/gap-whistle/gap-whistle.wasm.tapirdebug.json",
       "source": "tap/wind/gap-whistle/gap-whistle.tapir.mlir",
       "sources": null,
-      "short_desc": "gap-whistle.tap: wind whistling across a gap with a hollow behind it."
+      "short_desc": ""
     },
     {
       "stem": "mic-wind",
@@ -3026,7 +3026,7 @@
       "debug": "tap/wind/mic-wind/mic-wind.wasm.tapirdebug.json",
       "source": "tap/wind/mic-wind/mic-wind.tapir.mlir",
       "sources": null,
-      "short_desc": "mic-wind.tap: what a microphone makes of a strong wind."
+      "short_desc": ""
     },
     {
       "stem": "rattle",
@@ -3037,7 +3037,7 @@
       "debug": "tap/wind/rattle/rattle.wasm.tapirdebug.json",
       "source": "tap/wind/rattle/rattle.tapir.mlir",
       "sources": null,
-      "short_desc": "rattle.tap: loose things knocking in the wind."
+      "short_desc": ""
     },
     {
       "stem": "storm",
@@ -3048,7 +3048,7 @@
       "debug": "tap/wind/storm/storm.wasm.tapirdebug.json",
       "source": "tap/wind/storm/storm.tapir.mlir",
       "sources": null,
-      "short_desc": "storm.tap: a street in a gale, from the graphs in this folder."
+      "short_desc": ""
     },
     {
       "stem": "wind-harp",
@@ -3059,7 +3059,7 @@
       "debug": "tap/wind/wind-harp/wind-harp.wasm.tapirdebug.json",
       "source": "tap/wind/wind-harp/wind-harp.tapir.mlir",
       "sources": null,
-      "short_desc": "wind-harp.tap: strings that the wind plays."
+      "short_desc": ""
     },
     {
       "stem": "wind",
@@ -3070,7 +3070,7 @@
       "debug": "tap/wind/wind/wind.wasm.tapirdebug.json",
       "source": "tap/wind/wind/wind.tapir.mlir",
       "sources": null,
-      "short_desc": "wind.tap: the wind, and what the graphs in this folder share."
+      "short_desc": ""
     },
     {
       "stem": "breath",
@@ -3081,7 +3081,7 @@
       "debug": "tap/woodwinds/breath/breath.wasm.tapirdebug.json",
       "source": "tap/woodwinds/breath/breath.tapir.mlir",
       "sources": null,
-      "short_desc": "breath.tap: what the woodwinds here share."
+      "short_desc": ""
     },
     {
       "stem": "clarinet",
@@ -3092,7 +3092,7 @@
       "debug": "tap/woodwinds/clarinet/clarinet.wasm.tapirdebug.json",
       "source": "tap/woodwinds/clarinet/clarinet.tapir.mlir",
       "sources": null,
-      "short_desc": "clarinet.tap: a clarinet in B flat."
+      "short_desc": ""
     },
     {
       "stem": "flute",
@@ -3103,7 +3103,7 @@
       "debug": "tap/woodwinds/flute/flute.wasm.tapirdebug.json",
       "source": "tap/woodwinds/flute/flute.tapir.mlir",
       "sources": null,
-      "short_desc": "flute.tap: a concert flute."
+      "short_desc": ""
     },
     {
       "stem": "oboe",
@@ -3114,7 +3114,7 @@
       "debug": "tap/woodwinds/oboe/oboe.wasm.tapirdebug.json",
       "source": "tap/woodwinds/oboe/oboe.tapir.mlir",
       "sources": null,
-      "short_desc": "oboe.tap: an oboe."
+      "short_desc": ""
     },
     {
       "stem": "recorder",
@@ -3125,7 +3125,7 @@
       "debug": "tap/woodwinds/recorder/recorder.wasm.tapirdebug.json",
       "source": "tap/woodwinds/recorder/recorder.tapir.mlir",
       "sources": null,
-      "short_desc": "recorder.tap: an alto recorder."
+      "short_desc": ""
     },
     {
       "stem": "saxophone",
@@ -3136,7 +3136,7 @@
       "debug": "tap/woodwinds/saxophone/saxophone.wasm.tapirdebug.json",
       "source": "tap/woodwinds/saxophone/saxophone.tapir.mlir",
       "sources": null,
-      "short_desc": "saxophone.tap: an alto saxophone."
+      "short_desc": ""
     },
     {
       "stem": "slide-whistle",
@@ -3147,7 +3147,7 @@
       "debug": "tap/woodwinds/slide-whistle/slide-whistle.wasm.tapirdebug.json",
       "source": "tap/woodwinds/slide-whistle/slide-whistle.tapir.mlir",
       "sources": null,
-      "short_desc": "slide-whistle.tap: a slide whistle."
+      "short_desc": ""
     },
     {
       "stem": "probe",
@@ -3158,7 +3158,7 @@
       "debug": "tap/woodwinds/measure/probe/probe.wasm.tapirdebug.json",
       "source": "tap/woodwinds/measure/probe/probe.tapir.mlir",
       "sources": null,
-      "short_desc": "probe.tap: the player of breath.tap with nothing to play on, for measuring."
+      "short_desc": ""
     }
   ]
 }

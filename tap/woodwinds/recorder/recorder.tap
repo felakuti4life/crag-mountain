@@ -1,65 +1,34 @@
-// recorder.tap: an alto recorder.
-//
-// A jet from a windway across a window onto an edge, and a pipe open at
-// both ends (`flue_pipe` in breath.tap).  The windway is fixed: the player
-// has the breath and nothing else, and everything a recorder does comes
-// from that.
-//
-// Each note has a breath that suits it, more for the higher notes (about
-// 0.1 kPa at the bottom and one at the top).  Blown harder than that the
-// note goes sharp, by a sixth of a tone before it breaks; blown more gently
-// it goes flat and then stops.  So "Dynamic" moves the pitch more than the
-// loudness, which is the recorder's own trouble: its players shade
-// fingerings to play soft in tune.
-//
-// The window is small against the bore, and the air driven through it at
-// each cycle sheds eddies at the edge.  That loss grows with the sound and
-// holds it down before the jet is ever cut clean, so the tone is close to
-// a sine with a little of the third harmonic.  "Chiff" is the knock the
-// pipe gets when the jet first arrives.
-//
-// The registers: up to the G sharp an octave and a bit above middle C a
-// note is the lowest way its fingering can sound; from the A up the thumb
-// hole is pinched open half way along and the same pipe sounds an octave
-// higher.  A recorder has no lips to help, so its breath does everything:
-// "Overblow" up and a low note goes sharp and then cracks to the octave,
-// down and it goes flat and stops.
-meta { rate = 48000; channels = 2; }
+meta { rate = 48000; channels = 2; visualizer = "woodcut"; }
 
 use "utility/music_note";
 use flue_pipe, lap_flue, node_flue, walls, fingers, gusts, leak, puff, player, heard, swayed, loudness from "breath";
 use ears from "../wind/wind";
+use sat, turns, sign_of, bell, speck from "../wind/wind";
 
 def recorder_mode(k) = if k < 80.5 then 1 else 2;
 def recorder_hz(k)   = 440 * 2 ^ ((k - 69) / 12);
 def recorder_keep(k) = walls(recorder_hz(k), recorder_mode(k) * 343 / (2 * recorder_hz(k)), 0.004);
 
-// Where the thumb hole stands: half way, for the octave.
 def recorder_node(k) = node_flue(recorder_hz(k) * (if k < 80.5 then 2 else 1), 0.015);
 
-// The jet's pull on the pitch at the breath below, measured and taken out.
 def recorder_tune(k) {
   j = (k - 65) / 12;
   return ((-8.539 * j + 6.54) * j + 3.097) * j - 7.534 + (if k > 80.5 then (18 * (j - 1.333) + 10.9) * (j - 1.333) + 2 else 0);
 }
 
-// breath: kPa.  note: the key fingered.  tongue: 1 while the tongue stops
-// the air.  bend: cents, for a finger shading a hole.  throat: the mouth
-// behind the windway, added to "Edge Offset": the air does not come out of
-// it the same way twice.
 graph recorder(breath, note, tongue, bend, throat) {
-  param look     = 0      [0..360]       "Heard From";      // round from the front of the player
+  param look     = 0      [0..360]       "Heard From";
   param distance = 1      [0.3..30]      "Distance m";
-  param window   = 4      [2..8]         "Window mm";       // windway to edge
-  param lean     = 0.2    [-1..1]        "Edge Offset";     // how far off the jet's middle the edge stands
-  param force    = 0      [-1..1]        "Overblow";        // the breath against what the note wants: an eighth as hard to eight times
-  param thumb    = 0      [-1..1]        "Thumb Hole";      // up pinches it open on a low note, down shuts it on a high one
-  param hiss     = 0.018  [0..1]         "Breath Noise";    // the jet's roughness, heard through the pipe
-  param air      = 0.19   [0..1]         "Air";             // and the part of it that never goes in
+  param window   = 4      [2..8]         "Window mm";
+  param lean     = 0.2    [-1..1]        "Edge Offset";
+  param force    = 0      [-1..1]        "Overblow";
+  param thumb    = 0      [-1..1]        "Thumb Hole";
+  param hiss     = 0.018  [0..1]         "Breath Noise";
+  param air      = 0.19   [0..1]         "Air";
   param chiff    = 0.6    [0..4]         "Chiff";
   param keys     = 0.2    [0..1]         "Finger Noise";
-  param finger   = 12     [3..80]        "Finger ms";       // how long a change of fingering takes
-  param trim     = 0      [-200..200]    "Trim";            // cents
+  param finger   = 12     [3..80]        "Finger ms";
+  param trim     = 0      [-200..200]    "Trim";
 
   fg    = fingers(note, finger / 1000, 39);
   cents = trim + audio(bend);
@@ -68,23 +37,17 @@ graph recorder(breath, note, tongue, bend, throat) {
   vent  = clamp(lerp(if fg.was < 80.5 then 0 else 1, if fg.now < 80.5 then 0 else 1, fg.share) + thumb, 0, 1);
   pop   = 16 * keys * onepole(fg.knock, 2khz);
   open  = (1 - tongue) * (1 - tongue);
-  gusty = gusts(0.3, 1hz, 26);                                    // a recorder's air is not even: nothing stands between it and the breath
-  // A note two octaves up takes twelve times the breath, and a jet's air grows faster than its breath.  But
-  // a recorder's note grows up its range about as fast as its air does: in players' lines the two stay 30 to
-  // 39 dB apart from the bottom to the top.  This pipe's note grows less than that, so its air is set by the
-  // note to keep the two as far apart as players' are: 9 dB less of it for each octave up.
+  gusty = gusts(0.3, 1hz, 26);
   thin  = 2 ^ ((77 - onepole(audio(note), 12hz)) * 0.13);
   p     = flue_pipe(breath * 8 ^ audio(force) * open, recorder_hz(fg.now), lap, was, fg.share, recorder_node(fg.now), recorder_node(fg.was), 0.5 * vent, 600hz,
                     window / 1000, 3, lean + audio(throat), 0.04, 0.17, 0.015, 0.3, chiff, hiss * gusty * min(thin, 1), 4khz, recorder_keep(fg.now), pop, 0, 21);
-  low   = 42 * air * leak(breath, tongue, 150hz, 1600hz, 27);       // the low rush of the windway
-  out   = heard(p.out + (0.01 * air * p.wind + low) * thin * (gusty + 10 * puff(tongue)), look, 0.02, distance) * 0.0022;   // the air spits as the tongue lets it go
+  low   = 42 * air * leak(breath, tongue, 150hz, 1600hz, 27);
+  out   = heard(p.out + (0.01 * air * p.wind + low) * thin * (gusty + 10 * puff(tongue)), look, 0.02, distance) * 0.0022;
 
   out param sounding = (loudness(p.mouth) / 100).peak [0..1];
   out param ride     = p.ride.peak [0..1];
 }
 
-// The breath a player gives a note.  A recorder has one right breath for
-// each note and little room either side of it.
 def recorder_breath(loud, note) = 0.09 * 2 ^ (1.7 * (note - 65) / 12) * (0.8 + (if note > 80.5 then 0.25 + 0.15 * (1 - loud) else 0) + 0.4 * loud);
 
 event note_on:  music_note midi note_on;
@@ -94,16 +57,16 @@ param play "Player" {
   blow    = off               "Blow";
   note    = 72   [65..91]     "Note" : int;
   dynamic = 0.5  [0..1]       "Dynamic";
-  swell   = 0.5  [0..1]       "Swell" midi cc 11;           // the dynamic, moved while a note is held
-  tongue  = 0.5  [0..1]       "Tongue";                     // 0 a breath attack, 1 a hard "t"
+  swell   = 0.5  [0..1]       "Swell" midi cc 11;
+  tongue  = 0.5  [0..1]       "Tongue";
   vibrato = 0.25 [0..1]       "Vibrato" midi cc 1;
   rate    = 4.5  [3..8]       "Vibrato Hz";
-  delay   = 0.1  [0..2]       "Vibrato After";              // seconds into a note before the vibrato comes
-  bend    = 0    [-1..1]      "Bend" midi bend;             // a semitone either way, for a finger shading a hole
-  flutter = 0    [0..1]       "Flutter";                    // the tongue rolled: "rrr"
-  growl   = 0    [0..1]       "Growl";                      // the player's voice in the breath
-  life    = 0.5  [0..1]       "Unsteadiness";               // how far the breath, the lips and the tongue are from a machine's: 0 is the machine
-  breaths = 0.5  [0..1]       "Breaths";                    // the breath taken between phrases
+  delay   = 0.1  [0..2]       "Vibrato After";
+  bend    = 0    [-1..1]      "Bend" midi bend;
+  flutter = 0    [0..1]       "Flutter";
+  growl   = 0    [0..1]       "Growl";
+  life    = 0.5  [0..1]       "Unsteadiness";
+  breaths = 0.5  [0..1]       "Breaths";
 }
 param listen "Listening" {
   from     = 30  [0..360]     "Heard From";
@@ -112,13 +75,11 @@ param listen "Listening" {
 }
 param volume = 0db [-60db..12db] "Volume" : gain;
 
-state pitch  = 72;    // the key that sounds
-state level  = 0.5;   // how hard it was struck
-state gate   = 0;     // 1 while it is held
-state played = 0;     // 1 once a keyboard has been heard from
+state pitch  = 72;
+state level  = 0.5;
+state gate   = 0;
+state played = 0;
 
-// A key pressed while another is down is a slur; a key pressed after a gap
-// is tongued.
 on note_on n {
   if n.velocity > 0 {
     pitch  = n.pitch;
@@ -136,13 +97,101 @@ on note_off n {
 held = if played > 0 then gate else (if play.blow then 1 else 0);
 key  = if played > 0 then pitch else play.note;
 loud = clamp((if played > 0 then level else play.dynamic) * (0.5 + play.swell), 0, 1);
-b    = player(held, key, 0.05, 0.0035, 0.085, 0, play.tongue, play.vibrato, play.rate, play.delay, 0.5 * play.flutter, 0.4 * play.growl, 1.3 * play.life, 0.3, 0.09 * (0.5 + loud), 1);   // nothing stands between a recorder and the breath: it shows every unsteadiness
-kpa  = onepole(recorder_breath(clamp(loud + 0.08 * b.swell, 0, 1), key), 12hz) * b.blow;   // the player's swells are dynamics: a recorder has few, and each moves the pitch
-c    = recorder(kpa * (1 + 0.14 * b.sway + 0.04 * b.shake + 0.08 * b.stir), key, b.seal, 100 * play.bend + 26 * b.sway, 0.08 * b.throat + 0.15 * b.sway,   // half of a recorder's vibrato is a finger over a hole
+b    = player(held, key, 0.05, 0.0035, 0.085, 0, play.tongue, play.vibrato, play.rate, play.delay, 0.5 * play.flutter, 0.4 * play.growl, 1.3 * play.life, 0.3, 0.09 * (0.5 + loud), 1);
+kpa  = onepole(recorder_breath(clamp(loud + 0.08 * b.swell, 0, 1), key), 12hz) * b.blow;
+c    = recorder(kpa * (1 + 0.14 * b.sway + 0.04 * b.shake + 0.08 * b.stir), key, b.seal, 100 * play.bend + 26 * b.sway, 0.08 * b.throat + 0.15 * b.sway,
         look = listen.from, distance = listen.distance);
 gasp = b.gasp * play.breaths / max(listen.distance, 0.3);
 out  = ears(swayed(c + 0.0064 * gasp, 2 * play.life, 71) * volume, listen.place);
+tap c * volume, key, kpa, c.sounding, c.ride, b.seal -> woodcut;
 
 meter breath   = kpa.peak [0..2]    as "Breath kPa";
 meter sounding = c.sounding [0..1]     as "In The Pipe";
 meter ride     = c.ride [0..1]       as "Jet Ride";
+
+viz woodcut 512x256 (heard, note, press, sounding, ride, seal) {
+  state beat = 0;
+  state run  = 0;
+
+  loud  = smooth(sat((db(max(max(i < n) abs(heard[i]), 0.00001)) + 54) / 46), 15ms, 140ms);
+  mode  = recorder_mode(note[n - 1]);
+  hz    = recorder_hz(note[n - 1]);
+  long  = smooth(mode * 343 / (2 * hz) / 0.5, 25ms, 25ms);
+  puff_ = smooth(sat(press[n - 1] / 0.4) ^ 0.5, 15ms, 60ms) * (1 - 0.9 * seal[n - 1]);
+  k     = smooth(clamp(ride[n - 1], 0.05, 1), 60ms, 60ms);
+  beat  = beat + 1.2hz / fps;
+  run   = run + (0.05 + 1.5 * puff_) / fps;
+  swing = sin(tau * beat);
+
+  AX  = 150;
+  LIP = 132;
+  CUT = 172;
+  END = CUT + 324 * long;
+  hatch(x, y, dark) = if turns((x + y) / 4.5) < dark * 0.9 then 1 else 0;
+  cross(x, y, dark) = if turns((x - y) / 4.5) < (dark - 0.55) * 1.4 then 1 else 0;
+  for y in 0..H {
+    for x in 0..W {
+      dy   = y - AX;
+      wob  = 0.7 * sin(x * 0.11 + 1.3 * sin(y * 0.2));
+      r    = (if x < 40 then 12 + 0.32 * (x - 12) else if x < 206 then 24 else if x < 224 then 28 else if x < 440 then 22 - 0.02 * (x - 224) else if x < 456 then 25 else 19 + 0.10 * (x - 456)) + 0.35 * wob;
+      in_  = if x > 12 && x < 494 && abs(dy) < r then 1 else 0;
+      edge = if x > 11 && x < 495 && abs(abs(dy) - r) < 1.2 then 1 else 0;
+      bore = if x > CUT - 40 && x < 494 && abs(dy) < 11 then 1 else 0;
+      way_ = if x > 12 && x <= LIP && dy > -13 && dy < -7 then 1 else 0;
+      win  = if x > LIP && x < CUT && dy > -26 && dy < -4 then 1 else 0;
+      wedge = if x >= CUT && x < CUT + 34 && dy < -9 && dy > -11 - 0.42 * (x - CUT) then 1 else 0;
+      t    = sat((x - LIP) / (CUT - LIP));
+      flap = (1 + 12 * loud) * t * t * sin(tau * (beat - k * t));
+      jet  = (if x > LIP && x < CUT + 30 && in_ + win > 0 then 1 else 0) * bell((dy + 10 - flap - 0.25 * max(x - CUT, 0) * sign_of(flap)) / (1.5 + 3 * t)) * puff_ * sat(1.8 - (x - CUT) / 24);
+      wind_ = way_ * puff_ * (if turns(x * 0.03 - run * 1.6 + speck(y, 1)) > 0.45 then 1 else 0);
+
+      s    = (x - CUT + 6) / (END - CUT + 6);
+      p    = if s > 0 && s < 1 then sin(mode * pi * s) * swing * loud else 0;
+      squeeze = bore * (if turns((x + 9 * p * cos(mode * pi * s)) / 5) < 0.18 + 0.75 * abs(p) then 1 else 0);
+
+      shade = sat(0.42 + 0.62 * dy / r + 0.08 * wob);
+      wood_ = max(hatch(x + wob, y, shade * 0.8), cross(x, y, shade));
+      vein  = if turns((y + 1.6 * sin(x * 0.035) + 0.5 * sin(x * 0.12)) / 6) < 0.12 then 1 else 0;
+
+      far  = sqrt((x - 152) ^ 2 + (y - 126) ^ 2);
+      ringy = (if y < 124 && far > 14 then 1 else 0) * (if abs(turns(far / 17 - beat) - 0.5) < 0.17 * loud * exp(-far / 170) * (0.6 + 0.4 * sin(x * 0.5 + y * 0.3)) then 1 else 0);
+      band_ = if abs(y - 206) < 0.7 || abs(y - 210) < 0.5 || abs(y - 8) < 0.7 || abs(y - 11) < 0.5 then 1 else 0;
+      old  = 0.93 + 0.05 * sin(x * 0.013 + 2 * sin(y * 0.02)) + 0.035 * speck(x, y);
+      page = mix(#e8d8b0, #cdb584, sat(((x - 256) / 300) ^ 2 + ((y - 128) / 170) ^ 2)) * old;
+      ink  = #2c1c10;
+      red  = #b03a20;
+      open = if (bore > 0 && x > CUT - 4) || way_ > 0 || win > 0 then 1 else 0;
+      body = if open > 0 then page else mix(mix(page, #d0a060, 0.55), ink, 0.75 * max(wood_, vein * 0.5));
+      c0   = if in_ > 0 && wedge < 1 then body else if wedge > 0 then mix(ink, page, 0.12) else page;
+      c1   = if edge > 0 && win < 1 then ink else if ringy + band_ > 0 then mix(page, ink, 0.8) else c0;
+      c2   = if squeeze > 0 && in_ > 0 then mix(c1, if p > 0 then red else #28486a, 0.8) else c1;
+      px(x, y, mix(c2, red, sat(1.2 * jet + 0.75 * wind_)));
+    }
+  }
+
+  for i in 0..7 {
+    hx   = 236 + i * 35;
+    shut = if hx < END - 5 then 1 else 0;
+    for y in 0..23 {
+      for x in 0..25 {
+        d = sqrt(((x - 12) / 1.1) ^ 2 + (y - 11) ^ 2);
+        if shut > 0 {
+          if d < 10 { px(hx + x - 12, 121 + y, if d > 8.6 then #2c1c10 else mix(#e8b890, #b87850, turns((x + y) / 4) * 0.6)); }
+        } else {
+          if d < 6.5 { px(hx + x - 12, 121 + y, if d > 5 then #2c1c10 else mix(#1a100a, #b03a20, loud * (1 - d / 6))); }
+        }
+      }
+    }
+    if shut > 0 { for q in 0..26 { rect(hx - 8 + 0.12 * q .. hx + 10 + 0.12 * q, 121 - q .. 122 - q, mix(#e8b890, #b87850, turns(q / 4) * 0.5)); rect(hx - 9 + 0.12 * q .. hx - 8 + 0.12 * q, 121 - q .. 122 - q, #2c1c10); rect(hx + 10 + 0.12 * q .. hx + 11 + 0.12 * q, 121 - q .. 122 - q, #2c1c10); } }
+  }
+
+  state zero = 0;
+  zero = 0;
+  for j in 0..floor(n / 2) { if heard[j] <= 0 && heard[j + 1] > 0 && zero == 0 { zero = j + 1; } }
+  pk = max(max(i < n) abs(heard[i]), 0.003);
+  for x in 0..W {
+    v0 = 231 - 15 * heard[zero + floor(x * n * 0.5 / W)] / pk * loud;
+    v1 = 231 - 15 * heard[zero + floor((x + 1) * n * 0.5 / W)] / pk * loud;
+    vline(x, min(v0, v1) - 0.5 .. max(v0, v1) + 1, #2c1c10);
+  }
+}

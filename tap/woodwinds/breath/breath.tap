@@ -1,53 +1,11 @@
-// breath.tap: what the woodwinds here share.
-//
-// Six instruments are built from three things the wind study already had:
-// a delay line as a length of air (the string of wind-harp.tap), a mass
-// against a stop (the loose thing of rattle.tap) and a sheet of air that
-// ripples on its way to an edge (the jet of gap-whistle.tap).  This file
-// has them in the form a played instrument needs, and the player.
-//
-//   gusts, leak,    rough air: in gusts, round the reed, and as the
-//   puff, spit      tongue lets go
-//   reed, slit      a reed and the air through the slit under it
-//   far_end         the end of a bore with open holes below the note
-//   fingers, eased  a change of fingering, and the knock of the pads
-//   vent_hole       the small hole that sends a bore to its upper register
-//   reed_pipe       a reed on a straight bore: the clarinet
-//   reed_cone       a reed on a cone: the saxophone and the oboe
-//   flue_pipe       a jet, an edge and a pipe: the flute, the recorder and
-//                   the slide whistle
-//   player          a breath, a tongue and a pair of lungs: how a note is
-//                   started, held, shaken and stopped, how none of it
-//                   holds still, and the breath taken between phrases
-//   minding,        four bands of a held muscle's unsteadiness
-//   stirring,
-//   trembling,
-//   quivering
-//   mouthed         the player's mouth behind a reed
-//   heard, swayed   the way to a listener, and what a player's moving about
-//                   does to it
-//
-// Pressures are in kPa above the room's, as a player's mouth has them: a
-// recorder takes a tenth of a kPa, a flute up to one and a half, the reeds
-// two to nine.  Nothing sounds until it is blown, and every instrument
-// can be blown too softly to speak or hard enough to break.  README.md has
-// the physics, the measurements and what is left out.
-meta { rate = 48000; channels = 2; }
+meta { rate = 48000; channels = 2; visualizer = "mist"; }
 
 use turb, shadow, ears from "../wind/wind";
+use sat, turns, bell, speck, add from "../wind/wind";
 
-const SOUND = 343;     // speed of sound, m/s
-const RHO   = 1.2;     // density of air, kg/m3
+const SOUND = 343;
+const RHO   = 1.2;
 
-// ---- the reed --------------------------------------------------------------------------
-
-// A reed against its lay: a mass on a spring with a stop under it, moved
-// sample by sample as the loose things of rattle.tap are.  `press` is the
-// pressure pushing it shut, as a share of the pressure that closes it; what
-// comes back is how far it stands open, 1 at rest and 0 on the lay.  `own`
-// is the reed's own note in Hz and `damp` what the lip takes out of it.  It
-// lands on the lay without a bounce: a wet reed on a curved lay does not
-// rattle.
 def reed(press, own, damp) {
   w   = tau * own / sr;
   up  = min(up' + 1, 2);
@@ -58,13 +16,6 @@ def reed(press, own, damp) {
   return x;
 }
 
-// The air through the slit.  It goes as the square root of the pressure
-// across it (Bernoulli) and the bore answers a flow `u` with a pressure
-// `p0 + u`, so the two are solved together: `q` is the breath less `p0`,
-// `a` the slit's width as a flow.  A square root and no iteration.  A
-// trickle is another matter: under some 20 Pa the air's own stickiness
-// holds it back in a slit this thin, so to a small sound with no breath
-// behind it (a pad landing) the reed is a shut end.
 def slit(q, a) {
   m = abs(q);
   w = a * m / (m + 0.02);
@@ -72,25 +23,14 @@ def slit(q, a) {
   return w * s * (if q > 0 then 1 else -1);
 }
 
-// ---- the bore --------------------------------------------------------------------------
-
-// What the walls leave of a wave of `fhz` after `length` metres of bore.
 def walls(fhz, length, wall) = exp(-wall * length * sqrt(fhz));
 
-// The far end of a bore, with a row of open holes below the note.  Low
-// notes turn round at the first open hole and come back; above the row's
-// cutoff they run on down the bore and out, which is why every clarinet has
-// the same brightness whatever note it plays.  What comes back is the wave
-// through a two-pole low-pass at `cutoff`; the walls take a little of
-// everything and more of the top.
 def far_end(arrive, keep, cutoff) {
   dull = clamp(4 * (1 - keep), 0, 0.6);
   worn = lerp(arrive, onepole(arrive, 600hz), dull) * keep;
   return svf(worn, cutoff, 0.7071).low;
 }
 
-// The turn that end takes out of a wave at `fhz`, in radians.  The bore is
-// cut shorter by this much so that the note is the note asked for.
 def end_lag(fhz, keep, cutoff) {
   dull = clamp(4 * (1 - keep), 0, 0.6);
   wn   = tan(pi * fhz / sr) / tan(pi * cutoff / sr);
@@ -98,14 +38,6 @@ def end_lag(fhz, keep, cutoff) {
   return atan2(1.4142 * wn, 1 - wn * wn) + atan2(dull * fb / (1 + fb * fb), 1 - dull + dull / (1 + fb * fb));
 }
 
-// ---- the fingers -----------------------------------------------------------------------
-
-// A change of fingering.  A pad does not land in no time: for `time` seconds
-// the bore has two far ends at once, the old note's and the new one's, and
-// the wave turns round at both (`share` runs from 0 to 1, and the pipes
-// below read their delay lines in two places while it does).  When the pads
-// arrive there is a knock, `knock`: a spike that dies in a millisecond or
-// two, a little different each time.  `was` is the note before.
 struct fingered { now: float; was: float; share: float; knock: float; }
 def fingers(note, time, seed: c = 0) {
   up    = min(up' + 1, 2);
@@ -119,98 +51,37 @@ def fingers(note, time, seed: c = 0) {
   return fingered { now = n, was = was, share = run * run * (3 - 2 * run), knock = size * spike };
 }
 
-// A one-pole that starts where its input is and not at 0: for a hand that
-// was on the slide before the music began.
 def eased(x, cutoff) {
   up = min(up' + 1, 2);
   y  = if up' > 0 then y' + (1 - exp(-tau * cutoff / sr)) * (audio(x) - y') else audio(x);
   return y;
 }
 
-// One delay line read in two places, for a bore between two fingerings.
 def two_taps(x, was, now, share) = lerp(delay(x, max(was, 1), max = 4096, interp = linear), delay(x, max(now, 1), max = 4096, interp = linear), share);
 
-// A small hole high up the bore: the register key, the octave key, a pinched
-// thumb hole.  `from` and `to` are the waves that meet at it.  The hole is a
-// plug of air to be pushed in and out, so a slow wave leaks through it and
-// a fast one does not notice: the lowest way the bore can sound is spoiled
-// and the ways above are left alone.  What comes back is the pressure there.
 def vent_hole(from, to, open, corner) = (from + to) - open * onepole(from + to, corner);
 
-// ---- rough air -------------------------------------------------------------------------
-
-// Air that is rough is not always evenly rough.  This is a level that
-// swells and sinks and is never the same twice: `much` is how far (the
-// spread of its logarithm) and `rate` the slowest of its swells.  The mean
-// of its square is 1.  A saxophone's air is like this, some tens of times a
-// second; a clarinet's, an oboe's and a flute's, on a held note, are even.
 def gusts(much, rate, seed: c = 0) = exp(much * turb(rate, seed) - much * much);
 
-// Not all the roughness is at the reed.  Air leaks at the corners of the
-// lips and rushes out of the open holes, and none of that beats with the
-// reed: on a clarinet about half the noise in a note is of this kind.  It
-// follows the breath, and it stops when the tongue stops the air.  `low`
-// to `high` is its band.
 def leak(breath, seal, low, high, seed: c = 0) =
   max(breath, 0) * (1 - seal) * onepole(onepole(noise(seed), high) - onepole(noise(seed), low), high);
 
-// The tongue letting go.  For a few thousandths of a second the air goes
-// through a crack, and spits: half the tongued notes of a flute or an oboe
-// start with a burst above 2 kHz, as long as the tongue takes to come off
-// and louder the quicker it does.  1 for a tongue that lets go in 4 ms.
 def puff(seal) {
   s = audio(seal);
   return max(s' - s, 0) * 0.004 * sr;
 }
 def spit(seal, seed: c = 0) = puff(seal) * (onepole(noise(seed), 9khz) - onepole(noise(seed), 2khz));
 
-// ---- the reeds -------------------------------------------------------------------------
-
-// The trip down a bore and back, in samples, for a bore that sounds `f` on
-// its `mode`th way of sounding.  A bore closed at the reed sounds a quarter
-// wave and then three and five quarters (modes 1, 3, 5: a twelfth apart, then
-// a sixth); a cone and a pipe open at both ends sound a half wave and then
-// two and three (an octave, then a fifth).
 def lap_shut(f, mode, keep, cutoff, cents) = sr * (mode * pi - end_lag(f, keep, cutoff)) / (tau * f) * 2 ^ (-cents / 1200);
 def lap_open(f, mode, keep, cutoff, cents) = sr * (mode * tau - end_lag(f, keep, cutoff)) / (tau * f) * 2 ^ (-cents / 1200);
 
 struct reeded { out: float; mouth: float; open: float; flow: float; }
 
-// A reed on a straight bore.  The wave comes back from the far end upside
-// down, so the bore sounds an octave below an open pipe of its length and
-// has only the odd harmonics low down.  The reed lets air in when the
-// pressure under it is high and shuts it out when it is low, which is what
-// keeps the wave going.
-//
-// The bore is in two lengths with the register hole between them.  With
-// the hole shut (`vent` 0) they are one bore.
-// With it open the same fingering sounds a twelfth higher: the clarinet's
-// upper register is its lower one with one small hole open, and a player
-// who lets the hole leak, or bites, gets the squeak that lives there.
-//
-//   blow    the breath, kPa
-//   lap     the whole trip, samples (lap_shut), and `was`, the same for the
-//           fingering before; `share` is how far the fingers have got
-//   near    the trip from the reed to the hole and back, samples, and
-//           `near_was` for the fingering before
-//   vent    how far the hole is open, 0 to 1, and `corner`, the note below
-//           which it leaks
-//   seal    the tongue on the reed: 1 holds it shut
-//   shut    the pressure that would hold the reed closed, kPa.  Below about
-//           a third of it there is only hiss
-//   gape    how wide the slit is, as the flow it lets through
-//   hiss    the roughness of the air through the slit, a noise of the
-//           caller's making and about as large as the share of the flow
-//           that is rough: it rides on the flow, so it is there before the
-//           note and pulses with the reed
-//   pop     a pad landing: a push on the air at the far end
-//
-// What leaves the bore is what did not come back from the far end.
 def reed_pipe(blow, lap, was, share, near, near_was, vent, corner, seal, keep, shut, gape, own, damp, cutoff, hiss, pop, seed: c = 0) {
-  a      = two_taps(sent, near_was, near, share);                      // down from the reed, at the hole
-  arrive = two_taps(down, was - near_was - 1, lap - near - 1, share);  // at the far end
+  a      = two_taps(sent, near_was, near, share);
+  arrive = two_taps(down, was - near_was - 1, lap - near - 1, share);
   home   = far_end(arrive, keep, cutoff);
-  b      = pop - home;                                                 // back from it, at the hole
+  b      = pop - home;
   pv     = vent_hole(a, b, vent, corner);
   down   = pv - b;
   back   = pv - a;
@@ -224,25 +95,6 @@ def reed_pipe(blow, lap, was, share, near, near_was, vent, corner, seal, keep, s
   return reeded { out = arrive - home, mouth = p, open = x, flow = u };
 }
 
-// A reed on a cone.  A cone that ran to its point would have every
-// harmonic, which is the saxophone and the oboe.  The point is missing:
-// the reed is where the cone is cut off.  What the missing tip does to the
-// air at the reed is, to a close measure, what a short open pipe of the
-// same length beside the reed would do, so that is what stands there: a
-// second, short delay line of `tip` samples.  The reed then sits between
-// two lengths of air as a bow sits on a string, shuts once a cycle for the
-// share of the cycle the short side takes, and the pressure in the
-// mouthpiece is a pulse train.
-//
-// A cone overblows the octave, and its octave hole stands where the second
-// way of sounding has no pressure: half way along the two lengths together
-// (a third, for the oboe's third register).  `near` is the trip from the
-// reed to that hole and back, `near_was` the same for the fingering before.
-//
-// A reed on a cone has a habit the clarinet does not.  Blown harder with
-// the lip held still, its low notes break to the octave, as a beginner
-// finds.  So the callers move the lip with the breath: `shut` is theirs to
-// give, and theirs to hold still.
 def reed_cone(blow, lap, was, share, tip, near, near_was, vent, corner, seal, keep, shut, gape, own, damp, cutoff, hiss, pop, seed: c = 0) {
   a      = two_taps(sent, near_was, near, share);
   arrive = two_taps(down, was - tip - near_was - 1, lap - tip - near - 1, share);
@@ -263,101 +115,40 @@ def reed_cone(blow, lap, was, share, tip, near, near_was, vent, corner, seal, ke
   return reeded { out = arrive - home, mouth = p, open = x, flow = 2 * u };
 }
 
-// ---- the jet ---------------------------------------------------------------------------
-
 struct blown { out: float; mouth: float; jet: float; ride: float; wind: float; }
 
-// The trip for a pipe with a mouth at one end, sounding `f` on its `mode`th
-// way of sounding.  The plug of air in the mouth (`neck`) is part of it.
 def lap_flue(f, mode, keep, cutoff, neck, cents, stopped: c = 0) {
   plug = 2 * neck * sr / SOUND;
   turn = (if stopped > 0 then (2 * mode - 1) * pi else mode * tau) - end_lag(f, keep, cutoff) - atan2(f, 8000) - 2 * atan2(plug * tan(pi * f / sr), 1);
   return sr * turn / (tau * f) * 2 ^ (-cents / 1200);
 }
 
-// Where a pipe with a mouth has no pressure when it sounds `f` on a way above
-// its lowest: the trip from the mouth to there and back, samples.  It is
-// half a wave from the mouth, less the mouth's own plug.  A hole there
-// leaves that way of sounding alone and spoils the ones below.
 def node_flue(f, neck) = sr / f - sr * (atan2(f, 8000) + 2 * atan2(2 * neck * sr / SOUND * tan(pi * f / sr), 1)) / (tau * f);
 
-// A jet across a mouth onto an edge, and the pipe behind the edge.  This
-// is the loop of gap-whistle.tap with a pipe where the hollow was: the air
-// going in and out of the mouth pushes the jet sideways as it leaves the
-// lips or the windway, the push rides the jet to the edge (`way` metres at
-// 0.4 of the jet's speed), and at the edge it decides how much of the jet
-// goes inside the pipe (a `tanh`: all of it one way, none the other).
-// That air drives the pipe, and the pipe moves the air in the mouth.
-//
-// Everything a flue does follows from the ride.  It speaks when the ride
-// takes around a quarter of the note's period; blown harder the jet is
-// faster, the push arrives early and the note goes sharp; harder still the
-// ride suits the next way of sounding better and the pipe jumps to it.
-// Blown too gently it is flat, then silent.  `ride` comes back as that
-// share, for a meter.
-//
-//   blow    the breath, kPa; the jet leaves at sqrt(2 p / rho)
-//   f       the note wanted, Hz: only the meter uses it.  The pipe's
-//           length is `lap`
-//   lap     the whole trip, samples (lap_flue), and `was`, the same for the
-//           fingering before; `share` is how far the fingers have got
-//   near    the trip from the mouth to the hole and back, samples
-//           (node_flue), and `near_was` for the fingering before
-//   vent    how far the hole is open, 0 to 1, and `corner`, the note below
-//           which it leaks
-//   keen    how far a push moves the jet, against its thickness
-//   lean    where the jet aims: 0 at the edge, more to one side for more
-//           of the even harmonics
-//   area    the jet's cross-section against the bore's
-//   mouth   the mouth's opening against the bore's.  Air driven hard
-//           through a small mouth sheds eddies at the edge, and that loss
-//           is what stops a recorder getting louder
-//   neck    the air in the mouth as a length of pipe, metres: it stretches
-//           the upper ways off the harmonics, so a pure tone stays pure
-//   slow    how sluggish the jet is: it follows slow pushes more than
-//           fast ones
-//   chiff   the knock the pipe gets when the jet arrives, and how much
-//           keener the jet is while it is young: a pipe speaks in a few
-//           hundredths of a second because its first cycles are driven
-//           several times harder than the ones that follow
-//   hiss    the jet's roughness, which the pipe colours.  A faster jet is
-//           rougher and its roughness is higher, so the noise goes up
-//           with the breath faster than the note does.  The caller may
-//           make it gusty (`gusts`)
-//   pop     a pad landing: a push on the air at the far end
-//   stopped 1 for a pipe closed at the far end, which sounds an octave
-//           lower and has only the odd harmonics
-//
-// What is heard is the air moving at the two open ends (one, if stopped):
-// the rate of change of the flow, so the top is brighter outside than in.
-// `wind` is the jet's own noise before the pipe has had it, for the part of
-// a breath that misses the edge and goes straight to the room.
 def flue_pipe(blow, f, lap, was, share, near, near_was, vent, corner, way, keen, lean, area, mouth, neck, slow, chiff, hiss, cutoff, keep, pop, stopped: c = 0, seed: c = 0) {
   uj     = sqrt(2000 * max(blow, 0) / RHO);
   ride   = clamp(way / (0.4 * max(uj, 0.5)) * sr, 1, 2000);
   plug   = 2 * neck * sr / SOUND;
-  a      = two_taps(sent, near_was, near, share);                      // down from the mouth, at the hole
-  arrive = two_taps(down, was - near_was - 1, lap - near - 1, share);  // at the far end
+  a      = two_taps(sent, near_was, near, share);
+  arrive = two_taps(down, was - near_was - 1, lap - near - 1, share);
   refl   = far_end(arrive, keep, cutoff);
   b      = pop + (if stopped > 0 then refl else -refl);
   pv     = vent_hole(a, b, vent, corner);
   down   = pv - b;
   home   = pv - a;
 
-  // the mouth: an open end with a plug of air in it, and the eddies
   shed   = abs(home') / (50824 * mouth * mouth);
   swing  = (1 - plug) / (1 + plug);
   mass   = swing * home + home' - swing * mass';
   turned = onepole(mass, 8khz) * (1 - shed) / (1 + shed);
-  lips   = home + turned;                         // the air through the mouth
+  lips   = home + turned;
 
-  // the jet
   swift  = slow * sr / ride;
   cross  = onepole(onepole(lips / (RHO * SOUND * mouth), swift), swift);
   sheet  = delay(cross, ride, max = 2048, interp = linear);
-  wild   = clamp(uj / 25, 0.3, 3);                 // the jet's speed against a moderate breath's
+  wild   = clamp(uj / 25, 0.3, 3);
   rough  = (onepole(noise(seed), 3khz * wild) - onepole(noise(seed), 150hz)) * wild;
-  young  = chiff * max(uj - onepole(uj, 5hz), 0) / max(uj, 0.5);     // a jet that has only just set out is thin, and is thrown about more easily
+  young  = chiff * max(uj - onepole(uj, 5hz), 0) / max(uj, 0.5);
   split  = tanh(keen * (1 + young) * sheet / max(uj, 0.5) + lean + hiss * rough);
   drive  = 0.5 * RHO * SOUND * area * (uj * (split - tanh(lean)) + chiff * (uj - onepole(uj, 40hz)));
   heave  = swing * drive + drive' - swing * heave';
@@ -368,27 +159,9 @@ def flue_pipe(blow, f, lap, was, share, near, near_was, vent, corner, way, keen,
   return blown { out = far + (lips - lips') * sr / (tau * 2000), mouth = home, jet = split, ride = ride * f / sr, wind = uj * uj * wild * wild * gust };
 }
 
-// ---- the player ------------------------------------------------------------------------
-
-// A slow random curve, about 1 either way: the way a muscle holding a load
-// wanders.  Most of it is slower than `rate`, and what is faster falls away
-// as the cube of the frequency, which is what clarinettists' mouths show: of
-// a blowing pressure that wanders 1.2 % between 0.2 and 1 Hz, 0.6 % is
-// between 1 and 3 Hz, 0.25 % between 3 and 8, 0.1 % between 8 and 16 and
-// 0.03 % above.  (`wander` moves `rate` times a second, so most of what it
-// does is slower than half that: these five start at 4 times `rate`.)
 def drift(rate, seed: c = 0) =
   (sum(k < 5) 0.55 ^ k * wander(4 * rate * 2 ^ k, seed + 17 * k)) / 0.55;
 
-// Four more of the ways a held muscle moves, each about 1 either way and
-// each in a band of its own.  A dynamic that is held is held by ear, and an
-// ear is slow: a long note swells and sinks over a second or two and does
-// not wobble (`minding`, 0.2 to 1 Hz: inside players' long notes the level
-// moves half as much again below 1 Hz as it does between 1 and 3).  Lips
-// that hold a pitch are corrected once or twice a second (`stirring`, 0.4
-// to 2.5 Hz); the breath has a tremor of 3 to 8 Hz, which on a flute is the
-// seed of a vibrato (`trembling`); and the small muscles of the lips and the
-// jaw have a quicker one (`quivering`, 8 to 20 Hz).
 def minding(seed: c = 0) {
   w = wander(2hz, seed);
   return 2.6 * (w - onepole(w, 0.2hz));
@@ -406,109 +179,6 @@ def quivering(seed: c = 0) {
   return 3.4 * (w - onepole(w, 8hz));
 }
 
-// A breath, a tongue and a pair of lungs.  `gate` is 1 while a note is held
-// and `note` says which (only so that a slur to another can be told).  What
-// comes back is not a pressure but what a player does with one: `blow`, the
-// share of the breath that the dynamic asks for (1 on a note that stands),
-// and `swell`, what the player adds to the dynamic itself, in dB of
-// loudness, for the instrument to turn into breath by its own law.  What
-// a player means goes into `swell`: this note a little louder than the
-// last, a lean into it, the lungs running down.  What only happens goes
-// into `blow`: the breath coming up and dying away, the tongue's burst,
-// the slow wander of the chest.  An instrument sets its lips by the first
-// and lets the second move the note, as it does: lips do not chase a tremor.
-//
-// A note that follows a silence is tongued.  The tongue stops the reed or
-// the windway (`seal` is 1), the pressure comes up behind it in a few
-// milliseconds (`snap` seconds), and the tongue lets go: so the instrument
-// starts with the whole breath already there, which is the "t".  `tongue`
-// is how hard: at 0 there is no tongue and the breath comes up on its own
-// in `rise` seconds (a breath attack, air first); soft is a "d", that leaks
-// while it holds; hard is a "t" with a burst of pressure behind it.  A note
-// that follows another with no gap is slurred, and the tongue stays out of
-// it.  A note that follows another after a short gap is tongued on a breath
-// that never stopped: the tongue arrives in three thousandths of a second,
-// touches for three hundredths, and the new note has all the breath of the
-// old one.
-//
-// A note that is let go is not cut off.  A reed player (`lips` 1) lets it
-// die away over `taper` seconds (less for a short note and for a hard
-// tongue: a quarter of it for a note of a third of a second, all of it for
-// one of two seconds and more).  Two things come back for that.  `wane` is
-// what is left of the dynamic, 1 until then: in the first fifth of the time
-// the player lets it sink most of the way to the softest the instrument
-// plays.  `shut` is how far down the note should be by now, in dB: 40 by
-// the end, falling evenly, for the instrument to bring about with its lips
-// (a reed lets the breath and the pressure that would close the reed fall
-// together, so that it goes on beating, smaller and smaller, where a reed
-// whose breath alone is taken away stops dead).  The breath itself stays
-// until three quarters of the time are gone.  A flautist (`lips` 0, and no
-// `taper`) has no such thing to close and lets the breath go, over about
-// `fall` seconds twice; when it is half gone the tongue comes back, so that
-// what is left does not hiss through.  A short note (under a sixth of a
-// second) is stopped by the tongue outright, which is staccato.
-//
-// None of it holds still, and that is most of what tells a player from a
-// machine.  `life` is how much: 0 is the machine, 0.5 a good player, 1 a
-// nervous one.
-//
-//   the breath   is held by muscle against the spring of the chest.  It
-//                wanders by a hundredth or two, slowly (`drift`), and it
-//                trembles: `shake` comes back, about 1 either way at `life`
-//                1 and most of it between 3 and 8 Hz, for an instrument
-//                whose note is its breath to put on the breath (a flute
-//                with no vibrato is still never level), and a reed on its
-//                dynamic
-//   the dynamic  is held by ear, and an ear is slow: `stir` comes back,
-//                about 1 either way and most of it under 1 Hz (`minding`),
-//                for the instrument to add to `swell` in the dB it finds
-//                inside players' long notes
-//   each note    is tongued a little harder or softer than the last, a
-//                little quicker or slower, a little louder or softer.  And
-//                no note is held level: each starts at the dynamic that was
-//                meant and leans away from it, up or down by a dB or two,
-//                in a third of a second, and then goes on moving for as
-//                long as it is held, by a dB or three a second and more
-//                often than not the way it leant.  A note that grows turns
-//                after a second or so and falls away, which is the arch of
-//                a long note; one that fades goes on fading.  Which way
-//                most of them go is the instrument's habit, `tend` (dB):
-//                clarinettists swell into a note, jazz saxophonists hit it
-//                and fall away
-//   vibrato      how deep, and `rate` in Hz.  It is put on a note once the
-//                note stands, `late` seconds in or a little after (a
-//                flautist's almost at once, a jazz saxophonist's as the
-//                note ends), and grows over a swing.  It is not a machine's:
-//                on one note it is deep and on the next half gone, it comes
-//                and goes inside a long one, and no two swings of it are
-//                the same size or take the same time; nor is a swing quite
-//                a sine.  It stops with the breath.  `sway` comes back for
-//                the instrument to use: a flute's vibrato is the breath, a
-//                saxophone's the jaw
-//   the lips     and the jaw drift, are set afresh for every note, and
-//                tremble: `lip` comes back, about 1 either way, for the
-//                instrument to move its embouchure by
-//   the mouth    behind them is a room that changes shape with the tongue
-//                and the throat: `throat` comes back, about 1 either way,
-//                and is not the lips' motion
-//   the lungs    empty as they are blown, `thirst` of them a second at
-//                full breath.  The phrase sinks a little as they do.  When
-//                a note ends and they are down by a fifth or more, and
-//                the gap that follows is longer than the gaps the player
-//                has been leaving, the player breathes in: a rush through
-//                the open mouth, a quarter of a second or so, sometimes
-//                snatched as the note ends (quicker and louder), sometimes
-//                taken at leisure.  A note begun cuts it short.  `gasp` is
-//                the sound of it, for the caller to set against the
-//                instrument
-//   flutter      the tongue rolled against the palate, an "rrr": it chops
-//                the air some 28 times a second
-//   growl        the player singing into the instrument while playing it
-//
-// `start` is 1 as a note begins and gone in a tenth of a second, and `dice`
-// a number from 0 to 1 drawn for each note, for whatever an instrument does
-// at a start that is its own: a saxophone's scoop, a flute's lips finding
-// the note.  `held` is the breath alone, 0 to 1.
 struct breathing {
   blow: float; swell: float; stir: float; shake: float; sway: float; lip: float; throat: float;
   wane: float; shut: float; held: float; seal: float; gasp: float; start: float; dice: float;
@@ -522,8 +192,6 @@ def player(gate, note, rise, snap, fall, taper, tongue, vibrato, rate, late, flu
   quiet = if g > 0 then 0 else min(quiet' + 1, 960000);
   begun = if hit > 0 then 1 else begun';
 
-  // numbers drawn as each note is tongued, -1 to 1, more that are drawn at
-  // a slur as well, and two as a note is let go
   ra    = 2 * random(hit, seed + 41) - 1;
   rb    = 2 * random(hit, seed + 42) - 1;
   k     = audio(note);
@@ -541,7 +209,6 @@ def player(gate, note, rise, snap, fall, taper, tongue, vibrato, rate, late, flu
   rd    = random(drop, seed + 44);
   rx    = random(drop, seed + 56);
 
-  // the tongue, and how a note is let go
   tng   = clamp(tongue * (1 + 0.25 * life * ra), 0, 1);
   hard  = clamp(3 * tng, 0, 1);
   quick = lerp(rise * (1 + 0.4 * life * rb), snap * (1 + 0.6 * life * rb), hard);
@@ -553,14 +220,11 @@ def player(gate, note, rise, snap, fall, taper, tongue, vibrato, rate, late, flu
   sunk  = clamp(ebb / (if lips > 0 then 0.2 else 0.85), 0, 1);
   hang  = 0.5 * tail;
 
-  // the breath: up at a note, down in a slow curve when one ends
   top   = if drop > 0 then e' else top';
   e     = if g > 0 then e' + (1 - exp(-1 / (quick * sr))) * (1 - e')
           else top * (0.5 + 0.5 * cos(pi * clamp((quiet - hang) / (2.2 * fall * sr), 0, 1)));
   kick  = max(e - onepole(e, 8hz), 0);
 
-  // the tongue: on the reed for longer when the breath was already there.
-  // It takes three thousandths of a second to arrive
   had   = if hit > 0 then e' else had';
   lets  = (0.002 + 0.008 * (1 - tng)) * sr;
   stop  = begun * hard * clamp(1 - (since - (0.012 + 0.014 * had) * sr) / lets, 0, 1);
@@ -568,14 +232,12 @@ def player(gate, note, rise, snap, fall, taper, tongue, vibrato, rate, late, flu
   flap  = flutter * clamp(0.3 + roll, 0, 1);
   back  = if g > 0 then 1 - clamp(20 * e, 0, 1) else clamp((0.6 - e) / 0.25, 0, 1);
   touch = max(max(stop, 0.4 * flap), hard * max(back, onepole(short, 120hz)));
-  seal  = if touch > seal' then min(touch, seal' + 1 / (0.003 * sr) + clamp(1 - 5 * e', 0, 1)) else touch;   // (it was there already if the breath was not)
+  seal  = if touch > seal' then min(touch, seal' + 1 / (0.003 * sr) + clamp(1 - 5 * e', 0, 1)) else touch;
   shut  = if g > 0 then 0 else (if lips > 0 then (if tail > 1 then 0.01 + 40 * ebb else 0) else 0);
 
-  // the lungs.  The breath in is the sound of an open mouth: three broad
-  // humps, near 500, 1600 and 2600 Hz, and little above 4 kHz
   usual = if hit > 0 then min(0.5 * (usual' + quiet'), 0.25 * sr) else usual';
   want  = if drop > 0 then (if spent' > 0.2 + 0.3 * rd then 1 else 0) else (if hit > 0 then 0 else want');
-  wait  = max(1.9 * fall * sr + hang, 1.6 * usual) * (1 + (if lips > 0 then 0.5 else 1.2) * rd * rd);   // (a reed's note has taken its time to end: less of the gap is left to dawdle in)
+  wait  = max(1.9 * fall * sr + hang, 1.6 * usual) * (1 + (if lips > 0 then 0.5 else 1.2) * rd * rd);
   take  = if g > 0 then 0 else (if want > 0 then (if quiet > wait then (if spent' > 0.04 + 0.08 * rd then 1 else 0) else 0) else 0);
   fast  = 1.5 - 0.8 * rd;
   spent = clamp(spent' + (thirst * e - 2.8 * fast * take) / sr, 0, 1);
@@ -583,15 +245,13 @@ def player(gate, note, rise, snap, fall, taper, tongue, vibrato, rate, late, flu
   n     = noise(seed + 45);
   mouth = onepole(0.7 * svf(n, 500hz, 2.5).band + svf(n, 1600hz, 3).band + 0.55 * svf(n, 2600hz, 3).band + 0.4 * n, 8khz);
 
-  // what does not hold still.  A note is begun at the dynamic that was
-  // meant: it is holding it that is hard
-  bent  = min(life, 0.35 + 0.3 * life);              // a nervous player's notes are not shaped twice as much as a good one's
+  bent  = min(life, 0.35 + 0.3 * life);
   lean  = bent * (2 * tend + 7 * re);
-  pace  = bent * (2 * tend + 8 * re + 9 * (2 * rf - 1));   // dB a second, for as long as it is held: more often than not the way it leant
-  crest = 0.3 + 2 * rt;                              // a note that grows turns after so long, and falls away a little faster than it grew
+  pace  = bent * (2 * tend + 8 * re + 9 * (2 * rf - 1));
+  crest = 0.3 + 2 * rt;
   gone  = if pace > 0 then pace * (min(secs, crest) - 1.3 * max(secs - crest, 0)) else pace * secs;
   goal  = lean * (1 - exp(-secs / 0.3)) + 6 * tanh(gone / 6);
-  tilt  = if hit > 0 then 0                          // a tongued note starts afresh; a slurred one from where the last had got to
+  tilt  = if hit > 0 then 0
           else tilt' + (1 - exp(-tau * 2 / sr)) * (goal - tilt');
   calm  = 1 - exp(-since / (0.2 * sr));
   air   = 1 + 0.033 * life * drift(0.5hz, seed + 3);
@@ -607,7 +267,7 @@ def player(gate, note, rise, snap, fall, taper, tongue, vibrato, rate, late, flu
     stir   = life * calm * minding(seed + 14),
     shake  = life * (trembling(seed + 15) + 0.35 * quivering(seed + 16)),
     sway   = vibrato * bloom * bloom * (3 - 2 * bloom) * deep * wob * clamp(4 * e, 0, 1),
-    lip    = 1.6 * tanh(life * (drift(0.1hz, seed + 21) + 0.8 * onepole(rg, 12hz) + 0.9 * stirring(seed + 22) + 0.4 * trembling(seed + 23) + 0.15 * quivering(seed + 24)) / 1.6),   // (lips wander only so far)
+    lip    = 1.6 * tanh(life * (drift(0.1hz, seed + 21) + 0.8 * onepole(rg, 12hz) + 0.9 * stirring(seed + 22) + 0.4 * trembling(seed + 23) + 0.15 * quivering(seed + 24)) / 1.6),
     throat = life * (0.7 * drift(0.08hz, seed + 25) + 0.8 * onepole(rh, 12hz) + 0.8 * stirring(seed + 26) + 0.35 * trembling(seed + 27)),
     wane   = 1 - deep2 * sunk * sunk * (3 - 2 * sunk) * clamp(10 * e, 0, 1),
     shut   = shut,
@@ -619,36 +279,12 @@ def player(gate, note, rise, snap, fall, taper, tongue, vibrato, rate, late, flu
   };
 }
 
-// The player's mouth, behind a reed, is a room of its own, and it moves:
-// the tongue and the jaw are never quite still.  What that does to the
-// sound is small: two broad resonances, near `low` and `high`, each of
-// which wanders half an octave either way, the upper with `a` (the tongue
-// and the throat) and the lower with `b` (the jaw), each about 1 either
-// way.  They are taken as the difference from where they would be if they
-// stood still, so that on the average the tone is the instrument's own, and
-// a mouth that does not move does nothing.  `much` is how much: at 1, 3 dB
-// up where a resonance is and 4 down where it is not.
 def mouthed(x, low, high, much, a, b) =
   x + 0.2 * much * (svf(x, high * 2 ^ (0.4 * clamp(audio(a), -2.5, 2.5)), 2).band - svf(x, high, 2).band
                     + svf(x, low * 2 ^ (0.4 * clamp(audio(b), -2.5, 2.5)), 2).band - svf(x, low, 2).band);
 
-// The way to a listener `distance` metres off, `look` degrees round from
-// where the instrument points.  `size` is the width of what the sound
-// leaves from, in metres: the top of a wide bell goes forward, a small hole
-// sends it all round.
 def heard(x, look, size, distance) = shadow(x, look, size) / max(distance, 0.3);
 
-// A player does not stand still, and the sound that reaches an ear that
-// does has come by more ways than one: off the floor, off a wall, off the
-// music stand.  Each is a faint copy a few thousandths of a second late,
-// and together they make a comb of the spectrum.  As the player sways the
-// comb slides, and each harmonic rises and falls on its own, by a dB or so
-// and by more the higher it is; and a vibrato slides the harmonics along
-// the comb, which is one reason no two of them swell together.  The copies
-// are taken as the difference from where they would be if the player stood
-// still, so that on the average the tone is the instrument's own, and a
-// player who does not move changes nothing.  `much` is how far the player
-// moves: about a hand's width either way at 1.
 def swayed(x, much, seed: c = 0) {
   a = 1 + 0.035 * much * (drift(0.07hz, seed) + 0.4 * stirring(seed + 300));
   b = 1 + 0.035 * much * (drift(0.05hz, seed + 100) + 0.4 * stirring(seed + 400));
@@ -658,13 +294,11 @@ def swayed(x, much, seed: c = 0) {
            + 0.08 * (delay(x, 0.0171 * sr * c, max = 1024, interp = linear) - delay(x, 0.0171 * sr, max = 1024, interp = linear));
 }
 
-// How strong the wave inside is, for a meter.
 def loudness(x) {
   y = y' + 0.002 * (abs(x) - y');
   return y;
 }
 
-// ---- on its own: a breath through the lips, and nothing to play it on -----------------
 param blow   = on                "Blow";
 param effort = 0.4  [0..1]       "Effort";
 param volume = 0db [-60db..12db] "Volume" : gain;
@@ -673,5 +307,71 @@ b    = player(if blow then 1 else 0, 0, 0.08, 0.005, 0.2, 0.3, 0, 0, 5, 0.2, 0, 
 kpa  = (0.2 + 2 * effort) * b.blow * b.wane;
 lips = onepole(noise(5), 2.5khz) - onepole(noise(5), 400hz);
 out  = ears(lips * kpa * 0.05 * volume, 0);
+tap lips * kpa * 0.05 * volume, kpa -> mist;
 
 meter breath = kpa.peak [0..3] as "Breath kPa";
+
+const PUFFS = 160;
+
+viz mist 512x256 (heard, press) {
+  state gone[PUFFS] = 0;
+  state thick[W] = 0;
+  state head = 0;
+  state owed = 0;
+  state run  = 0;
+  state clock = 0;
+
+  now_ = max(press[n - 1], 0);
+  blow = now_.smooth(20ms, 60ms);
+  run  = run + (0.12 + 0.9 * sqrt(blow)) / fps;
+  clock = clock + 1 / fps;
+  owed = owed + 1 / (16ms * fps);
+  cols = min(floor(owed), PUFFS);
+  owed = owed - floor(owed);
+  for j in 0..cols {
+    head = (head + 1) % PUFFS;
+    gone[head] = now_;
+  }
+
+  for x in 0..W {
+    ago = 150 * (max(x - 74, 0) / 440) ^ 1.25;
+    thick[x] = sat((sum(j < 9) gone[(head - min(floor(ago * (0.7 + 0.075 * j)), PUFFS - 1) + PUFFS) % PUFFS]) / 9 / 1.6);
+  }
+
+  MX = 74;
+  MY = 132;
+  for y in 0..H {
+    for x in 0..W {
+      dx   = x - MX;
+      out_ = max(dx, 0);
+      much = thick[x];
+      wide = 5 + 0.21 * out_ + 3 * sin(out_ * 0.03 - run * 6);
+      curl = 0.07 * out_ * sin(out_ * 0.021 - run * 5) + 0.05 * out_ * sin(out_ * 0.047 - run * 8 + 2);
+      v    = (y - MY + 0.06 * out_ - curl) / wide;
+      a    = sin(out_ * 0.055 - run * 13 + 2.6 * sin(v * 2.1 + out_ * 0.017 - run * 3));
+      b    = sin(out_ * 0.13 - run * 21 + v * 4 + 2 * a);
+      c    = sin(v * 9 + out_ * 0.09 - run * 17 + 2.4 * b);
+      puff_ = 0.55 + 0.24 * a + 0.15 * b + 0.1 * c;
+      fog  = (if dx > 0 then 1 else 0) * bell(v * 0.95) * max(puff_, 0) ^ 1.6 * much * 26 / (26 + 0.10 * out_) * sat(out_ / 5);
+      warm = exp(-out_ / 90);
+
+      flake = speck(floor(x / 2), floor(y / 2));
+      frost = (if flake > 0.9965 then 1 else 0) * (0.45 + 0.4 * sin(clock * 1.3 + flake * 9000));
+      night = add(mix(#071021, #0f2138, y / H), #38507a * (0.35 * bell((x - 400) / 190) * bell((y - 70) / 110)));
+
+      ux  = (x - 50) / 30;
+      up_ = 1 - ux * ux - ((y - (MY - 11 - 5 * sat(blow))) / 13) ^ 2;
+      dn_ = 1 - ((x - 47) / 29) ^ 2 - ((y - (MY + 13 + 4 * sat(blow))) / 15) ^ 2;
+      cheek = x - 40 + 0.0042 * (y - MY) ^ 2 + 5 * sin(y * 0.03);
+      skin = mix(#5c3a44, #1a1828, sat(-cheek / 46));
+      rosy = if dn_ > up_ then dn_ else up_;
+      lip  = mix(#7a2c40, #ea8f94, sat(rosy) * 0.8 + 0.05 * sin(x * 0.9));
+      hole = bell((x - 66) / 10) * bell((y - MY - 1) / (3 + 4 * sat(blow)));
+      base = if cheek < 0 then skin else night;
+      face = if rosy > 0 then lip * (0.65 + 0.35 * sat(1.2 - (y - 100) / 90)) else base;
+      ink  = mix(face, #14060c, sat(hole * 1.4) * (if x < 72 then 1 else 0));
+      px(x, y, add(add(ink, #c8e4ff * frost * (if cheek > 0 then 1 else 0)), mix(#cfe6ff, #ffd8c8, warm) * min(1.15 * fog, 1)));
+    }
+  }
+  for x in 0..W { vline(x, 238 - 60 * abs(heard[floor(x * n / W)]) .. 239 + 60 * abs(heard[floor(x * n / W)]), #7fb0dc * 0.8); }
+}

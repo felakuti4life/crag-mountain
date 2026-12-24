@@ -1,35 +1,18 @@
-// phosphor.tap: an XY scope whose screen remembers.
-//
-// The beam is at (the signal, the signal a little later), so a tone draws a
-// loop whose shape is its timbre.  Where the beam passes, the screen is given
-// some light, and all of it fades with time: a state array holds how brightly
-// each point still glows.  The beam is brightest where it moves slowly, as on
-// a real tube, and what the signal was doing a moment ago is still there,
-// dimmer, behind what it is doing now.
-//
-// To use it from another graph:
-//
-//   use "../visualizers/phosphor";
-//   tap signal -> phosphor;
-//
-// A viz block reads one channel, so tap a mono signal: for a stereo one,
-// mono = 0.5 * (s.l + s.r); tap mono -> phosphor;
 meta { rate = 48000; channels = 1; visualizer = "phosphor"; }
 
 viz phosphor 384x192 {
-  state glow[W * H] = 0;                  // the screen: the light left at each point
+  state glow[W * H] = 0;
 
   sat(v) = clamp(v, 0, 1);
 
-  gain = smooth(max(i < n) abs(in[i]), 0ms, 500ms);   // the peak: up at once, down slowly
+  gain = smooth(max(i < n) abs(in[i]), 0ms, 500ms);
   g    = 0.9 / max(gain, 0.05);
-  keep = exp(-1 / (180ms * fps));         // what a point keeps of its light from one frame to the next
+  keep = exp(-1 / (180ms * fps));
   lag  = floor(n / 16);
   last = n - lag - 2;
-  sub  = 8;                               // places the beam is caught at between two samples
-  dose = 7000 / (fps * last * sub);       // light per place: the same amount each second at any frame rate
+  sub  = 8;
+  dose = 7000 / (fps * last * sub);
 
-  // the beam
   for i in 0..last {
     for j in 0..sub {
       t = j / sub;
@@ -44,12 +27,11 @@ viz phosphor 384x192 {
     }
   }
 
-  // show the screen, and let it fade
   for y in 0..H {
     for x in 0..W {
       v    = glow[y * W + x];
-      lit  = 1 - exp(-v);                                       // light adds up, the tube saturates
-      grid = if x % 48 == 0 || y % 48 == 0 then 0.05 else 0;    // the graticule
+      lit  = 1 - exp(-v);
+      grid = if x % 48 == 0 || y % 48 == 0 then 0.05 else 0;
       px(x, y, rgb(sat(0.01 + 1.5 * lit * lit + grid * 0.4),
                    sat(0.03 + 1.1 * lit + grid),
                    sat(0.03 + 0.55 * lit + 0.9 * lit * lit + grid * 0.8)));
@@ -58,7 +40,6 @@ viz phosphor 384x192 {
   }
 }
 
-// something to look at: a tone whose harmonics come and go
 lfo(f) = 0.5 + 0.5 * sine(f);
 tone   = sine(220hz) + lfo(0.13hz) * 0.6 * sine(440.4hz) + lfo(0.31hz) * 0.5 * sine(660hz) + lfo(0.07hz) * 0.4 * sine(1321hz);
 sig    = tone * 0.2;

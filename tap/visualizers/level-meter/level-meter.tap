@@ -1,5 +1,3 @@
-// level-meter.tap: a peak / RMS meter with a peak-hold line, and a small
-// scope.  `tap signal -> name;` sends a signal to a visualizer.
 meta { rate = 48000; channels = 1; }
 
 viz meter 128x256 {
@@ -8,7 +6,7 @@ viz meter 128x256 {
   pk  = max(i < n) abs(in[i]);
   rms = sqrt(mean(i < n) in[i] * in[i]);
 
-  y(v)      = H * clamp(-v.db / 60, 0, 1);                 // 0 dB at the top, -60 dB at the bottom
+  y(v)      = H * clamp(-v.db / 60, 0, 1);
   shade(v)  = if v > 0.5 then #ff4030 else (if v > 0.25 then #ffd040 else #30d060);
 
   fill(#050508);
@@ -17,7 +15,7 @@ viz meter 128x256 {
   rect(8..60,   y(pk)..H,  shade(pk));
   rect(68..120, y(rms)..H, shade(rms) * 0.55);
 
-  hold = max(pk, hold * exp(-1 / (550ms * fps)));          // falls to 1/e of itself in 550 ms
+  hold = max(pk, hold * exp(-1 / (550ms * fps)));
   hline(y(hold), #f2f2f2);
   text(4, 4, "PK  RMS");
 }

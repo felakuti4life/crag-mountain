@@ -60,9 +60,13 @@
       "float_index": 2
     }
   ],
+  "visualizers": [
+    {"name": "mist", "width": 512, "height": 256, "audio_capture": "stereo_pcm", "audio_buf_elems": 1024},
+    {"name": "tap_breath_mist", "width": 512, "height": 256, "audio_capture": "stereo_pcm", "audio_buf_elems": 1024}
+  ],
   "has_visualizer": true,
   "has_audio_output": true,
-  "viz_width": 1024,
-  "viz_height": 512,
+  "viz_width": 512,
+  "viz_height": 256,
   "compiled_with": "5b4e733"
 }

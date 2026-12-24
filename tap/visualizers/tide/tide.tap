@@ -1,44 +1,17 @@
-// tide.tap: a voice making room for itself in the music, as an island in a
-// river.
-//
-// Time runs to the left, six seconds of it.  The voice (or whatever a ducker
-// listens to) is the island down the middle of the frame, as wide as it is
-// loud.  The music is the water either side of it.  Its outer bank, the
-// faint line, is where the music would reach had nothing been done to it;
-// the water is where it does reach, and the bed left dry between the two,
-// drawn in ember, is what the ducker took away.  So when the voice speaks
-// the island swells and the river draws in from its banks, and when it
-// stops the water comes back.  The island grows into the river from within
-// and the banks close on it from without, so the water is squeezed twice.
-//
-// On the right are the levels of the moment: the voice, the music before
-// and after, and the mix that leaves; and how many dB the music is down.
-//
-// It reads four signals, a channel each:
-//
-//   key     what the ducker listens to: the voice
-//   before  the music as it arrives
-//   after   the music as the ducker leaves it
-//   mix     what goes out
-//
-// To use it from another graph:
-//
-//   use "../visualizers/tide";
-//   tap voice, music, ducked, out -> tide;
 meta { rate = 48000; channels = 1; visualizer = "tide"; }
 
-const COLS = 400;                         // columns of history, one every 15 ms
+const COLS = 400;
 
 viz tide 512x256 (key, before, after, mix) {
-  state hk[COLS] = 0;                     // the voice, 0..1 over 48 dB, a ring of columns
-  state hb[COLS] = 0;                     // the music before
-  state ha[COLS] = 0;                     // and after
+  state hk[COLS] = 0;
+  state hb[COLS] = 0;
+  state ha[COLS] = 0;
   state head = 0;
   state drift = 0;
-  state lk = 0;                           // the frame before, to fade from
+  state lk = 0;
   state lb = 0;
   state la = 0;
-  state flow = 0;                         // the water moves
+  state flow = 0;
 
   sat(v)  = clamp(v, 0, 1);
   frac(v) = v - floor(v);
@@ -50,7 +23,7 @@ viz tide 512x256 (key, before, after, mix) {
   em = lv(smooth(max(i < n) abs(mix[i]), 2ms, 120ms));
   rb = smooth(sqrt(mean(i < n) before[i] * before[i]), 30ms, 30ms);
   ra = smooth(sqrt(mean(i < n) after[i] * after[i]), 30ms, 30ms);
-  down = if rb > 0.0001 then clamp(-db(max(ra, 0.000001) / rb), 0, 60) else 0;      // dB the music is down
+  down = if rb > 0.0001 then clamp(-db(max(ra, 0.000001) / rb), 0, 60) else 0;
 
   drift = drift + 1 / (15ms * fps);
   cols  = min(floor(drift), COLS);
@@ -69,26 +42,23 @@ viz tide 512x256 (key, before, after, mix) {
   flow = flow + 1 / fps;
 
   MID   = H / 2;
-  ISLE  = 34;                             // half the island's width when the voice is full
-  WATER = 78;                             // the width of the river when the music is full
+  ISLE  = 34;
+  WATER = 78;
 
   for y in 0..H {
-    d = abs(y - MID + 0.5);               // how far from the middle of the island
+    d = abs(y - MID + 0.5);
     for x in 0..COLS {
       c    = (head + 1 + x) % COLS;
       age  = 0.45 + 0.55 * sat(x / 70);
       isle = 2 + hk[c] * ISLE;
-      some = hb[c] > 0.01 || ha[c] > 0.01;                // no music, no river
+      some = hb[c] > 0.01 || ha[c] > 0.01;
       wet  = if some then ISLE + 8 + ha[c] * WATER else 0;
       bank = if some then ISLE + 8 + hb[c] * WATER else 0;
-      // the island: sand at the shore, lit along its spine
       land = mix(#ffe9a8, #c98a3a, sat(d / isle)) * (0.5 + 0.5 * hk[c]);
-      // the water: deep at the island, bright at its edge, with a ripple that runs
       into = sat((d - isle - 3) / max(wet - isle - 3, 1));
       wave = 0.85 + 0.15 * sin(x * 0.11 + d * 0.5 - flow * 5 + sin(x * 0.031 + flow));
       sea  = mix(#0b4a78, #49e0e6, into * into) * wave;
       foam = #e8ffff * sat(1 - abs(d - wet) / 1.5);
-      // the bed the water has left: ember, hotter the more was taken
       took = sat((bank - wet) / 30);
       bed  = mix(#3a1410, #ff6a2a, took * (0.4 + 0.6 * sat((d - wet) / max(bank - wet, 1))));
       edge = sat(1 - abs(d - bank) / 1.2);
@@ -104,7 +74,6 @@ viz tide 512x256 (key, before, after, mix) {
   text(4, 4, "MUSIC");
   text(4, MID - 4, "VOICE");
 
-  // the levels of the moment
   rect(COLS .. W, 0 .. H, #06070c);
   vline(COLS, 0 .. H, #2b3044);
   MT = 20;
@@ -122,7 +91,6 @@ viz tide 512x256 (key, before, after, mix) {
   text(458, 6, "M'");
   text(484, 6, "OUT");
 
-  // how far the music is down: a bar that grows from the left, 24 dB wide, and the number
   shown = min(smooth(down, 0ms, 150ms), 99);
   rect(408 .. 504, 190 .. 198, #1c1612);
   rect(408 .. 408 + 96 * sat(shown / 24), 190 .. 198, mix(#ff8a2a, #ff3a1a, sat(shown / 24)));
@@ -153,8 +121,6 @@ viz tide 512x256 (key, before, after, mix) {
   text(470, DY + 22, "DOWN");
 }
 
-// something to look at: a pad that breathes, and a voice that comes and
-// goes and pushes it down
 lfo(f)  = 0.5 + 0.5 * sine(f);
 music   = (saw(110hz) + saw(138.6hz) + saw(164.8hz) + saw(220hz)).lpf(500hz + 2khz * lfo(0.13hz))
           * 0.22 * (0.6 + 0.4 * lfo(0.37hz));

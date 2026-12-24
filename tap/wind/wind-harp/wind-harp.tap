@@ -1,135 +1,25 @@
-// wind-harp.tap: strings that the wind plays.
-//
-// An aeolian harp on the sill of a sash window, a harp on a post in a
-// garden, a lyre hung in a tree, a guitar left out, a great harp of long
-// steel strings on a hill.  And the harps nobody built: telegraph wires, a
-// wire fence, the rigging of a boat, the line of a kite.  A string across
-// the wind sheds eddies like any bar (see aeolian.tap), but a string can
-// answer them, and that changes everything about the sound.
-//
-//   the eddies   leave the string 0.2 x speed / thickness times a second:
-//                800 Hz for a 1 mm string in a breeze of 4 m/s.  That is set
-//                by the wind and the string's thickness, and has nothing to
-//                do with the note the string is tuned to.
-//   the string   stretched between two ends, can move only at its own note
-//                and at whole multiples of it.  It is a loop here, as long
-//                as one cycle of its note: whatever goes round it comes back
-//                in step only at those multiples.  Left alone it rings for
-//                seconds.
-//   the lock     Where the eddies' rhythm falls on one of those multiples
-//                the string begins to move, and a string that moves leads
-//                its own eddies: they leave in step with it all along its
-//                length, and push three times as hard.  So the string picks
-//                the harmonic nearest the wind's rhythm and keeps it while
-//                the wind strays, up to a tenth of its speed either way
-//                with no loss of hold and a fifth before it lets go.  Then
-//                that harmonic dies away as slowly as the string rings, and
-//                the next one swells.
-//   the body     A string moves almost no air.  It is heard through what it
-//                is fixed to: a soundbox, a pole, a mast, a fence post.  A
-//                bare wire is also heard directly, as any bar is: faintly,
-//                and to the side.
-//
-// So a harp never plays the note its strings are tuned to.  It plays that
-// note's harmonics, a few at a time, each swelling over a second and fading
-// over several, higher as the wind rises: the octave and the twelfth in a
-// light air, the eleventh and thirteenth harmonics, "shrill discords", in a
-// stronger one.  The strings of the old harps are of different thicknesses
-// tuned to one note, so that in one wind each sounds a different harmonic of
-// it, and the chord is always in tune with itself.
-//
-// Which strings sing is a matter of weight and of how long they ring.  The
-// eddies push as hard on steel as on gut, so a string six times as heavy
-// moves a sixth as far, and unless it would move a fiftieth of its own
-// thickness it does not lead its eddies at all.  Gut and nylon start in a
-// light air.  Steel does if it is long and free.  A fence wire stapled to
-// its posts and a rope of twisted strands do not: they only colour the
-// wind's own rhythm, which is broad and slides with every gust.  That is
-// the moan of a fence and the whistle of rigging, where a harp or a
-// telegraph wire holds one pure pitch after another.
-//
-//   Wind direction       Only the wind square to the strings counts, for
-//                        the pitch and for whether they sound.  Upright
-//                        strings take it from anywhere.  A window harp wants
-//                        the wind onto its wall: at a slant it plays lower
-//                        harmonics, and with the wind along the wall or
-//                        behind the house it is silent.  Wires are silent
-//                        with the wind along them.
-//   Wind force           which harmonics, and how loud.  Below about 1 m/s
-//                        on a thin string no eddies form and there is
-//                        nothing to hear.
-//   Listening direction  where the listener faces, with the harp straight
-//                        ahead.  A box harp is heard all round, duller from
-//                        behind a wide body.  The window harp is heard in
-//                        the room; from outside, the wall hides it.  A bare
-//                        wire or a kite line sends its sound out across the
-//                        wind, and little along it.
-//
-// `Tuning` moves the note the strings share, which does not move the pitch
-// of what is heard, only which harmonics the wind can find: an octave down,
-// there are twice as many to choose from.  `Size` makes the whole harp
-// bigger: thicker strings, so slower eddies and lower harmonics.  `Strung
-// With` restrings it: steel rings longest and pulls hardest on the bridge,
-// gut and nylon start in the lightest wind.  `Hold` is how readily a moving
-// string leads its eddies; at 0 it cannot, and what is left is the whisper
-// of a harp that never catches.
-//
-// Nothing here is a sample or an envelope.  The swells are the strings
-// catching and losing the wind.
-
-meta { rate = 48000; channels = 2; }
+meta { rate = 48000; channels = 2; visualizer = "sung_strings"; }
 
 use gale, turb, shadow, carry, ears, cosd, sind, beaufort from "wind";
+use sat, turns, bell, speck, add from "wind";
 
-const NU    = 0.000015;                   // how readily air shears, m2/s
-const SEED  = 0.0001;                     // how hard the eddies push a string, against the weight of steel
-const LEAD  = 200;                        // how hard a moving string leads its eddies: it must move LIFT / LEAD of its thickness to lock
-const LIFT  = 3;                          // how much harder the eddies push once they are led
-const REACH = 0.2;                        // how far the wind may stray, as a share of its speed, before a locked string lets go
+const NU    = 0.000015;
+const SEED  = 0.0001;
+const LEAD  = 200;
+const LIFT  = 3;
+const REACH = 0.2;
 
-// ---- what strings are made of -----------------------------------------------------
-// LOSS    the share of its energy a string loses each radian to its own
-//         stretching and bending: it rings for 2.2 / (LOSS x frequency)
-//         seconds, if nothing else stops it sooner
-// WEIGHT  against steel
 const LOSS = 0;  const WEIGHT = 1;
-//               loss      weight
 const GUT    = [0.0005,   0.17];
 const NYLON  = [0.00027,  0.15];
 const STEEL  = [0.000065, 1   ];
 const BRONZE = [0.00015,  1.12];
 const IRON   = [0.0003,   1   ];
 
-// ---- the harps --------------------------------------------------------------------
-// COUNT   strings, six at most
-// LENGTH  of each, in metres: how much wire the air hears
-// NOTE    the lowest string's own note, Hz
-// THIN, THICK  the strings run from THICK down to THIN, mm
-// TILT    of the strings from upright: 0 upright, 90 level
-// ACROSS  the way level strings run, in degrees round from the way the harp
-//         faces: 90 is across its face
-// FOLLOW  1: the line lies down the wind, as a kite's does
-// LEE     1: it is set in a wall, and no wind reaches it from behind
-// FUNNEL  how much the slot it sits in speeds the wind
-// TAUT    1: the wind itself pulls the line tight, so its note rises with
-//         the wind and it keeps one harmonic through a gust
-// RINGS   seconds a low note rings when only the air and the ends stop it
-// DAMP    times the material's own loss: twisted strands, rust
-// STRAY   how far the strings are out of tune with each other, cents
-// BOX1, BOX2, BOXQ   the two notes of the body they are fixed to, Hz, and
-//         how sharply it answers
-// BODY    the share heard through the body; the rest comes straight off
-//         the wire, across the wind
-// WALL    the width of what hides it from behind, metres; 0: nothing does
-// INSIDE  1: it is heard from the side the wind does not come from, a room
-// LOUD    how loud, against the others
-// ROUGH   how unsteady the wind is from moment to moment where the strings
-//         are, as a share of its speed: near the ground, among masts
 const COUNT = 0;  const LENGTH = 1;  const NOTE = 2;  const THIN = 3;  const THICK = 4;  const TILT = 5;
 const ACROSS = 6;  const FOLLOW = 7;  const LEE = 8;  const FUNNEL = 9;  const TAUT = 10;  const RINGS = 11;
 const DAMP = 12;  const STRAY = 13;  const BOX1 = 14;  const BOX2 = 15;  const BOXQ = 16;  const BODY = 17;
 const WALL = 18;  const INSIDE = 19;  const LOUD = 20;  const ROUGH = 21;
-//                 count  length  note  thin  thick  tilt  across  follow  lee  funnel  taut  rings  damp  stray  box1  box2  boxq  body  wall  inside  loud  rough
 const WINDOW    = [6,     0.9,    98,   0.7,  1.5,   90,   90,     0,      1,   0.6,    0,    10,    1,    8,     180,  420,  6,    0.95, 1.2,  1,      1  ,  0];
 const GARDEN    = [6,     1.5,    98,   0.6,  1.0,   0,    90,     0,      0,   1,      0,    12,    1,    6,     150,  600,  5,    0.9,  0,    0,      1,    0.01];
 const LYRE      = [6,     0.5,    196,  0.3,  0.6,   0,    90,     0,      0,   1,      0,    5,     1,    4,     300,  700,  5,    0.95, 0,    0,      2,    0.01];
@@ -140,25 +30,17 @@ const FENCE     = [5,     8,      9,    2.5,  3.15,  90,   90,     0,      0,   
 const RIGGING   = [4,     12,     7,    3,    8,     10,   90,     0,      0,   1,      0,    0.2,   6,    30,    110,  320,  8,    0.5,  0,    0,      0.4,  0.05];
 const KITE      = [1,     60,     3,    1.2,  1.2,   40,   0,      1,      0,   1,      1,    1.5,   1,    0,     200,  500,  3,    0,    0,    0,      0.25, 0.01];
 
-// How each string is tuned against the lowest: all to one note, as the old
-// harps are; in fifths and octaves; five notes of a scale; a guitar.
 const UNISON = [1, 1, 1, 1, 1, 1];
 const FIFTHS = [1, 1, 1.5, 1.5, 2, 2];
 const PENTA  = [1, 1.125, 1.25, 1.5, 1.6667, 2];
 const SIXSTR = [1, 1.3348, 1.7818, 2.3784, 2.9966, 4];
-const OFF    = [-0.7, 0.5, -0.2, 1, -1, 0.3];        // which way each string strays from its note
+const OFF    = [-0.7, 0.5, -0.2, 1, -1, 0.3];
 
 struct sung { ring: float; air: float; moved: float; nth: float; }
 
-// One string in a wind of `un` m/s square to it.  `d` is its thickness in
-// metres, `f1` its note, `rings` and `loss` how long it sounds, `weight` its
-// material's.  `ring` is its pull on the bridge, `air` the push of its
-// eddies on the air, `moved` how far it swings, in thicknesses or near it, and `nth`
-// the harmonic it holds or is nearest.
 def string(un, d, f1, rings, loss, weight, hold, k: c) {
   re     = un * d / NU;
   free   = 0.198 * (1 - 19.7 / max(re, 50)) * un / d;
-  // led: the eddies are stronger than the wind alone makes them, so the string is leading them
   led    = clamp((big' - 2) / 6, 0, 1);
   near   = max(round(free / f1), 1);
   nth    = if led > 0.5 then (if abs(free / max(nth' * f1, 1) - 1) < REACH then nth' else near) else near;
@@ -167,36 +49,31 @@ def string(un, d, f1, rings, loss, weight, hold, k: c) {
   f      = clamp(onepole(lerp(free, held, within * led), 25hz), 20, 16000);
   q      = 10 + 40 / (1 + re / 8000);
   whole  = if re > 47 then 1 else 0;
-  // the eddies: their own ragged rhythm, and what the string's motion adds to it
   wake   = svf(noise(510 + 7 * k) / sqrt(pi * f * q / (3 * sr)) + y' * hold * LEAD / q, f, q).band;
   big    = onepole(wake * wake, 0.1 * f * 1hz);
-  // they cannot push more than LIFT times as hard as on a still string
   lift   = whole * wake / sqrt(1 + big / (LIFT * LIFT));
-  // what still rings when the wind drops is as high as it was, and is lost as fast
   was    = max(f, was' * (1 - 0.1 / sr));
   t60    = rings / (1 + was * loss * rings / 2.2);
   keep   = 1 / (1 + 6.908 / (t60 * f1));
-  // the string: what the eddies add, and what comes back round the loop
   y      = SEED * (f / f1) / weight / (1 + moved' * moved') * lift + keep * delay(y, round(sr / f1), max = 65000);
   moved  = sqrt(onepole(y * y, 4hz));
   cube   = (un / 10) * (un / 10) * (un / 10);
   air    = cube / (1 + cube / 2) * sqrt(d / 0.006) * lift;
-  // the pull on the bridge goes as the string's speed, its weight and the square of its thickness
   pull   = (y - y') * sr / (2 * pi) * weight * d * d * 505 / (1 + 0.04 * un);
   return sung { ring = pull, air = air, moved = moved, nth = nth };
 }
 
 graph wind_harp(u, from) {
   param kind     = window | garden | lyre | guitar | great | telegraph | fence | rigging | kite;
-  param strung   = built | gut | nylon | steel | bronze | iron;     // built: what that harp is strung with
+  param strung   = built | gut | nylon | steel | bronze | iron;
   param look     = 0    [0..360]    "Heard Facing";
   param distance = 3    [1..200]    "Distance m";
-  param faces    = 0    [0..360]    "Faces";         // the way the harp faces: the wind it wants comes from there
-  param above    = 0    [-20..40]   "Above m";       // how far the strings are above the listener
-  param tune     = 0    [-24..24]   "Tuning";        // semitones on the note the strings share
-  param scale    = 1    [0.4..2.5]  "Size";          // bigger is thicker strings and a lower note
-  param ring     = 1    [0.2..4]    "Ring";          // how long the strings sound
-  param hold     = 0.8  [0..1]      "Hold";          // how readily a moving string leads its eddies
+  param faces    = 0    [0..360]    "Faces";
+  param above    = 0    [-20..40]   "Above m";
+  param tune     = 0    [-24..24]   "Tuning";
+  param scale    = 1    [0.4..2.5]  "Size";
+  param ring     = 1    [0.2..4]    "Ring";
+  param hold     = 0.8  [0..1]      "Hold";
 
   def of(i: c) {
     return match kind {
@@ -222,7 +99,6 @@ graph wind_harp(u, from) {
     };
   }
 
-  // East, north, up: the strings' line, the way the wind goes, the part of the wind square to the strings.
   tilt = of(TILT);
   runs = if of(FOLLOW) > 0 then from else faces + of(ACROSS);
   ax = sind(tilt) * sind(runs);
@@ -238,7 +114,6 @@ graph wind_harp(u, from) {
   behind = max(-cosd(from - faces), 0);
   here   = max(u, 0) * square * of(FUNNEL) * (1 - of(LEE) * behind);
 
-  // The way to the listener, and how much of the eddies' sideways push points along it.
   flat = max(distance, 0.1);
   far  = sqrt(flat * flat + above * above);
   rx   = -sind(look) * flat / far;
@@ -246,7 +121,6 @@ graph wind_harp(u, from) {
   rz   = -above / far;
   side = ((-az * wy) * rx + (az * wx) * ry + (ax * wy - ay * wx) * rz) / square;
 
-  // Each string has the wind of its own place, its own thickness, and a note a little off the others'.
   key    = of(NOTE) * 2 ^ (tune / 12) / scale;
   count  = of(COUNT);
   def one(k: c) {
@@ -262,7 +136,6 @@ graph wind_harp(u, from) {
   rings = s0.ring + s1.ring + s2.ring + s3.ring + s4.ring + s5.ring;
   airs  = s0.air + s1.air + s2.air + s3.air + s4.air + s5.air;
 
-  // Through the body, round whatever hides it; and for a bare wire, straight through the air.
   box    = 0.3 * rings + svf(rings, of(BOX1) * 1hz / scale, of(BOXQ)).band + 0.7 * svf(rings, of(BOX2) * 1hz / scale, of(BOXQ)).band;
   turned = look + 180 - faces + 180 * of(INSIDE);
   around = if of(WALL) > 0 then shadow(box, turned, of(WALL)) else box;
@@ -270,12 +143,25 @@ graph wind_harp(u, from) {
 
   out = carry(heard, look - from, far, u, 5) * 0.03;
 
+  out param nth0   = s0.nth.peak [0..1500];
+  out param swing0 = s0.moved.peak [0..4];
+  out param nth1   = s1.nth.peak [0..1500];
+  out param swing1 = s1.moved.peak [0..4];
+  out param nth2   = s2.nth.peak [0..1500];
+  out param swing2 = s2.moved.peak [0..4];
+  out param nth3   = s3.nth.peak [0..1500];
+  out param swing3 = s3.moved.peak [0..4];
+  out param nth4   = s4.nth.peak [0..1500];
+  out param swing4 = s4.moved.peak [0..4];
+  out param nth5   = s5.nth.peak [0..1500];
+  out param swing5 = s5.moved.peak [0..4];
+  out param strings = count [1..6];
+  out param boxed   = (if of(BODY) > 0.7 then 1 else 0) [0..1];
   out param pitch = (0.198 * here / (scale * of(THICK) / 1000)).peak [0..20000];
   out param nth   = s0.nth.peak [0..1500];
   out param moved = max(max(s0.moved, s1.moved), max(s2.moved, s3.moved)).peak [0..4];
 }
 
-// ---- on its own -------------------------------------------------------------------
 param wind "Wind" {
   direction = 0    [0..360]  "Direction";
   force     = 6    [0..40]   "Force";
@@ -289,9 +175,88 @@ param volume = 0db [-60db..12db] "Volume" : gain;
 w     = gale(wind.force, wind.direction, wind.gusts, 1);
 h     = wind_harp(w.speed, w.from, look = listen.direction);
 out   = ears(h * volume, 0);
+tap w.speed, h.strings, h.boxed, h.nth0, h.nth1, h.nth2, h.nth3, h.nth4, h.nth5, h.swing0, h.swing1, h.swing2, h.swing3, h.swing4, h.swing5 -> sung_strings;
 
 meter speed  = w.speed.peak [0..60]            as "Speed";
 meter scale  = beaufort(w.speed.peak) [0..12]  as "Beaufort";
 meter pitch  = h.pitch [0..20000]              as "Eddies Hz";
 meter nth    = h.nth [0..1500]                 as "Harmonic";
 meter moved  = h.moved [0..4]                  as "Moved";
+
+viz sung_strings 512x256 (speed, strings, boxed, na, nb, nc, nd, ne, nf, sa, sb, sc, sd, se, sf) {
+  state spot[6 * W] = 0;
+  state wide[6 * W] = 0;
+  state glow[6] = 0;
+  state loops[6] = 0;
+  state clock = 0;
+  state run = 0;
+
+  hue(v)  = rgb(sat(abs(turns(v) * 6 - 3) - 1), sat(2 - abs(turns(v) * 6 - 2)), sat(2 - abs(turns(v) * 6 - 4)));
+  tint(k) = mix(hue(0.08 + 0.13 * log2(max(loops[k], 1))), #ffffff, 0.35);
+  much(k) = if k == 0 then sa[n - 1] else if k == 1 then sb[n - 1] else if k == 2 then sc[n - 1] else if k == 3 then sd[n - 1] else if k == 4 then se[n - 1] else sf[n - 1];
+  rung(k) = if k == 0 then na[n - 1] else if k == 1 then nb[n - 1] else if k == 2 then nc[n - 1] else if k == 3 then nd[n - 1] else if k == 4 then ne[n - 1] else nf[n - 1];
+
+  u     = max(speed[n - 1], 0);
+  run   = run + u / fps;
+  clock = clock + 1 / fps;
+  many  = max(floor(strings[n - 1] + 0.5), 1);
+  wood  = boxed[n - 1];
+  gap   = min(30, 168 / many);
+  y0    = 138 - gap * (many - 1) / 2;
+  X0    = 40;
+  X1    = 472;
+
+  for k in 0..6 {
+    glow[k]  = lerp(glow[k], sat(1.3 * much(k) / (0.3 + much(k))), 1 - exp(-1 / (90ms * fps)));
+    loops[k] = max(rung(k), 1);
+    seen     = if loops[k] > 36 then 24 + loops[k] % 12 else loops[k];
+    for x in 0..W {
+      bend = (if x > X0 && x < X1 then sin(pi * seen * (x - X0) / (X1 - X0)) else 0) * glow[k] * 0.42 * gap;
+      wide[k * W + x] = abs(bend);
+      spot[k * W + x] = bend * cos(tau * (1.1 + 0.17 * k) * clock);
+    }
+  }
+
+  for y in 0..H {
+    for x in 0..W {
+      k    = clamp(floor((y - y0) / gap + 0.5), 0, many - 1);
+      c    = k * W + x;
+      dy   = y - y0 - k * gap;
+      on_  = if x > X0 && x < X1 then 1 else 0;
+      line_ = sat(1.7 - abs(dy - spot[c]) / (1 + 0.15 * wide[c])) * on_;
+      veil = sat(wide[c] + 0.5 - abs(dy)) * sat(wide[c]) * 0.42 * on_;
+      halo = 0.5 * glow[k] * exp(-max(abs(dy) - wide[c], 0) / 6) * on_;
+
+      moon = sqrt((x - 398) ^ 2 + (y - 60) ^ 2);
+      slip = x * 0.02 - run * 0.05;
+      fog  = 0.5 + 0.5 * sin(slip + 2.2 * sin(y * 0.03 + slip * 0.4));
+      row  = y / 13 + 0.35 * sin(x * 0.018 + y * 0.02 - run * 0.1);
+      gust = bell((turns(row) - 0.5) * 7) * turns(x * 0.005 - run * 0.08 + speck(floor(row), 4)) ^ 5 * sat(u / 14);
+      sky  = add(mix(mix(#0c1836, #18284a, fog), #060a18, y / H * 0.8), #bcd4ff * (0.32 * exp(-max(moon - 17, 0) / 30) + (if moon < 17 then 0.75 else 0) + 0.4 * gust));
+      hem  = min(min(x - 14, 497 - x), min(y - 30, 243 - y));
+      grain = 0.82 + 0.18 * sin(y * 1.1 + 3 * sin(x * 0.013) + 0.6 * sin(x * 0.09));
+      frame = mix(#7a4a24, #3a200e, sat(abs(hem - 6) / 8)) * grain;
+      post = if (abs(x - X0 + 5) < 5 || abs(x - X1 - 5) < 5) && y > 34 then 1 else 0;
+      back = if wood > 0.5 then (if hem > 0 && hem < 13 then frame else if hem >= 13 then sky * 0.8 else mix(#1a120c, #0c0806, y / H))
+             else if post > 0.5 then mix(#5a4632, #1e1610, abs(turns(x / 10) - 0.5) * 2) else sky;
+      wire = mix(#8a93a8, add(tint(k), #303030), glow[k]);
+      ink  = add(back, tint(k) * (veil * (0.4 + 0.6 * glow[k]) + halo * 0.35));
+      px(x, y, mix(ink, wire, line_));
+    }
+  }
+
+  rect(120 .. 392, 17 .. 18, #4a5470);
+  for j in 0..7 { rect(120 + j * 45 .. 121 + j * 45, 13 .. 22, #6a7694); }
+  text(40, 13, "HARMONIC");
+  text(117, 3, "1");
+  text(162, 3, "2");
+  text(207, 3, "4");
+  text(252, 3, "8");
+  text(294, 3, "16");
+  text(339, 3, "32");
+  text(384, 3, "64");
+  for k in 0..many {
+    at = 120 + 45 * min(log2(loops[k]), 6.2);
+    rect(at - 2 .. at + 3, 14 .. 21, tint(k) * (0.3 + 0.7 * glow[k]));
+  }
+}

@@ -16,8 +16,5 @@ env  = adsr(attack, decay, sustain, release, note_on);
 
 y = saw(freq).lpf(cutoff, order = 2) * env * note_on.velocity;
 
-// the picture: the wave as a sun as high as the envelope, over the envelope's
-// past.  There is no note-off here, so the key counts as held while the
-// envelope is still above its sustain.
 tap y, env, note_on.pitch, env > sustain * 0.98 -> solo;
 out = y;

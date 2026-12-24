@@ -1,15 +1,3 @@
-// poly-synth.tap: an eight-voice synth written with voices(n).
-//
-// The block after `voices(...)` is one voice.  It is written once and runs
-// once per sounding voice: every x' and every filter in it has a state of its
-// own per voice, and `v` is the note that voice is playing.  A note-on goes to
-// a free voice; when all eight are busy the oldest is taken.
-//
-// The two meters in the block are per voice.  A host reads them as
-// lead[0].level, lead[1].level, ...: poly-synth.face draws a strip and an
-// envelope position for each voice from them, and the viz block below reads
-// the same values to draw the voices by pitch.
-
 use "utility/music_note";
 use saw_shape, pulse_shape, ramp from "../synths/poly/kit";
 
@@ -21,14 +9,14 @@ event note_off: music_note;
 param osc "Oscillators" {
   shape  = 0.3 [0..1]       "Saw / Pulse";
   width  = 0.5 [0.05..0.95] "Width";
-  detune = 8   [0..50]      "Detune";     // cents between the two oscillators
+  detune = 8   [0..50]      "Detune";
   sub    = 0.3 [0..1]       "Sub";
 }
 param filter "Filter" {
   cutoff    = 700hz [40hz..12khz] "Cutoff";
   resonance = 2     [0.5..12]     "Res" pow 2;
-  env       = 3     [0..6]        "Env";  // octaves the envelope opens it
-  key       = 0.5   [0..1]        "Key";  // how far the cutoff follows the note
+  env       = 3     [0..6]        "Env";
+  key       = 0.5   [0..1]        "Key";
 }
 param amp "Amp" {
   attack  = 4ms   [1ms..2s];
@@ -50,7 +38,6 @@ lead = voices(8, on = note_on, off = note_off) v {
   a   = voice_adsr(v, amp.attack, amp.decay, amp.sustain, amp.release);
   fe  = voice_adsr(v, fenv.attack, fenv.decay, fenv.sustain, fenv.release);
 
-  // two oscillators a few cents apart, and a sine an octave down
   r   = 2 ^ (osc.detune / 2400);
   dt1 = plain(f) * r / sr;
   dt2 = plain(f) / r / sr;
@@ -64,7 +51,6 @@ lead = voices(8, on = note_on, off = note_off) v {
   y   = svf(x, fc, filter.resonance).low * a * v.velocity;
   out = pan(y, voice_spread(v, 8, spread));
 
-  // the voice is free again once its envelope has run out
   alive = v.gate > 0.5 || a.peak > 0.0005;
 
   meter level = a.peak [0..1]                              as "Level";
@@ -75,8 +61,6 @@ out = lead * volume * 0.35;
 
 meter playing = lead.active [0..8] as "Playing";
 
-// The voices by pitch: a bar where each note sits between C1 and C8, as tall
-// as its envelope, dim once the key is up.
 viz voice_map 256x96 {
   fill(#0c0d10);
   hline(H - 5, #3a3d42);

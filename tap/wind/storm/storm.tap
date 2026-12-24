@@ -1,41 +1,7 @@
-// storm.tap: a street in a gale, from the graphs in this folder.
-//
-// One wind, and everything in the street answering it.  The listener stands
-// on the pavement.
-//
-//   east, 6 m      a lorry parked nose to the north.  Its cab door does not
-//                  quite shut (`gap_whistle`), a mirror is loose in its
-//                  housing (`rattle`), and it carries an aerial (`aeolian`).
-//   north-west     a road sign on one slack bolt, 14 m off (`rattle`)
-//   west, 10 m     a house with a sash window loose in its frame (`rattle`)
-//   south, 25 m    telephone wires across the road, 6 m up, humming
-//                  (`aeolian`, with Ring up: the wires hold their own notes)
-//   everywhere     the air itself (`air_bed`)
-//
-// Every one of them is given the same `gale`, so they share its gusts: the
-// door's whistle swells, bends and cuts out as the mirror starts to buzz
-// and the wires climb a step.
-//
-//   Wind direction       Each thing has its own best wind.  From the north
-//                        the wind runs along the lorry: the door sings and
-//                        the mirror buzzes.  From the west the lorry's side
-//                        takes it square on and the door only hisses, but
-//                        the sign swings round to beating.  The wires want
-//                        it from the north or south, and say nothing to a
-//                        wind along them.
-//   Wind force           Nothing here is simply louder in more wind.  The
-//                        whistle has its stages, the rattles their three
-//                        ages, the wires their overtones.
-//   Listening direction  where the listener faces: what is to the left and
-//                        the right, and which ear the wind is in.
-//
-// Microphone puts a recorder where the listener stands, pointing the same
-// way, and then the wind on its capsules is most of what there is
-// (`wind_mic`): the street is heard through the gaps between the thumps.
-
-meta { rate = 48000; channels = 2; }
+meta { rate = 48000; channels = 2; visualizer = "street_view"; }
 
 use gale, air_bed, ears, beaufort from "wind";
+use sat, turns, ramp, bell, speck, add from "wind";
 use wind_mic from "mic-wind";
 use gap_whistle from "gap-whistle";
 use aeolian from "aeolian";
@@ -60,19 +26,12 @@ param volume = 6db [-60db..12db] "Volume" : gain;
 
 w = gale(wind.force, wind.direction, wind.gusts, 1);
 
-// Where each thing is: the compass bearing from the listener to it.  A
-// graph is told that bearing as `look`, so it knows which side of the thing
-// the listener is on; `ears` is told how far round from the listener's nose
-// it is.
 const LORRY  = 90;
 const SIGN   = 320;
 const HOUSE  = 265;
 const WIRES  = 180;
 
 bed    = air_bed(w.speed, w.from, look = listen.direction);
-
-// (`thing` by number: 0 a sign, 1 a mirror, 2 a window, 3 a door, and on
-// through the list in rattle.tap; `made` 0 is what the thing is built of.)
 
 door   = gap_whistle(w.speed, w.from, look = LORRY - 6, distance = 6, facing = 270, body = 2.4)
            with { width = 5.5, tune = 950hz, sharp = 25 };
@@ -99,14 +58,178 @@ street = bed * mix.air
 
 mic = wind_mic(street.l, street.r, w.speed, w.from, look = listen.direction, gusts = wind.gusts);
 
-// The last thing before the output gives way gently, so a hurricane is
-// loud and not broken.
 def ceiling(x) = x / (1 + x ^ 4) ^ 0.25;
 heard = (if listen.microphone then mic else street) * volume;
-out   = stereo { l = ceiling(heard.l), r = ceiling(heard.r) };
+said  = stereo { l = ceiling(heard.l), r = ceiling(heard.r) };
+out   = said;
+tap said.l, said.r, w.speed, w.from, listen.direction, (if listen.microphone then 1 else 0), door, aerial, wires, mirror.knock, sign.knock, sash.knock -> street_view;
 
 meter speed   = w.speed.peak [0..60]            as "Speed";
 meter scale   = beaufort(w.speed.peak) [0..12]  as "Beaufort";
 meter whistle = door.speaking [0..4]            as "Door";
 meter knock   = max(max(sign.knock, mirror.knock), sash.knock) [0..8] as "Knocks";
 meter hum     = wires.pitch [0..20000]          as "Wires Hz";
+
+const LEAVES = 46;
+
+viz street_view 512x256 (left, right, speed, from, look, taped, lorry, mast, cable, glass, plate, house) {
+  state lx[LEAVES] = 0;
+  state ly[LEAVES] = 0;
+  state ld[LEAVES] = 0;
+  state run  = 0;
+  state jig  = 0;
+
+  hum(v)  = sat((db(max(v, 0.00001)) + 56) / 44);
+  door_   = smooth(hum(max(i < n) abs(lorry[i])), 20ms, 200ms);
+  mast_   = smooth(hum(max(i < n) abs(mast[i])), 20ms, 200ms);
+  wire_   = smooth(hum(max(i < n) abs(cable[i])), 20ms, 300ms);
+  glass_  = smooth(sat(glass[n - 1] / 2), 0ms, 130ms);
+  plate_  = smooth(sat(plate[n - 1] / 2), 0ms, 130ms);
+  house_  = smooth(sat(house[n - 1] / 2), 0ms, 130ms);
+  loud    = smooth(max(i < n) max(abs(left[i]), abs(right[i])), 5ms, 200ms);
+  mic     = taped[n - 1];
+
+  u    = max(speed[n - 1], 0);
+  run  = run + u / fps;
+  jig  = jig + 1 / fps;
+  way  = from[n - 1] + 180;
+  VIEW = W / 360;
+  at(b) = W / 2 + VIEW * ((b - look[n - 1] + 900) % 360 - 180);
+
+  HOR  = 176;
+  for y in 0..H {
+    for x in 0..W {
+      ang   = look[n - 1] + (x - W / 2) / VIEW;
+      slide = sin((way - ang) * pi / 180);
+      slip  = x * 0.02 + 1.6 * sin((ang - way) * pi / 180) - 0.03 * run * 0.4;
+      cloud = 0.5 + 0.3 * sin(slip * 2 + 2.4 * sin(y * 0.05 + slip)) + 0.2 * sin(slip * 5.1 + y * 0.13 + run * 0.03);
+      sky   = mix(mix(#080c18, #26304a, y / HOR), #46506a, ramp(0.35, 1, cloud) * 0.45 * (1 - y / HOR * 0.4));
+      row   = y / 9;
+      band  = floor(row);
+      rain  = bell((turns(row) - 0.5) * 6) * turns(x * 0.011 * (if slide > 0 then -1 else 1) + run * 0.09 + speck(band, 6)) ^ 6 * abs(slide) * sat(u / 18);
+      wet   = (y - HOR) / (H - HOR);
+      road  = add(mix(#1c222e, #0a0d14, wet), #ffb060 * (0.10 * bell((x - at(HOUSE) - 6) / (16 + 30 * wet)) * (0.6 + 0.4 * sin(y * 1.7 + jig * 3))));
+      px(x, y, add(if y > HOR then road else sky, #a8c4e0 * (0.4 * rain)));
+    }
+  }
+
+  for x in 0..W {
+    ang = look[n - 1] + (x - W / 2) / VIEW;
+    sag = ((ang - WIRES + 720) % 60) / 60;
+    dip = 26 * 4 * sag * (1 - sag);
+    for k in 0..4 {
+      y = 34 + k * 9 + dip * (0.8 + 0.1 * k) + (0.6 + 3 * wire_) * sin(pi * 6 * sag) * sin(jig * (23 + 3 * k)) * sat(8 * sag * (1 - sag));
+      rect(x .. x + 1, y .. y + 1, mix(#3a4256, #ffd890, wire_));
+    }
+    if sag < 1 / 60 / VIEW {
+      rect(x - 1 .. x + 3, 26 .. HOR, #11151e);
+      rect(x - 10 .. x + 12, 30 .. 33, #11151e);
+      rect(x - 8 .. x + 10, 44 .. 47, #11151e);
+    }
+  }
+
+  for copy in 0..3 {
+    w  = copy - 1;
+    hx = at(HOUSE) + w * W;
+    if hx > -70 && hx < W + 70 {
+      for i in 0..34 { rect(hx - 48 + i * 1.4 .. hx + 48 - i * 1.4, 100 - i .. 101 - i, #151a26); }
+      rect(hx - 40 .. hx + 40, 100 .. HOR + 4, #1c2230);
+      rect(hx + 20 .. hx + 30, 62 .. 90, #151a26);
+      shake = 2.5 * house_ * sin(jig * 90);
+      rect(hx - 14 .. hx + 26, 112 .. 154, #2c3446);
+      rect(hx - 11 + shake .. hx + 23 + shake, 115 .. 151, mix(#d89040, #fff2c0, house_));
+      rect(hx + 5 + shake .. hx + 7 + shake, 115 .. 151, #2c3446);
+      rect(hx - 11 + shake .. hx + 23 + shake, 132 .. 134, #2c3446);
+      rect(hx - 34 .. hx - 20, 134 .. HOR + 4, #0e121a);
+    }
+
+    sx = at(SIGN) + w * W;
+    if sx > -40 && sx < W + 40 {
+      rect(sx - 2 .. sx + 2, 96 .. HOR + 10, #4a5262);
+      tilt = 4 * plate_ * sin(jig * 70);
+      for j in 0..43 {
+        i    = j - 21;
+        half = sqrt(max(21.5 * 21.5 - i * i, 0));
+        rect(sx - half + tilt .. sx + half + tilt, 92 + i .. 93 + i, mix(#c43a34, #ffb0a0, plate_));
+      }
+      for j in 0..31 {
+        i    = j - 15;
+        half = sqrt(max(15.5 * 15.5 - i * i, 0));
+        rect(sx - half + tilt .. sx + half + tilt, 92 + i .. 93 + i, mix(#c8c4b8, #ffffff, plate_));
+      }
+    }
+
+    tx = at(LORRY) + w * W;
+    if tx > -90 && tx < W + 90 {
+      rect(tx - 14 .. tx + 62, 108 .. 180, #2a4258);
+      rect(tx - 14 .. tx + 62, 108 .. 111, #42627e);
+      for i in 0..6 { rect(tx - 4 + i * 12 .. tx - 3 + i * 12, 112 .. 178, #213648); }
+      rect(tx - 50 .. tx - 16, 122 .. 180, #a83c30);
+      for i in 0..12 { rect(tx - 50 .. tx - 38 - i, 122 + i .. 123 + i, #1a2030); }
+      rect(tx - 44 .. tx - 27, 130 .. 148, #5a7c94);
+      rect(tx - 26 .. tx - 24, 126 .. 176, mix(#50201a, #fff0c0, door_));
+      rect(tx - 22 .. tx - 21, 78 .. 122, mix(#5a6272, #bff0ff, mast_));
+      rect(tx - 18 .. tx - 17, 82 .. 122, mix(#5a6272, #bff0ff, mast_));
+      jolt = 2.5 * glass_ * sin(jig * 80);
+      rect(tx - 57 + jolt .. tx - 51 + jolt, 130 .. 146, mix(#20242e, #fff0c0, glass_));
+      for c in 0..3 {
+        wx = if c == 0 then tx - 34 else if c == 1 then tx + 26 else tx + 48;
+        for j in 0..21 {
+          i    = j - 10;
+          half = sqrt(max(10.5 * 10.5 - i * i, 0));
+          rect(wx - half .. wx + half, 182 + i .. 183 + i, if abs(i) < 4 then #3a404c else #0a0c12);
+        }
+      }
+      rect(tx - 52 .. tx - 49, 164 .. 170, #ffe8a0);
+      for q in 0..4 {
+        r = 8 + ((jig * 40 + q * 14) % 56);
+        for a in 0..40 {
+          t = a * tau / 40;
+          p = (1 - r / 64);
+          if door_ > 0.08 { rect(tx - 25 + r * cos(t) .. tx - 24 + r * cos(t), 150 + r * sin(t) * 0.8 .. 151 + r * sin(t) * 0.8, mix(#2c3a50, #ffe0a0, p * door_)); }
+          if mast_ > 0.08 { rect(tx - 20 + 0.6 * r * cos(t) .. tx - 19 + 0.6 * r * cos(t), 88 + 0.5 * r * sin(t) .. 89 + 0.5 * r * sin(t), mix(#2c3a50, #a0f0ff, p * mast_)); }
+        }
+      }
+    }
+  }
+
+  for i in 0..LEAVES {
+    if ld[i] == 0 {
+      ld[i] = 4 + 22 * speck(i, 1);
+      lx[i] = 360 * speck(i, 2);
+      ly[i] = speck(i, 3);
+    }
+    a     = (way - lx[i]) * pi / 180;
+    lx[i] = (lx[i] + 57 * 0.35 * u * sin(a) / ld[i] / fps + 720) % 360;
+    ld[i] = ld[i] + 0.35 * u * cos(a) / fps;
+    ly[i] = ly[i] + (0.25 * sin(jig * 2.1 + i) + 0.03) / fps;
+    if ld[i] > 30 || ld[i] < 2 || ly[i] > 1 || ly[i] < 0 {
+      ld[i] = 26 - 14 * speck(i, now);
+      lx[i] = (way + 180 + 150 * (speck(i, now + 1) - 0.5) + 720) % 360;
+      ly[i] = 0.2 + 0.7 * speck(i, now + 2);
+    }
+    s  = 1 + 9 / ld[i];
+    px_ = at(lx[i]);
+    py_ = HOR + 6 - (1 - ly[i]) * 900 / (ld[i] + 4);
+    rect(px_ - s * 1.6 .. px_ + s * 1.6, py_ .. py_ + s * (0.5 + 0.5 * abs(sin(jig * 6 + i))), mix(#5a4224, #c88a3c, speck(i, 8)));
+  }
+
+  text(at(0) - 3, 246, "N");
+  text(at(90) - 3, 246, "E");
+  text(at(180) - 3, 246, "S");
+  text(at(270) - 3, 246, "W");
+  rect(W / 2 .. W / 2 + 1, 238 .. 244, #ffd890);
+  ax = at(from[n - 1]);
+  for i in 0..6 { rect(ax - i .. ax + i + 1, 243 - i .. 244 - i, #8fe8ff); }
+  text(ax - 14, 227, "WIND");
+
+  if mic > 0.5 {
+    hot = if loud > 0.95 then 1 else 0;
+    rect(0 .. W, 0 .. 2, mix(#c0c8d8, #ff3020, hot));
+    rect(0 .. W, 254 .. 256, mix(#c0c8d8, #ff3020, hot));
+    rect(8 .. 14, 9 .. 15, mix(#80201a, #ff3020, 0.5 + 0.5 * sin(jig * 5)));
+    text(20, 8, "ON TAPE");
+    rect(90 .. 190, 10 .. 14, #1c2230);
+    rect(90 .. 90 + 100 * sat(loud), 10 .. 14, mix(#8fe8ff, #ff3020, hot));
+  }
+}

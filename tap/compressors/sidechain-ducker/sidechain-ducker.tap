@@ -13,7 +13,7 @@ param threshold = -24db [-60db..0db];
 param ratio     = 8     [1..40];
 param attack    = 8ms   [0.1ms..200ms];
 param release   = 350ms [10ms..3s];
-param depth     = -24db [-60db..0db];           // most the program is ducked
+param depth     = -24db [-60db..0db];
 
 env  = sidechain.rms.smooth(attack, release);
 over = max(env, 1e-7).db - threshold.db;
@@ -21,6 +21,5 @@ gr   = clamp(over * (1 / ratio - 1), depth.db, 0);
 
 ducked = program * gr.lin;
 
-// the picture: what the detector hears, what came out, the gain applied and the threshold
 tap sidechain, ducked, gr.lin, threshold -> needle;
 out = ducked;

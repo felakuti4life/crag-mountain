@@ -1,67 +1,23 @@
-// aeolian.tap: wind singing on bars and wires.
-//
-// A roof rack, an aerial, the stalk of a mirror, railings, a wire fence, a
-// flagpole's halyard: anything long and thin with the wind across it.  The
-// air cannot close up smoothly behind a bar, so it rolls up into eddies that
-// leave from one side and then the other, and each one that leaves pushes
-// the bar the other way.  The push is the sound: no hollow, no resonance,
-// only the wind's own rhythm.
-//
-//   the pitch    One pair of eddies for every five thicknesses of air that
-//                pass:  frequency = 0.2 x speed / thickness  (Strouhal).  It
-//                follows the wind, so it slides: a 6 mm bar sings at 300 Hz
-//                in a fresh breeze and at 800 Hz in a storm.  Only the wind
-//                square to the bar counts, so a wire the wind blows along
-//                says nothing.
-//   the loudness Sound power goes as the sixth power of the speed: twice the
-//                wind is 18 dB more.  A gust is heard as a rise in pitch and
-//                a much larger rise in level together: about a semitone for
-//                every decibel and a half.
-//   the shape    Each eddy pushes the bar sideways, across the wind, and
-//                that push sends sound out sideways, with none along the
-//                wind and none along the bar.  Each eddy also tugs the bar
-//                back, downwind, half as long and a tenth as hard: that is
-//                heard along the wind, and it is an octave higher.
-//
-// So for an upright bar the listening direction is the whole story.  Across
-// the wind the note is loud.  Looking straight into the wind or straight
-// down it, the note goes and leaves its octave, 14 dB quieter.  A level bar
-// pushes up and down instead: a listener beneath it hears the note, one
-// level with it only the octave.
-//
-//   Wind direction       with Tilt and Runs, how much of the wind is square
-//                        to the bar, and which way the two pushes point
-//   Wind force           the pitch, and steeply the level
-//   Listening direction  where the listener faces, with the bars straight
-//                        ahead: which of the two pushes is heard
-//
-// Ring is for a bar that has a note of its own.  A stretched wire, a tube,
-// a taut strap: when the eddies come near one of its overtones the bar joins
-// in, and then it is the bar that keeps time and the eddies follow.  The
-// tone stops sliding and climbs the overtones of Note one step at a time as
-// the wind rises, which is the aeolian harp, and telegraph wires in frost.
-
-meta { rate = 48000; channels = 2; }
+meta { rate = 48000; channels = 2; visualizer = "eddies"; }
 
 use gale, turb, carry, ears, cosd, sind, beaufort from "wind";
+use sat, turns, bell, speck, add from "wind";
 
-const NU = 0.000015;                      // how readily air shears, m2/s
+const NU = 0.000015;
 const BARS = 5;
 
 graph aeolian(u, from) {
   param look     = 0    [0..360]       "Heard Facing";
   param distance = 5    [1..200]       "Distance m";
   param thick    = 6    [0.5..60]      "Thickness mm";
-  param spread   = 0.04 [0..0.6]       "Spread";        // how unlike the bars are in thickness
+  param spread   = 0.04 [0..0.6]       "Spread";
   param length   = 1.2  [0.1..50]      "Length m";
-  param tilt     = 0    [0..90]        "Tilt";          // 0 upright, 90 level
-  param runs     = 90   [0..180]       "Runs";          // the compass line a tilted bar lies along
-  param above    = 0    [-20..20]      "Above m";       // how far the bars are above the listener's ears
-  param ring     = 0    [0..1]         "Ring";          // how far the bar's own note takes over
-  param keynote  = 55hz [10hz..400hz]  "Note";          // the bar's lowest note
+  param tilt     = 0    [0..90]        "Tilt";
+  param runs     = 90   [0..180]       "Runs";
+  param above    = 0    [-20..20]      "Above m";
+  param ring     = 0    [0..1]         "Ring";
+  param keynote  = 55hz [10hz..400hz]  "Note";
 
-  // East, north, up.  The bar, the way the wind goes, and the part of the
-  // wind that is square to the bar.
   ax = sind(tilt) * sind(runs);
   ay = sind(tilt) * cosd(runs);
   az = cosd(tilt);
@@ -73,8 +29,6 @@ graph aeolian(u, from) {
   nz = -wa * az;
   square = sqrt(max(nx * nx + ny * ny + nz * nz, 0.0001));
 
-  // The way to the listener, and how much of each push points there.  The
-  // sideways push is square to the bar and to the wind.
   flat = max(distance, 0.1);
   far  = sqrt(flat * flat + above * above);
   rx   = -sind(look) * flat / far;
@@ -83,9 +37,6 @@ graph aeolian(u, from) {
   side = ((-az * wy) * rx + (az * wx) * ry + (ax * wy - ay * wx) * rz) / square;
   back = (nx * rx + ny * ry + nz * rz) / square;
 
-  // One bar.  Each has the wind of its own place, a few percent from its
-  // neighbours', so a row of like bars is a cluster and not one tone.  The
-  // eddies of a thick bar in a fast wind are ragged and the tone is wide.
   def strand(k: c) {
     d     = thick / 1000 * (1 + spread * (k - 2) / 2);
     un    = max(u, 0) * square * (1 + 0.05 * turb(max(u, 1) / 3 * 1hz, 300 + 31 * k));
@@ -94,9 +45,9 @@ graph aeolian(u, from) {
     held  = max(round(free / keynote), 1) * keynote;
     f     = clamp(onepole(lerp(free, held, ring), 25hz), 20, 16000);
     q     = (10 + 40 / (1 + re / 8000)) * (1 + 3 * ring);
-    whole = if re > 47 then 1 else 0;                         // below this the wake is smooth and silent
+    whole = if re > 47 then 1 else 0;
     cube  = (un / 10) * (un / 10) * (un / 10);
-    push  = whole * cube / (1 + cube / 6) * sqrt(d / 0.006);       // eased above a gale, to keep a hurricane on the scale
+    push  = whole * cube / (1 + cube / 6) * sqrt(d / 0.006);
     tone  = svf(noise(310 + 7 * k), f, q).band / sqrt(pi * f * q / (3 * sr));
     oct   = svf(noise(311 + 7 * k), 2 * f, q).band / sqrt(pi * 2 * f * q / (3 * sr));
     return push * (side * tone + 0.2 * back * oct);
@@ -110,7 +61,6 @@ graph aeolian(u, from) {
   out param octave = abs(back).peak [0..1];
 }
 
-// ---- on its own -------------------------------------------------------------------
 param wind "Wind" {
   direction = 0    [0..360]  "Direction";
   force     = 12   [0..40]   "Force";
@@ -124,9 +74,70 @@ param volume = 0db [-60db..12db] "Volume" : gain;
 w     = gale(wind.force, wind.direction, wind.gusts, 1);
 bars  = aeolian(w.speed, w.from, look = listen.direction);
 out   = ears(bars * volume, 0);
+tap bars * volume, w.speed, bars.pitch, bars.note, bars.octave -> eddies;
 
 meter speed  = w.speed.peak [0..60]            as "Speed";
 meter scale  = beaufort(w.speed.peak) [0..12]  as "Beaufort";
 meter pitch  = bars.pitch [0..20000]           as "Pitch Hz";
 meter note   = bars.note [0..1]                as "Note Heard";
 meter octave = bars.octave [0..1]              as "Octave Heard";
+
+const TRAIL = 9;
+
+viz eddies 512x256 (heard, speed, pitch, note, octave) {
+  state beat = 0;
+  state run  = 0;
+  state ex[TRAIL] = 0;
+  state ey[TRAIL] = 0;
+  state es[TRAIL] = 0;
+  state ew[TRAIL] = 0;
+  state gx[TRAIL * W] = 0;
+  state gy[TRAIL] = 0;
+
+  u    = max(speed[n - 1], 0);
+  loud = smooth(sat((db(max(max(i < n) abs(heard[i]), 0.00001)) + 62) / 50), 30ms, 200ms);
+  beat = beat + min(pitch[n - 1] / 330, 5) / fps;
+  run  = run + u / fps;
+
+  BX   = 112;
+  BY   = 128;
+  R    = 17;
+  STEP = 50;
+  whole = floor(2 * beat);
+  for j in 0..TRAIL {
+    age   = j + 2 * beat - whole;
+    ex[j] = BX + 14 + STEP * age;
+    es[j] = (if (whole - j + 1000 * TRAIL) % 2 < 1 then 1 else -1) * sat(age * 1.4) * exp(-0.09 * age) * sat(u / 3);
+    ey[j] = BY - 15 * (if es[j] > 0 then 1 else -1) * (1 + 0.05 * age);
+    ew[j] = 1 / (17 + 2.4 * age);
+    for x in 0..W { gx[x * TRAIL + j] = es[j] * exp(-((x - ex[j]) * ew[j]) ^ 2); }
+  }
+
+  for y in 0..H {
+    for j in 0..TRAIL { gy[j] = exp(-((y - ey[j]) * ew[j]) ^ 2); }
+    for x in 0..W {
+      spin = sum(j < TRAIL) gx[x * TRAIL + j] * gy[j];
+      dx   = x - BX;
+      dy   = y - BY;
+      dd   = dx * dx + dy * dy;
+      hug  = sat(1.2 - dx / 60) * R * R / max(dd, R * R);
+      row  = (dy * (1 - hug) - 27 * spin) / 8;
+      dash = 0.35 + 0.65 * turns((x + 24 * spin) * 0.008 - run * 0.07 + speck(floor(row), 9)) ^ 2;
+      wire = bell((turns(row) - 0.5) * 5) * dash;
+      d    = sqrt(dd) + 0.1;
+      wave = 0.5 + 0.5 * cos(d * 0.2 - 2 * tau * beat);
+      lobe = note[n - 1] * (dy / d) ^ 2 + 0.6 * octave[n - 1] * (dx / d) ^ 2 * (0.5 + 0.5 * cos(d * 0.4 - 4 * tau * beat)) / max(wave, 0.3);
+      song = #ffc860 * (loud * lobe * wave * wave * exp(-d / 150) * sat((d - R) / 10));
+      roll = mix(#ff5a4a, #3fb4ff, if spin > 0 then 0 else 1) * (0.55 * abs(spin) ^ 1.3);
+      smoke = #d8ecf8 * (wire * (0.22 + 0.6 * abs(spin)));
+      bar  = mix(#e8d8b8, #5a4a38, sat((dx + dy + 20) / 40));
+      px(x, y, if d < R then bar else if d < R + 1.5 then #05070c else add(add(#070c16, smoke), add(roll, song)));
+    }
+  }
+  text(8, 6, "ACROSS THE FLOW: THE NOTE");
+  text(8, 18, "ALONG IT: ITS OCTAVE");
+  rect(414 .. 504, 8 .. 12, #1b2436);
+  rect(414 .. 414 + 90 * sat(note[n - 1]), 8 .. 12, #ffc860);
+  rect(414 .. 504, 20 .. 24, #1b2436);
+  rect(414 .. 414 + 90 * sat(octave[n - 1]), 20 .. 24, #ffc860);
+}

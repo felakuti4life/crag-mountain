@@ -1,98 +1,59 @@
-// saxophone.tap: an alto saxophone.
-//
-// A reed on a cone (`reed_cone` in breath.tap).  A cone has every
-// harmonic, so this has none of the clarinet's hollowness; the cone is
-// wide, its holes are large and stop sending the wave back above 850 Hz,
-// and that low ceiling is the instrument's round sound.
-//
-// The reed stands where the cone is cut off, a fifth of a metre short of
-// its point, and the missing tip is a short pipe beside it.  The reed
-// shuts once a cycle for as long as the tip's share of it: a pulse train in
-// the mouthpiece, narrow on the low notes and wide on the high ones, which
-// is why the bottom of a saxophone buzzes and the top sings.
-//
-// A cone will not be played as a clarinet is.  With the lip held still it
-// stays silent until the breath is nearly half the pressure that shuts the
-// reed, then starts at full voice, and with a little more breath its low
-// notes break to the octave.  A player learns to open the lip as the breath
-// rises.  That is in the graph: the lip follows the breath, the reed opens
-// wider with it, and loudness is how hard the two are pushed together.
-// Below "Softest kPa" the lip follows no further and the note stops.
-//
-// The registers are the instrument's.  Up to the E above middle C a note
-// is the lowest way its bore can sound; from F up it is the second way of
-// the bore an octave below, with the octave hole open half way along.  So
-// the low notes can be made to break (blow past what the lip was set for
-// with "Overblow", or bite), the octave key can be held open or shut
-// against the fingering, a slack lip bends a note down and a lip too loose
-// on the reed squeals.
-meta { rate = 48000; channels = 2; }
+meta { rate = 48000; channels = 2; visualizer = "brass"; }
 
 use "utility/music_note";
 use reed_cone, lap_open, walls, fingers, gusts, leak, spit, player, mouthed, heard, swayed, loudness from "breath";
 use ears from "../wind/wind";
+use sat, turns, ramp, bell, speck, add, along, past from "../wind/wind";
 
 def saxophone_mode(k) = if k < 64.5 then 1 else 2;
 def saxophone_hz(k)   = 440 * 2 ^ ((k - 69) / 12);
 def saxophone_keep(k) = walls(saxophone_hz(k), max(saxophone_mode(k) * 343 / (2 * saxophone_hz(k)) - 0.2, 0.01), 0.004);
 
-// The reed's pull on the pitch, measured register by register and taken out.
 def saxophone_tune(k) {
   j = (k - 49) / 12;
   return if k < 64.5 then ((7.559 * j - 21.627) * j + 33.617) * j - 6.77 else (15.1 * (j - 1.333) - 10.14) * (j - 1.333) + 1.77;
 }
 
-// A reed that swings wider plays flatter, the more the shorter the tube: cents to put back for
-// each e-fold the opening is from a mezzo-forte's, measured note by note as the tuning was.
 def saxophone_pull(k, loose) = loose * (if loose < 0 then 28 + 2.3 * (k - 59) else (if k < 64.5 then 10 + 4 * (k - 50) else 59 + 5.2 * (k - 69)));
 
-// breath: kPa.  note: the key fingered (sounding pitch: 49 is the alto's lowest).  tongue: 1
-// while the tongue is on the reed.  bend: cents.  jaw: the jaw, added to
-// "Bite": a player's is never quite still, and a saxophone's vibrato is made with it.
-// aim: the breath the lip is set for, kPa: the one that was meant, without its
-// tremors, its vibrato, or its coming and going at the ends of a note.  throat: the
-// mouth behind the reed, about 1 either way as its shape changes.  ease: how far the
-// note should have died away by now, dB (`shut` of the player): the breath and what
-// would hold the reed shut fall together by so much, and the reed goes on beating as
-// they do.
 graph saxophone(breath, note, tongue, bend, jaw, aim, throat, ease) {
-  param look     = 0      [0..360]       "Heard From";      // round from where the bell points
+  param look     = 0      [0..360]       "Heard From";
   param distance = 1      [0.3..30]      "Distance m";
-  param soft     = 1.6    [1..3]         "Softest kPa";     // the least breath the lip will follow
-  param gape     = 1.2    [0.8..2 ]       "Reed Opening";    // a wide tip opening: a saxophone's is several times a clarinet's
-  param bite     = 0      [-1..1]        "Bite";            // the jaw: up closes the tip and sharpens, down opens it and flattens
-  param hold     = 1      [0.05..1.5]    "Lip On Reed";     // how much of the reed's own ringing the lip takes out
-  param force    = 0      [-1..1]        "Overblow";        // the breath against what the lip was set for: half as hard to twice
+  param soft     = 1.6    [1..3]         "Softest kPa";
+  param gape     = 1.2    [0.8..2 ]       "Reed Opening";
+  param bite     = 0      [-1..1]        "Bite";
+  param hold     = 1      [0.05..1.5]    "Lip On Reed";
+  param force    = 0      [-1..1]        "Overblow";
   param holes    = 850hz  [500hz..2khz]  "Holes";
-  param air      = 0.016  [0..0.5]       "Air";             // the roughness of the air through the slit
-  param register = 0      [-1..1]        "Octave Key";      // up opens the octave hole on a low note, down shuts it on a high one
+  param air      = 0.016  [0..0.5]       "Air";
+  param register = 0      [-1..1]        "Octave Key";
   param keys     = 0.35   [0..1]         "Key Noise";
-  param finger   = 10     [3..80]        "Finger ms";       // how long a change of fingering takes
-  param mouth    = 0.5    [0..1]         "Mouth";           // how much the player's mouth, behind the reed, moves the tone about
-  param trim     = 0      [-100..100]    "Trim";            // cents
+  param finger   = 10     [3..80]        "Finger ms";
+  param mouth    = 0.5    [0..1]         "Mouth";
+  param trim     = 0      [-100..100]    "Trim";
 
   fg    = fingers(note, finger / 1000, 33);
   grip  = audio(bite) + audio(jaw);
-  hard  = max(audio(aim), soft);                            // what the lip is set for: the breath that was meant, not its tremors
-  loose = 0.55 * log(hard / 3);                              // louder, the lip lets the reed swing wider: that is where the edge in the tone comes from
-  cents = trim + audio(bend) + saxophone_pull(audio(note), loose);   // (and the pitch it would cost is the player's to hold)
-  lip   = hard / 0.45 * (1 - 0.4 * grip);                    // the pressure that shuts the reed, kept at a little over twice the breath
-  wide  = gape * 1.056 * exp(loose) * (1 - 0.3 * grip) * max(1 - 0.8 * audio(jaw), 0.1);   // a jaw that moves opens and shuts the tip more than one that is set
-  tip   = onepole(min(2 * 0.2 * sr / 343, 0.3 * sr / saxophone_hz(fg.now)), 60hz);       // the missing point, as a trip in samples
+  hard  = max(audio(aim), soft);
+  loose = 0.55 * log(hard / 3);
+  cents = trim + audio(bend) + saxophone_pull(audio(note), loose);
+  lip   = hard / 0.45 * (1 - 0.4 * grip);
+  wide  = gape * 1.056 * exp(loose) * (1 - 0.3 * grip) * max(1 - 0.8 * audio(jaw), 0.1);
+  tip   = onepole(min(2 * 0.2 * sr / 343, 0.3 * sr / saxophone_hz(fg.now)), 60hz);
   lap   = lap_open(saxophone_hz(fg.now), saxophone_mode(fg.now), saxophone_keep(fg.now), holes, saxophone_tune(fg.now) + cents);
   was   = lap_open(saxophone_hz(fg.was), saxophone_mode(fg.was), saxophone_keep(fg.was), holes, saxophone_tune(fg.was) + cents);
   near  = max(lap / max(saxophone_mode(fg.now), 2) - tip, 2);
   nearw = max(was / max(saxophone_mode(fg.was), 2) - tip, 2);
   vent  = clamp(lerp(if saxophone_mode(fg.was) > 1.5 then 1 else 0, if saxophone_mode(fg.now) > 1.5 then 1 else 0, fg.share) + register, 0, 1);
   pop   = 2.7 * keys * onepole(fg.knock, 900hz);
-  rough = noise(12);                                              // a saxophone's air is rough between 1 and 4 kHz, and comes in gusts
+  rough = noise(12);
   hiss  = air * gusts(0.35, 150hz, 14) * 12 * svf(svf(svf(rough, 2800hz, 0.6).band, 3400hz, 0.9).low, 3800hz, 0.7).low;
-  fade  = exp(-0.1151 * onepole(audio(ease), 50hz));                       // a note let go: `ease` dB down
-  stop  = max(audio(tongue), 0.9 * saxophone_shut(fg.now) * (1 - sqrt(fade)));    // the lips close on the reed, short of where it would give up
+  fade  = exp(-0.1151 * onepole(audio(ease), 50hz));
+  stop  = max(audio(tongue), 0.9 * saxophone_shut(fg.now) * (1 - sqrt(fade)));
   r     = reed_cone(breath * fade * 2 ^ audio(force), lap, was, fg.share, tip, near, nearw, 0.5 * vent, 400hz, stop, saxophone_keep(fg.now),
                     lip * fade, wide, 2200 * (1 + 0.4 * grip), 0.5 * (1 - 0.7 * grip) * hold, holes, hiss, pop, 12);
   clack = 0.5 * keys * fg.knock * (onepole(noise(33 + 1), 5khz) - onepole(noise(33 + 1), 1200hz));
-  stray = 2 * air * gusts(0.3, 2hz, 17) * fade * leak(sqrt(3 * max(breath, 0)), audio(tongue), 1500hz, 5khz, 16);   // the air that does not beat with the reed: it hardly grows with the note
+  stray = 2 * air * gusts(0.3, 2hz, 17) * fade * leak(sqrt(3 * max(breath, 0)), audio(tongue), 1500hz, 5khz, 16);
   tick  = 0.04 * breath * spit(tongue, 15);
   said  = mouthed(r.out, 420hz, 1000hz, mouth, throat, 7 * audio(jaw));
   out   = heard(said + clack + stray + tick, look, 0.12, distance) * 0.025;
@@ -101,12 +62,9 @@ graph saxophone(breath, note, tongue, bend, jaw, aim, throat, ease) {
   out param opening  = r.open.peak [0..1.5];
 }
 
-// How far the lips can close on the reed before a soft note gives up.  As a
-// note dies away they close most of the way there, and the tone darkens.
 def saxophone_shut(note) =
   if note < 64 then 0.62 else max(0.485 - 0.0245 * (note - 64), 0.05);
 
-// The breath a player gives a note.
 def saxophone_breath(loud, note) = 1.7 + 5.3 * loud * loud;
 
 event note_on:  music_note midi note_on;
@@ -116,17 +74,17 @@ param play "Player" {
   blow    = off               "Blow";
   note    = 58   [49..80]     "Note" : int;
   dynamic = 0.5  [0..1]       "Dynamic";
-  swell   = 0.5  [0..1]       "Swell" midi cc 11;           // the dynamic, moved while a note is held
-  tongue  = 0.5  [0..1]       "Tongue";                     // 0 a breath attack, 1 a hard "t"
+  swell   = 0.5  [0..1]       "Swell" midi cc 11;
+  tongue  = 0.5  [0..1]       "Tongue";
   vibrato = 0.1  [0..1]       "Vibrato" midi cc 1;
   rate    = 5.3  [3..8]       "Vibrato Hz";
-  delay   = 0.8  [0..2]       "Vibrato After";              // seconds into a note before the vibrato comes
-  bend    = 0    [-1..1]      "Bend" midi bend;             // the jaw, or the lips rolled: down further than up
-  scoop   = 0.3  [0..1]       "Scoop";                      // how far under a note the jaw starts it: a chorale's 10 cents, a jazz solo's 30, and now and then far more
-  flutter = 0    [0..1]       "Flutter";                    // the tongue rolled: "rrr"
-  growl   = 0    [0..1]       "Growl";                      // the player's voice in the breath
-  life    = 0.5  [0..1]       "Unsteadiness";               // how far the breath, the lips and the tongue are from a machine's: 0 is the machine
-  breaths = 0.5  [0..1]       "Breaths";                    // the breath taken between phrases
+  delay   = 0.8  [0..2]       "Vibrato After";
+  bend    = 0    [-1..1]      "Bend" midi bend;
+  scoop   = 0.3  [0..1]       "Scoop";
+  flutter = 0    [0..1]       "Flutter";
+  growl   = 0    [0..1]       "Growl";
+  life    = 0.5  [0..1]       "Unsteadiness";
+  breaths = 0.5  [0..1]       "Breaths";
 }
 param listen "Listening" {
   from     = 30  [0..360]     "Heard From";
@@ -135,13 +93,11 @@ param listen "Listening" {
 }
 param volume = 0db [-60db..12db] "Volume" : gain;
 
-state pitch  = 58;    // the key that sounds
-state level  = 0.5;   // how hard it was struck
-state gate   = 0;     // 1 while it is held
-state played = 0;     // 1 once a keyboard has been heard from
+state pitch  = 58;
+state level  = 0.5;
+state gate   = 0;
+state played = 0;
 
-// A key pressed while another is down is a slur; a key pressed after a gap
-// is tongued.
 on note_on n {
   if n.velocity > 0 {
     pitch  = n.pitch;
@@ -161,13 +117,156 @@ key  = if played > 0 then pitch else play.note;
 loud = clamp((if played > 0 then level else play.dynamic) * (0.5 + play.swell), 0, 1);
 b    = player(held, key, 0.06, 0.014, 0.1, 0.6, play.tongue, play.vibrato, play.rate, play.delay, play.flutter, play.growl, play.life, -1.2, 0.07 * (0.5 + loud), 1, 1);
 want = onepole(saxophone_breath(clamp(loud + 0.055 * (b.swell + 1.5 * b.stir + 0.6 * b.shake), 0, 1) * b.wane, key), 12hz);
-kpa  = want * b.blow;   // the player's swells are dynamics
-dip  = 30 * play.scoop * b.start * (if b.dice > 0.67 then 2.5 else 1);     // a note in three is scooped from well under
-c    = saxophone(kpa * (1 - 0.1 * b.sway), key, b.seal, 25 * b.sway - dip + 200 * play.bend * (if play.bend < 0 then 1 else 0.3), 0.1 * b.lip + 0.4 * b.sway, want, b.throat, b.shut,   // the vibrato is the jaw's
+kpa  = want * b.blow;
+dip  = 30 * play.scoop * b.start * (if b.dice > 0.67 then 2.5 else 1);
+c    = saxophone(kpa * (1 - 0.1 * b.sway), key, b.seal, 25 * b.sway - dip + 200 * play.bend * (if play.bend < 0 then 1 else 0.3), 0.1 * b.lip + 0.4 * b.sway, want, b.throat, b.shut,
         look = listen.from, distance = listen.distance);
 gasp = b.gasp * play.breaths / max(listen.distance, 0.3);
 out  = ears(swayed(c + 0.0017 * gasp, play.life, 71) * volume, listen.place);
+tap c * volume, key, kpa, c.opening -> brass;
 
 meter breath   = kpa.peak [0..15]    as "Breath kPa";
 meter sounding = c.sounding [0..12]    as "In The Mouthpiece";
 meter reed     = c.opening [0..1.5]  as "Reed";
+
+const JOINTS = 60;
+
+viz brass 512x256 (heard, note, press, opening) {
+  state begun = 0;
+  state cx[JOINTS] = 0;
+  state cy[JOINTS] = 0;
+  state cr[JOINTS] = 0;
+  state way[W * H] = 0;
+  state off_[W * H] = 0;
+  state lean[W * H] = 0;
+  state best = 0;
+  state who  = 0;
+  state beat = 0;
+  state run  = 0;
+
+  arc2(a, b, c, t) = (1 - t) * (1 - t) * a + 2 * t * (1 - t) * b + t * t * c;
+  cxs(t) = if t < 0.18 then arc2(120, 176, 222, t / 0.18) else if t < 0.56 then lerp(222, 232, (t - 0.18) / 0.38)
+           else if t < 0.74 then 263 - 31 * cos(pi * (t - 0.56) / 0.18) else arc2(294, 298, 338, (t - 0.74) / 0.26);
+  cys(t) = if t < 0.18 then arc2(62, 6, 42, t / 0.18) else if t < 0.56 then lerp(42, 180, (t - 0.18) / 0.38)
+           else if t < 0.74 then 180 + 31 * sin(pi * (t - 0.56) / 0.18) else arc2(180, 118, 88, (t - 0.74) / 0.26);
+  crs(t) = 3.5 + 17 * t + 17 * ramp(0.84, 1, t) ^ 1.5;
+
+  if begun < 1 {
+    for j in 0..JOINTS {
+      cx[j] = cxs(j / (JOINTS - 1));
+      cy[j] = cys(j / (JOINTS - 1));
+      cr[j] = crs(j / (JOINTS - 1));
+    }
+    for y in 0..H {
+      for x in 0..W {
+        best = 9999;
+        who  = 0;
+        for j in 0..JOINTS - 1 {
+          t = along(x, y, cx[j], cy[j], cx[j + 1], cy[j + 1]);
+          e = past(x, y, cx[j], cy[j], cx[j + 1], cy[j + 1], t) - lerp(cr[j], cr[j + 1], t);
+          if e < best {
+            best = e;
+            who  = j + t;
+          }
+        }
+        j  = min(floor(who), JOINTS - 2);
+        t  = who - j;
+        tx = (x - lerp(cx[j], cx[j + 1], t)) * 0.75 - (y - lerp(cy[j], cy[j + 1], t)) * 0.65;
+        ex = cx[JOINTS - 1];
+        ey = cy[JOINTS - 1];
+        a  = (x - ex) * 0.8 - (y - ey) * 0.6;
+        b  = (x - ex) * 0.6 + (y - ey) * 0.8;
+        r  = cr[JOINTS - 1];
+        lens = sqrt((a / 0.42) ^ 2 + b * b) - r;
+        way[y * W + x]  = if lens < 0 && a > -30 then 2 else who / (JOINTS - 1);
+        off_[y * W + x] = if a > 0 && who > JOINTS - 4 then lens else min(best, lens);
+        lean[y * W + x] = if lens < 0 then (lens + r) / r else tx / lerp(cr[j], cr[j + 1], t);
+      }
+    }
+  }
+  begun = 1;
+
+  loud  = smooth(sat((db(max(max(i < n) abs(heard[i]), 0.00001)) + 54) / 46), 15ms, 140ms);
+  high  = if note[n - 1] < 64.5 then 0 else 1;
+  mode  = 1 + high;
+  hz    = saxophone_hz(note[n - 1]);
+  long  = smooth(clamp(mode * 343 / (2 * hz) / 1.28, 0.15, 1), 25ms, 25ms);
+  puff_ = smooth(sat(press[n - 1] / 7), 20ms, 80ms);
+  beat  = beat + 1.1hz / fps;
+  run   = run + 1 / fps;
+  swing = cos(tau * beat);
+
+  for y in 0..H {
+    for x in 0..W {
+      c    = y * W + x;
+      e    = off_[c];
+      s    = way[c];
+      l    = lean[c];
+      haze = 0.5 + 0.28 * sin(x * 0.012 + 2.4 * sin(y * 0.017 - run * 0.22) + run * 0.13) + 0.22 * sin(y * 0.03 + x * 0.021 + 2 * sin(x * 0.01 + run * 0.17));
+      beam = sat(1 - abs(x - 300 - 0.35 * y) / (24 + 0.5 * y));
+      club = add(add(mix(#120a20, #1c0c14, y / H), #503068 * (0.5 * haze * haze)), #ffb868 * (0.26 * beam * beam * (0.5 + haze) * (1 - 0.5 * y / H)));
+      bx   = x - 338;
+      by   = y - 88;
+      d    = sqrt(bx * bx + by * by);
+      face = sat((bx * 0.62 - by * 0.78) / (d + 1) + 0.25);
+      ring = #ffc050 * (loud * face * (0.5 + 0.5 * sin(d * 0.16 - 2 * tau * beat)) ^ 2 * exp(-d / 120) * 0.8);
+      halo = #ff9a30 * (0.42 * loud * exp(-max(e, 0) / 14));
+
+      p    = sin(mode * pi * s / long) * exp(-1.1 * s) * 1.7 * (if s < long then 1 else 0.12);
+      gold = mix(mix(#5a3008, #c88420, sat(0.5 + 0.7 * l)), #fff0b0, sat(1.6 * l - 0.5) ^ 2);
+      warm = mix(#ff5a20, #fff2c0, 0.5 + 0.5 * swing * p) * (0.75 * loud * abs(p) * bell(l * 1.5) * (0.3 + 0.7 * abs(swing)));
+      cork = if s < 0.045 then 1 else 0;
+      mouth = if s > 1.5 then 1 else 0;
+      rim  = sat(1 + e) ;
+      metal = add(if cork > 0 then mix(#1a1a20, #5a5a66, sat(0.5 + l)) else gold, warm);
+      throat = if l > 0.9 then mix(#a86a18, #fff0b0, sat(0.5 + (x - 338) / 40)) else add(mix(#0e0502, #7a4410, l), #ffb050 * (loud * (1 - 0.7 * l)));
+      deep = if mouth > 0 then throat else metal;
+      px(x, y, if e < 0 then deep * (1 - 0.45 * rim) else add(add(club, halo), ring));
+    }
+  }
+
+  for i in 0..11 {
+    t    = 0.24 + 0.05 * i;
+    j    = floor(t * (JOINTS - 1));
+    kx   = cx[j] + (if i % 2 == 0 then 2 else -1);
+    ky   = cy[j];
+    r    = 5.5 + 0.35 * i;
+    shut = if t < long - 0.03 then 1 else 0;
+    up_  = if shut > 0 then 0 else 4;
+    for y in 0..22 {
+      for x in 0..22 {
+        d = sqrt((x - 11) ^ 2 + ((y - 11) * 1.1) ^ 2);
+        if up_ > 0 && d < r - 1 { px(kx + x - 11, ky + y - 11, add(#1c0d04, #ffb050 * (loud * (1 - d / r)))); }
+        if d < r - 1 { px(kx + x - 11 + 1.6 * up_, ky + y - 11 - 0.6 * up_, if d < r * 0.5 then mix(#fff8f0, #d0b8c8, y / 22) else mix(#ffe090, #8a5410, y / 22)); }
+      }
+    }
+  }
+  if high > 0 { rect(214 .. 222, 24 .. 29, #fff2c0); text(228, 22, "OCTAVE KEY"); }
+
+  for y in 0..26 {
+    for x in 0..46 {
+      gap  = 2 + 7 * sat(opening[n - 1]) * (1 - 0.7 * loud * (0.5 + 0.5 * swing));
+      beak = if x > 6 && y < 13 && y > 13 - 0.3 * (x - 6) then 1 else 0;
+      reed = if x > 6 && y > 13 + gap * (1 - x / 46) && y < 16 + gap * (1 - x / 46) + 0.04 * x then 1 else 0;
+      dash = puff_ * turns(x * 0.06 - run * 3 + speck(y, 1)) ^ 2;
+      if beak > 0 { px(74 + x, 54 + y, #26262e); }
+      if reed > 0 { px(74 + x, 54 + y, #f0d890); }
+      if beak + reed < 1 && y >= 10 && y < 13 + gap { px(74 + x, 54 + y, add(#20122a, #c8ecff * dash)); }
+    }
+  }
+  for i in 0..26 {
+    w_ = turns(run * 0.9 + i / 26);
+    rect(8 + 66 * w_ .. 12 + 66 * w_, 66 + 9 * (speck(i, 4) - 0.5) * (1.4 - w_) .. 67 + 9 * (speck(i, 4) - 0.5) * (1.4 - w_), mix(#1a1024, #c8ecff, puff_ * w_));
+  }
+
+  state zero = 0;
+  zero = 0;
+  for j in 0..floor(n / 2) { if heard[j] <= 0 && heard[j + 1] > 0 && zero == 0 { zero = j + 1; } }
+  pk = max(max(i < n) abs(heard[i]), 0.003);
+  for x in 0..W {
+    v0 = 226 - 18 * heard[zero + floor(x * n * 0.5 / W)] / pk * loud;
+    v1 = 226 - 18 * heard[zero + floor((x + 1) * n * 0.5 / W)] / pk * loud;
+    vline(x, min(v0, v1) - 3 .. max(v0, v1) + 3, #7a2a5c);
+    vline(x, min(v0, v1) - 1 .. max(v0, v1) + 1, mix(#d060a0, #ffe0f4, loud));
+  }
+}

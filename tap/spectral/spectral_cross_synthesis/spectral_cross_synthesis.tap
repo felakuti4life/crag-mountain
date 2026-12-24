@@ -14,6 +14,5 @@ param dry_level = 0   [0..1];
 
 y = dry_level * a + wet_level * (a.fft * b.fft).ifft;
 
-// the picture: the two sounds as the fibres of an eye, and what was made of them as a ring between
 tap a, b, y -> iris;
 out = y;

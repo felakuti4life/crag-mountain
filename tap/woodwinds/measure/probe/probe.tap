@@ -1,15 +1,3 @@
-// probe.tap: the player of breath.tap with nothing to play on, for measuring.
-// `see` chooses what comes out, left and right:
-//   0  the breath in kPa / 10 (as a saxophone would be given it), and the
-//      tongue's seal
-//   1  the vibrato's sway, and the lips' wander / 4
-//   2  the breath taken in, and the breath's envelope
-//   3  the player's swell / 10 (dB), and the share of the breath blown
-//   4  the dynamic's stir / 4, and the breath's shake / 4
-//   5  the throat's wander / 4, and what is left of the dynamic as a note
-//      is let go
-//   6  how far down a note that was let go should be by now, dB, and the
-//      mark of a note's start
 meta { rate = 48000; channels = 2; }
 
 use "utility/music_note";

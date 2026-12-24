@@ -1,41 +1,14 @@
-// needle.tap: a gain-reduction meter with a needle, lit from behind.
-//
-// The needle rests at 0 on the right and swings left as the compressor
-// turns the signal down, over a scale of 20 dB whose last half is red.  It
-// has weight: it is a mass on a spring, so it lags a fast attack, overshoots
-// a little and settles, as the needle of a real meter does.  A thin red
-// needle stays at the deepest reduction of the last few seconds and creeps
-// back.  The lamp behind the face glows warmer the harder the compressor
-// works, and the lamp at the top lights while the input is over the
-// threshold.
-//
-// Either side is a ladder of lamps: the level in on the left, the level out
-// on the right, each with a hold lamp.  The amber bracket beside the right
-// ladder starts at the level in and ends at the level out, so its length is
-// the change in level, in the ladders' own scale.
-//
-// It reads four signals, a channel each:
-//
-//   dry     what goes in (for a ducker, the sidechain: what the detector hears)
-//   wet     what comes out
-//   gain    the gain the compressor applies, 1 for none
-//   thresh  the threshold, as an amplitude
-//
-// To use it from another graph:
-//
-//   use "../visualizers/needle";
-//   tap in, out, gr.lin, threshold -> needle;
 meta { rate = 48000; channels = 1; visualizer = "needle"; }
 
-const FULL  = 20;                         // dB of reduction at the left end of the scale
-const SWEEP = 0.68;                       // radians from the middle of the scale to either end
-const SPAN  = 48;                         // dB from the top of a ladder to its foot
+const FULL  = 20;
+const SWEEP = 0.68;
+const SPAN  = 48;
 
 viz needle 512x256 (dry, wet, gain, thresh) {
-  state pos = 0;                          // where the needle is, in dB of reduction
-  state vel = 0;                          // and how fast it is moving
-  state worst = 0;                        // the red needle
-  state pin = 0;                          // the hold lamps
+  state pos = 0;
+  state vel = 0;
+  state worst = 0;
+  state pin = 0;
   state pout = 0;
 
   sat(v)  = clamp(v, 0, 1);
@@ -44,24 +17,21 @@ viz needle 512x256 (dry, wet, gain, thresh) {
 
   ein  = lv(smooth(max(i < n) abs(dry[i]), 1ms, 120ms));
   eou  = lv(smooth(max(i < n) abs(wet[i]), 1ms, 120ms));
-  red  = -db(max(mean(i < n) gain[i], 0.0001));          // dB of reduction, 0 or more
+  red  = -db(max(mean(i < n) gain[i], 0.0001));
   over = smooth(if max(i < n) abs(dry[i]) > thresh[0] then 1 else 0, 0ms, 150ms);
-  work = smooth(sat(red / FULL), 20ms, 400ms);           // how hard it is working, for the lamp
+  work = smooth(sat(red / FULL), 20ms, 400ms);
 
-  // the needle: a spring of 5 Hz, a little under-damped, moved on in eight
-  // steps so that a slow frame rate cannot shake it loose
   dt = min(1 / (8 * fps), 0.005);
   for s in 0..8 {
     vel = clamp(vel + (990 * (red - pos) - 38 * vel) * dt, -900, 900);
     pos = clamp(pos + vel * dt, -3, FULL + 4);
   }
-  if pos != pos || vel != vel { pos = 0; vel = 0; }      // a needle that left the scale comes back
+  if pos != pos || vel != vel { pos = 0; vel = 0; }
   worst = max(pos, worst - 2.5 / fps);
   sink  = 0.3 / fps;
   pin   = max(ein, pin - sink);
   pout  = max(eou, pout - sink);
 
-  // the face, and the pivot below its lower edge
   FL = 84;
   FR = 428;
   FT = 18;
@@ -69,7 +39,6 @@ viz needle 512x256 (dry, wet, gain, thresh) {
   CX = 256;
   CY = 300;
   R  = 226;
-  // the direction of the scale at r dB of reduction: across, and up
   ang(r)  = SWEEP * (1 - 2 * clamp(r, -1.5, FULL + 2) / FULL);
   ax = sin(ang(pos));
   ay = -cos(ang(pos));
@@ -78,29 +47,24 @@ viz needle 512x256 (dry, wet, gain, thresh) {
   edge = sin(SWEEP);
 
   fill(#050507);
-  rect(FL - 8 .. FR + 8, FT - 8 .. FB + 26, #17181d);    // the bezel
+  rect(FL - 8 .. FR + 8, FT - 8 .. FB + 26, #17181d);
   rect(FL - 6 .. FR + 6, FT - 6 .. FB + 24, #0b0b0e);
 
-  lampc = mix(#ffb347, #ff5a2a, work);                   // amber, to red when it works hard
+  lampc = mix(#ffb347, #ff5a2a, work);
   for y in FT..FB {
     for x in FL..FR {
       dx  = x - CX;
       dy  = y - CY;
       d   = sqrt(dx * dx + dy * dy);
-      // the lamp: strongest low in the middle, falling off towards the corners
       lux = (0.2 + 0.5 * ein + 0.5 * work) * exp(-((x - CX) ^ 2 / 30000 + (y - FB) ^ 2 / 12000));
       paper = add(mix(#0d0b09, #2a1c0e, sat((y - FT) / (FB - FT))), lampc * (lux * 0.5));
-      // the scale: a band along the arc, amber for the first half, red beyond
       on_arc = abs(d - R) < 2.5 && abs(dx) < d * edge;
       band   = if dx < 0 then #ff4a30 else #ffcf7a;
-      // the needle and its shadow: how far along it, and how far to its side
       along  = dx * ax + dy * ay;
       side   = abs(dx * ay - dy * ax);
       shade  = abs((dx - 5) * ay - (dy - 5) * ax) < 2.2 && along > 70 && along < R + 10;
-      // the red needle, thinner and shorter
       walong = dx * wx + dy * wy;
       woff   = abs(dx * wy - dy * wx);
-      // a streak of light across the glass
       glass  = 0.05 * sat(1 - abs((x - FL) + (y - FT) * 1.6 - 230) / 40);
       c0 = if on_arc then band * (0.75 + 0.25 * work) else paper * (if shade then 0.55 else 1);
       c1 = if woff < 0.8 && walong > R - 34 && walong < R + 8 then #ff3020 else c0;
@@ -109,7 +73,6 @@ viz needle 512x256 (dry, wet, gain, thresh) {
     }
   }
 
-  // the marks: one every dB, longer every five, and a number at each of those
   for m in 0..FULL + 1 {
     s    = sin(ang(m));
     c    = cos(ang(m));
@@ -128,7 +91,6 @@ viz needle 512x256 (dry, wet, gain, thresh) {
   text(CX - 59, 150, "GAIN REDUCTION");
   text(CX - 7, 166, "DB");
 
-  // the lamp that says the input is over the threshold
   for y in FT + 4 .. FT + 20 {
     for x in FR - 24 .. FR - 8 {
       q = sqrt((x - (FR - 16)) ^ 2 + (y - (FT + 12)) ^ 2);
@@ -137,7 +99,6 @@ viz needle 512x256 (dry, wet, gain, thresh) {
   }
   text(FR - 62, FT + 8, "OVER");
 
-  // the ladders: in on the left, out on the right, and the hold lamps
   LT = 20;
   LB = 228;
   high = LB - LT;
@@ -149,14 +110,12 @@ viz needle 512x256 (dry, wet, gain, thresh) {
          if gap then #050507 else if v <= ein then lamp(v) else if abs(v - pin) < 0.02 then #f4f6ff else #12151c);
     rect(456 .. 492, y .. y + 1,
          if gap then #050507 else if v <= eou then lamp(v) else if abs(v - pout) < 0.02 then #f4f6ff else #12151c);
-    // the bracket: from the level in to the level out
     if (v <= ein && v > eou) || (v <= eou && v > ein) { rect(446 .. 450, y .. y + 1, if ein > eou then #ff8a2a else #5f8cff); }
   }
   text(30, LB + 8, "IN");
   text(462, LB + 8, "OUT");
 }
 
-// something to look at: a kick over a pad that swells, through a compressor
 lfo(f)  = 0.5 + 0.5 * sine(f);
 beat    = square(2hz) * 0.5 + 0.5;
 hit     = max(beat - beat.lpf(4hz), 0).lpf(60hz);

@@ -13,6 +13,5 @@ y = match type {
   square   => square(frequency, phase, 0.5),
 };
 
-// the picture: a strobe tuner, the frequency and one cycle of the wave
 tap y -> strobe;
 out = y;

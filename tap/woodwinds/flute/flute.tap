@@ -1,101 +1,58 @@
-// flute.tap: a concert flute.
-//
-// A jet from the lips across a hole onto its far edge, and a pipe open at
-// both ends (`flue_pipe` in breath.tap).  A flautist has two things a
-// recorder player has not: the distance from the lips to the edge, and the
-// size of the opening between the lips.  Both are in the graph, set as a
-// player sets them.
-//
-// The lips move toward the edge for a high note and for a soft one, so
-// that the jet's ride takes the same share of the period whatever is
-// played ("Lip").  That is why a flute stays in tune from soft to loud
-// where a recorder goes sharp, and why its breath runs from a fifth of a
-// kPa at the bottom to two at the top: about 0.8 Pa for each Hz of the
-// note, as measured on players.  The meter "Lips mm" shows the
-// distance: nine millimetres at the bottom, three at the top.
-//
-// The opening between the lips widens with the breath, and that is most
-// of the loudness.  Played softly the jet is thin, hardly reaches past the
-// edge either way, and the note is nearly a sine; played loud it is cut
-// clean in two each cycle and the low register gets its second and third
-// harmonics.  "Aim" is where the jet points: at the edge for the odd
-// harmonics, below it for the octave.
-//
-// The registers are the instrument's.  The bottom octave is the lowest way
-// each fingering can sound.  The second octave is the same fingerings blown
-// to their second way, by lips brought nearer the edge and a faster jet,
-// with a little help from a hole half way (a real flute opens one only for
-// its D and E flat); from the D above that the notes are the third way of
-// fingerings a twelfth down, with a hole open where that way has no
-// pressure.  The lips are set for the note and the dynamic and stay there:
-// blow harder than they were set for ("Overblow") and the note goes sharp,
-// then jumps the octave; blow softer and it sags and dies.  "Harmonic"
-// sets the lips for the octave of whatever is fingered.
-meta { rate = 48000; channels = 2; }
+meta { rate = 48000; channels = 2; visualizer = "split_jet"; }
 
 use "utility/music_note";
 use flue_pipe, lap_flue, node_flue, walls, fingers, gusts, puff, player, heard, swayed, loudness from "breath";
 use ears from "../wind/wind";
+use sat, turns, sign_of, ramp, bell, add from "../wind/wind";
 
 def flute_mode(k) = if k < 73.5 then 1 else (if k < 85.5 then 2 else 3);
 def flute_hz(k)   = 440 * 2 ^ ((k - 69) / 12);
 def flute_keep(k) = walls(flute_hz(k), flute_mode(k) * 343 / (2 * flute_hz(k)), 0.003);
 
-// Where the hole that lifts a fingering to its next register stands.
 def flute_node(k) = node_flue(flute_hz(k) * (if k < 73.5 then 2 else 1), 0.025);
 
-// The jet's pull on the pitch, measured register by register and taken out.
 def flute_tune(k) {
   j = (k - 60) / 12;
   return (((-1.762 * j + 0.746) * j - 1.557) * j - 11.858) * j - 10.468 + (if k > 85.5 then (29.1 * (j - 2.167) + 48.4) * (j - 2.167) + 44.3 else (if k > 73.5 then (13 * (j - 1.167) + 6.7) * (j - 1.167) + 12.7 else 0));
 }
 
-// breath: kPa.  note: the key fingered.  tongue: 1 while the tongue stops
-// the air.  bend: cents, for the lips rolled in or out.  lip: where the
-// lips aim, added to "Aim": a player's are never quite still.  aim: the
-// breath the lips are set for, kPa: the one that was meant, without its
-// vibrato or its coming and going at the ends of a note.
 graph flute(breath, note, tongue, bend, lip, aim) {
-  param look     = 0      [0..360]       "Heard From";      // round from the front of the player
+  param look     = 0      [0..360]       "Heard From";
   param distance = 1      [0.3..30]      "Distance m";
-  param cover    = 0.27   [0.15..0.45]   "Lip";             // the share of the period the jet's ride takes
+  param cover    = 0.27   [0.15..0.45]   "Lip";
   param lean     = 0.9    [-1..1.5]      "Aim";
-  param force    = 0      [-1..1]        "Overblow";        // the breath against what the lips were set for: an eighth as hard to eight times
-  param harmonic = 1      [1..3]         "Harmonic" : int;  // the lips set for a higher way the fingering can sound: 2 is the octave
-  param hiss     = 0.05   [0..1]         "Breath Noise";    // the jet's roughness, heard through the pipe
-  param air      = 0.14   [0..1]         "Air";             // and the part of it that never goes in
+  param force    = 0      [-1..1]        "Overblow";
+  param harmonic = 1      [1..3]         "Harmonic" : int;
+  param hiss     = 0.05   [0..1]         "Breath Noise";
+  param air      = 0.14   [0..1]         "Air";
   param chiff    = 1      [0..4]         "Chiff";
   param keys     = 0.35   [0..1]         "Key Noise";
-  param finger   = 10     [3..80]        "Finger ms";       // how long a change of fingering takes
-  param trim     = 0      [-200..200]    "Trim";            // cents
+  param finger   = 10     [3..80]        "Finger ms";
+  param trim     = 0      [-200..200]    "Trim";
 
   fg    = fingers(note, finger / 1000, 37);
   cents = trim + audio(bend);
   f     = flute_hz(fg.now) * harmonic;
-  calm  = max(audio(aim), 0.02);                            // what the lips are set for: the breath that was meant, not its vibrato
-  way   = clamp(cover * 0.4 * sqrt(2000 * calm / 1.2) / f, 0.002, 0.014);   // lips to edge, m
-  wide  = clamp(calm * harmonic / (0.0008 * f), 0.4, 1.6);             // the opening, against what the note usually gets
+  calm  = max(audio(aim), 0.02);
+  way   = clamp(cover * 0.4 * sqrt(2000 * calm / 1.2) / f, 0.002, 0.014);
+  wide  = clamp(calm * harmonic / (0.0008 * f), 0.4, 1.6);
   lap   = lap_flue(flute_hz(fg.now), flute_mode(fg.now), flute_keep(fg.now), 5khz, 0.025, flute_tune(fg.now) + cents);
   was   = lap_flue(flute_hz(fg.was), flute_mode(fg.was), flute_keep(fg.was), 5khz, 0.025, flute_tune(fg.was) + cents);
   vent  = lerp(if fg.was < 73.5 then 0 else 1, if fg.now < 73.5 then 0 else 1, fg.share);
   pop   = 130 * keys * onepole(fg.knock, 1500hz);
   open  = (1 - tongue) * (1 - tongue);
-  // A high note takes several times the breath of a low one, and a jet's air grows faster than its breath;
-  // but in flautists' lines the note stands 37 to 43 dB over the air from the bottom of the range to the
-  // top.  So above the F sharp of the second octave the air is held back, 6.5 dB for each octave.
   thin  = 2 ^ (-max(onepole(audio(note), 12hz) - 78, 0) * 0.09);
   p     = flue_pipe(breath * harmonic * 8 ^ audio(force) * open, f, lap, was, fg.share, flute_node(fg.now), flute_node(fg.was), 0.5 * vent, 1khz,
                     way, 10, lean + audio(lip), 0.02 * wide ^ 2.6, 0.2, 0.025, 0.3, chiff, hiss * thin * gusts(0.4, 4hz, 29), 5khz, flute_keep(fg.now), pop, 0, 22);
   clack = 20 * keys * fg.knock * (onepole(noise(38), 6khz) - onepole(noise(38), 2khz));
-  even  = clamp(calm / max(audio(breath), 0.05), 0.6, 1.6);        // the rush of air follows the breath that was meant more than its vibrato
-  out   = heard(p.out + 0.01 * air * p.wind * thin * even * gusts(0.45, 4hz, 28) * (1 + 8 * puff(tongue)) + clack, look, 0.02, distance) * 0.0007;   // the air spits as the tongue lets it go
+  even  = clamp(calm / max(audio(breath), 0.05), 0.6, 1.6);
+  out   = heard(p.out + 0.01 * air * p.wind * thin * even * gusts(0.45, 4hz, 28) * (1 + 8 * puff(tongue)) + clack, look, 0.02, distance) * 0.0007;
 
   out param sounding = (loudness(p.mouth) / 100).peak [0..1];
   out param ride     = p.ride.peak [0..1];
   out param lips     = (way * 1000).peak [0..14];
 }
 
-// The breath a player gives a note: it goes up with the pitch.
 def flute_breath(loud, note) = 0.0008 * 440 * 2 ^ ((note - 69) / 12) * (0.7 + 0.2 * clamp((note - 84) / 9, 0, 1) + (if note > 73.5 then 0.15 else 0) * (1 - loud) + (if note > 85.5 then 0.2 else 0) * (1 - loud) + 0.8 * loud);
 
 event note_on:  music_note midi note_on;
@@ -105,16 +62,16 @@ param play "Player" {
   blow    = off               "Blow";
   note    = 72   [60..96]     "Note" : int;
   dynamic = 0.5  [0..1]       "Dynamic";
-  swell   = 0.5  [0..1]       "Swell" midi cc 11;           // the dynamic, moved while a note is held
-  tongue  = 0.5  [0..1]       "Tongue";                     // 0 a breath attack, 1 a hard "t"
+  swell   = 0.5  [0..1]       "Swell" midi cc 11;
+  tongue  = 0.5  [0..1]       "Tongue";
   vibrato = 0.35 [0..1]       "Vibrato" midi cc 1;
   rate    = 4.8  [3..8]       "Vibrato Hz";
-  delay   = 0.1  [0..2]       "Vibrato After";              // seconds into a note before the vibrato comes
-  bend    = 0    [-1..1]      "Bend" midi bend;             // the jaw, or the lips rolled: down further than up
-  flutter = 0    [0..1]       "Flutter";                    // the tongue rolled: "rrr"
-  growl   = 0    [0..1]       "Growl";                      // the player's voice in the breath
-  life    = 0.5  [0..1]       "Unsteadiness";               // how far the breath, the lips and the tongue are from a machine's: 0 is the machine
-  breaths = 0.5  [0..1]       "Breaths";                    // the breath taken between phrases
+  delay   = 0.1  [0..2]       "Vibrato After";
+  bend    = 0    [-1..1]      "Bend" midi bend;
+  flutter = 0    [0..1]       "Flutter";
+  growl   = 0    [0..1]       "Growl";
+  life    = 0.5  [0..1]       "Unsteadiness";
+  breaths = 0.5  [0..1]       "Breaths";
 }
 param listen "Listening" {
   from     = 30  [0..360]     "Heard From";
@@ -123,13 +80,11 @@ param listen "Listening" {
 }
 param volume = 0db [-60db..12db] "Volume" : gain;
 
-state pitch  = 72;    // the key that sounds
-state level  = 0.5;   // how hard it was struck
-state gate   = 0;     // 1 while it is held
-state played = 0;     // 1 once a keyboard has been heard from
+state pitch  = 72;
+state level  = 0.5;
+state gate   = 0;
+state played = 0;
 
-// A key pressed while another is down is a slur; a key pressed after a gap
-// is tongued.
 on note_on n {
   if n.velocity > 0 {
     pitch  = n.pitch;
@@ -148,13 +103,108 @@ held = if played > 0 then gate else (if play.blow then 1 else 0);
 key  = if played > 0 then pitch else play.note;
 loud = clamp((if played > 0 then level else play.dynamic) * (0.5 + play.swell), 0, 1);
 b    = player(held, key, 0.07, 0.0049, 0.18, 0, play.tongue, play.vibrato, play.rate, play.delay, play.flutter, play.growl, 1.1 * play.life, 0.5, 0.13 * (0.5 + loud), 1);
-want = onepole(flute_breath(clamp(loud * exp(0.1 * (b.swell + 0.15 * b.stir)), 0, 1), key), 12hz);   // the player's swells are dynamics: a dB of them is a dB
+want = onepole(flute_breath(clamp(loud * exp(0.1 * (b.swell + 0.15 * b.stir)), 0, 1), key), 12hz);
 kpa  = want * b.blow;
-c    = flute(kpa * (1 + 0.3 * b.sway + 0.08 * b.shake), key, b.seal, 100 * play.bend * (if play.bend < 0 then 1 else 0.5) - 9 * b.start + 8 * b.sway, 0.045 * b.lip + 0.25 * b.sway, want * (1 + 0.012 * b.throat),   // a note starts a shade flat: the lips find it
+c    = flute(kpa * (1 + 0.3 * b.sway + 0.08 * b.shake), key, b.seal, 100 * play.bend * (if play.bend < 0 then 1 else 0.5) - 9 * b.start + 8 * b.sway, 0.045 * b.lip + 0.25 * b.sway, want * (1 + 0.012 * b.throat),
         look = listen.from, distance = listen.distance);
 gasp = b.gasp * play.breaths / max(listen.distance, 0.3);
 out  = ears(swayed(c + 0.0028 * gasp, 2 * play.life, 71) * volume, listen.place);
+tap c * volume, key, kpa, c.sounding, c.ride, c.lips, b.seal -> split_jet;
 
 meter breath   = kpa.peak [0..6]    as "Breath kPa";
 meter sounding = c.sounding [0..1]     as "In The Pipe";
 meter lips     = c.lips [0..14]      as "Lips mm";
+
+viz split_jet 512x256 (heard, note, press, sounding, ride, lips, seal) {
+  state beat = 0;
+  state run  = 0;
+
+  loud  = smooth(sat((db(max(max(i < n) abs(heard[i]), 0.00001)) + 54) / 46), 15ms, 140ms);
+  mode  = flute_mode(note[n - 1]);
+  hz    = flute_hz(note[n - 1]);
+  long  = smooth(mode * 343 / (2 * hz) / 0.66, 25ms, 25ms);
+  puff_ = smooth(sat(press[n - 1] / 2.2) ^ 0.5, 15ms, 60ms) * (1 - 0.9 * seal[n - 1]);
+  k     = smooth(clamp(ride[n - 1], 0.05, 1), 60ms, 60ms);
+  gap   = smooth(clamp(lips[n - 1], 2, 14), 50ms, 50ms);
+  beat  = beat + 1.4hz / fps;
+  run   = run + (0.1 + 2 * puff_) / fps;
+  swing = sin(tau * beat);
+
+  CX   = 262;
+  CY   = 142;
+  R    = 58;
+  EX   = 262;
+  EY   = 72;
+  LX   = EX - 24 - 7.5 * gap;
+  for y in 0..206 {
+    for x in 0..W {
+      dx   = x - CX;
+      dy   = y - CY;
+      d    = sqrt(dx * dx + dy * dy);
+      t    = (x - LX) / (EX - LX);
+      tt   = sat(t);
+      hole = if dy < 0 && abs(dx + 24) < 24 then 1 else 0;
+      flap = (2 + 17 * loud) * tt * tt * sin(tau * (beat - k * tt));
+      late = max(x - EX, 0);
+      side = 17 * loud * sin(tau * (beat - k));
+      lie  = 60 + 12 * tt + flap;
+      thin = 1.6 + 5.5 * tt * (0.4 + 0.6 * loud);
+      jet  = (if t > 0 && t <= 1 then 1 else 0) * bell((y - lie) / thin) * puff_;
+      over = ramp(0.9, 1.4, t) * puff_ * sat(0.5 - side / 26) * bell((y - 60 + 0.22 * late + 5 * sin(late * 0.09 - run * 7)) / (6 + 0.12 * late)) * exp(-late / 120);
+      into = ramp(0.75, 1.25, t) * (if d < R - 6 || hole > 0 then 1 else 0) * puff_ * sat(0.5 + side / 26) * bell((x - EX + 12 - 0.016 * (y - EY) ^ 2 + 5 * sin(y * 0.1 - run * 7)) / (8 + 0.12 * max(y - EY, 0))) * exp(-max(y - EY, 0) / 60);
+      grain = 0.62 + 0.38 * sin(x * 0.16 - run * 26 + 2 * sin(y * 0.4 + x * 0.03));
+
+      ringed = if d < R && d > R - 6 && hole < 1 then 1 else 0;
+      turned = (dx + 12) / 60;
+      plate = if hole < 1 && dy < 0 && abs(turned) < 1 && d < 71 && d > 71 - 6 * (1 - turned ^ 4) then 1 else 0;
+      riser = if hole < 1 && dy < 0 && d > R - 2 && d < 68 && abs(dx + 24) < 31 then 1 else 0;
+      swell = mix(#2458d8, #ffb648, 0.5 + 0.5 * swing);
+      room = if d < R - 6 then 1 else 0;
+
+      pale = mix(mix(#081422, #143048, x / W), #1c4458, 0.5 * bell((y - 40) / 60));
+      far  = sqrt((x - EX + 20) ^ 2 + (y - EY) ^ 2);
+      song = #9fe8ff * (0.42 * loud * (if y < 66 || d > R then 1 else 0) * (0.5 + 0.5 * sin(far * 0.17 - 2 * tau * beat)) ^ 3 * exp(-far / 150));
+      air  = add(pale, song);
+      bore = add(#050a12, swell * (0.55 * loud * abs(swing) * (1 - 0.6 * (d / R) ^ 2)));
+      steel = mix(#ffffff, #46566a, sat(0.42 + 0.42 * (dx * 0.5 + dy * 0.9) / R + 0.12 * sin(d * 1.1)));
+
+      lipu = 1 - ((x - LX + 26) / 27) ^ 2 - ((y - 42 - 0.18 * (x - LX + 26)) / 14) ^ 2;
+      lipd = 1 - ((x - LX + 26) / 30) ^ 2 - ((y - 76 + 0.16 * (x - LX + 26)) / 15) ^ 2;
+      cheek = LX - 34 + 34 * ramp(26, -8, y) + 14 * bell((y - 128) / 26) - 26 * ramp(140, 206, y) - x;
+      dark  = if cheek > 0 && y > 57 && y < 62 && x > LX - 60 then 1 else 0;
+      face_ = if lipu > 0 || lipd > 0 then 1 else 0;
+      skin = mix(#8a3a4a, #f0a0a0, sat(1.2 * max(lipu, lipd)));
+      base = if ringed + plate + riser > 0 then steel else if room > 0 then bore else air;
+      px(x, y, if face_ > 0 then skin else if dark > 0 then #240c14 else if cheek > 0 then mix(#e8a884, #6a3a34, sat(cheek / 90 + 0.12)) else add(base, #e8fbff * min((jet + 0.8 * over + 0.9 * into) * grain * 1.5, 1)));
+    }
+  }
+
+  TX = 16;
+  TE = 496;
+  END = TX + 14 + (TE - TX - 14) * long;
+  for y in 206..H {
+    for x in 0..W {
+      dy = (y - 232) / 13;
+      s  = (x - TX - 14) / (END - TX - 14);
+      p  = if s > 0 && s < 1 then sin(mode * pi * s) else 0;
+      in_ = if x > TX && x < TE && abs(dy) < 1 then 1 else 0;
+      tube = mix(#f4f8fc, #4a5a6c, sat(0.5 + 0.6 * dy)) * (0.62 + 0.5 * bell((dy + 0.45) / 0.2));
+      heat = mix(#2458d8, #ffb648, 0.5 + 0.5 * sign_of(p) * swing);
+      seen = mix(tube, heat, sat(abs(p) * loud * abs(swing) * 1.1) * bell(dy / 0.75));
+      px(x, y, if in_ > 0 then seen else mix(#0a1826, #060e18, (y - 206) / 50));
+    }
+  }
+  for i in 0..13 {
+    hx   = 176 + i * 24;
+    shut = if hx < END - 4 then 1 else 0;
+    for y in 0..17 {
+      for x in 0..17 {
+        d = sqrt((x - 8) ^ 2 + (y - 8) ^ 2);
+        if d < 7.5 { px(hx + x - 8, 224 + y, if d > 5.8 then #3a4858 else if shut > 0 then mix(#ffffff, #98a8b8, (x + y) / 32) else add(#0a1420, #ffc870 * (loud * (1 - d / 7)))); }
+      }
+    }
+  }
+  if mode < 1.5 { text(16, 208, "HALF A WAVE"); }
+  if mode > 1.5 && mode < 2.5 { text(16, 208, "A WHOLE WAVE"); }
+  if mode > 2.5 { text(16, 208, "A WAVE AND A HALF"); }
+}
