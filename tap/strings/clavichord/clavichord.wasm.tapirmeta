@@ -222,12 +222,11 @@
     {"name": "strings.lift", "type": "float", "index": 6, "lines": 12, "min": 0.000000e+00, "max": 1.000000e+00}
   ],
   "visualizers": [
-    {"name": "tangents", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 1536},
     {"name": "tap_clavichord_tangents", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 1536}
   ],
   "has_visualizer": true,
   "has_audio_output": true,
   "viz_width": 512,
   "viz_height": 256,
-  "compiled_with": "8259965"
+  "compiled_with": "dd0bda9"
 }

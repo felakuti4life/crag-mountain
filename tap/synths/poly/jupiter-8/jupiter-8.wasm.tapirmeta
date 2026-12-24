@@ -361,12 +361,11 @@
     {"name": "poly.bright", "type": "float", "index": 6, "lines": 8, "min": 0.000000e+00, "max": 1.000000e+00, "label": "Filter"}
   ],
   "visualizers": [
-    {"name": "wheel", "width": 512, "height": 256, "audio_capture": "stereo_pcm", "audio_buf_elems": 1024},
     {"name": "tap_jupiter_8_wheel", "width": 512, "height": 256, "audio_capture": "stereo_pcm", "audio_buf_elems": 1024}
   ],
   "has_visualizer": true,
   "has_audio_output": true,
   "viz_width": 512,
   "viz_height": 256,
-  "compiled_with": "8259965"
+  "compiled_with": "dd0bda9"
 }

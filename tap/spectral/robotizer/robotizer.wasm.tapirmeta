@@ -61,12 +61,11 @@
     }
   ],
   "visualizers": [
-    {"name": "mirror", "width": 512, "height": 256, "audio_capture": "stereo_pcm", "audio_buf_elems": 1024},
     {"name": "tap_robotizer_mirror", "width": 512, "height": 256, "audio_capture": "stereo_pcm", "audio_buf_elems": 1024}
   ],
   "has_visualizer": true,
   "has_audio_output": true,
   "viz_width": 512,
   "viz_height": 256,
-  "compiled_with": "8259965"
+  "compiled_with": "dd0bda9"
 }

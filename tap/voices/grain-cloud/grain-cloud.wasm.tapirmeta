@@ -115,12 +115,11 @@
     {"name": "cloud.side", "type": "float", "index": 3, "lines": 16, "min": 0.000000e+00, "max": 1.000000e+00, "label": "Side"}
   ],
   "visualizers": [
-    {"name": "swarm", "width": 512, "height": 256, "audio_capture": "stereo_pcm", "audio_buf_elems": 1024},
     {"name": "tap_grain_cloud_swarm", "width": 512, "height": 256, "audio_capture": "stereo_pcm", "audio_buf_elems": 1024}
   ],
   "has_visualizer": true,
   "has_audio_output": true,
   "viz_width": 512,
   "viz_height": 256,
-  "compiled_with": "8259965"
+  "compiled_with": "dd0bda9"
 }

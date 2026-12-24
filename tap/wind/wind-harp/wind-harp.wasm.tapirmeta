@@ -315,12 +315,11 @@
     {"name": "listen", "label": "Listening"}
   ],
   "visualizers": [
-    {"name": "sung_strings", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 7680},
     {"name": "tap_wind_harp_sung_strings", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 7680}
   ],
   "has_visualizer": true,
   "has_audio_output": true,
   "viz_width": 512,
   "viz_height": 256,
-  "compiled_with": "8259965"
+  "compiled_with": "dd0bda9"
 }
