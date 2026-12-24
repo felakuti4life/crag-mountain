@@ -1,0 +1,70 @@
+// multitap-delay-foa: a four-tap delay whose taps are placed in a sound field.
+//
+// A mono input goes into one delay line, read at four times.  Each tap has a
+// level and a direction and is encoded there in first-order ambisonics, so
+// what comes out is a bed: `foa`, channels W, Y, Z, X, to rotate, mix with
+// other beds, or decode (to loudspeakers with the decode-foa graphs, to
+// headphones with foa-to-binaural-cipic or foa-to-binaural-ss2).  The dry
+// signal is encoded straight ahead.
+//
+// Directions are as in encode-foa.tap: azimuth 0 is ahead and positive is to
+// the LEFT, elevation 0 is level and positive is up.  The fourth tap feeds
+// back into the line (multitap.tap), so its time is also the time between
+// repeats.  The graph runs at 48 kHz, as the decoders it feeds do.
+meta {
+  rate       = 48000;
+  visualizer = "globe";
+}
+
+use "multitap";
+use "../visualizers/globe";
+
+in: mono;
+
+param tap1 "Tap 1" {
+  time      = 125ms [1ms..1s] "Time";
+  level     = -3db [-60db..6db] "Level" : gain;
+  azimuth   = 60deg [-180deg..180deg] "Azimuth";
+  elevation = 0deg [-90deg..90deg] "Elevation";
+}
+param tap2 "Tap 2" {
+  time      = 250ms [1ms..1s] "Time";
+  level     = -6db [-60db..6db] "Level" : gain;
+  azimuth   = -60deg [-180deg..180deg] "Azimuth";
+  elevation = 0deg [-90deg..90deg] "Elevation";
+}
+param tap3 "Tap 3" {
+  time      = 375ms [1ms..1s] "Time";
+  level     = -9db [-60db..6db] "Level" : gain;
+  azimuth   = 130deg [-180deg..180deg] "Azimuth";
+  elevation = 25deg [-90deg..90deg] "Elevation";
+}
+param tap4 "Tap 4" {
+  time      = 500ms [1ms..1s] "Time";
+  level     = -12db [-60db..6db] "Level" : gain;
+  azimuth   = -130deg [-180deg..180deg] "Azimuth";
+  elevation = 25deg [-90deg..90deg] "Elevation";
+}
+param feedback = 0.35 [0..0.95] "Feedback";
+param damp     = 6khz [200hz..20khz] "Damping";
+param dry      = -3db [-60db..6db] "Dry" : gain;
+
+t = taps4(in, tap1.time, tap2.time, tap3.time, tap4.time, feedback, damp);
+
+// a signal encoded at a direction, as encode-foa.tap does it
+place(s, azimuth, elevation) = foa {
+  w = s,
+  y = s * sin(azimuth) * cos(elevation),
+  z = s * sin(elevation),
+  x = s * cos(azimuth) * cos(elevation),
+};
+
+bed = place(in * dry, 0, 0)
+    + place(t[0] * tap1.level, tap1.azimuth, tap1.elevation)
+    + place(t[1] * tap2.level, tap2.azimuth, tap2.elevation)
+    + place(t[2] * tap3.level, tap3.azimuth, tap3.elevation)
+    + place(t[3] * tap4.level, tap4.azimuth, tap4.elevation);
+
+// the picture: a globe round the listener, lit where the sound arrives from
+tap bed.w, bed.y, bed.z, bed.x -> globe;
+out = bed;

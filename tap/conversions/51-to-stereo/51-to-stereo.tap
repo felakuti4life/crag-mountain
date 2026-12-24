@@ -1,12 +1,17 @@
 meta {
-  visualizer = "oscilloscope";
+  visualizer = "room";
 }
 
-in: surround51;            // fl, fr, fc, lfe, bl, br
+use "../visualizers/room";
 
-k = 1 / sqrt(2);           // ITU-R BS.775: centre and surrounds at -3 dB
+in: surround51;
 
-out = stereo {
+k = 1 / sqrt(2);
+
+down = stereo {
   l = in.fl + k * in.fc + k * in.bl,
   r = in.fr + k * in.fc + k * in.br,
 };
+
+tap in.fl, in.fr, in.fc, in.lfe, in.bl, in.br, down.l, down.r -> room;
+out = down;

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "gen_datetime": "2026-12-23 22:57 UTC",
-  "git_commit": "57b619d",
+  "gen_datetime": "2026-12-24 08:55 UTC",
+  "git_commit": "8259965",
   "targets": [
     {
       "stem": "big_muff_full",
@@ -2028,6 +2028,17 @@
       "short_desc": ""
     },
     {
+      "stem": "crushed-velvet-noise",
+      "subdir": "utility",
+      "name": "crushed_velvet_noise",
+      "wasm": "utility/crushed-velvet-noise/crushed-velvet-noise.wasm",
+      "meta": "utility/crushed-velvet-noise/crushed-velvet-noise.wasm.tapirmeta",
+      "debug": "utility/crushed-velvet-noise/crushed-velvet-noise.wasm.tapirdebug.json",
+      "source": "utility/crushed-velvet-noise/crushed-velvet-noise.tapir.mlir",
+      "sources": "utility/crushed-velvet-noise/crushed-velvet-noise.wasm.tapirsrc.json",
+      "short_desc": "crushed-velvet-noise: velvet noise whose pulses lean to one sign."
+    },
+    {
       "stem": "delay",
       "subdir": "utility",
       "name": "delay",
@@ -2160,6 +2171,17 @@
       "short_desc": ""
     },
     {
+      "stem": "random-stream-float",
+      "subdir": "utility/logic",
+      "name": "random-stream-float",
+      "wasm": "utility/logic/random-stream-float/random-stream-float.wasm",
+      "meta": "utility/logic/random-stream-float/random-stream-float.wasm.tapirmeta",
+      "debug": "utility/logic/random-stream-float/random-stream-float.wasm.tapirdebug.json",
+      "source": "utility/logic/random-stream-float/random-stream-float.tapir.mlir",
+      "sources": "utility/logic/random-stream-float/random-stream-float.wasm.tapirsrc.json",
+      "short_desc": "random-stream-float: a stream of random numbers in a range, as a parameter."
+    },
+    {
       "stem": "add_float",
       "subdir": "utility/math",
       "name": "add_float",
@@ -2248,6 +2270,17 @@
       "short_desc": ""
     },
     {
+      "stem": "pink-noise",
+      "subdir": "utility",
+      "name": "pink_noise",
+      "wasm": "utility/pink-noise/pink-noise.wasm",
+      "meta": "utility/pink-noise/pink-noise.wasm.tapirmeta",
+      "debug": "utility/pink-noise/pink-noise.wasm.tapirdebug.json",
+      "source": "utility/pink-noise/pink-noise.tapir.mlir",
+      "sources": "utility/pink-noise/pink-noise.wasm.tapirsrc.json",
+      "short_desc": "pink-noise: equal power in every octave (-3 dB per octave)."
+    },
+    {
       "stem": "saw",
       "subdir": "utility",
       "name": "saw_tone",
@@ -2270,6 +2303,17 @@
       "short_desc": ""
     },
     {
+      "stem": "velvet-noise",
+      "subdir": "utility",
+      "name": "velvet_noise",
+      "wasm": "utility/velvet-noise/velvet-noise.wasm",
+      "meta": "utility/velvet-noise/velvet-noise.wasm.tapirmeta",
+      "debug": "utility/velvet-noise/velvet-noise.wasm.tapirdebug.json",
+      "source": "utility/velvet-noise/velvet-noise.tapir.mlir",
+      "sources": "utility/velvet-noise/velvet-noise.wasm.tapirsrc.json",
+      "short_desc": "velvet-noise: sparse noise of single-sample pulses, +1 or -1, zero between."
+    },
+    {
       "stem": "grainbrain",
       "subdir": "webaudio-ports",
       "name": "grainbrain",
@@ -2288,6 +2332,17 @@
       "meta": "tap/drums/dice/dice.wasm.tapirmeta",
       "debug": "tap/drums/dice/dice.wasm.tapirdebug.json",
       "source": "tap/drums/dice/dice.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "crossover",
+      "subdir": "tap/graphs",
+      "name": "crossover",
+      "wasm": "tap/graphs/crossover/crossover.wasm",
+      "meta": "tap/graphs/crossover/crossover.wasm.tapirmeta",
+      "debug": "tap/graphs/crossover/crossover.wasm.tapirdebug.json",
+      "source": "tap/graphs/crossover/crossover.tapir.mlir",
       "sources": null,
       "short_desc": ""
     },
@@ -2321,6 +2376,28 @@
       "meta": "tap/graphs/two-buses/two-buses.wasm.tapirmeta",
       "debug": "tap/graphs/two-buses/two-buses.wasm.tapirdebug.json",
       "source": "tap/graphs/two-buses/two-buses.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "vocal-chain",
+      "subdir": "tap/graphs",
+      "name": "vocal-chain",
+      "wasm": "tap/graphs/vocal-chain/vocal-chain.wasm",
+      "meta": "tap/graphs/vocal-chain/vocal-chain.wasm.tapirmeta",
+      "debug": "tap/graphs/vocal-chain/vocal-chain.wasm.tapirdebug.json",
+      "source": "tap/graphs/vocal-chain/vocal-chain.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "octave-up",
+      "subdir": "tap/midi",
+      "name": "octave-up",
+      "wasm": "tap/midi/octave-up/octave-up.wasm",
+      "meta": "tap/midi/octave-up/octave-up.wasm.tapirmeta",
+      "debug": "tap/midi/octave-up/octave-up.wasm.tapirdebug.json",
+      "source": "tap/midi/octave-up/octave-up.tapir.mlir",
       "sources": null,
       "short_desc": ""
     },
@@ -2365,6 +2442,138 @@
       "meta": "tap/sequencing/euclid/euclid.wasm.tapirmeta",
       "debug": "tap/sequencing/euclid/euclid.wasm.tapirdebug.json",
       "source": "tap/sequencing/euclid/euclid.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "foa-to-binaural-cipic",
+      "subdir": "tap/spatial",
+      "name": "foa-to-binaural-cipic",
+      "wasm": "tap/spatial/foa-to-binaural-cipic/foa-to-binaural-cipic.wasm",
+      "meta": "tap/spatial/foa-to-binaural-cipic/foa-to-binaural-cipic.wasm.tapirmeta",
+      "debug": "tap/spatial/foa-to-binaural-cipic/foa-to-binaural-cipic.wasm.tapirdebug.json",
+      "source": "tap/spatial/foa-to-binaural-cipic/foa-to-binaural-cipic.tapir.mlir",
+      "sources": null,
+      "short_desc": "foa-to-binaural-cipic: first-order ambisonics to headphones, through CIPIC HRTFs."
+    },
+    {
+      "stem": "foa-to-binaural-ss2",
+      "subdir": "tap/spatial",
+      "name": "foa-to-binaural-ss2",
+      "wasm": "tap/spatial/foa-to-binaural-ss2/foa-to-binaural-ss2.wasm",
+      "meta": "tap/spatial/foa-to-binaural-ss2/foa-to-binaural-ss2.wasm.tapirmeta",
+      "debug": "tap/spatial/foa-to-binaural-ss2/foa-to-binaural-ss2.wasm.tapirdebug.json",
+      "source": "tap/spatial/foa-to-binaural-ss2/foa-to-binaural-ss2.tapir.mlir",
+      "sources": null,
+      "short_desc": "foa-to-binaural-ss2: first-order ambisonics to headphones, through SS2 HRTFs."
+    },
+    {
+      "stem": "multitap-delay-foa",
+      "subdir": "tap/spatial",
+      "name": "multitap-delay-foa",
+      "wasm": "tap/spatial/multitap-delay-foa/multitap-delay-foa.wasm",
+      "meta": "tap/spatial/multitap-delay-foa/multitap-delay-foa.wasm.tapirmeta",
+      "debug": "tap/spatial/multitap-delay-foa/multitap-delay-foa.wasm.tapirdebug.json",
+      "source": "tap/spatial/multitap-delay-foa/multitap-delay-foa.tapir.mlir",
+      "sources": null,
+      "short_desc": "multitap-delay-foa: a four-tap delay whose taps are placed in a sound field."
+    },
+    {
+      "stem": "multitap-delay-hrtf-cipic",
+      "subdir": "tap/spatial",
+      "name": "multitap-delay-hrtf-cipic",
+      "wasm": "tap/spatial/multitap-delay-hrtf-cipic/multitap-delay-hrtf-cipic.wasm",
+      "meta": "tap/spatial/multitap-delay-hrtf-cipic/multitap-delay-hrtf-cipic.wasm.tapirmeta",
+      "debug": "tap/spatial/multitap-delay-hrtf-cipic/multitap-delay-hrtf-cipic.wasm.tapirdebug.json",
+      "source": "tap/spatial/multitap-delay-hrtf-cipic/multitap-delay-hrtf-cipic.tapir.mlir",
+      "sources": null,
+      "short_desc": "multitap-delay-hrtf-cipic: a four-tap delay whose taps are heard from four directions."
+    },
+    {
+      "stem": "multitap-delay-hrtf-ss2",
+      "subdir": "tap/spatial",
+      "name": "multitap-delay-hrtf-ss2",
+      "wasm": "tap/spatial/multitap-delay-hrtf-ss2/multitap-delay-hrtf-ss2.wasm",
+      "meta": "tap/spatial/multitap-delay-hrtf-ss2/multitap-delay-hrtf-ss2.wasm.tapirmeta",
+      "debug": "tap/spatial/multitap-delay-hrtf-ss2/multitap-delay-hrtf-ss2.wasm.tapirdebug.json",
+      "source": "tap/spatial/multitap-delay-hrtf-ss2/multitap-delay-hrtf-ss2.tapir.mlir",
+      "sources": null,
+      "short_desc": "multitap-delay-hrtf-ss2: a four-tap delay whose taps are heard from four directions."
+    },
+    {
+      "stem": "frequency-shifter",
+      "subdir": "tap/spectral",
+      "name": "frequency-shifter",
+      "wasm": "tap/spectral/frequency-shifter/frequency-shifter.wasm",
+      "meta": "tap/spectral/frequency-shifter/frequency-shifter.wasm.tapirmeta",
+      "debug": "tap/spectral/frequency-shifter/frequency-shifter.wasm.tapirdebug.json",
+      "source": "tap/spectral/frequency-shifter/frequency-shifter.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "robotizer",
+      "subdir": "tap/spectral",
+      "name": "robotizer",
+      "wasm": "tap/spectral/robotizer/robotizer.wasm",
+      "meta": "tap/spectral/robotizer/robotizer.wasm.tapirmeta",
+      "debug": "tap/spectral/robotizer/robotizer.wasm.tapirdebug.json",
+      "source": "tap/spectral/robotizer/robotizer.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "spectral-delay",
+      "subdir": "tap/spectral",
+      "name": "spectral-delay",
+      "wasm": "tap/spectral/spectral-delay/spectral-delay.wasm",
+      "meta": "tap/spectral/spectral-delay/spectral-delay.wasm.tapirmeta",
+      "debug": "tap/spectral/spectral-delay/spectral-delay.wasm.tapirdebug.json",
+      "source": "tap/spectral/spectral-delay/spectral-delay.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "spectral-filter",
+      "subdir": "tap/spectral",
+      "name": "spectral-filter",
+      "wasm": "tap/spectral/spectral-filter/spectral-filter.wasm",
+      "meta": "tap/spectral/spectral-filter/spectral-filter.wasm.tapirmeta",
+      "debug": "tap/spectral/spectral-filter/spectral-filter.wasm.tapirdebug.json",
+      "source": "tap/spectral/spectral-filter/spectral-filter.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "spectral-freeze",
+      "subdir": "tap/spectral",
+      "name": "spectral-freeze",
+      "wasm": "tap/spectral/spectral-freeze/spectral-freeze.wasm",
+      "meta": "tap/spectral/spectral-freeze/spectral-freeze.wasm.tapirmeta",
+      "debug": "tap/spectral/spectral-freeze/spectral-freeze.wasm.tapirdebug.json",
+      "source": "tap/spectral/spectral-freeze/spectral-freeze.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "spectral-gate",
+      "subdir": "tap/spectral",
+      "name": "spectral-gate",
+      "wasm": "tap/spectral/spectral-gate/spectral-gate.wasm",
+      "meta": "tap/spectral/spectral-gate/spectral-gate.wasm.tapirmeta",
+      "debug": "tap/spectral/spectral-gate/spectral-gate.wasm.tapirdebug.json",
+      "source": "tap/spectral/spectral-gate/spectral-gate.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "spectral-smear",
+      "subdir": "tap/spectral",
+      "name": "spectral-smear",
+      "wasm": "tap/spectral/spectral-smear/spectral-smear.wasm",
+      "meta": "tap/spectral/spectral-smear/spectral-smear.wasm.tapirmeta",
+      "debug": "tap/spectral/spectral-smear/spectral-smear.wasm.tapirdebug.json",
+      "source": "tap/spectral/spectral-smear/spectral-smear.tapir.mlir",
       "sources": null,
       "short_desc": ""
     },

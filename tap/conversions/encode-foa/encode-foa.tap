@@ -1,15 +1,20 @@
 meta {
-  visualizer = "oscilloscope";
+  visualizer = "globe";
 }
+
+use "../visualizers/globe";
 
 param azimuth   = 0rad [-pi..pi];
 param elevation = 0rad [-pi/2..pi/2];
 
 in: mono;
 
-out = foa {
+b = foa {
   w = in,
   y = in * sin(azimuth) * cos(elevation),
   z = in * sin(elevation),
   x = in * cos(azimuth) * cos(elevation),
 };
+
+tap b.w, b.y, b.z, b.x -> globe;
+out = b;

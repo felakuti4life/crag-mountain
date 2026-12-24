@@ -1,0 +1,55 @@
+// foa-to-binaural-cipic: first-order ambisonics to headphones, through CIPIC HRTFs.
+//
+// The sound field is played over eight imagined loudspeakers at the corners
+// of a cube round the listener, and each loudspeaker is heard through the
+// pair of head-related impulse responses nearest its direction: sixteen
+// convolutions, 256 samples each.  What comes out is binaural, for
+// headphones.
+//
+// The input is `foa` as the ambisonic graphs make it (encode-foa.tap,
+// multitap-delay-foa.tap): channels W, Y, Z, X, with W the plain signal, X
+// ahead, Y to the LEFT and Z up.  A loudspeaker's feed is the field sampled
+// in its direction, (W + 3 * (x X + y Y + z Z)) / 8; on a cube each of x, y
+// and z is 1 / sqrt(3) either way, so the 3 becomes sqrt(3).  A source
+// encoded straight at a corner comes out of it at half its level, and out of
+// the opposite corner inverted at a quarter of that; the eight together
+// carry the source at its own level.
+//
+// The responses are read from the CIPIC pack (cipic.tap): bind the two
+// samplers as for hrtf_spatializer_cipic_runtime.  The graph runs at 48 kHz.
+// CIPIC measured down to 45 degrees below level, ahead and behind, so all
+// eight corners have a response of their own.
+meta {
+  rate       = 48000;
+  visualizer = "gonio";
+}
+
+use "cipic";
+use "../visualizers/gonio";
+
+in: foa;
+
+sampler hrir_cipic_pack_L;
+sampler hrir_cipic_pack_R;
+
+param gain = 0db [-24db..12db] "Gain" : gain;
+
+const rise = 35.264deg;             // a cube's corners are this far above and below level
+const k    = sqrt(3);
+
+// One loudspeaker: `side` is +1 for the left pair and -1 for the right,
+// `ahead` +1 for the front pair, `up` +1 for the top four.  The HRTF library
+// counts azimuth to the right, so a left loudspeaker is at a negative one.
+feed(side, ahead, up) = (in.w + k * (ahead * in.x + side * in.y + up * in.z)) / 8;
+corner(side, ahead, up) =
+  cipic_at(feed(side, ahead, up),
+          cipic_index(0 - side * (if ahead > 0 then 45deg else 135deg), up * rise),
+          hrir_cipic_pack_L, hrir_cipic_pack_R);
+
+heard = corner( 1,  1,  1) + corner(-1,  1,  1) + corner( 1, -1,  1) + corner(-1, -1,  1)
+      + corner( 1,  1, -1) + corner(-1,  1, -1) + corner( 1, -1, -1) + corner(-1, -1, -1);
+y = heard * gain;
+
+// the picture: left against right, as a goniometer
+tap y.l, y.r -> gonio;
+out = y;

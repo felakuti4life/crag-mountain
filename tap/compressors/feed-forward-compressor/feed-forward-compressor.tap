@@ -1,8 +1,10 @@
 meta {
   rate       = 48000;
   channels   = 1;
-  visualizer = "compressor-viz";
+  visualizer = "squeeze";
 }
+
+use "../visualizers/squeeze";
 
 param threshold = -18db [-60db..0db];
 param ratio     = 4     [1..20];
@@ -12,9 +14,12 @@ param makeup    = 0db   [-12db..24db];
 param wet       = 1     [0..1];
 param dry       = 0     [0..1];
 
-env  = in.rms.smooth(attack, release);          // block-rate envelope
-over = max(env, 1e-7).db - threshold.db;        // dB above threshold
-gr   = min(over * (1 / ratio - 1), 0);          // gain reduction, dB
+env  = in.rms.smooth(attack, release);
+over = max(env, 1e-7).db - threshold.db;
+gr   = min(over * (1 / ratio - 1), 0);
 gain = gr.lin * makeup;
 
-out = wet * gain * in + dry * in;
+mixed = wet * gain * in + dry * in;
+
+tap in, mixed, gr.lin, threshold -> squeeze;
+out = mixed;

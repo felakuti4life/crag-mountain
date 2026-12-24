@@ -1,4 +1,7 @@
-// crossover.tap: several signals leave a graph as channels of its one output.
+use "../visualizers/stages";
+
+meta { visualizer = "stages"; }
+
 layout bands: [2] { low, high };
 
 graph crossover(x) {
@@ -8,4 +11,7 @@ graph crossover(x) {
 }
 
 b   = crossover(in);
-out = b.low.soft_clip(drive = 3) + b.high;
+y   = b.low.soft_clip(drive = 3) + b.high;
+
+tap in, b.low, b.high, y -> stages;
+out = y;

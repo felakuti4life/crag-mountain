@@ -1,0 +1,74 @@
+// multitap-delay-hrtf-cipic: a four-tap delay whose taps are heard from four directions.
+//
+// A mono input goes into one delay line, read at four times.  Each tap has a
+// level and a direction and is heard from there through the nearest pair of
+// CIPIC head-related impulse responses, so what comes out is binaural, for
+// headphones.  The dry signal is heard from straight ahead.  Ten
+// convolutions, 256 samples each.
+//
+// Directions are as in multitap-delay-foa.tap, which this graph is the
+// headphone twin of: azimuth 0 is ahead and positive is to the LEFT,
+// elevation 0 is level and positive is up.  CIPIC measured from 45 degrees
+// below level upwards; a tap aimed lower is heard from the lowest it has.
+// A tap's response changes in one step when its direction crosses to another
+// measured one.  The fourth tap feeds back into the line (multitap.tap), so
+// its time is also the time between repeats.
+//
+// The responses are read from the CIPIC pack (cipic.tap): bind the two
+// samplers as for hrtf_spatializer_cipic_runtime.  The graph runs at 48 kHz.
+meta {
+  rate       = 48000;
+  visualizer = "gonio";
+}
+
+use "multitap";
+use "cipic";
+use "../visualizers/gonio";
+
+in: mono;
+
+sampler hrir_cipic_pack_L;
+sampler hrir_cipic_pack_R;
+
+param tap1 "Tap 1" {
+  time      = 125ms [1ms..1s] "Time";
+  level     = -3db [-60db..6db] "Level" : gain;
+  azimuth   = 60deg [-180deg..180deg] "Azimuth";
+  elevation = 0deg [-90deg..90deg] "Elevation";
+}
+param tap2 "Tap 2" {
+  time      = 250ms [1ms..1s] "Time";
+  level     = -6db [-60db..6db] "Level" : gain;
+  azimuth   = -60deg [-180deg..180deg] "Azimuth";
+  elevation = 0deg [-90deg..90deg] "Elevation";
+}
+param tap3 "Tap 3" {
+  time      = 375ms [1ms..1s] "Time";
+  level     = -9db [-60db..6db] "Level" : gain;
+  azimuth   = 130deg [-180deg..180deg] "Azimuth";
+  elevation = 25deg [-90deg..90deg] "Elevation";
+}
+param tap4 "Tap 4" {
+  time      = 500ms [1ms..1s] "Time";
+  level     = -12db [-60db..6db] "Level" : gain;
+  azimuth   = -130deg [-180deg..180deg] "Azimuth";
+  elevation = 25deg [-90deg..90deg] "Elevation";
+}
+param feedback = 0.35 [0..0.95] "Feedback";
+param damp     = 6khz [200hz..20khz] "Damping";
+param dry      = -3db [-60db..6db] "Dry" : gain;
+
+t = taps4(in, tap1.time, tap2.time, tap3.time, tap4.time, feedback, damp);
+
+// a signal heard from a direction; the HRTF library counts azimuth to the right
+place(s, azimuth, elevation) = cipic(s, 0 - azimuth, elevation, hrir_cipic_pack_L, hrir_cipic_pack_R);
+
+y = place(in * dry, 0, 0)
+  + place(t[0] * tap1.level, tap1.azimuth, tap1.elevation)
+  + place(t[1] * tap2.level, tap2.azimuth, tap2.elevation)
+  + place(t[2] * tap3.level, tap3.azimuth, tap3.elevation)
+  + place(t[3] * tap4.level, tap4.azimuth, tap4.elevation);
+
+// the picture: left against right, as a goniometer
+tap y.l, y.r -> gonio;
+out = y;

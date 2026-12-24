@@ -1,0 +1,27 @@
+use "utility/music_note";
+use "../visualizers/ladder";
+
+meta { visualizer = "ladder"; }
+
+event note_on:  music_note queue 4 midi note_on;
+event note_off: music_note queue 4 midi note_off;
+
+param shift: int = 12 [-24..24] "Shift";
+
+moved(n) = n with { pitch = n.pitch + shift };
+
+out event shifted_on: music_note =
+    [moved(note_on[0]), moved(note_on[1]), moved(note_on[2]), moved(note_on[3])] midi note_on;
+out event shifted_off: music_note =
+    [moved(note_off[0]), moved(note_off[1]), moved(note_off[2]), moved(note_off[3])] midi note_off;
+
+state last  = 60;
+state count = 0;
+on note_on n {
+  last  = n.pitch;
+  count = count + 1;
+}
+
+tap in, last, last + shift, count -> ladder;
+
+out = in;

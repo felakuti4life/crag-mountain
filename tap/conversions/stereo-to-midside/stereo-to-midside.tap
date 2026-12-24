@@ -1,8 +1,12 @@
 meta {
-  visualizer = "oscilloscope";
+  visualizer = "gonio";
 }
 
+use "../visualizers/gonio";
+
 in: stereo;
+
+tap in.l, in.r -> gonio;
 
 out = midside {
   m = (in.l + in.r) * 0.5,
