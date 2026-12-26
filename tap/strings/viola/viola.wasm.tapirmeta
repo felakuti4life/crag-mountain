@@ -176,11 +176,12 @@
       "label": "Open Strings"
     },
     {
-      "name": "play.pizz",
-      "type": "bool",
+      "name": "play.played",
+      "type": "enum",
+      "values": ["arco", "pizzicato", "col_legno", "battuto"],
       "default": 0,
       "int_index": 2,
-      "label": "Pizzicato"
+      "label": "Played"
     },
     {
       "name": "play.bounce",

@@ -8423,34 +8423,34 @@
   "tap/strings/bow": {
    "flow": {
     "deps": {
-     "tap/strings/bow.tapir.mlir": "0e308c46f175ef81164f15a1be00ec35"
+     "tap/strings/bow.tapir.mlir": "cfcc8fde8729d5556840bf2ec04d171e"
     },
     "key": "80f7ec68c09112a563e62baf7135d810",
     "outputs": {
-     "compiler_flow.json.gz": "4eb50e6837b52d868543ec47c15f9c6d"
+     "compiler_flow.json.gz": "d2003fb130ced828a7a4717dc3e1ae13"
     }
    },
    "mca": {
     "deps": {
-     "tap/strings/bow.tapir.mlir": "0e308c46f175ef81164f15a1be00ec35"
+     "tap/strings/bow.tapir.mlir": "cfcc8fde8729d5556840bf2ec04d171e"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
-     "bow.mca.json": "9e3c1697a2d2f8245df74cf949296a7b"
+     "bow.mca.json": "dd9cc85acee32d7b3089fafd62084e07"
     }
    },
    "source": {
-    "digest": "cc1a0e52da9935724ebc7acc895dba26",
-    "updated": "2026-12-24T08:45:54.518430+00:00"
+    "digest": "b94db5728f00120386bcac5f3bbc2d3e",
+    "updated": "2026-12-26T08:03:58.642975+00:00"
    },
    "wasm": {
     "deps": {
-     "tap/strings/bow.tapir.mlir": "0e308c46f175ef81164f15a1be00ec35"
+     "tap/strings/bow.tapir.mlir": "cfcc8fde8729d5556840bf2ec04d171e"
     },
     "key": "fa9cf1b3a5fc44c76529cf03e6ba9713",
     "outputs": {
-     "bow.wasm": "bd4b010ab9e67838c8ccd83fd287a3b5",
-     "bow.wasm.tapirdebug.json": "e41e787540ca95acfa382826dc681559",
+     "bow.wasm": "76aca91cab9ad1d82262098b492910ed",
+     "bow.wasm.tapirdebug.json": "b2a1779c878d11db25312a0cf4fdda0b",
      "bow.wasm.tapirmeta": "ae2eb01c1837d2b9530f7ea806968ff7"
     }
    }
@@ -8458,35 +8458,35 @@
   "tap/strings/cello": {
    "flow": {
     "deps": {
-     "tap/strings/cello.tapir.mlir": "e1ae52e4b8e64a65f3ccf8b4c88f7db8"
+     "tap/strings/cello.tapir.mlir": "429fd1a7cddf71d232f2f95be133e2da"
     },
     "key": "691053f3fbb3f6681d00c1e2e2d1afa7",
     "outputs": {
-     "compiler_flow.json.gz": "c619c8a467fc35ec44c0e01ebf83792a"
+     "compiler_flow.json.gz": "8ec05e1805a1d2e9af0a4f706c2db6d3"
     }
    },
    "mca": {
     "deps": {
-     "tap/strings/cello.tapir.mlir": "e1ae52e4b8e64a65f3ccf8b4c88f7db8"
+     "tap/strings/cello.tapir.mlir": "429fd1a7cddf71d232f2f95be133e2da"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
-     "cello.mca.json": "52057da8cae5641510ed9157fd842231"
+     "cello.mca.json": "867872c34131f66b0be8c6211914ec3b"
     }
    },
    "source": {
-    "digest": "436a5503dbaf62c95d4569d50561b357",
-    "updated": "2026-12-24T08:45:54.518430+00:00"
+    "digest": "3343d8d270cada600349e7c8788e6bb1",
+    "updated": "2026-12-26T08:03:58.642975+00:00"
    },
    "wasm": {
     "deps": {
-     "tap/strings/cello.tapir.mlir": "e1ae52e4b8e64a65f3ccf8b4c88f7db8"
+     "tap/strings/cello.tapir.mlir": "429fd1a7cddf71d232f2f95be133e2da"
     },
     "key": "17137996980e4f089bbacaf43c19d904",
     "outputs": {
-     "cello.wasm": "959a9c8db1aee7619ad7da22b6d573cb",
-     "cello.wasm.tapirdebug.json": "6bbbad48e05eed4a8b6b1d8d6f6aa286",
-     "cello.wasm.tapirmeta": "fbf98ad4031515b68a15a1df8b127e25"
+     "cello.wasm": "d3e863697ac9d33d6d2b22086ddd49ee",
+     "cello.wasm.tapirdebug.json": "65de52fd0004bd14a242c299257362d9",
+     "cello.wasm.tapirmeta": "6008f2c2f081b0c3bc09da0b79f60965"
     }
    }
   },
@@ -8528,35 +8528,35 @@
   "tap/strings/double-bass": {
    "flow": {
     "deps": {
-     "tap/strings/double-bass.tapir.mlir": "cd774aef459ba40cb53b5f950454170f"
+     "tap/strings/double-bass.tapir.mlir": "3d8bd931097fbf6edfc7f6b7511dd688"
     },
     "key": "cf4ffc3299b214cdeab3044551b65cf0",
     "outputs": {
-     "compiler_flow.json.gz": "d9c0e9ee174a2c0c56a77526ef778c74"
+     "compiler_flow.json.gz": "3ca85c53c0e9e9e97bd47b09dc2466cf"
     }
    },
    "mca": {
     "deps": {
-     "tap/strings/double-bass.tapir.mlir": "cd774aef459ba40cb53b5f950454170f"
+     "tap/strings/double-bass.tapir.mlir": "3d8bd931097fbf6edfc7f6b7511dd688"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
-     "double-bass.mca.json": "1c8186bd143a3ae0f91a91bd3260bc41"
+     "double-bass.mca.json": "8129a271650e457dfc35c3bb7bd722f7"
     }
    },
    "source": {
-    "digest": "e8eb87c48199195d439edf4b832c839e",
-    "updated": "2026-12-24T08:45:54.518430+00:00"
+    "digest": "96e5d29a0aeac7000ae7ecb59b058417",
+    "updated": "2026-12-26T08:03:58.643240+00:00"
    },
    "wasm": {
     "deps": {
-     "tap/strings/double-bass.tapir.mlir": "cd774aef459ba40cb53b5f950454170f"
+     "tap/strings/double-bass.tapir.mlir": "3d8bd931097fbf6edfc7f6b7511dd688"
     },
     "key": "eed7d833442ed8ac0e5278a0999d5ec6",
     "outputs": {
-     "double-bass.wasm": "c625a07a31b15417050e09159a903b4b",
-     "double-bass.wasm.tapirdebug.json": "01e59ec8f65b909adad263c5abb77e2e",
-     "double-bass.wasm.tapirmeta": "6f8b9d2cec66e98b1877caf52750f660"
+     "double-bass.wasm": "cd5d031e0d317eed052c8fe09786d8b3",
+     "double-bass.wasm.tapirdebug.json": "06954ad10d7bae5623b1ade881965bc3",
+     "double-bass.wasm.tapirmeta": "43e9b5ee269d774d6ac8c5d9a90058a1"
     }
    }
   },
@@ -8668,70 +8668,70 @@
   "tap/strings/viola": {
    "flow": {
     "deps": {
-     "tap/strings/viola.tapir.mlir": "b807668f9cd789b1444eef7d6b2fbb15"
+     "tap/strings/viola.tapir.mlir": "1f8508939ab5f6bc2295ccbde9fbadd3"
     },
     "key": "8964f91cf38a7ee8e811beaf5a880b49",
     "outputs": {
-     "compiler_flow.json.gz": "6aedd69263acc7653e1054906beb54f8"
+     "compiler_flow.json.gz": "b131b6016447f0131c0d0567d76b08cf"
     }
    },
    "mca": {
     "deps": {
-     "tap/strings/viola.tapir.mlir": "b807668f9cd789b1444eef7d6b2fbb15"
+     "tap/strings/viola.tapir.mlir": "1f8508939ab5f6bc2295ccbde9fbadd3"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
-     "viola.mca.json": "d2f9a947ccca2171371f0f6fd24d12ae"
+     "viola.mca.json": "77ce54950443bdfe604aeefe5d2a25ed"
     }
    },
    "source": {
-    "digest": "232aefda48b7eae3febf66bd4d423a99",
-    "updated": "2026-12-24T08:45:54.518994+00:00"
+    "digest": "6bebdb328f35c5a97b69492800321bf7",
+    "updated": "2026-12-26T08:03:58.644240+00:00"
    },
    "wasm": {
     "deps": {
-     "tap/strings/viola.tapir.mlir": "b807668f9cd789b1444eef7d6b2fbb15"
+     "tap/strings/viola.tapir.mlir": "1f8508939ab5f6bc2295ccbde9fbadd3"
     },
     "key": "69c2eb9a1b42122d1b338af2c91cb188",
     "outputs": {
-     "viola.wasm": "0015c44f018cddbd57dff66cbc6d210e",
-     "viola.wasm.tapirdebug.json": "22b263515a8c359410a5263c95fa2788",
-     "viola.wasm.tapirmeta": "63bf567cbaeda0c324315218da1f65e5"
+     "viola.wasm": "681bff9d82ba1f2374ba43cdf30874e8",
+     "viola.wasm.tapirdebug.json": "c54b13062b452610621fa1da8fc6ecc8",
+     "viola.wasm.tapirmeta": "d3e772d241945d6940259e3ea6c95ff9"
     }
    }
   },
   "tap/strings/violin": {
    "flow": {
     "deps": {
-     "tap/strings/violin.tapir.mlir": "7274346308f9bf15ef3f14eaa827c60a"
+     "tap/strings/violin.tapir.mlir": "51697a4601b04413f79193ec4cff583d"
     },
     "key": "42e308d637f6e78643ab2d583438b8fd",
     "outputs": {
-     "compiler_flow.json.gz": "fd86c1a46a8d15272ac413765f6bf5f0"
+     "compiler_flow.json.gz": "01da0e1b2a6652a8b5976bf0748acdaf"
     }
    },
    "mca": {
     "deps": {
-     "tap/strings/violin.tapir.mlir": "7274346308f9bf15ef3f14eaa827c60a"
+     "tap/strings/violin.tapir.mlir": "51697a4601b04413f79193ec4cff583d"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
-     "violin.mca.json": "ef3660befb26b25c944cc67ba04d9883"
+     "violin.mca.json": "5aa7344c6e61d787eb1fcfc86799c1ae"
     }
    },
    "source": {
-    "digest": "9c3ea24e8d91c50433ba1565a725dd53",
-    "updated": "2026-12-24T08:45:54.518994+00:00"
+    "digest": "72d390c35d2149902300fed16ec04948",
+    "updated": "2026-12-26T08:03:58.644240+00:00"
    },
    "wasm": {
     "deps": {
-     "tap/strings/violin.tapir.mlir": "7274346308f9bf15ef3f14eaa827c60a"
+     "tap/strings/violin.tapir.mlir": "51697a4601b04413f79193ec4cff583d"
     },
     "key": "a1debc43f96af88f252736c5a2820f99",
     "outputs": {
-     "violin.wasm": "9da0e55182002428a592fdccbb5b4c0a",
-     "violin.wasm.tapirdebug.json": "05b6cd00743168c84c9ea4f7e6ecdd1d",
-     "violin.wasm.tapirmeta": "c0e8b96dae2f3d7287b06af34cf744e1"
+     "violin.wasm": "5e9dc435c9bc2512f342998b543c8fce",
+     "violin.wasm.tapirdebug.json": "2718388ebd5c05c80d530ddb1ab3315f",
+     "violin.wasm.tapirmeta": "23f4c00ac6cad9147f4a193657a230c9"
     }
    }
   },

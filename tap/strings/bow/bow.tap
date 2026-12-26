@@ -12,6 +12,15 @@ def rubbed(go, most, grip, slide, melt, cool) {
   return (m - slip) * (if go > 0 then 1 else -1);
 }
 
+const GIVE = 0.00008;
+def knocked(blow, mass, hand, free, slack) {
+  k   = if blow > 0 then 1 / (GIVE / max(blow, 0.1) ^ 1.5 + slack / sr + 1 / (mass * sr * sr)) else k';
+  fly = if blow > 0 then blow else fly' + (hand - hit') / (mass * sr);
+  gap = if blow > 0 then blow / sr else max(gap' + (fly - free - slack * hit') / sr, -0.05);
+  hit = k * max(gap, 0);
+  return hit;
+}
+
 def yields(push, f: c, q: c, mass: c) {
   r = exp(-pi * f / (q * sr));
   y = 2 * r * cos(tau * f / sr) * y' - r * r * (y')' + (push - push') / (mass * sr);
@@ -51,7 +60,7 @@ def ring_keep(f, secs) = exp(-6.9 / (f * secs));
 def ease(t) = t * t * (3 - 2 * t);
 
 const DAMPS = 0.4;
-def string_wave(bridge, mine, note, cents, press, speed, pull, point, finger, slide_, touch, open: c, z: c, zt: c, tight: c, long, long_open, top, top_open, grip, slide, melt, cool, rough, seed: c) {
+def string_wave(bridge, mine, note, cents, press, speed, pull, blow, stick: c, hand, legno, grain, point, finger, slide_, touch, open: c, z: c, zt: c, tight: c, long, long_open, top, top_open, grip, slide, melt, cool, rough, seed: c) {
   up0   = min(up0' + 1, 2);
   away  = if mine > 0 then 0 else (if up0' > 0 then min(away' + 1 / sr, 10) else 10);
   key   = if mine > 0 then audio(note) else (if away > 0.1 then open else key');
@@ -84,8 +93,10 @@ def string_wave(bridge, mine, note, cents, press, speed, pull, point, finger, sl
   tn    = -0.8 * delay(tc, max((lap1 - near) / 5.2, 1), max = 512, interp = linear);
 
   y     = 0.5 / z + 0.5 / zt;
-  n     = press * (1 + rough * min(abs(speed) / 0.12, 1) * (noise(seed) - onepole(noise(seed), 500hz)));
-  f     = rubbed(speed - (back + home + tb + tn), n * y, grip, slide, melt, cool) / y + pull;
+  hiss  = noise(seed) - onepole(noise(seed), 500hz);
+  n     = press * max(1 + rough * min(abs(speed) / 0.12, 1) * (if legno then grain else hiss), 0);
+  free  = back + home + tb + tn;
+  f     = rubbed(speed - free, n * y, grip, slide, melt, cool) / y + pull + knocked(blow, stick, hand, free, y);
   a     = home + f * 0.5 / z;
   up    = back + f * 0.5 / z;
   ta    = tn + f * 0.5 / zt;
@@ -93,13 +104,21 @@ def string_wave(bridge, mine, note, cents, press, speed, pull, point, finger, sl
   return a;
 }
 
-def bridge_force(sel, drone, note, cents, press, speed, pull, point, finger, slide_, touch, gives, tight: c, OPEN, Z, ZT, MHZ, MQ, MM, long, long_open, top, top_open, grip, rough, thump, seed: c) {
+const WOOD_GRAIN = 600hz;
+const WOOD_GRIP  = 0.6;
+const WOOD_SLIDE = 0.33;
+const WOOD_ROUGH = 0.65;
+def bridge_force(sel, drone, note, cents, press, speed, pull, blow, stick: c, hand, legno, point, finger, slide_, touch, gives, tight: c, OPEN, Z, ZT, MHZ, MQ, MM, long, long_open, top, top_open, grip, rough, thump, seed: c) {
   bridge = gives * (sum(k < MHZ.len) yields(force', MHZ[k], MQ[k], MM[k]));
+  grain = 3 * onepole(onepole(noise(seed + 9) - onepole(noise(seed + 9), 500hz), WOOD_GRAIN), WOOD_GRAIN);
+  hold = if legno then WOOD_GRIP * grip else grip;
+  drag = if legno then WOOD_SLIDE * grip else 0.3;
+  rasp = if legno then WOOD_ROUGH + rough else rough;
   def one(k: c) {
     mine  = if abs(audio(sel) - k) < 0.5 then 1 else 0;
     also  = if drone != 0 then (if abs(audio(sel) + drone - k) < 0.5 then 1 else 0) else 0;
     share = onepole(max(mine, 0.6 * also), 25hz);
-    return string_wave(bridge, mine, note, cents, share * press, speed, mine * pull, point, finger, slide_, touch, OPEN[k], Z[k], ZT[k], tight, long, long_open, top, top_open, grip, 0.3, 0.1, 0.07, rough, seed + 10 * k);
+    return string_wave(bridge, mine, note, cents, share * press, speed, mine * pull, mine * blow, stick, hand, legno, grain, point, finger, slide_, touch, OPEN[k], Z[k], ZT[k], tight, long, long_open, top, top_open, hold, drag, 0.1, 0.07, rasp, seed + 10 * k);
   }
   force = (sum(k < 4) 2 * Z[k] * one(k)) - (sum(k < 4) Z[k]) * bridge + thump;
   return force;
@@ -161,20 +180,35 @@ def shaped(gate, note, bloom, hard, plan, life, seed: c) {
   return onepole(if bloom > 0 then b * (7 * tall * (arch - 0.55) + 2.5 * small * inner * (if t > u + 0.001 then 1 else 0)) else -9 * b * dies, 9hz);
 }
 
-struct stroke { speed: float; press: float; point: float; pull: float; place: float; way: float; since: float; }
+struct stroke { speed: float; press: float; point: float; pull: float; blow: float; place: float; way: float; since: float; }
+
+const ARCO      = 0;
+const PIZZICATO = 1;
+const COL_LEGNO = 2;
+const BATTUTO   = 3;
+def drawn(how) = how == ARCO || how == COL_LEGNO;
+def how_hard(how, bowed, loud, weight, z) =
+  if how == PIZZICATO then (0.8 + 6.5 * loud) * z ^ 0.6
+  else if how == BATTUTO then 0.6 * 6 ^ loud * 2 ^ weight
+  else if how == COL_LEGNO then WOOD_LEAN * bowed * 4 ^ weight
+  else bowed * 4 ^ weight;
+def how_near(how, bowed, point) =
+  if how == PIZZICATO then 0.3 * 1.6 ^ point else if how == BATTUTO then 0.2 * 2 ^ point else bowed * 3 ^ point;
+const WOOD_LEAN = 1.25;
 
 const BRAKES = 0.55;
 const CLOSE  = 0.06;
-def fingered_at(gate, note, turn, pizz) {
+def fingered_at(gate, note, turn, how) {
   up    = min(up' + 1, 2);
   g     = audio(gate);
   hit   = if g > g' then 1 else 0;
   quiet = if g > 0 then 0 else min(quiet' + 1 / sr, 20);
-  brake = if hit > 0 then (if up' > 0 && quiet' < CLOSE && !pizz then 1 else 0) else max(brake' - 1 / (BRAKES * turn * sr), 0);
+  brake = if hit > 0 then (if up' > 0 && quiet' < CLOSE && drawn(how) then 1 else 0) else max(brake' - 1 / (BRAKES * turn * sr), 0);
   key   = if up' > 0 && brake > 0 then key' else audio(note);
   return key;
 }
-def bowing(gate, note, speed, press, point, plan, start, bite, turn, leave, lift, thrown, tremolo, pizz, reach, life, seed: c) {
+const LANDS  = 0.01;
+def bowing(gate, note, speed, press, point, plan, start, bite, turn, leave, lift, thrown, tremolo, how, loud, reach, life, seed: c) {
   up    = min(up' + 1, 2);
   g     = audio(gate);
   hit   = if g > g' then 1 else 0;
@@ -186,7 +220,7 @@ def bowing(gate, note, speed, press, point, plan, start, bite, turn, leave, lift
   ask   = max(max(hit, flick), spent);
   kind  = if ask > 0 then hit else kind';
   stops = if tremolo > 0 then 0.01 else BRAKES * turn;
-  brake = if ask > 0 then (if up' > 0 && quiet' < CLOSE && !pizz then 1 else 0) else max(brake' - 1 / (stops * sr), 0);
+  brake = if ask > 0 then (if up' > 0 && quiet' < CLOSE && drawn(how) then 1 else 0) else max(brake' - 1 / (stops * sr), 0);
   go    = if ask > 0 then (if brake > 0 then 0 else 1) else (if brake' > 0 && brake <= 0 then 1 else 0);
   way   = if up' < 1 then 1
           else if go > 0 then (if kind > 0 && gap > 0.15 then (if place' > 0.7 then -1 else (if place' < 0.3 then 1 else -way')) else -way')
@@ -224,15 +258,18 @@ def bowing(gate, note, speed, press, point, plan, start, bite, turn, leave, lift
   hop   = if thrown > 0 then (if since < 0.05 + 0.04 * thrown then sin(pi * since / (0.05 + 0.04 * thrown)) else 0) else 1;
   kick  = 1 + bite * exp(-begun / 0.05);
   shake = 1 + life * ((0.16 + 0.1 * held) * drift(0.8hz, seed + 61) + 0.22 * trembling(seed + 62));
-  arco  = if pizz then 0 else 1;
-  tug   = if pizz && ever > 0 && begun < 0.012 then press * begun / 0.012 else 0;
+  arco  = if drawn(how) then 1 else 0;
+  lands = if how == BATTUTO && ever > 0 && since >= LANDS && since' < LANDS && (kind > 0 || way > 0) then 1 else 0;
+  flesh = 700hz * 4 ^ loud;
+  tug   = if how == PIZZICATO && ever > 0 && begun < 0.012 then press * begun / 0.012 else 0;
   held  = ease(clamp((min(since, begun) - 0.15) / 0.5, 0, 1));
   hue   = 2 ^ clamp(1.2 * life * held * stirring(seed + 64), -0.4, 0.4);
   return stroke {
     speed = v * hue ^ 0.6 * (1 + life * (0.07 * drift(0.7hz, seed + 63) + 0.07 * trembling(seed + 65) + 0.06 * quivering(seed + 66))) * arco,
     press = p * saves ^ (2.7 * clamp(speed - 0.12, 0, 0.3)) * lerp(0.65 + 0.3 * bite, 1, going) * hop * kick * shake * hue ^ -0.6 * arco,
     point = point * saves ^ 0.5 * hue * (1 + life * 0.25 * trembling(seed + 67)),
-    pull  = onepole(tug, 1.8khz),
+    pull  = onepole(onepole(tug, flesh), flesh),
+    blow  = lands * press * (1 + life * (random(lands, seed + 68) - 0.5)),
     place = place, way = way, since = since
   };
 }
@@ -245,7 +282,7 @@ param grip   = 0.8   [0.3..1.2]    "Rosin";
 param rough  = 0.05  [0..1]        "Bow Noise";
 param volume = 0db [-60db..12db]   "Volume" : gain;
 
-wire = string_wave(0, 1, note, 0, onepole(audio(press), 20hz), onepole(audio(speed), 20hz), 0, point, 0.006, 0, 0, 0, 0.3, 0.8, 0, 1, 1, 0.1, 0.1, grip, 0.3, 0.1, 0.07, rough, 40);
+wire = string_wave(0, 1, note, 0, onepole(audio(press), 20hz), onepole(audio(speed), 20hz), 0, 0, 0.03, 0, false, 0, point, 0.006, 0, 0, 0, 0.3, 0.8, 0, 1, 1, 0.1, 0.1, grip, 0.3, 0.1, 0.07, rough, 40);
 out  = ears(0.6 * (wire - onepole(wire, 100hz)) * volume, 0);
 tap 0.6 * (wire - onepole(wire, 100hz)), note, speed, press, point -> corner;
 
@@ -367,7 +404,7 @@ viz corner 512x256 (wire, note, speed, press, point) {
   }
 }
 
-viz fiddle 512x256 (heard, sel, note, speed, press, point, pull, place, cents, plucked, open0, gap, heft, kind) {
+viz fiddle 512x256 (heard, sel, note, speed, press, point, pull, place, cents, played, open0, gap, heft, kind) {
   state lap  = 0;
   state dust = 0;
   state age  = 0;
@@ -383,14 +420,17 @@ viz fiddle 512x256 (heard, sel, note, speed, press, point, pull, place, cents, p
   lean  = press[n - 1];
   at    = clamp(point[n - 1], 0.02, 0.4);
   lies  = smooth(place[n - 1], 15ms, 15ms);
-  pizz  = plucked[n - 1];
+  how   = played[n - 1];
+  pizz  = if how > 0.5 && how < 1.5 then 1 else 0;
+  beats = if how > 2.5 then 1 else 0;
+  wood  = if how > 1.5 then 1 else 0;
   tug   = max(i < n) abs(pull[i]);
   up_   = note[n - 1] - (low0 + step_ * s_);
   rise  = smooth(max(up_, 0), 12ms, 12ms) + cents[n - 1] / 100 * (if up_ > 0.3 then 6 else 0);
   lap   = turns(lap + 1.7hz / fps);
   dust  = dust + 1 / fps;
   age   = if tug > 0.001 then 0 else min(age + 1 / fps, 9);
-  touch_ = smooth(if lean > 0.01 && pizz < 0.5 then 1 else 0, 20ms, 120ms);
+  touch_ = smooth(if lean > 0.01 && pizz + beats < 0.5 then 1 else 0, 20ms, 120ms);
   where = if lap < 0.5 then 2 * lap else 2 - 2 * lap;
   side  = if lap < 0.5 then -1 else 1;
 
@@ -477,7 +517,7 @@ viz fiddle 512x256 (heard, sel, note, speed, press, point, pull, place, cents, p
       t   = (x - XB) / max(sx - XB, 1);
       in_ = if t > 0 && t < 1 then mine else 0;
       amp = (4 + 5 * heft[0]) * loud * in_;
-      puls = if pizz > 0.5 then sin(pi * sat(t)) * sin(tau * lap * 3) else side * swung(sat(t), where);
+      puls = if pizz + beats > 0.5 then sin(pi * sat(t)) * sin(tau * lap * 3) else side * swung(sat(t), where);
       if in_ > 0 { vline(x, yy - amp * 4 * t * (1 - t) .. yy + amp * 4 * t * (1 - t) + 1, mix(lamp0, #ffffff, 0.25) * 0.5); }
       vline(x, yy + amp * puls - fat / 2 .. yy + amp * puls + fat / 2 + 1, if in_ > 0 then mix(#d8c8a0, #ffffff, loud) else #9c9488);
     }
@@ -486,13 +526,13 @@ viz fiddle 512x256 (heard, sel, note, speed, press, point, pull, place, cents, p
   yb = CY + lerp((1.5 - s_) * 10.6, (1.5 - s_) * 5.6, (bow_ - XB) / (XN - XB));
   if pizz < 0.5 {
     frog = yb + 14 + 200 * lies;
-    away = 12 * (1 - touch_);
+    away = if beats > 0 then 30 * sat(age * 9) else 12 * (1 - touch_);
     for y in 0..H {
       t = (frog - y) / 226;
       if t > 0 && t < 1 {
         bw = 6 + 4 * sin(pi * t) + away * 0.5;
-        for x in 0..3 { px(bow_ + away + x - 1, y, if x == 1 then #fffaf0 else #cfc4a8); }
-        for x in 0..4 { px(bow_ + away + bw + x, y, mix(#d07840, #4a1c0c, x / 3)); }
+        for x in 0..3 { px(bow_ + away + wood * bw + x - 1, y, if x == 1 then #fffaf0 else #cfc4a8); }
+        for x in 0..4 { px(bow_ + away + (1 - wood) * bw + x, y, mix(#d07840, #4a1c0c, x / 3)); }
         if t < 0.07 { for x in 0..bw { px(bow_ + away + x, y, mix(#2a2024, #0a080a, x / 8)); } }
         if t > 0.965 { for x in 0..bw + 2 { px(bow_ + away + x, y, #f0e8d8); } }
       }

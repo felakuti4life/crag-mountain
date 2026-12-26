@@ -1,7 +1,7 @@
 meta { rate = 48000; channels = 2; visualizer = "fiddle"; }
 
 use "utility/music_note";
-use bridge_force, body, thicket, pick_string, of_string, note_hz, left_hand, shaped, fingered_at, bowing from "bow";
+use COL_LEGNO, bridge_force, body, thicket, pick_string, of_string, note_hz, left_hand, shaped, fingered_at, how_hard, how_near, bowing from "bow";
 use player, fingers, swayed, heard, loudness from "../woodwinds/breath";
 use fiddle, swung, too_heavy, too_light, where_bow, where_lean, box_lines from "bow";
 use ears from "../wind/wind";
@@ -11,6 +11,7 @@ const OPEN  = [48, 55, 62, 69];
 const Z     = [0.51, 0.34, 0.25, 0.227];
 const ZT    = [1.3, 0.9, 0.7, 0.75];
 const TIGHT = 7;
+const STICK = 0.035;
 
 const MHZ   = [215, 340, 400, 470, 1900];
 const MQ    = [30, 30, 40, 45, 3];
@@ -20,7 +21,7 @@ const HZ   = [219, 339, 381, 416, 474, 602, 640, 718, 740, 818, 870, 973, 1050, 
 const Q    = [16, 25, 28, 30, 35, 23, 27, 25, 22, 21, 26, 27, 31, 27, 23, 31, 24, 27, 29, 28, 21, 30, 27, 28, 22, 27, 29, 29, 21, 24, 8, 7, 6, 5, 4];
 const SING = [0.246, -0.308, 0.162, 0.0911, -0.448, 0.0988, 0.124, -0.171, -0.279, -0.0852, -0.073, 0.0439, 0.292, -0.165, -0.415, 0.499, -0.807, 0.621, -0.444, -0.58, 1.84, -1.29, -1.06, -0.63, -1.09, -0.999, -0.301, 0.585, 0.868, 0.552, 1.4, -2.02, -0.978, 1.03, 6.98];
 
-graph viola(note, string, speed, press, point, pull, bend) {
+graph viola(note, string, speed, press, point, pull, strike, bend) {
   param look     = 0      [0..360]       "Heard From";
   param distance = 1      [0.3..30]      "Distance m";
   param wood     = 1      [0..3]         "Bridge Gives";
@@ -28,6 +29,8 @@ graph viola(note, string, speed, press, point, pull, bend) {
   param rough    = 0.08   [0..1]         "Bow Noise";
   param touch    = 0      [0..6]         "Harmonic" : int;
   param drone    = 0      [-1..1]        "Drone" : int;
+  param legno    = off                    "Wood";
+  param hand     = 0      [-5..20]       "Hand N";
   param mute     = 0      [0..1]         "Mute";
   param thump    = 0.3    [0..1]         "Finger Noise";
   param finger   = 6      [2..60]        "Finger ms";
@@ -38,7 +41,7 @@ graph viola(note, string, speed, press, point, pull, bend) {
   leans = min(audio(press) * audio(point) / (1.4 * of_string(string, Z) * max(abs(audio(speed)), 0.02)), 1);
   heeds = if audio(press) > 0.02 then heeds' + (1 - exp(-1 / (0.05 * sr))) * (leans - heeds') else heeds';
   ear   = 0.0433 * note_hz(note) * heeds - 2.5 - 0.0000091 * note_hz(note) * note_hz(note);
-  force = bridge_force(string, drone, note, audio(bend) + trim + ear, press, speed, pull, point, finger / 1000, slide, touch, wood, TIGHT, OPEN, Z, ZT, MHZ, MQ, MM,
+  force = bridge_force(string, drone, note, audio(bend) + trim + ear, press, speed, pull, strike, STICK, hand, legno, point, finger / 1000, slide, touch, wood, TIGHT, OPEN, Z, ZT, MHZ, MQ, MM,
                        0.9, 3, 0.08, 0.25, grip, rough, 0.2 * thump * onepole(fg.knock, 900hz), 40);
   damped = lerp(force, 1.2 * onepole(force, 800hz), mute);
   out   = heard(thicket(body(damped, HZ, Q, SING, 180hz, look), 1.2), look, 0.12, distance) * 0.00095;
@@ -72,7 +75,7 @@ param play "Player" {
   slide   = 0    [0..1]       "Slide";
   string  = 0    [0..4]       "String" : int;
   bare    = off               "Open Strings";
-  pizz    = off               "Pizzicato";
+  played  = arco | pizzicato | col_legno | battuto "Played";
   bounce  = 0    [0..1]       "Off The String";
   tremolo = off               "Tremolo";
   life    = 0.5  [0..1]       "Unsteadiness";
@@ -110,20 +113,21 @@ key  = if played > 0 then pitch else play.note;
 loud = clamp((if played > 0 then level else play.dynamic) * (0.5 + play.swell), 0, 1);
 p    = player(held, key, 0.04, 0.004, 0.08, 0, 0.5, 0, 5, 0, 0, 0, play.life, 0.3, 0, 1);
 hard = clamp(play.bite + 0.6 * (loud - 0.5), 0, 1);
-now  = fingered_at(held, key, play.turn / 1000, play.pizz);
+how  = match play.played { arco => 0, pizzicato => 1, col_legno => 2, battuto => 3 };
+now  = fingered_at(held, key, play.turn / 1000, how);
 rise = shaped(held, now, play.bloom, hard, play.plan, play.life, 80);
 dyn  = onepole(clamp(loud + rise / 22 + 0.045 * (0.6 * p.swell + 0.8 * p.stir), 0, 1.15), 14hz);
 lean = onepole(clamp(loud + 0.5 * rise / 22 + 0.045 * (0.6 * p.swell + 0.8 * p.stir), 0, 1.15), 14hz);
 sel  = pick_string(now, play.string, play.bare, OPEN);
 b    = bowing(held, now, viola_speed(dyn),
-              if play.pizz then (0.8 + 6.5 * loud) * of_string(sel, Z) ^ 0.6 else viola_press(lean, now, sel) * 4 ^ play.weight,
-              if play.pizz then 0.3 else viola_point(dyn) * 3 ^ play.point,
-              play.plan, 0.1 * 0.12 ^ hard, hard, play.turn / 1000, play.leave / 1000 * lerp(2, 0.7, loud), play.lift, play.bounce, if play.tremolo then 1 else 0, play.pizz, 0.66, play.life, 1);
+              how_hard(how, viola_press(lean, now, sel), loud, play.weight, of_string(sel, Z)),
+              how_near(how, viola_point(dyn), play.point),
+              play.plan, 0.1 * 0.12 ^ hard, hard, play.turn / 1000, play.leave / 1000 * lerp(2, 0.7, loud), play.lift, play.bounce, if play.tremolo then 1 else 0, how, loud, 0.66, play.life, 1);
 h    = left_hand(held, now, loud, play.vibrato, 13 * 2 ^ ((audio(now) - 57) / 44), play.rate, play.delay, play.plan, play.life, 90);
-c    = viola(now, sel, b.speed, b.press, b.point, b.pull, h.cents + 200 * play.bend + 3 * p.lip,
-              look = listen.from, distance = listen.distance, slide = 0.4 * play.slide * joined.peak);
+c    = viola(now, sel, b.speed, b.press, b.point, b.pull, b.blow, h.cents + 200 * play.bend + 3 * p.lip,
+              legno = how == COL_LEGNO, hand = STICK * (if held.peak > 0 then 25 * play.bounce else -10), look = listen.from, distance = listen.distance, slide = 0.4 * play.slide * joined.peak);
 out  = ears(swayed(c, play.life, 71) * volume, listen.place);
-tap c * volume, sel, now, b.speed, b.press, b.point, b.pull, b.place, h.cents, if play.pizz then 1 else 0, 48, 7, of_string(sel, Z), 1 -> fiddle;
+tap c * volume, sel, now, b.speed, b.press, b.point, b.pull + b.blow, b.place, h.cents, audio(how), 48, 7, of_string(sel, Z), 1 -> fiddle;
 
 meter speed  = abs(b.speed).peak [0..1.5] as "Bow m/s";
 meter press  = b.press.peak [0..5]        as "Bow N";
