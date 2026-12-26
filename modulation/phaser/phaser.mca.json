@@ -8,7 +8,7 @@
       "march": "x86-64",
       "mcpu": "haswell",
       "arch": "x86-64",
-      "ipc": 1.1573,
+      "ipc": 1.1528,
       "block_rthroughput": 114.75,
       "cycles_per_sample": 0.2241,
       "insns_per_block": 293,

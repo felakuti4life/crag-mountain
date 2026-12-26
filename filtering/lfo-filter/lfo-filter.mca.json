@@ -32,11 +32,11 @@
       "march": "x86-64",
       "mcpu": "znver3",
       "arch": "x86-64",
-      "ipc": 1.8818,
+      "ipc": 1.9078,
       "block_rthroughput": 43.0,
       "cycles_per_sample": 0.084,
-      "insns_per_block": 213,
-      "uops_per_block": 216
+      "insns_per_block": 214,
+      "uops_per_block": 217
     }
   ]
 }

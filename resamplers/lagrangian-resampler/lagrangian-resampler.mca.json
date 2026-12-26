@@ -8,11 +8,11 @@
       "march": "x86-64",
       "mcpu": "haswell",
       "arch": "x86-64",
-      "ipc": 1.3371,
-      "block_rthroughput": 106.25,
-      "cycles_per_sample": 0.2075,
-      "insns_per_block": 278,
-      "uops_per_block": 425
+      "ipc": 1.3355,
+      "block_rthroughput": 106.0,
+      "cycles_per_sample": 0.207,
+      "insns_per_block": 277,
+      "uops_per_block": 424
     },
     {
       "label": "Intel Skylake-AVX512 (x86-64-v4)",

@@ -3,7 +3,7 @@
   "block_size": 512,
   "sample_rate": 48000,
   "channels":    2,
-  "compiled_with": "8259965",
+  "compiled_with": "a70924e",
   "adaa": {
     "mode": "first-order",
     "tanh_count": 0,

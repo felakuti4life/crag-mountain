@@ -8,7 +8,7 @@
       "march": "x86-64",
       "mcpu": "haswell",
       "arch": "x86-64",
-      "ipc": 1.5518,
+      "ipc": 1.5395,
       "block_rthroughput": 1075.75,
       "cycles_per_sample": 2.1011,
       "insns_per_block": 3090,
@@ -20,11 +20,11 @@
       "march": "x86-64",
       "mcpu": "skylake-avx512",
       "arch": "x86-64",
-      "ipc": 1.977,
-      "block_rthroughput": 825.0,
-      "cycles_per_sample": 1.6113,
-      "insns_per_block": 3107,
-      "uops_per_block": 4262
+      "ipc": 1.9764,
+      "block_rthroughput": 827.0,
+      "cycles_per_sample": 1.6152,
+      "insns_per_block": 3108,
+      "uops_per_block": 4264
     },
     {
       "label": "AMD Zen 3 (znver3)",
@@ -32,9 +32,9 @@
       "march": "x86-64",
       "mcpu": "znver3",
       "arch": "x86-64",
-      "ipc": 1.7781,
-      "block_rthroughput": 643.67,
-      "cycles_per_sample": 1.2572,
+      "ipc": 2.5297,
+      "block_rthroughput": 645.0,
+      "cycles_per_sample": 1.2598,
       "insns_per_block": 3091,
       "uops_per_block": 3182
     }

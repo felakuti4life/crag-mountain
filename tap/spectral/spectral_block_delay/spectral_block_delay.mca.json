@@ -8,11 +8,11 @@
       "march": "x86-64",
       "mcpu": "haswell",
       "arch": "x86-64",
-      "ipc": 1.932,
-      "block_rthroughput": 1171.0,
-      "cycles_per_sample": 2.2871,
-      "insns_per_block": 3638,
-      "uops_per_block": 4684
+      "ipc": 1.9136,
+      "block_rthroughput": 1164.25,
+      "cycles_per_sample": 2.2739,
+      "insns_per_block": 3611,
+      "uops_per_block": 4657
     },
     {
       "label": "Intel Skylake-AVX512 (x86-64-v4)",
@@ -20,11 +20,11 @@
       "march": "x86-64",
       "mcpu": "skylake-avx512",
       "arch": "x86-64",
-      "ipc": 2.0661,
-      "block_rthroughput": 663.83,
-      "cycles_per_sample": 1.2965,
-      "insns_per_block": 3064,
-      "uops_per_block": 3983
+      "ipc": 2.0746,
+      "block_rthroughput": 662.83,
+      "cycles_per_sample": 1.2946,
+      "insns_per_block": 3058,
+      "uops_per_block": 3977
     },
     {
       "label": "AMD Zen 3 (znver3)",
@@ -32,11 +32,11 @@
       "march": "x86-64",
       "mcpu": "znver3",
       "arch": "x86-64",
-      "ipc": 3.1738,
-      "block_rthroughput": 627.0,
-      "cycles_per_sample": 1.2246,
-      "insns_per_block": 3613,
-      "uops_per_block": 3762
+      "ipc": 3.1735,
+      "block_rthroughput": 622.17,
+      "cycles_per_sample": 1.2152,
+      "insns_per_block": 3584,
+      "uops_per_block": 3733
     }
   ]
 }

@@ -21,10 +21,10 @@
       "mcpu": "skylake-avx512",
       "arch": "x86-64",
       "ipc": 1.4574,
-      "block_rthroughput": 69.83,
-      "cycles_per_sample": 0.1364,
+      "block_rthroughput": 69.67,
+      "cycles_per_sample": 0.1361,
       "insns_per_block": 251,
-      "uops_per_block": 419
+      "uops_per_block": 418
     },
     {
       "label": "AMD Zen 3 (znver3)",

@@ -20,7 +20,7 @@
       "march": "x86-64",
       "mcpu": "skylake-avx512",
       "arch": "x86-64",
-      "ipc": 1.8626,
+      "ipc": 1.8595,
       "block_rthroughput": 234.17,
       "cycles_per_sample": 0.4574,
       "insns_per_block": 1058,
