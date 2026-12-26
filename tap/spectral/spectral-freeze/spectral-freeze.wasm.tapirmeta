@@ -75,5 +75,5 @@
   "has_audio_output": true,
   "viz_width": 512,
   "viz_height": 256,
-  "compiled_with": "a70924e"
+  "compiled_with": "2fe34a2"
 }

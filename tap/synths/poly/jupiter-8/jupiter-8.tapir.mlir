@@ -2381,210 +2381,210 @@ module {
     %e37, %e38, %e39, %e40 = tapir.event_struct "note_on" type = @music_note subtype = "music_note" queue = 8 midi = "note_on" : i1, i32, f32, f32
     %e41, %e42, %e43, %e44 = tapir.event_struct "note_off" type = @music_note subtype = "music_note" queue = 8 midi = "note_off" : i1, i32, f32, f32
     %ci45 = arith.constant 0 : index
-    %ci46 = arith.constant 1 : index
-    %ci47 = arith.constant 2 : index
-    %ci48 = arith.constant 3 : index
-    %ci49 = arith.constant 4 : index
-    %ci50 = arith.constant 5 : index
-    %ci51 = arith.constant 6 : index
-    %ci52 = arith.constant 7 : index
-    %ci63 = arith.constant 0 : index
-    %vr64 = tapir.line_load %ci63 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
-    %c66 = arith.constant 0.5 : f32
-    %v62 = arith.cmpf ogt, %vr64, %c66 : f32
-    %q69, %q70, %q71, %q72, %q73 = tapir.event_entry %e37 [0] : i1, i32, i32, f32, f32
-    %c76 = arith.constant 0.0 : f32
-    %v74 = arith.cmpf ogt, %q73, %c76 : f32
-    %v68 = arith.andi %q69, %v74 : i1
-    %c85 = arith.constant 1.0 : f32
-    %iz88 = arith.constant 0 : index
-    %st87 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n184" slot = 0 lines = 1 : index -> f32
+    %vr46 = tapir.line_load %ci45 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
+    %ci47 = arith.constant 1 : index
+    %vr48 = tapir.line_load %ci47 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
+    %ci49 = arith.constant 2 : index
+    %vr50 = tapir.line_load %ci49 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
+    %ci51 = arith.constant 3 : index
+    %vr52 = tapir.line_load %ci51 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
+    %ci53 = arith.constant 4 : index
+    %vr54 = tapir.line_load %ci53 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
+    %ci55 = arith.constant 5 : index
+    %vr56 = tapir.line_load %ci55 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
+    %ci57 = arith.constant 6 : index
+    %vr58 = tapir.line_load %ci57 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
+    %ci59 = arith.constant 7 : index
+    %vr60 = tapir.line_load %ci59 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
+    %ci61 = arith.constant 0 : index
+    %ci62 = arith.constant 1 : index
+    %ci63 = arith.constant 2 : index
+    %ci64 = arith.constant 3 : index
+    %ci65 = arith.constant 4 : index
+    %ci66 = arith.constant 5 : index
+    %ci67 = arith.constant 6 : index
+    %ci68 = arith.constant 7 : index
+    %c80 = arith.constant 0.5 : f32
+    %v78 = arith.cmpf ogt, %vr46, %c80 : f32
+    %q83, %q84, %q85, %q86, %q87 = tapir.event_entry %e37 [0] : i1, i32, i32, f32, f32
     %c90 = arith.constant 0.0 : f32
-    %v86 = arith.select %v62, %st87, %c90 : f32
-    %v83 = arith.subf %c85, %v86 : f32
-    %c92 = arith.constant 100000.0 : f32
-    %v82 = arith.mulf %v83, %c92 : f32
-    %st93 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n186" slot = 0 lines = 1 : index -> f32
-    %v81 = arith.addf %v82, %st93 : f32
-    %c95 = arith.constant 200000.0 : f32
-    %v80 = arith.select %v62, %v81, %c95 : f32
-    %c97 = arith.constant 64.0 : f32
-    %v79 = arith.mulf %v80, %c97 : f32
-    %c99 = arith.constant 63.0 : f32
-    %v78 = arith.addf %v79, %c99 : f32
-    %ci111 = arith.constant 1 : index
-    %vr112 = tapir.line_load %ci111 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
-    %c114 = arith.constant 0.5 : f32
-    %v110 = arith.cmpf ogt, %vr112, %c114 : f32
-    %c119 = arith.constant 1.0 : f32
-    %st121 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n203" slot = 0 lines = 1 : index -> f32
-    %c123 = arith.constant 0.0 : f32
-    %v120 = arith.select %v110, %st121, %c123 : f32
-    %v117 = arith.subf %c119, %v120 : f32
-    %c125 = arith.constant 100000.0 : f32
-    %v116 = arith.mulf %v117, %c125 : f32
-    %st126 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n205" slot = 0 lines = 1 : index -> f32
-    %v115 = arith.addf %v116, %st126 : f32
-    %c128 = arith.constant 200000.0 : f32
-    %v109 = arith.select %v110, %v115, %c128 : f32
-    %c130 = arith.constant 64.0 : f32
-    %v108 = arith.mulf %v109, %c130 : f32
-    %c132 = arith.constant 62.0 : f32
-    %v107 = arith.addf %v108, %c132 : f32
-    %v106 = arith.maximumf %v78, %v107 : f32
-    %ci137 = arith.constant 2 : index
-    %vr138 = tapir.line_load %ci137 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
-    %c140 = arith.constant 0.5 : f32
-    %v136 = arith.cmpf ogt, %vr138, %c140 : f32
-    %c145 = arith.constant 1.0 : f32
-    %st147 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n222" slot = 0 lines = 1 : index -> f32
-    %c149 = arith.constant 0.0 : f32
-    %v146 = arith.select %v136, %st147, %c149 : f32
-    %v143 = arith.subf %c145, %v146 : f32
-    %c151 = arith.constant 100000.0 : f32
-    %v142 = arith.mulf %v143, %c151 : f32
-    %st152 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n224" slot = 0 lines = 1 : index -> f32
-    %v141 = arith.addf %v142, %st152 : f32
-    %c154 = arith.constant 200000.0 : f32
-    %v135 = arith.select %v136, %v141, %c154 : f32
-    %c156 = arith.constant 64.0 : f32
-    %v134 = arith.mulf %v135, %c156 : f32
-    %c158 = arith.constant 61.0 : f32
-    %v133 = arith.addf %v134, %c158 : f32
-    %v105 = arith.maximumf %v106, %v133 : f32
-    %ci163 = arith.constant 3 : index
-    %vr164 = tapir.line_load %ci163 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
-    %c166 = arith.constant 0.5 : f32
-    %v162 = arith.cmpf ogt, %vr164, %c166 : f32
-    %c171 = arith.constant 1.0 : f32
-    %st173 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n241" slot = 0 lines = 1 : index -> f32
-    %c175 = arith.constant 0.0 : f32
-    %v172 = arith.select %v162, %st173, %c175 : f32
-    %v169 = arith.subf %c171, %v172 : f32
-    %c177 = arith.constant 100000.0 : f32
-    %v168 = arith.mulf %v169, %c177 : f32
-    %st178 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n243" slot = 0 lines = 1 : index -> f32
-    %v167 = arith.addf %v168, %st178 : f32
-    %c180 = arith.constant 200000.0 : f32
-    %v161 = arith.select %v162, %v167, %c180 : f32
-    %c182 = arith.constant 64.0 : f32
-    %v160 = arith.mulf %v161, %c182 : f32
-    %c184 = arith.constant 60.0 : f32
-    %v159 = arith.addf %v160, %c184 : f32
-    %v104 = arith.maximumf %v105, %v159 : f32
-    %ci189 = arith.constant 4 : index
-    %vr190 = tapir.line_load %ci189 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
-    %c192 = arith.constant 0.5 : f32
-    %v188 = arith.cmpf ogt, %vr190, %c192 : f32
-    %c197 = arith.constant 1.0 : f32
-    %st199 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n260" slot = 0 lines = 1 : index -> f32
-    %c201 = arith.constant 0.0 : f32
-    %v198 = arith.select %v188, %st199, %c201 : f32
-    %v195 = arith.subf %c197, %v198 : f32
-    %c203 = arith.constant 100000.0 : f32
-    %v194 = arith.mulf %v195, %c203 : f32
-    %st204 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n262" slot = 0 lines = 1 : index -> f32
-    %v193 = arith.addf %v194, %st204 : f32
-    %c206 = arith.constant 200000.0 : f32
-    %v187 = arith.select %v188, %v193, %c206 : f32
-    %c208 = arith.constant 64.0 : f32
-    %v186 = arith.mulf %v187, %c208 : f32
-    %c210 = arith.constant 59.0 : f32
-    %v185 = arith.addf %v186, %c210 : f32
-    %v103 = arith.maximumf %v104, %v185 : f32
-    %ci215 = arith.constant 5 : index
-    %vr216 = tapir.line_load %ci215 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
-    %c218 = arith.constant 0.5 : f32
-    %v214 = arith.cmpf ogt, %vr216, %c218 : f32
-    %c223 = arith.constant 1.0 : f32
-    %st225 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n279" slot = 0 lines = 1 : index -> f32
-    %c227 = arith.constant 0.0 : f32
-    %v224 = arith.select %v214, %st225, %c227 : f32
-    %v221 = arith.subf %c223, %v224 : f32
-    %c229 = arith.constant 100000.0 : f32
-    %v220 = arith.mulf %v221, %c229 : f32
-    %st230 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n281" slot = 0 lines = 1 : index -> f32
-    %v219 = arith.addf %v220, %st230 : f32
-    %c232 = arith.constant 200000.0 : f32
-    %v213 = arith.select %v214, %v219, %c232 : f32
-    %c234 = arith.constant 64.0 : f32
-    %v212 = arith.mulf %v213, %c234 : f32
-    %c236 = arith.constant 58.0 : f32
-    %v211 = arith.addf %v212, %c236 : f32
-    %v102 = arith.maximumf %v103, %v211 : f32
-    %ci241 = arith.constant 6 : index
-    %vr242 = tapir.line_load %ci241 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
-    %c244 = arith.constant 0.5 : f32
-    %v240 = arith.cmpf ogt, %vr242, %c244 : f32
-    %c249 = arith.constant 1.0 : f32
-    %st251 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n298" slot = 0 lines = 1 : index -> f32
-    %c253 = arith.constant 0.0 : f32
-    %v250 = arith.select %v240, %st251, %c253 : f32
-    %v247 = arith.subf %c249, %v250 : f32
-    %c255 = arith.constant 100000.0 : f32
-    %v246 = arith.mulf %v247, %c255 : f32
-    %st256 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n300" slot = 0 lines = 1 : index -> f32
-    %v245 = arith.addf %v246, %st256 : f32
-    %c258 = arith.constant 200000.0 : f32
-    %v239 = arith.select %v240, %v245, %c258 : f32
-    %c260 = arith.constant 64.0 : f32
-    %v238 = arith.mulf %v239, %c260 : f32
-    %c262 = arith.constant 57.0 : f32
-    %v237 = arith.addf %v238, %c262 : f32
-    %v101 = arith.maximumf %v102, %v237 : f32
-    %ci267 = arith.constant 7 : index
-    %vr268 = tapir.line_load %ci267 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index -> f32
+    %v88 = arith.cmpf ogt, %q87, %c90 : f32
+    %v82 = arith.andi %q83, %v88 : i1
+    %c99 = arith.constant 1.0 : f32
+    %iz102 = arith.constant 0 : index
+    %st101 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n184" slot = 0 lines = 1 : index -> f32
+    %c104 = arith.constant 0.0 : f32
+    %v100 = arith.select %v78, %st101, %c104 : f32
+    %v97 = arith.subf %c99, %v100 : f32
+    %c106 = arith.constant 100000.0 : f32
+    %v96 = arith.mulf %v97, %c106 : f32
+    %st107 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n186" slot = 0 lines = 1 : index -> f32
+    %v95 = arith.addf %v96, %st107 : f32
+    %c109 = arith.constant 200000.0 : f32
+    %v94 = arith.select %v78, %v95, %c109 : f32
+    %c111 = arith.constant 64.0 : f32
+    %v93 = arith.mulf %v94, %c111 : f32
+    %c113 = arith.constant 63.0 : f32
+    %v92 = arith.addf %v93, %c113 : f32
+    %c126 = arith.constant 0.5 : f32
+    %v124 = arith.cmpf ogt, %vr48, %c126 : f32
+    %c131 = arith.constant 1.0 : f32
+    %st133 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n203" slot = 0 lines = 1 : index -> f32
+    %c135 = arith.constant 0.0 : f32
+    %v132 = arith.select %v124, %st133, %c135 : f32
+    %v129 = arith.subf %c131, %v132 : f32
+    %c137 = arith.constant 100000.0 : f32
+    %v128 = arith.mulf %v129, %c137 : f32
+    %st138 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n205" slot = 0 lines = 1 : index -> f32
+    %v127 = arith.addf %v128, %st138 : f32
+    %c140 = arith.constant 200000.0 : f32
+    %v123 = arith.select %v124, %v127, %c140 : f32
+    %c142 = arith.constant 64.0 : f32
+    %v122 = arith.mulf %v123, %c142 : f32
+    %c144 = arith.constant 62.0 : f32
+    %v121 = arith.addf %v122, %c144 : f32
+    %v120 = arith.maximumf %v92, %v121 : f32
+    %c150 = arith.constant 0.5 : f32
+    %v148 = arith.cmpf ogt, %vr50, %c150 : f32
+    %c155 = arith.constant 1.0 : f32
+    %st157 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n222" slot = 0 lines = 1 : index -> f32
+    %c159 = arith.constant 0.0 : f32
+    %v156 = arith.select %v148, %st157, %c159 : f32
+    %v153 = arith.subf %c155, %v156 : f32
+    %c161 = arith.constant 100000.0 : f32
+    %v152 = arith.mulf %v153, %c161 : f32
+    %st162 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n224" slot = 0 lines = 1 : index -> f32
+    %v151 = arith.addf %v152, %st162 : f32
+    %c164 = arith.constant 200000.0 : f32
+    %v147 = arith.select %v148, %v151, %c164 : f32
+    %c166 = arith.constant 64.0 : f32
+    %v146 = arith.mulf %v147, %c166 : f32
+    %c168 = arith.constant 61.0 : f32
+    %v145 = arith.addf %v146, %c168 : f32
+    %v119 = arith.maximumf %v120, %v145 : f32
+    %c174 = arith.constant 0.5 : f32
+    %v172 = arith.cmpf ogt, %vr52, %c174 : f32
+    %c179 = arith.constant 1.0 : f32
+    %st181 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n241" slot = 0 lines = 1 : index -> f32
+    %c183 = arith.constant 0.0 : f32
+    %v180 = arith.select %v172, %st181, %c183 : f32
+    %v177 = arith.subf %c179, %v180 : f32
+    %c185 = arith.constant 100000.0 : f32
+    %v176 = arith.mulf %v177, %c185 : f32
+    %st186 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n243" slot = 0 lines = 1 : index -> f32
+    %v175 = arith.addf %v176, %st186 : f32
+    %c188 = arith.constant 200000.0 : f32
+    %v171 = arith.select %v172, %v175, %c188 : f32
+    %c190 = arith.constant 64.0 : f32
+    %v170 = arith.mulf %v171, %c190 : f32
+    %c192 = arith.constant 60.0 : f32
+    %v169 = arith.addf %v170, %c192 : f32
+    %v118 = arith.maximumf %v119, %v169 : f32
+    %c198 = arith.constant 0.5 : f32
+    %v196 = arith.cmpf ogt, %vr54, %c198 : f32
+    %c203 = arith.constant 1.0 : f32
+    %st205 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n260" slot = 0 lines = 1 : index -> f32
+    %c207 = arith.constant 0.0 : f32
+    %v204 = arith.select %v196, %st205, %c207 : f32
+    %v201 = arith.subf %c203, %v204 : f32
+    %c209 = arith.constant 100000.0 : f32
+    %v200 = arith.mulf %v201, %c209 : f32
+    %st210 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n262" slot = 0 lines = 1 : index -> f32
+    %v199 = arith.addf %v200, %st210 : f32
+    %c212 = arith.constant 200000.0 : f32
+    %v195 = arith.select %v196, %v199, %c212 : f32
+    %c214 = arith.constant 64.0 : f32
+    %v194 = arith.mulf %v195, %c214 : f32
+    %c216 = arith.constant 59.0 : f32
+    %v193 = arith.addf %v194, %c216 : f32
+    %v117 = arith.maximumf %v118, %v193 : f32
+    %c222 = arith.constant 0.5 : f32
+    %v220 = arith.cmpf ogt, %vr56, %c222 : f32
+    %c227 = arith.constant 1.0 : f32
+    %st229 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n279" slot = 0 lines = 1 : index -> f32
+    %c231 = arith.constant 0.0 : f32
+    %v228 = arith.select %v220, %st229, %c231 : f32
+    %v225 = arith.subf %c227, %v228 : f32
+    %c233 = arith.constant 100000.0 : f32
+    %v224 = arith.mulf %v225, %c233 : f32
+    %st234 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n281" slot = 0 lines = 1 : index -> f32
+    %v223 = arith.addf %v224, %st234 : f32
+    %c236 = arith.constant 200000.0 : f32
+    %v219 = arith.select %v220, %v223, %c236 : f32
+    %c238 = arith.constant 64.0 : f32
+    %v218 = arith.mulf %v219, %c238 : f32
+    %c240 = arith.constant 58.0 : f32
+    %v217 = arith.addf %v218, %c240 : f32
+    %v116 = arith.maximumf %v117, %v217 : f32
+    %c246 = arith.constant 0.5 : f32
+    %v244 = arith.cmpf ogt, %vr58, %c246 : f32
+    %c251 = arith.constant 1.0 : f32
+    %st253 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n298" slot = 0 lines = 1 : index -> f32
+    %c255 = arith.constant 0.0 : f32
+    %v252 = arith.select %v244, %st253, %c255 : f32
+    %v249 = arith.subf %c251, %v252 : f32
+    %c257 = arith.constant 100000.0 : f32
+    %v248 = arith.mulf %v249, %c257 : f32
+    %st258 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n300" slot = 0 lines = 1 : index -> f32
+    %v247 = arith.addf %v248, %st258 : f32
+    %c260 = arith.constant 200000.0 : f32
+    %v243 = arith.select %v244, %v247, %c260 : f32
+    %c262 = arith.constant 64.0 : f32
+    %v242 = arith.mulf %v243, %c262 : f32
+    %c264 = arith.constant 57.0 : f32
+    %v241 = arith.addf %v242, %c264 : f32
+    %v115 = arith.maximumf %v116, %v241 : f32
     %c270 = arith.constant 0.5 : f32
-    %v266 = arith.cmpf ogt, %vr268, %c270 : f32
+    %v268 = arith.cmpf ogt, %vr60, %c270 : f32
     %c275 = arith.constant 1.0 : f32
-    %st277 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n317" slot = 0 lines = 1 : index -> f32
+    %st277 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n317" slot = 0 lines = 1 : index -> f32
     %c279 = arith.constant 0.0 : f32
-    %v276 = arith.select %v266, %st277, %c279 : f32
+    %v276 = arith.select %v268, %st277, %c279 : f32
     %v273 = arith.subf %c275, %v276 : f32
     %c281 = arith.constant 100000.0 : f32
     %v272 = arith.mulf %v273, %c281 : f32
-    %st282 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n319" slot = 0 lines = 1 : index -> f32
+    %st282 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n319" slot = 0 lines = 1 : index -> f32
     %v271 = arith.addf %v272, %st282 : f32
     %c284 = arith.constant 200000.0 : f32
-    %v265 = arith.select %v266, %v271, %c284 : f32
+    %v267 = arith.select %v268, %v271, %c284 : f32
     %c286 = arith.constant 64.0 : f32
-    %v264 = arith.mulf %v265, %c286 : f32
+    %v266 = arith.mulf %v267, %c286 : f32
     %c288 = arith.constant 56.0 : f32
-    %v263 = arith.addf %v264, %c288 : f32
-    %v100 = arith.maximumf %v101, %v263 : f32
-    %v77 = arith.cmpf oeq, %v78, %v100 : f32
-    %v67 = arith.andi %v68, %v77 : i1
-    %v61 = arith.ori %v62, %v67 : i1
+    %v265 = arith.addf %v266, %c288 : f32
+    %v114 = arith.maximumf %v115, %v265 : f32
+    %v91 = arith.cmpf oeq, %v92, %v114 : f32
+    %v81 = arith.andi %v82, %v91 : i1
+    %v77 = arith.ori %v78, %v81 : i1
     %q291, %q292, %q293, %q294, %q295 = tapir.event_entry %e37 [1] : i1, i32, i32, f32, f32
     %c298 = arith.constant 0.0 : f32
     %v296 = arith.cmpf ogt, %q295, %c298 : f32
     %v290 = arith.andi %q291, %v296 : i1
     %c307 = arith.constant 1.0 : f32
     %c310 = arith.constant 1.0 : f32
-    %v308 = arith.select %v67, %c310, %v86 : f32
+    %v308 = arith.select %v81, %c310, %v100 : f32
     %v305 = arith.subf %c307, %v308 : f32
     %c312 = arith.constant 100000.0 : f32
     %v304 = arith.mulf %v305, %c312 : f32
     %c315 = arith.constant -1.0 : f32
-    %v313 = arith.select %v67, %c315, %st93 : f32
+    %v313 = arith.select %v81, %c315, %st107 : f32
     %v303 = arith.addf %v304, %v313 : f32
     %c317 = arith.constant 200000.0 : f32
-    %v302 = arith.select %v61, %v303, %c317 : f32
+    %v302 = arith.select %v77, %v303, %c317 : f32
     %c319 = arith.constant 64.0 : f32
     %v301 = arith.mulf %v302, %c319 : f32
     %c321 = arith.constant 63.0 : f32
     %v300 = arith.addf %v301, %c321 : f32
-    %v334 = arith.cmpf oeq, %v107, %v100 : f32
-    %v333 = arith.andi %v68, %v334 : i1
-    %v332 = arith.ori %v110, %v333 : i1
+    %v334 = arith.cmpf oeq, %v121, %v114 : f32
+    %v333 = arith.andi %v82, %v334 : i1
+    %v332 = arith.ori %v124, %v333 : i1
     %c339 = arith.constant 1.0 : f32
     %c342 = arith.constant 1.0 : f32
-    %v340 = arith.select %v333, %c342, %v120 : f32
+    %v340 = arith.select %v333, %c342, %v132 : f32
     %v337 = arith.subf %c339, %v340 : f32
     %c344 = arith.constant 100000.0 : f32
     %v336 = arith.mulf %v337, %c344 : f32
     %c347 = arith.constant -1.0 : f32
-    %v345 = arith.select %v333, %c347, %st126 : f32
+    %v345 = arith.select %v333, %c347, %st138 : f32
     %v335 = arith.addf %v336, %v345 : f32
     %c349 = arith.constant 200000.0 : f32
     %v331 = arith.select %v332, %v335, %c349 : f32
@@ -2593,17 +2593,17 @@ module {
     %c353 = arith.constant 62.0 : f32
     %v329 = arith.addf %v330, %c353 : f32
     %v328 = arith.maximumf %v300, %v329 : f32
-    %v359 = arith.cmpf oeq, %v133, %v100 : f32
-    %v358 = arith.andi %v68, %v359 : i1
-    %v357 = arith.ori %v136, %v358 : i1
+    %v359 = arith.cmpf oeq, %v145, %v114 : f32
+    %v358 = arith.andi %v82, %v359 : i1
+    %v357 = arith.ori %v148, %v358 : i1
     %c364 = arith.constant 1.0 : f32
     %c367 = arith.constant 1.0 : f32
-    %v365 = arith.select %v358, %c367, %v146 : f32
+    %v365 = arith.select %v358, %c367, %v156 : f32
     %v362 = arith.subf %c364, %v365 : f32
     %c369 = arith.constant 100000.0 : f32
     %v361 = arith.mulf %v362, %c369 : f32
     %c372 = arith.constant -1.0 : f32
-    %v370 = arith.select %v358, %c372, %st152 : f32
+    %v370 = arith.select %v358, %c372, %st162 : f32
     %v360 = arith.addf %v361, %v370 : f32
     %c374 = arith.constant 200000.0 : f32
     %v356 = arith.select %v357, %v360, %c374 : f32
@@ -2612,17 +2612,17 @@ module {
     %c378 = arith.constant 61.0 : f32
     %v354 = arith.addf %v355, %c378 : f32
     %v327 = arith.maximumf %v328, %v354 : f32
-    %v384 = arith.cmpf oeq, %v159, %v100 : f32
-    %v383 = arith.andi %v68, %v384 : i1
-    %v382 = arith.ori %v162, %v383 : i1
+    %v384 = arith.cmpf oeq, %v169, %v114 : f32
+    %v383 = arith.andi %v82, %v384 : i1
+    %v382 = arith.ori %v172, %v383 : i1
     %c389 = arith.constant 1.0 : f32
     %c392 = arith.constant 1.0 : f32
-    %v390 = arith.select %v383, %c392, %v172 : f32
+    %v390 = arith.select %v383, %c392, %v180 : f32
     %v387 = arith.subf %c389, %v390 : f32
     %c394 = arith.constant 100000.0 : f32
     %v386 = arith.mulf %v387, %c394 : f32
     %c397 = arith.constant -1.0 : f32
-    %v395 = arith.select %v383, %c397, %st178 : f32
+    %v395 = arith.select %v383, %c397, %st186 : f32
     %v385 = arith.addf %v386, %v395 : f32
     %c399 = arith.constant 200000.0 : f32
     %v381 = arith.select %v382, %v385, %c399 : f32
@@ -2631,17 +2631,17 @@ module {
     %c403 = arith.constant 60.0 : f32
     %v379 = arith.addf %v380, %c403 : f32
     %v326 = arith.maximumf %v327, %v379 : f32
-    %v409 = arith.cmpf oeq, %v185, %v100 : f32
-    %v408 = arith.andi %v68, %v409 : i1
-    %v407 = arith.ori %v188, %v408 : i1
+    %v409 = arith.cmpf oeq, %v193, %v114 : f32
+    %v408 = arith.andi %v82, %v409 : i1
+    %v407 = arith.ori %v196, %v408 : i1
     %c414 = arith.constant 1.0 : f32
     %c417 = arith.constant 1.0 : f32
-    %v415 = arith.select %v408, %c417, %v198 : f32
+    %v415 = arith.select %v408, %c417, %v204 : f32
     %v412 = arith.subf %c414, %v415 : f32
     %c419 = arith.constant 100000.0 : f32
     %v411 = arith.mulf %v412, %c419 : f32
     %c422 = arith.constant -1.0 : f32
-    %v420 = arith.select %v408, %c422, %st204 : f32
+    %v420 = arith.select %v408, %c422, %st210 : f32
     %v410 = arith.addf %v411, %v420 : f32
     %c424 = arith.constant 200000.0 : f32
     %v406 = arith.select %v407, %v410, %c424 : f32
@@ -2650,17 +2650,17 @@ module {
     %c428 = arith.constant 59.0 : f32
     %v404 = arith.addf %v405, %c428 : f32
     %v325 = arith.maximumf %v326, %v404 : f32
-    %v434 = arith.cmpf oeq, %v211, %v100 : f32
-    %v433 = arith.andi %v68, %v434 : i1
-    %v432 = arith.ori %v214, %v433 : i1
+    %v434 = arith.cmpf oeq, %v217, %v114 : f32
+    %v433 = arith.andi %v82, %v434 : i1
+    %v432 = arith.ori %v220, %v433 : i1
     %c439 = arith.constant 1.0 : f32
     %c442 = arith.constant 1.0 : f32
-    %v440 = arith.select %v433, %c442, %v224 : f32
+    %v440 = arith.select %v433, %c442, %v228 : f32
     %v437 = arith.subf %c439, %v440 : f32
     %c444 = arith.constant 100000.0 : f32
     %v436 = arith.mulf %v437, %c444 : f32
     %c447 = arith.constant -1.0 : f32
-    %v445 = arith.select %v433, %c447, %st230 : f32
+    %v445 = arith.select %v433, %c447, %st234 : f32
     %v435 = arith.addf %v436, %v445 : f32
     %c449 = arith.constant 200000.0 : f32
     %v431 = arith.select %v432, %v435, %c449 : f32
@@ -2669,17 +2669,17 @@ module {
     %c453 = arith.constant 58.0 : f32
     %v429 = arith.addf %v430, %c453 : f32
     %v324 = arith.maximumf %v325, %v429 : f32
-    %v459 = arith.cmpf oeq, %v237, %v100 : f32
-    %v458 = arith.andi %v68, %v459 : i1
-    %v457 = arith.ori %v240, %v458 : i1
+    %v459 = arith.cmpf oeq, %v241, %v114 : f32
+    %v458 = arith.andi %v82, %v459 : i1
+    %v457 = arith.ori %v244, %v458 : i1
     %c464 = arith.constant 1.0 : f32
     %c467 = arith.constant 1.0 : f32
-    %v465 = arith.select %v458, %c467, %v250 : f32
+    %v465 = arith.select %v458, %c467, %v252 : f32
     %v462 = arith.subf %c464, %v465 : f32
     %c469 = arith.constant 100000.0 : f32
     %v461 = arith.mulf %v462, %c469 : f32
     %c472 = arith.constant -1.0 : f32
-    %v470 = arith.select %v458, %c472, %st256 : f32
+    %v470 = arith.select %v458, %c472, %st258 : f32
     %v460 = arith.addf %v461, %v470 : f32
     %c474 = arith.constant 200000.0 : f32
     %v456 = arith.select %v457, %v460, %c474 : f32
@@ -2688,9 +2688,9 @@ module {
     %c478 = arith.constant 57.0 : f32
     %v454 = arith.addf %v455, %c478 : f32
     %v323 = arith.maximumf %v324, %v454 : f32
-    %v484 = arith.cmpf oeq, %v263, %v100 : f32
-    %v483 = arith.andi %v68, %v484 : i1
-    %v482 = arith.ori %v266, %v483 : i1
+    %v484 = arith.cmpf oeq, %v265, %v114 : f32
+    %v483 = arith.andi %v82, %v484 : i1
+    %v482 = arith.ori %v268, %v483 : i1
     %c489 = arith.constant 1.0 : f32
     %c492 = arith.constant 1.0 : f32
     %v490 = arith.select %v483, %c492, %v276 : f32
@@ -2709,7 +2709,7 @@ module {
     %v322 = arith.maximumf %v323, %v479 : f32
     %v299 = arith.cmpf oeq, %v300, %v322 : f32
     %v289 = arith.andi %v290, %v299 : i1
-    %v60 = arith.ori %v61, %v289 : i1
+    %v76 = arith.ori %v77, %v289 : i1
     %q506, %q507, %q508, %q509, %q510 = tapir.event_entry %e37 [2] : i1, i32, i32, f32, f32
     %c513 = arith.constant 0.0 : f32
     %v511 = arith.cmpf ogt, %q510, %c513 : f32
@@ -2724,7 +2724,7 @@ module {
     %v528 = arith.select %v289, %c530, %v313 : f32
     %v518 = arith.addf %v519, %v528 : f32
     %c532 = arith.constant 200000.0 : f32
-    %v517 = arith.select %v60, %v518, %c532 : f32
+    %v517 = arith.select %v76, %v518, %c532 : f32
     %c534 = arith.constant 64.0 : f32
     %v516 = arith.mulf %v517, %c534 : f32
     %c536 = arith.constant 63.0 : f32
@@ -2864,7 +2864,7 @@ module {
     %v537 = arith.maximumf %v538, %v694 : f32
     %v514 = arith.cmpf oeq, %v515, %v537 : f32
     %v504 = arith.andi %v505, %v514 : i1
-    %v59 = arith.ori %v60, %v504 : i1
+    %v75 = arith.ori %v76, %v504 : i1
     %q721, %q722, %q723, %q724, %q725 = tapir.event_entry %e37 [3] : i1, i32, i32, f32, f32
     %c728 = arith.constant 0.0 : f32
     %v726 = arith.cmpf ogt, %q725, %c728 : f32
@@ -2879,7 +2879,7 @@ module {
     %v743 = arith.select %v504, %c745, %v528 : f32
     %v733 = arith.addf %v734, %v743 : f32
     %c747 = arith.constant 200000.0 : f32
-    %v732 = arith.select %v59, %v733, %c747 : f32
+    %v732 = arith.select %v75, %v733, %c747 : f32
     %c749 = arith.constant 64.0 : f32
     %v731 = arith.mulf %v732, %c749 : f32
     %c751 = arith.constant 63.0 : f32
@@ -3019,7 +3019,7 @@ module {
     %v752 = arith.maximumf %v753, %v909 : f32
     %v729 = arith.cmpf oeq, %v730, %v752 : f32
     %v719 = arith.andi %v720, %v729 : i1
-    %v58 = arith.ori %v59, %v719 : i1
+    %v74 = arith.ori %v75, %v719 : i1
     %q936, %q937, %q938, %q939, %q940 = tapir.event_entry %e37 [4] : i1, i32, i32, f32, f32
     %c943 = arith.constant 0.0 : f32
     %v941 = arith.cmpf ogt, %q940, %c943 : f32
@@ -3034,7 +3034,7 @@ module {
     %v958 = arith.select %v719, %c960, %v743 : f32
     %v948 = arith.addf %v949, %v958 : f32
     %c962 = arith.constant 200000.0 : f32
-    %v947 = arith.select %v58, %v948, %c962 : f32
+    %v947 = arith.select %v74, %v948, %c962 : f32
     %c964 = arith.constant 64.0 : f32
     %v946 = arith.mulf %v947, %c964 : f32
     %c966 = arith.constant 63.0 : f32
@@ -3174,7 +3174,7 @@ module {
     %v967 = arith.maximumf %v968, %v1124 : f32
     %v944 = arith.cmpf oeq, %v945, %v967 : f32
     %v934 = arith.andi %v935, %v944 : i1
-    %v57 = arith.ori %v58, %v934 : i1
+    %v73 = arith.ori %v74, %v934 : i1
     %q1151, %q1152, %q1153, %q1154, %q1155 = tapir.event_entry %e37 [5] : i1, i32, i32, f32, f32
     %c1158 = arith.constant 0.0 : f32
     %v1156 = arith.cmpf ogt, %q1155, %c1158 : f32
@@ -3189,7 +3189,7 @@ module {
     %v1173 = arith.select %v934, %c1175, %v958 : f32
     %v1163 = arith.addf %v1164, %v1173 : f32
     %c1177 = arith.constant 200000.0 : f32
-    %v1162 = arith.select %v57, %v1163, %c1177 : f32
+    %v1162 = arith.select %v73, %v1163, %c1177 : f32
     %c1179 = arith.constant 64.0 : f32
     %v1161 = arith.mulf %v1162, %c1179 : f32
     %c1181 = arith.constant 63.0 : f32
@@ -3329,7 +3329,7 @@ module {
     %v1182 = arith.maximumf %v1183, %v1339 : f32
     %v1159 = arith.cmpf oeq, %v1160, %v1182 : f32
     %v1149 = arith.andi %v1150, %v1159 : i1
-    %v56 = arith.ori %v57, %v1149 : i1
+    %v72 = arith.ori %v73, %v1149 : i1
     %q1366, %q1367, %q1368, %q1369, %q1370 = tapir.event_entry %e37 [6] : i1, i32, i32, f32, f32
     %c1373 = arith.constant 0.0 : f32
     %v1371 = arith.cmpf ogt, %q1370, %c1373 : f32
@@ -3344,7 +3344,7 @@ module {
     %v1388 = arith.select %v1149, %c1390, %v1173 : f32
     %v1378 = arith.addf %v1379, %v1388 : f32
     %c1392 = arith.constant 200000.0 : f32
-    %v1377 = arith.select %v56, %v1378, %c1392 : f32
+    %v1377 = arith.select %v72, %v1378, %c1392 : f32
     %c1394 = arith.constant 64.0 : f32
     %v1376 = arith.mulf %v1377, %c1394 : f32
     %c1396 = arith.constant 63.0 : f32
@@ -3484,7 +3484,7 @@ module {
     %v1397 = arith.maximumf %v1398, %v1554 : f32
     %v1374 = arith.cmpf oeq, %v1375, %v1397 : f32
     %v1364 = arith.andi %v1365, %v1374 : i1
-    %v55 = arith.ori %v56, %v1364 : i1
+    %v71 = arith.ori %v72, %v1364 : i1
     %q1581, %q1582, %q1583, %q1584, %q1585 = tapir.event_entry %e37 [7] : i1, i32, i32, f32, f32
     %c1588 = arith.constant 0.0 : f32
     %v1586 = arith.cmpf ogt, %q1585, %c1588 : f32
@@ -3499,7 +3499,7 @@ module {
     %v1603 = arith.select %v1364, %c1605, %v1388 : f32
     %v1593 = arith.addf %v1594, %v1603 : f32
     %c1607 = arith.constant 200000.0 : f32
-    %v1592 = arith.select %v55, %v1593, %c1607 : f32
+    %v1592 = arith.select %v71, %v1593, %c1607 : f32
     %c1609 = arith.constant 64.0 : f32
     %v1591 = arith.mulf %v1592, %c1609 : f32
     %c1611 = arith.constant 63.0 : f32
@@ -3639,65 +3639,65 @@ module {
     %v1612 = arith.maximumf %v1613, %v1769 : f32
     %v1589 = arith.cmpf oeq, %v1590, %v1612 : f32
     %v1579 = arith.andi %v1580, %v1589 : i1
-    %v54 = arith.ori %v55, %v1579 : i1
+    %v70 = arith.ori %v71, %v1579 : i1
     %c1795 = arith.constant 1.0 : f32
     %c1797 = arith.constant 0.0 : f32
-    %v53 = arith.select %v54, %c1795, %c1797 : f32
-    tapir.line_store %ci45, %v53 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
+    %v69 = arith.select %v70, %c1795, %c1797 : f32
+    tapir.line_store %ci61, %v69 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
     %v1801 = arith.cmpf oeq, %v1619, %v1612 : f32
     %v1800 = arith.andi %v1580, %v1801 : i1
     %v1799 = arith.ori %v1622, %v1800 : i1
     %c1803 = arith.constant 1.0 : f32
     %c1805 = arith.constant 0.0 : f32
     %v1798 = arith.select %v1799, %c1803, %c1805 : f32
-    tapir.line_store %ci46, %v1798 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
+    tapir.line_store %ci62, %v1798 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
     %v1809 = arith.cmpf oeq, %v1644, %v1612 : f32
     %v1808 = arith.andi %v1580, %v1809 : i1
     %v1807 = arith.ori %v1647, %v1808 : i1
     %c1811 = arith.constant 1.0 : f32
     %c1813 = arith.constant 0.0 : f32
     %v1806 = arith.select %v1807, %c1811, %c1813 : f32
-    tapir.line_store %ci47, %v1806 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
+    tapir.line_store %ci63, %v1806 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
     %v1817 = arith.cmpf oeq, %v1669, %v1612 : f32
     %v1816 = arith.andi %v1580, %v1817 : i1
     %v1815 = arith.ori %v1672, %v1816 : i1
     %c1819 = arith.constant 1.0 : f32
     %c1821 = arith.constant 0.0 : f32
     %v1814 = arith.select %v1815, %c1819, %c1821 : f32
-    tapir.line_store %ci48, %v1814 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
+    tapir.line_store %ci64, %v1814 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
     %v1825 = arith.cmpf oeq, %v1694, %v1612 : f32
     %v1824 = arith.andi %v1580, %v1825 : i1
     %v1823 = arith.ori %v1697, %v1824 : i1
     %c1827 = arith.constant 1.0 : f32
     %c1829 = arith.constant 0.0 : f32
     %v1822 = arith.select %v1823, %c1827, %c1829 : f32
-    tapir.line_store %ci49, %v1822 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
+    tapir.line_store %ci65, %v1822 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
     %v1833 = arith.cmpf oeq, %v1719, %v1612 : f32
     %v1832 = arith.andi %v1580, %v1833 : i1
     %v1831 = arith.ori %v1722, %v1832 : i1
     %c1835 = arith.constant 1.0 : f32
     %c1837 = arith.constant 0.0 : f32
     %v1830 = arith.select %v1831, %c1835, %c1837 : f32
-    tapir.line_store %ci50, %v1830 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
+    tapir.line_store %ci66, %v1830 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
     %v1841 = arith.cmpf oeq, %v1744, %v1612 : f32
     %v1840 = arith.andi %v1580, %v1841 : i1
     %v1839 = arith.ori %v1747, %v1840 : i1
     %c1843 = arith.constant 1.0 : f32
     %c1845 = arith.constant 0.0 : f32
     %v1838 = arith.select %v1839, %c1843, %c1845 : f32
-    tapir.line_store %ci51, %v1838 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
+    tapir.line_store %ci67, %v1838 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
     %v1849 = arith.cmpf oeq, %v1769, %v1612 : f32
     %v1848 = arith.andi %v1580, %v1849 : i1
     %v1847 = arith.ori %v1772, %v1848 : i1
     %c1851 = arith.constant 1.0 : f32
     %c1853 = arith.constant 0.0 : f32
     %v1846 = arith.select %v1847, %c1851, %c1853 : f32
-    tapir.line_store %ci52, %v1846 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
+    tapir.line_store %ci68, %v1846 group = "tap.tap_jupiter_8.voice.poly" slot = 0 lines = 8 : index, f32
     %c1860 = arith.constant 0.0 : f32
     %v1858 = arith.cmpf ole, %q1585, %c1860 : f32
     %v1857 = arith.andi %q1581, %v1858 : i1
-    %st1872 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n190" slot = 0 lines = 1 : index -> f32
-    %v1871 = arith.select %v67, %q72, %st1872 : f32
+    %st1872 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n190" slot = 0 lines = 1 : index -> f32
+    %v1871 = arith.select %v81, %q86, %st1872 : f32
     %v1870 = arith.select %v289, %q294, %v1871 : f32
     %v1869 = arith.select %v504, %q509, %v1870 : f32
     %v1868 = arith.select %v719, %q724, %v1869 : f32
@@ -3711,7 +3711,7 @@ module {
     %v1861 = arith.cmpf olt, %v1862, %c1874 : f32
     %v1856 = arith.andi %v1857, %v1861 : i1
     %c1886 = arith.constant false
-    %v1884 = arith.ori %c1886, %v67 : i1
+    %v1884 = arith.ori %c1886, %v81 : i1
     %v1883 = arith.ori %v1884, %v289 : i1
     %v1882 = arith.ori %v1883, %v504 : i1
     %v1881 = arith.ori %v1882, %v719 : i1
@@ -3722,7 +3722,7 @@ module {
     %c1887 = arith.constant true
     %v1876 = arith.xori %v1877, %c1887 : i1
     %c1899 = arith.constant 0 : i32
-    %v1897 = arith.select %v67, %q71, %c1899 : i32
+    %v1897 = arith.select %v81, %q85, %c1899 : i32
     %v1896 = arith.select %v289, %q293, %v1897 : i32
     %v1895 = arith.select %v504, %q508, %v1896 : i32
     %v1894 = arith.select %v719, %q723, %v1895 : i32
@@ -3833,16 +3833,16 @@ module {
     %v2010 = arith.andi %v2011, %v2021 : i1
     %c2029 = arith.constant 0.0 : f32
     %c2036 = arith.constant 0.0 : f32
-    %v2034 = arith.cmpf ole, %q73, %c2036 : f32
-    %v2033 = arith.andi %q69, %v2034 : i1
-    %v2039 = arith.subf %q72, %v1864 : f32
+    %v2034 = arith.cmpf ole, %q87, %c2036 : f32
+    %v2033 = arith.andi %q83, %v2034 : i1
+    %v2039 = arith.subf %q86, %v1864 : f32
     %v2038 = math.absf %v2039 : f32
     %c2041 = arith.constant 0.5 : f32
     %v2037 = arith.cmpf olt, %v2038, %c2041 : f32
     %v2032 = arith.andi %v2033, %v2037 : i1
     %c2044 = arith.constant true
     %v2043 = arith.xori %v1877, %c2044 : i1
-    %v2046 = arith.subi %q71, %v1890 : i32
+    %v2046 = arith.subi %q85, %v1890 : i32
     %c2048 = arith.constant 0 : i32
     %v2045 = arith.cmpi sgt, %v2046, %c2048 : i32
     %v2042 = arith.ori %v2043, %v2045 : i1
@@ -3978,9 +3978,9 @@ module {
     %v1925 = arith.select %v1926, %c1945, %v1946 : f32
     %v1904 = arith.select %v1905, %c1924, %v1925 : f32
     %v1854 = arith.select %v1855, %c1903, %v1904 : f32
-    tapir.line_store %ci45, %v1854 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
-    %st2244 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n209" slot = 0 lines = 1 : index -> f32
-    %v2243 = arith.select %v333, %q72, %st2244 : f32
+    tapir.line_store %ci61, %v1854 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
+    %st2244 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n209" slot = 0 lines = 1 : index -> f32
+    %v2243 = arith.select %v333, %q86, %st2244 : f32
     %v2242 = arith.select %v548, %q294, %v2243 : f32
     %v2241 = arith.select %v763, %q509, %v2242 : f32
     %v2240 = arith.select %v978, %q724, %v2241 : f32
@@ -4005,7 +4005,7 @@ module {
     %c2259 = arith.constant true
     %v2248 = arith.xori %v2249, %c2259 : i1
     %c2271 = arith.constant 0 : i32
-    %v2269 = arith.select %v333, %q71, %c2271 : i32
+    %v2269 = arith.select %v333, %q85, %c2271 : i32
     %v2268 = arith.select %v548, %q293, %v2269 : i32
     %v2267 = arith.select %v763, %q508, %v2268 : i32
     %v2266 = arith.select %v978, %q723, %v2267 : i32
@@ -4097,14 +4097,14 @@ module {
     %v2369 = arith.ori %v2370, %v2372 : i1
     %v2362 = arith.andi %v2363, %v2369 : i1
     %c2377 = arith.constant 0.0 : f32
-    %v2383 = arith.subf %q72, %v2236 : f32
+    %v2383 = arith.subf %q86, %v2236 : f32
     %v2382 = math.absf %v2383 : f32
     %c2385 = arith.constant 0.5 : f32
     %v2381 = arith.cmpf olt, %v2382, %c2385 : f32
     %v2380 = arith.andi %v2033, %v2381 : i1
     %c2388 = arith.constant true
     %v2387 = arith.xori %v2249, %c2388 : i1
-    %v2390 = arith.subi %q71, %v2262 : i32
+    %v2390 = arith.subi %q85, %v2262 : i32
     %c2392 = arith.constant 0 : i32
     %v2389 = arith.cmpi sgt, %v2390, %c2392 : i32
     %v2386 = arith.ori %v2387, %v2389 : i1
@@ -4232,9 +4232,9 @@ module {
     %v2293 = arith.select %v2294, %c2309, %v2310 : f32
     %v2276 = arith.select %v2277, %c2292, %v2293 : f32
     %v2230 = arith.select %v2231, %c2275, %v2276 : f32
-    tapir.line_store %ci46, %v2230 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
-    %st2548 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n228" slot = 0 lines = 1 : index -> f32
-    %v2547 = arith.select %v358, %q72, %st2548 : f32
+    tapir.line_store %ci62, %v2230 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
+    %st2548 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n228" slot = 0 lines = 1 : index -> f32
+    %v2547 = arith.select %v358, %q86, %st2548 : f32
     %v2546 = arith.select %v573, %q294, %v2547 : f32
     %v2545 = arith.select %v788, %q509, %v2546 : f32
     %v2544 = arith.select %v1003, %q724, %v2545 : f32
@@ -4259,7 +4259,7 @@ module {
     %c2563 = arith.constant true
     %v2552 = arith.xori %v2553, %c2563 : i1
     %c2575 = arith.constant 0 : i32
-    %v2573 = arith.select %v358, %q71, %c2575 : i32
+    %v2573 = arith.select %v358, %q85, %c2575 : i32
     %v2572 = arith.select %v573, %q293, %v2573 : i32
     %v2571 = arith.select %v788, %q508, %v2572 : i32
     %v2570 = arith.select %v1003, %q723, %v2571 : i32
@@ -4351,14 +4351,14 @@ module {
     %v2673 = arith.ori %v2674, %v2676 : i1
     %v2666 = arith.andi %v2667, %v2673 : i1
     %c2681 = arith.constant 0.0 : f32
-    %v2687 = arith.subf %q72, %v2540 : f32
+    %v2687 = arith.subf %q86, %v2540 : f32
     %v2686 = math.absf %v2687 : f32
     %c2689 = arith.constant 0.5 : f32
     %v2685 = arith.cmpf olt, %v2686, %c2689 : f32
     %v2684 = arith.andi %v2033, %v2685 : i1
     %c2692 = arith.constant true
     %v2691 = arith.xori %v2553, %c2692 : i1
-    %v2694 = arith.subi %q71, %v2566 : i32
+    %v2694 = arith.subi %q85, %v2566 : i32
     %c2696 = arith.constant 0 : i32
     %v2693 = arith.cmpi sgt, %v2694, %c2696 : i32
     %v2690 = arith.ori %v2691, %v2693 : i1
@@ -4486,9 +4486,9 @@ module {
     %v2597 = arith.select %v2598, %c2613, %v2614 : f32
     %v2580 = arith.select %v2581, %c2596, %v2597 : f32
     %v2534 = arith.select %v2535, %c2579, %v2580 : f32
-    tapir.line_store %ci47, %v2534 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
-    %st2852 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n247" slot = 0 lines = 1 : index -> f32
-    %v2851 = arith.select %v383, %q72, %st2852 : f32
+    tapir.line_store %ci63, %v2534 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
+    %st2852 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n247" slot = 0 lines = 1 : index -> f32
+    %v2851 = arith.select %v383, %q86, %st2852 : f32
     %v2850 = arith.select %v598, %q294, %v2851 : f32
     %v2849 = arith.select %v813, %q509, %v2850 : f32
     %v2848 = arith.select %v1028, %q724, %v2849 : f32
@@ -4513,7 +4513,7 @@ module {
     %c2867 = arith.constant true
     %v2856 = arith.xori %v2857, %c2867 : i1
     %c2879 = arith.constant 0 : i32
-    %v2877 = arith.select %v383, %q71, %c2879 : i32
+    %v2877 = arith.select %v383, %q85, %c2879 : i32
     %v2876 = arith.select %v598, %q293, %v2877 : i32
     %v2875 = arith.select %v813, %q508, %v2876 : i32
     %v2874 = arith.select %v1028, %q723, %v2875 : i32
@@ -4605,14 +4605,14 @@ module {
     %v2977 = arith.ori %v2978, %v2980 : i1
     %v2970 = arith.andi %v2971, %v2977 : i1
     %c2985 = arith.constant 0.0 : f32
-    %v2991 = arith.subf %q72, %v2844 : f32
+    %v2991 = arith.subf %q86, %v2844 : f32
     %v2990 = math.absf %v2991 : f32
     %c2993 = arith.constant 0.5 : f32
     %v2989 = arith.cmpf olt, %v2990, %c2993 : f32
     %v2988 = arith.andi %v2033, %v2989 : i1
     %c2996 = arith.constant true
     %v2995 = arith.xori %v2857, %c2996 : i1
-    %v2998 = arith.subi %q71, %v2870 : i32
+    %v2998 = arith.subi %q85, %v2870 : i32
     %c3000 = arith.constant 0 : i32
     %v2997 = arith.cmpi sgt, %v2998, %c3000 : i32
     %v2994 = arith.ori %v2995, %v2997 : i1
@@ -4740,9 +4740,9 @@ module {
     %v2901 = arith.select %v2902, %c2917, %v2918 : f32
     %v2884 = arith.select %v2885, %c2900, %v2901 : f32
     %v2838 = arith.select %v2839, %c2883, %v2884 : f32
-    tapir.line_store %ci48, %v2838 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
-    %st3156 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n266" slot = 0 lines = 1 : index -> f32
-    %v3155 = arith.select %v408, %q72, %st3156 : f32
+    tapir.line_store %ci64, %v2838 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
+    %st3156 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n266" slot = 0 lines = 1 : index -> f32
+    %v3155 = arith.select %v408, %q86, %st3156 : f32
     %v3154 = arith.select %v623, %q294, %v3155 : f32
     %v3153 = arith.select %v838, %q509, %v3154 : f32
     %v3152 = arith.select %v1053, %q724, %v3153 : f32
@@ -4767,7 +4767,7 @@ module {
     %c3171 = arith.constant true
     %v3160 = arith.xori %v3161, %c3171 : i1
     %c3183 = arith.constant 0 : i32
-    %v3181 = arith.select %v408, %q71, %c3183 : i32
+    %v3181 = arith.select %v408, %q85, %c3183 : i32
     %v3180 = arith.select %v623, %q293, %v3181 : i32
     %v3179 = arith.select %v838, %q508, %v3180 : i32
     %v3178 = arith.select %v1053, %q723, %v3179 : i32
@@ -4859,14 +4859,14 @@ module {
     %v3281 = arith.ori %v3282, %v3284 : i1
     %v3274 = arith.andi %v3275, %v3281 : i1
     %c3289 = arith.constant 0.0 : f32
-    %v3295 = arith.subf %q72, %v3148 : f32
+    %v3295 = arith.subf %q86, %v3148 : f32
     %v3294 = math.absf %v3295 : f32
     %c3297 = arith.constant 0.5 : f32
     %v3293 = arith.cmpf olt, %v3294, %c3297 : f32
     %v3292 = arith.andi %v2033, %v3293 : i1
     %c3300 = arith.constant true
     %v3299 = arith.xori %v3161, %c3300 : i1
-    %v3302 = arith.subi %q71, %v3174 : i32
+    %v3302 = arith.subi %q85, %v3174 : i32
     %c3304 = arith.constant 0 : i32
     %v3301 = arith.cmpi sgt, %v3302, %c3304 : i32
     %v3298 = arith.ori %v3299, %v3301 : i1
@@ -4994,9 +4994,9 @@ module {
     %v3205 = arith.select %v3206, %c3221, %v3222 : f32
     %v3188 = arith.select %v3189, %c3204, %v3205 : f32
     %v3142 = arith.select %v3143, %c3187, %v3188 : f32
-    tapir.line_store %ci49, %v3142 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
-    %st3460 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n285" slot = 0 lines = 1 : index -> f32
-    %v3459 = arith.select %v433, %q72, %st3460 : f32
+    tapir.line_store %ci65, %v3142 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
+    %st3460 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n285" slot = 0 lines = 1 : index -> f32
+    %v3459 = arith.select %v433, %q86, %st3460 : f32
     %v3458 = arith.select %v648, %q294, %v3459 : f32
     %v3457 = arith.select %v863, %q509, %v3458 : f32
     %v3456 = arith.select %v1078, %q724, %v3457 : f32
@@ -5021,7 +5021,7 @@ module {
     %c3475 = arith.constant true
     %v3464 = arith.xori %v3465, %c3475 : i1
     %c3487 = arith.constant 0 : i32
-    %v3485 = arith.select %v433, %q71, %c3487 : i32
+    %v3485 = arith.select %v433, %q85, %c3487 : i32
     %v3484 = arith.select %v648, %q293, %v3485 : i32
     %v3483 = arith.select %v863, %q508, %v3484 : i32
     %v3482 = arith.select %v1078, %q723, %v3483 : i32
@@ -5113,14 +5113,14 @@ module {
     %v3585 = arith.ori %v3586, %v3588 : i1
     %v3578 = arith.andi %v3579, %v3585 : i1
     %c3593 = arith.constant 0.0 : f32
-    %v3599 = arith.subf %q72, %v3452 : f32
+    %v3599 = arith.subf %q86, %v3452 : f32
     %v3598 = math.absf %v3599 : f32
     %c3601 = arith.constant 0.5 : f32
     %v3597 = arith.cmpf olt, %v3598, %c3601 : f32
     %v3596 = arith.andi %v2033, %v3597 : i1
     %c3604 = arith.constant true
     %v3603 = arith.xori %v3465, %c3604 : i1
-    %v3606 = arith.subi %q71, %v3478 : i32
+    %v3606 = arith.subi %q85, %v3478 : i32
     %c3608 = arith.constant 0 : i32
     %v3605 = arith.cmpi sgt, %v3606, %c3608 : i32
     %v3602 = arith.ori %v3603, %v3605 : i1
@@ -5248,9 +5248,9 @@ module {
     %v3509 = arith.select %v3510, %c3525, %v3526 : f32
     %v3492 = arith.select %v3493, %c3508, %v3509 : f32
     %v3446 = arith.select %v3447, %c3491, %v3492 : f32
-    tapir.line_store %ci50, %v3446 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
-    %st3764 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n304" slot = 0 lines = 1 : index -> f32
-    %v3763 = arith.select %v458, %q72, %st3764 : f32
+    tapir.line_store %ci66, %v3446 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
+    %st3764 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n304" slot = 0 lines = 1 : index -> f32
+    %v3763 = arith.select %v458, %q86, %st3764 : f32
     %v3762 = arith.select %v673, %q294, %v3763 : f32
     %v3761 = arith.select %v888, %q509, %v3762 : f32
     %v3760 = arith.select %v1103, %q724, %v3761 : f32
@@ -5275,7 +5275,7 @@ module {
     %c3779 = arith.constant true
     %v3768 = arith.xori %v3769, %c3779 : i1
     %c3791 = arith.constant 0 : i32
-    %v3789 = arith.select %v458, %q71, %c3791 : i32
+    %v3789 = arith.select %v458, %q85, %c3791 : i32
     %v3788 = arith.select %v673, %q293, %v3789 : i32
     %v3787 = arith.select %v888, %q508, %v3788 : i32
     %v3786 = arith.select %v1103, %q723, %v3787 : i32
@@ -5367,14 +5367,14 @@ module {
     %v3889 = arith.ori %v3890, %v3892 : i1
     %v3882 = arith.andi %v3883, %v3889 : i1
     %c3897 = arith.constant 0.0 : f32
-    %v3903 = arith.subf %q72, %v3756 : f32
+    %v3903 = arith.subf %q86, %v3756 : f32
     %v3902 = math.absf %v3903 : f32
     %c3905 = arith.constant 0.5 : f32
     %v3901 = arith.cmpf olt, %v3902, %c3905 : f32
     %v3900 = arith.andi %v2033, %v3901 : i1
     %c3908 = arith.constant true
     %v3907 = arith.xori %v3769, %c3908 : i1
-    %v3910 = arith.subi %q71, %v3782 : i32
+    %v3910 = arith.subi %q85, %v3782 : i32
     %c3912 = arith.constant 0 : i32
     %v3909 = arith.cmpi sgt, %v3910, %c3912 : i32
     %v3906 = arith.ori %v3907, %v3909 : i1
@@ -5502,9 +5502,9 @@ module {
     %v3813 = arith.select %v3814, %c3829, %v3830 : f32
     %v3796 = arith.select %v3797, %c3812, %v3813 : f32
     %v3750 = arith.select %v3751, %c3795, %v3796 : f32
-    tapir.line_store %ci51, %v3750 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
-    %st4068 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n323" slot = 0 lines = 1 : index -> f32
-    %v4067 = arith.select %v483, %q72, %st4068 : f32
+    tapir.line_store %ci67, %v3750 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
+    %st4068 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n323" slot = 0 lines = 1 : index -> f32
+    %v4067 = arith.select %v483, %q86, %st4068 : f32
     %v4066 = arith.select %v698, %q294, %v4067 : f32
     %v4065 = arith.select %v913, %q509, %v4066 : f32
     %v4064 = arith.select %v1128, %q724, %v4065 : f32
@@ -5529,7 +5529,7 @@ module {
     %c4083 = arith.constant true
     %v4072 = arith.xori %v4073, %c4083 : i1
     %c4095 = arith.constant 0 : i32
-    %v4093 = arith.select %v483, %q71, %c4095 : i32
+    %v4093 = arith.select %v483, %q85, %c4095 : i32
     %v4092 = arith.select %v698, %q293, %v4093 : i32
     %v4091 = arith.select %v913, %q508, %v4092 : i32
     %v4090 = arith.select %v1128, %q723, %v4091 : i32
@@ -5621,14 +5621,14 @@ module {
     %v4193 = arith.ori %v4194, %v4196 : i1
     %v4186 = arith.andi %v4187, %v4193 : i1
     %c4201 = arith.constant 0.0 : f32
-    %v4207 = arith.subf %q72, %v4060 : f32
+    %v4207 = arith.subf %q86, %v4060 : f32
     %v4206 = math.absf %v4207 : f32
     %c4209 = arith.constant 0.5 : f32
     %v4205 = arith.cmpf olt, %v4206, %c4209 : f32
     %v4204 = arith.andi %v2033, %v4205 : i1
     %c4212 = arith.constant true
     %v4211 = arith.xori %v4073, %c4212 : i1
-    %v4214 = arith.subi %q71, %v4086 : i32
+    %v4214 = arith.subi %q85, %v4086 : i32
     %c4216 = arith.constant 0 : i32
     %v4213 = arith.cmpi sgt, %v4214, %c4216 : i32
     %v4210 = arith.ori %v4211, %v4213 : i1
@@ -5756,41 +5756,41 @@ module {
     %v4117 = arith.select %v4118, %c4133, %v4134 : f32
     %v4100 = arith.select %v4101, %c4116, %v4117 : f32
     %v4054 = arith.select %v4055, %c4099, %v4100 : f32
-    tapir.line_store %ci52, %v4054 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
+    tapir.line_store %ci68, %v4054 group = "tap.tap_jupiter_8.voice.poly" slot = 1 lines = 8 : index, f32
     %c4360 = arith.constant 1.0 : f32
     %c4362 = arith.constant 0.0 : f32
     %v4358 = arith.select %v1877, %c4360, %c4362 : f32
-    tapir.line_store %ci45, %v4358 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
+    tapir.line_store %ci61, %v4358 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
     %c4365 = arith.constant 1.0 : f32
     %c4367 = arith.constant 0.0 : f32
     %v4363 = arith.select %v2249, %c4365, %c4367 : f32
-    tapir.line_store %ci46, %v4363 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
+    tapir.line_store %ci62, %v4363 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
     %c4370 = arith.constant 1.0 : f32
     %c4372 = arith.constant 0.0 : f32
     %v4368 = arith.select %v2553, %c4370, %c4372 : f32
-    tapir.line_store %ci47, %v4368 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
+    tapir.line_store %ci63, %v4368 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
     %c4375 = arith.constant 1.0 : f32
     %c4377 = arith.constant 0.0 : f32
     %v4373 = arith.select %v2857, %c4375, %c4377 : f32
-    tapir.line_store %ci48, %v4373 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
+    tapir.line_store %ci64, %v4373 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
     %c4380 = arith.constant 1.0 : f32
     %c4382 = arith.constant 0.0 : f32
     %v4378 = arith.select %v3161, %c4380, %c4382 : f32
-    tapir.line_store %ci49, %v4378 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
+    tapir.line_store %ci65, %v4378 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
     %c4385 = arith.constant 1.0 : f32
     %c4387 = arith.constant 0.0 : f32
     %v4383 = arith.select %v3465, %c4385, %c4387 : f32
-    tapir.line_store %ci50, %v4383 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
+    tapir.line_store %ci66, %v4383 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
     %c4390 = arith.constant 1.0 : f32
     %c4392 = arith.constant 0.0 : f32
     %v4388 = arith.select %v3769, %c4390, %c4392 : f32
-    tapir.line_store %ci51, %v4388 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
+    tapir.line_store %ci67, %v4388 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
     %c4395 = arith.constant 1.0 : f32
     %c4397 = arith.constant 0.0 : f32
     %v4393 = arith.select %v4073, %c4395, %c4397 : f32
-    tapir.line_store %ci52, %v4393 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
+    tapir.line_store %ci68, %v4393 group = "tap.tap_jupiter_8.voice.poly" slot = 2 lines = 8 : index, f32
     %c4408 = arith.constant 0 : i32
-    %v4406 = arith.select %v67, %q70, %c4408 : i32
+    %v4406 = arith.select %v81, %q84, %c4408 : i32
     %v4405 = arith.select %v289, %q292, %v4406 : i32
     %v4404 = arith.select %v504, %q507, %v4405 : i32
     %v4403 = arith.select %v719, %q722, %v4404 : i32
@@ -5799,9 +5799,9 @@ module {
     %v4400 = arith.select %v1364, %q1367, %v4401 : i32
     %v4399 = arith.select %v1579, %q1582, %v4400 : i32
     %v4409 = arith.sitofp %v4399 : i32 to f32
-    tapir.line_store %ci45, %v4409 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
+    tapir.line_store %ci61, %v4409 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
     %c4420 = arith.constant 0 : i32
-    %v4418 = arith.select %v333, %q70, %c4420 : i32
+    %v4418 = arith.select %v333, %q84, %c4420 : i32
     %v4417 = arith.select %v548, %q292, %v4418 : i32
     %v4416 = arith.select %v763, %q507, %v4417 : i32
     %v4415 = arith.select %v978, %q722, %v4416 : i32
@@ -5810,9 +5810,9 @@ module {
     %v4412 = arith.select %v1623, %q1367, %v4413 : i32
     %v4411 = arith.select %v1800, %q1582, %v4412 : i32
     %v4421 = arith.sitofp %v4411 : i32 to f32
-    tapir.line_store %ci46, %v4421 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
+    tapir.line_store %ci62, %v4421 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
     %c4432 = arith.constant 0 : i32
-    %v4430 = arith.select %v358, %q70, %c4432 : i32
+    %v4430 = arith.select %v358, %q84, %c4432 : i32
     %v4429 = arith.select %v573, %q292, %v4430 : i32
     %v4428 = arith.select %v788, %q507, %v4429 : i32
     %v4427 = arith.select %v1003, %q722, %v4428 : i32
@@ -5821,9 +5821,9 @@ module {
     %v4424 = arith.select %v1648, %q1367, %v4425 : i32
     %v4423 = arith.select %v1808, %q1582, %v4424 : i32
     %v4433 = arith.sitofp %v4423 : i32 to f32
-    tapir.line_store %ci47, %v4433 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
+    tapir.line_store %ci63, %v4433 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
     %c4444 = arith.constant 0 : i32
-    %v4442 = arith.select %v383, %q70, %c4444 : i32
+    %v4442 = arith.select %v383, %q84, %c4444 : i32
     %v4441 = arith.select %v598, %q292, %v4442 : i32
     %v4440 = arith.select %v813, %q507, %v4441 : i32
     %v4439 = arith.select %v1028, %q722, %v4440 : i32
@@ -5832,9 +5832,9 @@ module {
     %v4436 = arith.select %v1673, %q1367, %v4437 : i32
     %v4435 = arith.select %v1816, %q1582, %v4436 : i32
     %v4445 = arith.sitofp %v4435 : i32 to f32
-    tapir.line_store %ci48, %v4445 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
+    tapir.line_store %ci64, %v4445 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
     %c4456 = arith.constant 0 : i32
-    %v4454 = arith.select %v408, %q70, %c4456 : i32
+    %v4454 = arith.select %v408, %q84, %c4456 : i32
     %v4453 = arith.select %v623, %q292, %v4454 : i32
     %v4452 = arith.select %v838, %q507, %v4453 : i32
     %v4451 = arith.select %v1053, %q722, %v4452 : i32
@@ -5843,9 +5843,9 @@ module {
     %v4448 = arith.select %v1698, %q1367, %v4449 : i32
     %v4447 = arith.select %v1824, %q1582, %v4448 : i32
     %v4457 = arith.sitofp %v4447 : i32 to f32
-    tapir.line_store %ci49, %v4457 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
+    tapir.line_store %ci65, %v4457 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
     %c4468 = arith.constant 0 : i32
-    %v4466 = arith.select %v433, %q70, %c4468 : i32
+    %v4466 = arith.select %v433, %q84, %c4468 : i32
     %v4465 = arith.select %v648, %q292, %v4466 : i32
     %v4464 = arith.select %v863, %q507, %v4465 : i32
     %v4463 = arith.select %v1078, %q722, %v4464 : i32
@@ -5854,9 +5854,9 @@ module {
     %v4460 = arith.select %v1723, %q1367, %v4461 : i32
     %v4459 = arith.select %v1832, %q1582, %v4460 : i32
     %v4469 = arith.sitofp %v4459 : i32 to f32
-    tapir.line_store %ci50, %v4469 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
+    tapir.line_store %ci66, %v4469 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
     %c4480 = arith.constant 0 : i32
-    %v4478 = arith.select %v458, %q70, %c4480 : i32
+    %v4478 = arith.select %v458, %q84, %c4480 : i32
     %v4477 = arith.select %v673, %q292, %v4478 : i32
     %v4476 = arith.select %v888, %q507, %v4477 : i32
     %v4475 = arith.select %v1103, %q722, %v4476 : i32
@@ -5865,9 +5865,9 @@ module {
     %v4472 = arith.select %v1748, %q1367, %v4473 : i32
     %v4471 = arith.select %v1840, %q1582, %v4472 : i32
     %v4481 = arith.sitofp %v4471 : i32 to f32
-    tapir.line_store %ci51, %v4481 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
+    tapir.line_store %ci67, %v4481 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
     %c4492 = arith.constant 0 : i32
-    %v4490 = arith.select %v483, %q70, %c4492 : i32
+    %v4490 = arith.select %v483, %q84, %c4492 : i32
     %v4489 = arith.select %v698, %q292, %v4490 : i32
     %v4488 = arith.select %v913, %q507, %v4489 : i32
     %v4487 = arith.select %v1128, %q722, %v4488 : i32
@@ -5876,11 +5876,11 @@ module {
     %v4484 = arith.select %v1773, %q1367, %v4485 : i32
     %v4483 = arith.select %v1848, %q1582, %v4484 : i32
     %v4493 = arith.sitofp %v4483 : i32 to f32
-    tapir.line_store %ci52, %v4493 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
-    %st4510 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n188" slot = 0 lines = 1 : index -> f32
+    tapir.line_store %ci68, %v4493 group = "tap.tap_jupiter_8.voice.poly" slot = 3 lines = 8 : index, f32
+    %st4510 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n188" slot = 0 lines = 1 : index -> f32
     %c4512 = arith.constant 1.0 : f32
     %v4509 = arith.addf %st4510, %c4512 : f32
-    %v4508 = arith.select %v67, %v4509, %st4510 : f32
+    %v4508 = arith.select %v81, %v4509, %st4510 : f32
     %c4514 = arith.constant 1.0 : f32
     %v4507 = arith.addf %v4508, %c4514 : f32
     %v4506 = arith.select %v289, %v4507, %v4508 : f32
@@ -5902,8 +5902,8 @@ module {
     %c4526 = arith.constant 1.0 : f32
     %v4495 = arith.addf %v4496, %c4526 : f32
     %v4494 = arith.select %v1579, %v4495, %v4496 : f32
-    tapir.line_store %ci45, %v4494 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
-    %st4543 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n207" slot = 0 lines = 1 : index -> f32
+    tapir.line_store %ci61, %v4494 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
+    %st4543 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n207" slot = 0 lines = 1 : index -> f32
     %c4545 = arith.constant 1.0 : f32
     %v4542 = arith.addf %st4543, %c4545 : f32
     %v4541 = arith.select %v333, %v4542, %st4543 : f32
@@ -5928,8 +5928,8 @@ module {
     %c4559 = arith.constant 1.0 : f32
     %v4528 = arith.addf %v4529, %c4559 : f32
     %v4527 = arith.select %v1800, %v4528, %v4529 : f32
-    tapir.line_store %ci46, %v4527 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
-    %st4576 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n226" slot = 0 lines = 1 : index -> f32
+    tapir.line_store %ci62, %v4527 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
+    %st4576 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n226" slot = 0 lines = 1 : index -> f32
     %c4578 = arith.constant 1.0 : f32
     %v4575 = arith.addf %st4576, %c4578 : f32
     %v4574 = arith.select %v358, %v4575, %st4576 : f32
@@ -5954,8 +5954,8 @@ module {
     %c4592 = arith.constant 1.0 : f32
     %v4561 = arith.addf %v4562, %c4592 : f32
     %v4560 = arith.select %v1808, %v4561, %v4562 : f32
-    tapir.line_store %ci47, %v4560 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
-    %st4609 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n245" slot = 0 lines = 1 : index -> f32
+    tapir.line_store %ci63, %v4560 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
+    %st4609 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n245" slot = 0 lines = 1 : index -> f32
     %c4611 = arith.constant 1.0 : f32
     %v4608 = arith.addf %st4609, %c4611 : f32
     %v4607 = arith.select %v383, %v4608, %st4609 : f32
@@ -5980,8 +5980,8 @@ module {
     %c4625 = arith.constant 1.0 : f32
     %v4594 = arith.addf %v4595, %c4625 : f32
     %v4593 = arith.select %v1816, %v4594, %v4595 : f32
-    tapir.line_store %ci48, %v4593 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
-    %st4642 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n264" slot = 0 lines = 1 : index -> f32
+    tapir.line_store %ci64, %v4593 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
+    %st4642 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n264" slot = 0 lines = 1 : index -> f32
     %c4644 = arith.constant 1.0 : f32
     %v4641 = arith.addf %st4642, %c4644 : f32
     %v4640 = arith.select %v408, %v4641, %st4642 : f32
@@ -6006,8 +6006,8 @@ module {
     %c4658 = arith.constant 1.0 : f32
     %v4627 = arith.addf %v4628, %c4658 : f32
     %v4626 = arith.select %v1824, %v4627, %v4628 : f32
-    tapir.line_store %ci49, %v4626 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
-    %st4675 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n283" slot = 0 lines = 1 : index -> f32
+    tapir.line_store %ci65, %v4626 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
+    %st4675 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n283" slot = 0 lines = 1 : index -> f32
     %c4677 = arith.constant 1.0 : f32
     %v4674 = arith.addf %st4675, %c4677 : f32
     %v4673 = arith.select %v433, %v4674, %st4675 : f32
@@ -6032,8 +6032,8 @@ module {
     %c4691 = arith.constant 1.0 : f32
     %v4660 = arith.addf %v4661, %c4691 : f32
     %v4659 = arith.select %v1832, %v4660, %v4661 : f32
-    tapir.line_store %ci50, %v4659 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
-    %st4708 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n302" slot = 0 lines = 1 : index -> f32
+    tapir.line_store %ci66, %v4659 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
+    %st4708 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n302" slot = 0 lines = 1 : index -> f32
     %c4710 = arith.constant 1.0 : f32
     %v4707 = arith.addf %st4708, %c4710 : f32
     %v4706 = arith.select %v458, %v4707, %st4708 : f32
@@ -6058,8 +6058,8 @@ module {
     %c4724 = arith.constant 1.0 : f32
     %v4693 = arith.addf %v4694, %c4724 : f32
     %v4692 = arith.select %v1840, %v4693, %v4694 : f32
-    tapir.line_store %ci51, %v4692 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
-    %st4741 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n321" slot = 0 lines = 1 : index -> f32
+    tapir.line_store %ci67, %v4692 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
+    %st4741 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n321" slot = 0 lines = 1 : index -> f32
     %c4743 = arith.constant 1.0 : f32
     %v4740 = arith.addf %st4741, %c4743 : f32
     %v4739 = arith.select %v483, %v4740, %st4741 : f32
@@ -6084,7 +6084,7 @@ module {
     %c4757 = arith.constant 1.0 : f32
     %v4726 = arith.addf %v4727, %c4757 : f32
     %v4725 = arith.select %v1848, %v4726, %v4727 : f32
-    tapir.line_store %ci52, %v4725 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
+    tapir.line_store %ci68, %v4725 group = "tap.tap_jupiter_8.voice.poly" slot = 4 lines = 8 : index, f32
     %c4761 = arith.constant 0.0 : f32
     %c4764 = arith.constant 0.0 : f32
     %c4767 = arith.constant 0.0 : f32
@@ -6094,10 +6094,10 @@ module {
     %c4779 = arith.constant 0.0 : f32
     %c4782 = arith.constant 0.0 : f32
     %c4786 = arith.constant 1.0 : f32
-    %v4784 = arith.addf %st93, %c4786 : f32
+    %v4784 = arith.addf %st107, %c4786 : f32
     %c4788 = arith.constant 60000.0 : f32
     %v4783 = arith.minimumf %v4784, %c4788 : f32
-    %v4780 = arith.select %v67, %c4782, %v4783 : f32
+    %v4780 = arith.select %v81, %c4782, %v4783 : f32
     %v4777 = arith.select %v289, %c4779, %v4780 : f32
     %v4774 = arith.select %v504, %c4776, %v4777 : f32
     %v4771 = arith.select %v719, %c4773, %v4774 : f32
@@ -6111,7 +6111,7 @@ module {
     %sr4793 = tapir.sample_rate : f32
     %v4789 = arith.divf %bs4792, %sr4793 : f32
     %v4758 = arith.mulf %v4759, %v4789 : f32
-    tapir.line_store %ci45, %v4758 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
+    tapir.line_store %ci61, %v4758 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
     %c4797 = arith.constant 0.0 : f32
     %c4800 = arith.constant 0.0 : f32
     %c4803 = arith.constant 0.0 : f32
@@ -6121,7 +6121,7 @@ module {
     %c4815 = arith.constant 0.0 : f32
     %c4818 = arith.constant 0.0 : f32
     %c4822 = arith.constant 1.0 : f32
-    %v4820 = arith.addf %st126, %c4822 : f32
+    %v4820 = arith.addf %st138, %c4822 : f32
     %c4824 = arith.constant 60000.0 : f32
     %v4819 = arith.minimumf %v4820, %c4824 : f32
     %v4816 = arith.select %v333, %c4818, %v4819 : f32
@@ -6133,7 +6133,7 @@ module {
     %v4798 = arith.select %v1623, %c4800, %v4801 : f32
     %v4795 = arith.select %v1800, %c4797, %v4798 : f32
     %v4794 = arith.mulf %v4795, %v4789 : f32
-    tapir.line_store %ci46, %v4794 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
+    tapir.line_store %ci62, %v4794 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
     %c4828 = arith.constant 0.0 : f32
     %c4831 = arith.constant 0.0 : f32
     %c4834 = arith.constant 0.0 : f32
@@ -6143,7 +6143,7 @@ module {
     %c4846 = arith.constant 0.0 : f32
     %c4849 = arith.constant 0.0 : f32
     %c4853 = arith.constant 1.0 : f32
-    %v4851 = arith.addf %st152, %c4853 : f32
+    %v4851 = arith.addf %st162, %c4853 : f32
     %c4855 = arith.constant 60000.0 : f32
     %v4850 = arith.minimumf %v4851, %c4855 : f32
     %v4847 = arith.select %v358, %c4849, %v4850 : f32
@@ -6155,7 +6155,7 @@ module {
     %v4829 = arith.select %v1648, %c4831, %v4832 : f32
     %v4826 = arith.select %v1808, %c4828, %v4829 : f32
     %v4825 = arith.mulf %v4826, %v4789 : f32
-    tapir.line_store %ci47, %v4825 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
+    tapir.line_store %ci63, %v4825 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
     %c4859 = arith.constant 0.0 : f32
     %c4862 = arith.constant 0.0 : f32
     %c4865 = arith.constant 0.0 : f32
@@ -6165,7 +6165,7 @@ module {
     %c4877 = arith.constant 0.0 : f32
     %c4880 = arith.constant 0.0 : f32
     %c4884 = arith.constant 1.0 : f32
-    %v4882 = arith.addf %st178, %c4884 : f32
+    %v4882 = arith.addf %st186, %c4884 : f32
     %c4886 = arith.constant 60000.0 : f32
     %v4881 = arith.minimumf %v4882, %c4886 : f32
     %v4878 = arith.select %v383, %c4880, %v4881 : f32
@@ -6177,7 +6177,7 @@ module {
     %v4860 = arith.select %v1673, %c4862, %v4863 : f32
     %v4857 = arith.select %v1816, %c4859, %v4860 : f32
     %v4856 = arith.mulf %v4857, %v4789 : f32
-    tapir.line_store %ci48, %v4856 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
+    tapir.line_store %ci64, %v4856 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
     %c4890 = arith.constant 0.0 : f32
     %c4893 = arith.constant 0.0 : f32
     %c4896 = arith.constant 0.0 : f32
@@ -6187,7 +6187,7 @@ module {
     %c4908 = arith.constant 0.0 : f32
     %c4911 = arith.constant 0.0 : f32
     %c4915 = arith.constant 1.0 : f32
-    %v4913 = arith.addf %st204, %c4915 : f32
+    %v4913 = arith.addf %st210, %c4915 : f32
     %c4917 = arith.constant 60000.0 : f32
     %v4912 = arith.minimumf %v4913, %c4917 : f32
     %v4909 = arith.select %v408, %c4911, %v4912 : f32
@@ -6199,7 +6199,7 @@ module {
     %v4891 = arith.select %v1698, %c4893, %v4894 : f32
     %v4888 = arith.select %v1824, %c4890, %v4891 : f32
     %v4887 = arith.mulf %v4888, %v4789 : f32
-    tapir.line_store %ci49, %v4887 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
+    tapir.line_store %ci65, %v4887 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
     %c4921 = arith.constant 0.0 : f32
     %c4924 = arith.constant 0.0 : f32
     %c4927 = arith.constant 0.0 : f32
@@ -6209,7 +6209,7 @@ module {
     %c4939 = arith.constant 0.0 : f32
     %c4942 = arith.constant 0.0 : f32
     %c4946 = arith.constant 1.0 : f32
-    %v4944 = arith.addf %st230, %c4946 : f32
+    %v4944 = arith.addf %st234, %c4946 : f32
     %c4948 = arith.constant 60000.0 : f32
     %v4943 = arith.minimumf %v4944, %c4948 : f32
     %v4940 = arith.select %v433, %c4942, %v4943 : f32
@@ -6221,7 +6221,7 @@ module {
     %v4922 = arith.select %v1723, %c4924, %v4925 : f32
     %v4919 = arith.select %v1832, %c4921, %v4922 : f32
     %v4918 = arith.mulf %v4919, %v4789 : f32
-    tapir.line_store %ci50, %v4918 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
+    tapir.line_store %ci66, %v4918 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
     %c4952 = arith.constant 0.0 : f32
     %c4955 = arith.constant 0.0 : f32
     %c4958 = arith.constant 0.0 : f32
@@ -6231,7 +6231,7 @@ module {
     %c4970 = arith.constant 0.0 : f32
     %c4973 = arith.constant 0.0 : f32
     %c4977 = arith.constant 1.0 : f32
-    %v4975 = arith.addf %st256, %c4977 : f32
+    %v4975 = arith.addf %st258, %c4977 : f32
     %c4979 = arith.constant 60000.0 : f32
     %v4974 = arith.minimumf %v4975, %c4979 : f32
     %v4971 = arith.select %v458, %c4973, %v4974 : f32
@@ -6243,7 +6243,7 @@ module {
     %v4953 = arith.select %v1748, %c4955, %v4956 : f32
     %v4950 = arith.select %v1840, %c4952, %v4953 : f32
     %v4949 = arith.mulf %v4950, %v4789 : f32
-    tapir.line_store %ci51, %v4949 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
+    tapir.line_store %ci67, %v4949 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
     %c4983 = arith.constant 0.0 : f32
     %c4986 = arith.constant 0.0 : f32
     %c4989 = arith.constant 0.0 : f32
@@ -6265,17 +6265,17 @@ module {
     %v4984 = arith.select %v1773, %c4986, %v4987 : f32
     %v4981 = arith.select %v1848, %c4983, %v4984 : f32
     %v4980 = arith.mulf %v4981, %v4789 : f32
-    tapir.line_store %ci52, %v4980 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
-    tapir.line_store %ci45, %v1864 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
-    tapir.line_store %ci46, %v2236 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
-    tapir.line_store %ci47, %v2540 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
-    tapir.line_store %ci48, %v2844 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
-    tapir.line_store %ci49, %v3148 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
-    tapir.line_store %ci50, %v3452 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
-    tapir.line_store %ci51, %v3756 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
-    tapir.line_store %ci52, %v4060 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
-    %st5019 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n192" slot = 0 lines = 1 : index -> f32
-    %v5018 = arith.select %v67, %q73, %st5019 : f32
+    tapir.line_store %ci68, %v4980 group = "tap.tap_jupiter_8.voice.poly" slot = 5 lines = 8 : index, f32
+    tapir.line_store %ci61, %v1864 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
+    tapir.line_store %ci62, %v2236 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
+    tapir.line_store %ci63, %v2540 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
+    tapir.line_store %ci64, %v2844 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
+    tapir.line_store %ci65, %v3148 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
+    tapir.line_store %ci66, %v3452 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
+    tapir.line_store %ci67, %v3756 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
+    tapir.line_store %ci68, %v4060 group = "tap.tap_jupiter_8.voice.poly" slot = 9 lines = 8 : index, f32
+    %st5019 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n192" slot = 0 lines = 1 : index -> f32
+    %v5018 = arith.select %v81, %q87, %st5019 : f32
     %v5017 = arith.select %v289, %q295, %v5018 : f32
     %v5016 = arith.select %v504, %q510, %v5017 : f32
     %v5015 = arith.select %v719, %q725, %v5016 : f32
@@ -6283,9 +6283,9 @@ module {
     %v5013 = arith.select %v1149, %q1155, %v5014 : f32
     %v5012 = arith.select %v1364, %q1370, %v5013 : f32
     %v5011 = arith.select %v1579, %q1585, %v5012 : f32
-    tapir.line_store %ci45, %v5011 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
-    %st5028 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n211" slot = 0 lines = 1 : index -> f32
-    %v5027 = arith.select %v333, %q73, %st5028 : f32
+    tapir.line_store %ci61, %v5011 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
+    %st5028 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n211" slot = 0 lines = 1 : index -> f32
+    %v5027 = arith.select %v333, %q87, %st5028 : f32
     %v5026 = arith.select %v548, %q295, %v5027 : f32
     %v5025 = arith.select %v763, %q510, %v5026 : f32
     %v5024 = arith.select %v978, %q725, %v5025 : f32
@@ -6293,9 +6293,9 @@ module {
     %v5022 = arith.select %v1408, %q1155, %v5023 : f32
     %v5021 = arith.select %v1623, %q1370, %v5022 : f32
     %v5020 = arith.select %v1800, %q1585, %v5021 : f32
-    tapir.line_store %ci46, %v5020 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
-    %st5037 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n230" slot = 0 lines = 1 : index -> f32
-    %v5036 = arith.select %v358, %q73, %st5037 : f32
+    tapir.line_store %ci62, %v5020 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
+    %st5037 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n230" slot = 0 lines = 1 : index -> f32
+    %v5036 = arith.select %v358, %q87, %st5037 : f32
     %v5035 = arith.select %v573, %q295, %v5036 : f32
     %v5034 = arith.select %v788, %q510, %v5035 : f32
     %v5033 = arith.select %v1003, %q725, %v5034 : f32
@@ -6303,9 +6303,9 @@ module {
     %v5031 = arith.select %v1433, %q1155, %v5032 : f32
     %v5030 = arith.select %v1648, %q1370, %v5031 : f32
     %v5029 = arith.select %v1808, %q1585, %v5030 : f32
-    tapir.line_store %ci47, %v5029 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
-    %st5046 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n249" slot = 0 lines = 1 : index -> f32
-    %v5045 = arith.select %v383, %q73, %st5046 : f32
+    tapir.line_store %ci63, %v5029 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
+    %st5046 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n249" slot = 0 lines = 1 : index -> f32
+    %v5045 = arith.select %v383, %q87, %st5046 : f32
     %v5044 = arith.select %v598, %q295, %v5045 : f32
     %v5043 = arith.select %v813, %q510, %v5044 : f32
     %v5042 = arith.select %v1028, %q725, %v5043 : f32
@@ -6313,9 +6313,9 @@ module {
     %v5040 = arith.select %v1458, %q1155, %v5041 : f32
     %v5039 = arith.select %v1673, %q1370, %v5040 : f32
     %v5038 = arith.select %v1816, %q1585, %v5039 : f32
-    tapir.line_store %ci48, %v5038 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
-    %st5055 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n268" slot = 0 lines = 1 : index -> f32
-    %v5054 = arith.select %v408, %q73, %st5055 : f32
+    tapir.line_store %ci64, %v5038 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
+    %st5055 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n268" slot = 0 lines = 1 : index -> f32
+    %v5054 = arith.select %v408, %q87, %st5055 : f32
     %v5053 = arith.select %v623, %q295, %v5054 : f32
     %v5052 = arith.select %v838, %q510, %v5053 : f32
     %v5051 = arith.select %v1053, %q725, %v5052 : f32
@@ -6323,9 +6323,9 @@ module {
     %v5049 = arith.select %v1483, %q1155, %v5050 : f32
     %v5048 = arith.select %v1698, %q1370, %v5049 : f32
     %v5047 = arith.select %v1824, %q1585, %v5048 : f32
-    tapir.line_store %ci49, %v5047 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
-    %st5064 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n287" slot = 0 lines = 1 : index -> f32
-    %v5063 = arith.select %v433, %q73, %st5064 : f32
+    tapir.line_store %ci65, %v5047 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
+    %st5064 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n287" slot = 0 lines = 1 : index -> f32
+    %v5063 = arith.select %v433, %q87, %st5064 : f32
     %v5062 = arith.select %v648, %q295, %v5063 : f32
     %v5061 = arith.select %v863, %q510, %v5062 : f32
     %v5060 = arith.select %v1078, %q725, %v5061 : f32
@@ -6333,9 +6333,9 @@ module {
     %v5058 = arith.select %v1508, %q1155, %v5059 : f32
     %v5057 = arith.select %v1723, %q1370, %v5058 : f32
     %v5056 = arith.select %v1832, %q1585, %v5057 : f32
-    tapir.line_store %ci50, %v5056 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
-    %st5073 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n306" slot = 0 lines = 1 : index -> f32
-    %v5072 = arith.select %v458, %q73, %st5073 : f32
+    tapir.line_store %ci66, %v5056 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
+    %st5073 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n306" slot = 0 lines = 1 : index -> f32
+    %v5072 = arith.select %v458, %q87, %st5073 : f32
     %v5071 = arith.select %v673, %q295, %v5072 : f32
     %v5070 = arith.select %v888, %q510, %v5071 : f32
     %v5069 = arith.select %v1103, %q725, %v5070 : f32
@@ -6343,9 +6343,9 @@ module {
     %v5067 = arith.select %v1533, %q1155, %v5068 : f32
     %v5066 = arith.select %v1748, %q1370, %v5067 : f32
     %v5065 = arith.select %v1840, %q1585, %v5066 : f32
-    tapir.line_store %ci51, %v5065 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
-    %st5082 = tapir.line_load %iz88 group = "tap.tap_jupiter_8.k.n325" slot = 0 lines = 1 : index -> f32
-    %v5081 = arith.select %v483, %q73, %st5082 : f32
+    tapir.line_store %ci67, %v5065 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
+    %st5082 = tapir.line_load %iz102 group = "tap.tap_jupiter_8.k.n325" slot = 0 lines = 1 : index -> f32
+    %v5081 = arith.select %v483, %q87, %st5082 : f32
     %v5080 = arith.select %v698, %q295, %v5081 : f32
     %v5079 = arith.select %v913, %q510, %v5080 : f32
     %v5078 = arith.select %v1128, %q725, %v5079 : f32
@@ -6353,11 +6353,11 @@ module {
     %v5076 = arith.select %v1558, %q1155, %v5077 : f32
     %v5075 = arith.select %v1773, %q1370, %v5076 : f32
     %v5074 = arith.select %v1848, %q1585, %v5075 : f32
-    tapir.line_store %ci52, %v5074 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
+    tapir.line_store %ci68, %v5074 group = "tap.tap_jupiter_8.voice.poly" slot = 10 lines = 8 : index, f32
     %c5093 = arith.constant 0.0 : f32
     %c5096 = arith.constant 1.0 : f32
     %c5098 = arith.constant 0.0 : f32
-    %v5094 = arith.select %v54, %c5096, %c5098 : f32
+    %v5094 = arith.select %v70, %c5096, %c5098 : f32
     %v5091 = arith.maximumf %c5093, %v5094 : f32
     %c5101 = arith.constant 2.0 : f32
     %c5103 = arith.constant 0.0 : f32
@@ -8864,46 +8864,46 @@ module {
     %bus7597 = tapir.channel_join %a7595, %a7596 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>
     %bus7598 = tapir.channel_join %a7595, %a7596 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>
     tapir.visualizer_ref "wheel"(%bus7598) : (!tapir.audio<f32, 0, 2>)
-    tapir.line_store %iz88, %v1854 group = "tap.tap_jupiter_8.k.n184" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4759 group = "tap.tap_jupiter_8.k.n186" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v2230 group = "tap.tap_jupiter_8.k.n203" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4795 group = "tap.tap_jupiter_8.k.n205" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v2534 group = "tap.tap_jupiter_8.k.n222" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4826 group = "tap.tap_jupiter_8.k.n224" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v2838 group = "tap.tap_jupiter_8.k.n241" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4857 group = "tap.tap_jupiter_8.k.n243" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v3142 group = "tap.tap_jupiter_8.k.n260" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4888 group = "tap.tap_jupiter_8.k.n262" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v3446 group = "tap.tap_jupiter_8.k.n279" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4919 group = "tap.tap_jupiter_8.k.n281" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v3750 group = "tap.tap_jupiter_8.k.n298" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4950 group = "tap.tap_jupiter_8.k.n300" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4054 group = "tap.tap_jupiter_8.k.n317" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4981 group = "tap.tap_jupiter_8.k.n319" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v1864 group = "tap.tap_jupiter_8.k.n190" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v2236 group = "tap.tap_jupiter_8.k.n209" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v2540 group = "tap.tap_jupiter_8.k.n228" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v2844 group = "tap.tap_jupiter_8.k.n247" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v3148 group = "tap.tap_jupiter_8.k.n266" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v3452 group = "tap.tap_jupiter_8.k.n285" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v3756 group = "tap.tap_jupiter_8.k.n304" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4060 group = "tap.tap_jupiter_8.k.n323" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4494 group = "tap.tap_jupiter_8.k.n188" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4527 group = "tap.tap_jupiter_8.k.n207" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4560 group = "tap.tap_jupiter_8.k.n226" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4593 group = "tap.tap_jupiter_8.k.n245" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4626 group = "tap.tap_jupiter_8.k.n264" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4659 group = "tap.tap_jupiter_8.k.n283" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4692 group = "tap.tap_jupiter_8.k.n302" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v4725 group = "tap.tap_jupiter_8.k.n321" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v5011 group = "tap.tap_jupiter_8.k.n192" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v5020 group = "tap.tap_jupiter_8.k.n211" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v5029 group = "tap.tap_jupiter_8.k.n230" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v5038 group = "tap.tap_jupiter_8.k.n249" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v5047 group = "tap.tap_jupiter_8.k.n268" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v5056 group = "tap.tap_jupiter_8.k.n287" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v5065 group = "tap.tap_jupiter_8.k.n306" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz88, %v5074 group = "tap.tap_jupiter_8.k.n325" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v1854 group = "tap.tap_jupiter_8.k.n184" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4759 group = "tap.tap_jupiter_8.k.n186" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v2230 group = "tap.tap_jupiter_8.k.n203" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4795 group = "tap.tap_jupiter_8.k.n205" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v2534 group = "tap.tap_jupiter_8.k.n222" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4826 group = "tap.tap_jupiter_8.k.n224" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v2838 group = "tap.tap_jupiter_8.k.n241" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4857 group = "tap.tap_jupiter_8.k.n243" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v3142 group = "tap.tap_jupiter_8.k.n260" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4888 group = "tap.tap_jupiter_8.k.n262" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v3446 group = "tap.tap_jupiter_8.k.n279" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4919 group = "tap.tap_jupiter_8.k.n281" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v3750 group = "tap.tap_jupiter_8.k.n298" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4950 group = "tap.tap_jupiter_8.k.n300" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4054 group = "tap.tap_jupiter_8.k.n317" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4981 group = "tap.tap_jupiter_8.k.n319" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v1864 group = "tap.tap_jupiter_8.k.n190" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v2236 group = "tap.tap_jupiter_8.k.n209" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v2540 group = "tap.tap_jupiter_8.k.n228" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v2844 group = "tap.tap_jupiter_8.k.n247" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v3148 group = "tap.tap_jupiter_8.k.n266" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v3452 group = "tap.tap_jupiter_8.k.n285" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v3756 group = "tap.tap_jupiter_8.k.n304" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4060 group = "tap.tap_jupiter_8.k.n323" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4494 group = "tap.tap_jupiter_8.k.n188" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4527 group = "tap.tap_jupiter_8.k.n207" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4560 group = "tap.tap_jupiter_8.k.n226" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4593 group = "tap.tap_jupiter_8.k.n245" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4626 group = "tap.tap_jupiter_8.k.n264" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4659 group = "tap.tap_jupiter_8.k.n283" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4692 group = "tap.tap_jupiter_8.k.n302" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v4725 group = "tap.tap_jupiter_8.k.n321" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v5011 group = "tap.tap_jupiter_8.k.n192" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v5020 group = "tap.tap_jupiter_8.k.n211" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v5029 group = "tap.tap_jupiter_8.k.n230" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v5038 group = "tap.tap_jupiter_8.k.n249" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v5047 group = "tap.tap_jupiter_8.k.n268" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v5056 group = "tap.tap_jupiter_8.k.n287" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v5065 group = "tap.tap_jupiter_8.k.n306" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz102, %v5074 group = "tap.tap_jupiter_8.k.n325" slot = 0 lines = 1 : index, f32
     tapir.output %bus7597 : !tapir.audio<f32, 0, 2>
   }
 }
