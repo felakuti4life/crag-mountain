@@ -5513,8 +5513,8 @@ module {
     %ps3774 = tapir.per_sample (%dz3773) states () {
     ^bb0(%x1_0: f32):
       %iz21 = arith.constant 0 : index
-      %st22 = tapir.line_load %iz21 group = "tap.tap_mono_retrigger.r1.n3945" slot = 0 lines = 1 : index -> f32
-      %st32 = tapir.line_load %iz21 group = "tap.tap_mono_retrigger.r1.n3939" slot = 0 lines = 1 : index -> f32
+      %st22 = tapir.line_load %iz21 group = "tap.tap_mono_retrigger.r1.n3921" slot = 0 lines = 1 : index -> f32
+      %st32 = tapir.line_load %iz21 group = "tap.tap_mono_retrigger.r1.n3915" slot = 0 lines = 1 : index -> f32
       %st42 = tapir.line_load %iz21 group = "tap.tap_mono_retrigger.r1.n3629" slot = 0 lines = 1 : index -> f32
       %v20 = arith.addf %st22, %c24 : f32
       %v25 = math.floor %v20 : f32
@@ -5563,8 +5563,8 @@ module {
       %v30 = arith.subf %v31, %v3765 : f32
       %v3767 = arith.addf %st42, %c3769 : f32
       %v3766 = arith.remf %v3767, %bs3772 : f32
-      tapir.line_store %iz21, %v30 group = "tap.tap_mono_retrigger.r1.n3945" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz21, %v30 group = "tap.tap_mono_retrigger.r1.n3939" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz21, %v30 group = "tap.tap_mono_retrigger.r1.n3921" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz21, %v30 group = "tap.tap_mono_retrigger.r1.n3915" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz21, %v3766 group = "tap.tap_mono_retrigger.r1.n3629" slot = 0 lines = 1 : index, f32
       tapir.per_sample_yield %v17 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
@@ -6135,16 +6135,16 @@ module {
     ^bb0(%x0_0: f32):
       %iz3792 = arith.constant 0 : index
       %st3793 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3629" slot = 0 lines = 1 : index -> f32
-      %st3905 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3842" slot = 0 lines = 1 : index -> f32
-      %st4472 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3846" slot = 0 lines = 1 : index -> f32
-      %st4483 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3853" slot = 0 lines = 1 : index -> f32
-      %st4488 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3859" slot = 0 lines = 1 : index -> f32
-      %st4493 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3868" slot = 0 lines = 1 : index -> f32
-      %st4498 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3869" slot = 0 lines = 1 : index -> f32
-      %st4520 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3889" slot = 0 lines = 1 : index -> f32
-      %st4523 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3890" slot = 0 lines = 1 : index -> f32
-      %st4539 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3904" slot = 0 lines = 1 : index -> f32
-      %st4541 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3905" slot = 0 lines = 1 : index -> f32
+      %st3905 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3817" slot = 0 lines = 1 : index -> f32
+      %st4472 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3821" slot = 0 lines = 1 : index -> f32
+      %st4483 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3829" slot = 0 lines = 1 : index -> f32
+      %st4488 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3835" slot = 0 lines = 1 : index -> f32
+      %st4493 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3844" slot = 0 lines = 1 : index -> f32
+      %st4498 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3845" slot = 0 lines = 1 : index -> f32
+      %st4520 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3865" slot = 0 lines = 1 : index -> f32
+      %st4523 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3866" slot = 0 lines = 1 : index -> f32
+      %st4539 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3880" slot = 0 lines = 1 : index -> f32
+      %st4541 = tapir.line_load %iz3792 group = "tap.tap_mono_retrigger.r0.n3881" slot = 0 lines = 1 : index -> f32
       %v3791 = arith.cmpf oge, %st3793, %v43 : f32
       %v3876 = arith.cmpf oge, %st3793, %v2919 : f32
       %v3878 = arith.cmpf oge, %st3793, %v2990 : f32
@@ -6238,32 +6238,32 @@ module {
       %v4610 = arith.addf %st3793, %c3769 : f32
       %v4609 = arith.remf %v4610, %bs3772 : f32
       tapir.line_store %iz3792, %v4609 group = "tap.tap_mono_retrigger.r0.n3629" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3792, %v3790 group = "tap.tap_mono_retrigger.r0.n3842" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3792, %v3908 group = "tap.tap_mono_retrigger.r0.n3846" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3792, %v3785 group = "tap.tap_mono_retrigger.r0.n3853" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3792, %v3787 group = "tap.tap_mono_retrigger.r0.n3859" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3792, %v3785 group = "tap.tap_mono_retrigger.r0.n3868" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3792, %v3785 group = "tap.tap_mono_retrigger.r0.n3869" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3792, %v3785 group = "tap.tap_mono_retrigger.r0.n3889" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3792, %v3785 group = "tap.tap_mono_retrigger.r0.n3890" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3792, %v3785 group = "tap.tap_mono_retrigger.r0.n3904" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3792, %v3785 group = "tap.tap_mono_retrigger.r0.n3905" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3792, %v3790 group = "tap.tap_mono_retrigger.r0.n3817" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3792, %v3908 group = "tap.tap_mono_retrigger.r0.n3821" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3792, %v3785 group = "tap.tap_mono_retrigger.r0.n3829" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3792, %v3787 group = "tap.tap_mono_retrigger.r0.n3835" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3792, %v3785 group = "tap.tap_mono_retrigger.r0.n3844" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3792, %v3785 group = "tap.tap_mono_retrigger.r0.n3845" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3792, %v3785 group = "tap.tap_mono_retrigger.r0.n3865" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3792, %v3785 group = "tap.tap_mono_retrigger.r0.n3866" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3792, %v3785 group = "tap.tap_mono_retrigger.r0.n3880" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3792, %v3785 group = "tap.tap_mono_retrigger.r0.n3881" slot = 0 lines = 1 : index, f32
       tapir.per_sample_yield %v14 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
     %ps4697 = tapir.per_sample (%dz3773) states () {
     ^bb0(%x2_0: f32):
       %iz4619 = arith.constant 0 : index
       %st4620 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3629" slot = 0 lines = 1 : index -> f32
-      %st4651 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3842" slot = 0 lines = 1 : index -> f32
-      %st4671 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3846" slot = 0 lines = 1 : index -> f32
-      %st4676 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3853" slot = 0 lines = 1 : index -> f32
-      %st4677 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3859" slot = 0 lines = 1 : index -> f32
-      %st4680 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3868" slot = 0 lines = 1 : index -> f32
-      %st4683 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3869" slot = 0 lines = 1 : index -> f32
-      %st4687 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3889" slot = 0 lines = 1 : index -> f32
-      %st4690 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3890" slot = 0 lines = 1 : index -> f32
-      %st4692 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3904" slot = 0 lines = 1 : index -> f32
-      %st4694 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3905" slot = 0 lines = 1 : index -> f32
+      %st4651 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3817" slot = 0 lines = 1 : index -> f32
+      %st4671 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3821" slot = 0 lines = 1 : index -> f32
+      %st4676 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3829" slot = 0 lines = 1 : index -> f32
+      %st4677 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3835" slot = 0 lines = 1 : index -> f32
+      %st4680 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3844" slot = 0 lines = 1 : index -> f32
+      %st4683 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3845" slot = 0 lines = 1 : index -> f32
+      %st4687 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3865" slot = 0 lines = 1 : index -> f32
+      %st4690 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3866" slot = 0 lines = 1 : index -> f32
+      %st4692 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3880" slot = 0 lines = 1 : index -> f32
+      %st4694 = tapir.line_load %iz4619 group = "tap.tap_mono_retrigger.r2.n3881" slot = 0 lines = 1 : index -> f32
       %v4618 = arith.cmpf oge, %st4620, %v43 : f32
       %v4622 = arith.cmpf oge, %st4620, %v2919 : f32
       %v4624 = arith.cmpf oge, %st4620, %v2990 : f32
@@ -6338,16 +6338,16 @@ module {
       %v4696 = arith.addf %st4620, %c3769 : f32
       %v4695 = arith.remf %v4696, %bs3772 : f32
       tapir.line_store %iz4619, %v4695 group = "tap.tap_mono_retrigger.r2.n3629" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz4619, %v4617 group = "tap.tap_mono_retrigger.r2.n3842" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz4619, %v4654 group = "tap.tap_mono_retrigger.r2.n3846" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz4619, %v4612 group = "tap.tap_mono_retrigger.r2.n3853" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz4619, %v4614 group = "tap.tap_mono_retrigger.r2.n3859" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz4619, %v4612 group = "tap.tap_mono_retrigger.r2.n3868" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz4619, %v4612 group = "tap.tap_mono_retrigger.r2.n3869" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz4619, %v4612 group = "tap.tap_mono_retrigger.r2.n3889" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz4619, %v4612 group = "tap.tap_mono_retrigger.r2.n3890" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz4619, %v4612 group = "tap.tap_mono_retrigger.r2.n3904" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz4619, %v4612 group = "tap.tap_mono_retrigger.r2.n3905" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz4619, %v4617 group = "tap.tap_mono_retrigger.r2.n3817" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz4619, %v4654 group = "tap.tap_mono_retrigger.r2.n3821" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz4619, %v4612 group = "tap.tap_mono_retrigger.r2.n3829" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz4619, %v4614 group = "tap.tap_mono_retrigger.r2.n3835" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz4619, %v4612 group = "tap.tap_mono_retrigger.r2.n3844" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz4619, %v4612 group = "tap.tap_mono_retrigger.r2.n3845" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz4619, %v4612 group = "tap.tap_mono_retrigger.r2.n3865" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz4619, %v4612 group = "tap.tap_mono_retrigger.r2.n3866" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz4619, %v4612 group = "tap.tap_mono_retrigger.r2.n3880" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz4619, %v4612 group = "tap.tap_mono_retrigger.r2.n3881" slot = 0 lines = 1 : index, f32
       tapir.per_sample_yield %v4612 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
     %pk4698 = tapir.peak %ps4697 : !tapir.audio<f32, 0, 1> -> f32

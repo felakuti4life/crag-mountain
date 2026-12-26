@@ -6785,16 +6785,16 @@ module {
         %v6141 = arith.cmpf ogt, %vc5175, %c6143 : f32
         %ps6181 = tapir.per_sample (%dz6180) states () {
         ^bb0(%x5_0: f32):
-          %st6151 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5218" slot = 0 lines = 8 : index -> f32
-          %st6156 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5223" slot = 0 lines = 8 : index -> f32
-          %st6161 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5230" slot = 0 lines = 8 : index -> f32
-          %st6162 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5236" slot = 0 lines = 8 : index -> f32
-          %st6165 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5245" slot = 0 lines = 8 : index -> f32
-          %st6168 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5246" slot = 0 lines = 8 : index -> f32
-          %st6172 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5266" slot = 0 lines = 8 : index -> f32
-          %st6175 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5267" slot = 0 lines = 8 : index -> f32
-          %st6177 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5281" slot = 0 lines = 8 : index -> f32
-          %st6179 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5282" slot = 0 lines = 8 : index -> f32
+          %st6151 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5165" slot = 0 lines = 8 : index -> f32
+          %st6156 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5170" slot = 0 lines = 8 : index -> f32
+          %st6161 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5178" slot = 0 lines = 8 : index -> f32
+          %st6162 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5184" slot = 0 lines = 8 : index -> f32
+          %st6165 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5193" slot = 0 lines = 8 : index -> f32
+          %st6168 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5194" slot = 0 lines = 8 : index -> f32
+          %st6172 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5214" slot = 0 lines = 8 : index -> f32
+          %st6175 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5215" slot = 0 lines = 8 : index -> f32
+          %st6177 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5229" slot = 0 lines = 8 : index -> f32
+          %st6179 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r5.n5230" slot = 0 lines = 8 : index -> f32
           %v6149 = arith.cmpf une, %vc5170, %st6151 : f32
           %v6153 = arith.cmpf ogt, %vc5175, %c5274 : f32
           %v6155 = arith.cmpf ole, %st6156, %c5278 : f32
@@ -6818,16 +6818,16 @@ module {
           %v6176 = arith.subf %st6177, %v6178 : f32
           %v6169 = arith.select %v6170, %v6171, %v6176 : f32
           %v6145 = arith.select %v6146, %v6163, %v6169 : f32
-          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r5.n5218" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r5.n5223" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r5.n5165" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r5.n5170" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6145 group = "tap.tap_jupiter_8.r5.n5178" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6147 group = "tap.tap_jupiter_8.r5.n5184" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6145 group = "tap.tap_jupiter_8.r5.n5193" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6145 group = "tap.tap_jupiter_8.r5.n5194" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6145 group = "tap.tap_jupiter_8.r5.n5214" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6145 group = "tap.tap_jupiter_8.r5.n5215" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6145 group = "tap.tap_jupiter_8.r5.n5229" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6145 group = "tap.tap_jupiter_8.r5.n5230" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6147 group = "tap.tap_jupiter_8.r5.n5236" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6145 group = "tap.tap_jupiter_8.r5.n5245" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6145 group = "tap.tap_jupiter_8.r5.n5246" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6145 group = "tap.tap_jupiter_8.r5.n5266" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6145 group = "tap.tap_jupiter_8.r5.n5267" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6145 group = "tap.tap_jupiter_8.r5.n5281" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6145 group = "tap.tap_jupiter_8.r5.n5282" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v6145 : f32
         } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         %pk6182 = tapir.peak %ps6181 : !tapir.audio<f32, 0, 1> -> f32
@@ -6844,54 +6844,54 @@ module {
         %c6207 = arith.constant 2.0 : f32
         %ps6209 = tapir.per_sample (%sel5374, %nz5546, %nz5599, %nz5764) states () {
         ^bb0(%x0_0: f32, %x0_1: f32, %x0_2: f32, %x0_3: f32):
-          %st5145 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6002" slot = 0 lines = 8 : index -> f32
-          %st5171 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4446" slot = 0 lines = 8 : index -> f32
-          %st5179 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4451" slot = 0 lines = 8 : index -> f32
-          %st5190 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4458" slot = 0 lines = 8 : index -> f32
-          %st5195 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4464" slot = 0 lines = 8 : index -> f32
-          %st5200 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4473" slot = 0 lines = 8 : index -> f32
-          %st5205 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4474" slot = 0 lines = 8 : index -> f32
-          %st5227 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4494" slot = 0 lines = 8 : index -> f32
-          %st5230 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4495" slot = 0 lines = 8 : index -> f32
-          %st5246 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4509" slot = 0 lines = 8 : index -> f32
-          %st5248 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4510" slot = 0 lines = 8 : index -> f32
-          %st5269 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5218" slot = 0 lines = 8 : index -> f32
-          %st5276 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5223" slot = 0 lines = 8 : index -> f32
-          %st5287 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5230" slot = 0 lines = 8 : index -> f32
-          %st5292 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5236" slot = 0 lines = 8 : index -> f32
-          %st5297 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5245" slot = 0 lines = 8 : index -> f32
-          %st5302 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5246" slot = 0 lines = 8 : index -> f32
-          %st5324 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5266" slot = 0 lines = 8 : index -> f32
-          %st5327 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5267" slot = 0 lines = 8 : index -> f32
-          %st5343 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5281" slot = 0 lines = 8 : index -> f32
-          %st5345 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5282" slot = 0 lines = 8 : index -> f32
+          %st5145 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5653" slot = 0 lines = 8 : index -> f32
+          %st5171 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4419" slot = 0 lines = 8 : index -> f32
+          %st5179 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4424" slot = 0 lines = 8 : index -> f32
+          %st5190 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4432" slot = 0 lines = 8 : index -> f32
+          %st5195 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4438" slot = 0 lines = 8 : index -> f32
+          %st5200 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4447" slot = 0 lines = 8 : index -> f32
+          %st5205 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4448" slot = 0 lines = 8 : index -> f32
+          %st5227 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4468" slot = 0 lines = 8 : index -> f32
+          %st5230 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4469" slot = 0 lines = 8 : index -> f32
+          %st5246 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4483" slot = 0 lines = 8 : index -> f32
+          %st5248 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4484" slot = 0 lines = 8 : index -> f32
+          %st5269 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5165" slot = 0 lines = 8 : index -> f32
+          %st5276 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5170" slot = 0 lines = 8 : index -> f32
+          %st5287 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5178" slot = 0 lines = 8 : index -> f32
+          %st5292 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5184" slot = 0 lines = 8 : index -> f32
+          %st5297 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5193" slot = 0 lines = 8 : index -> f32
+          %st5302 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5194" slot = 0 lines = 8 : index -> f32
+          %st5324 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5214" slot = 0 lines = 8 : index -> f32
+          %st5327 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5215" slot = 0 lines = 8 : index -> f32
+          %st5343 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5229" slot = 0 lines = 8 : index -> f32
+          %st5345 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5230" slot = 0 lines = 8 : index -> f32
           %st5426 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4291" slot = 0 lines = 8 : index -> f32
           %st5431 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4294" slot = 0 lines = 8 : index -> f32
-          %st5465 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6349" slot = 0 lines = 8 : index -> f32
-          %st5470 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6512" slot = 0 lines = 8 : index -> f32
-          %st5475 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6591" slot = 0 lines = 8 : index -> f32
-          %st5504 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4653" slot = 0 lines = 8 : index -> f32
-          %st5536 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4614" slot = 0 lines = 8 : index -> f32
-          %st5547 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4622" slot = 0 lines = 8 : index -> f32
-          %st5589 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4551" slot = 0 lines = 8 : index -> f32
-          %st5600 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4559" slot = 0 lines = 8 : index -> f32
-          %st5772 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4828" slot = 0 lines = 8 : index -> f32
-          %st5999 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5069" slot = 0 lines = 8 : index -> f32
-          %st6010 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5078" slot = 0 lines = 8 : index -> f32
-          %st6027 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6599" slot = 0 lines = 8 : index -> f32
-          %st6030 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6602" slot = 0 lines = 8 : index -> f32
-          %st6032 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6605" slot = 0 lines = 8 : index -> f32
-          %st6033 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6608" slot = 0 lines = 8 : index -> f32
-          %st6055 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6626" slot = 0 lines = 8 : index -> f32
-          %st6056 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6628" slot = 0 lines = 8 : index -> f32
-          %st6069 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6644" slot = 0 lines = 8 : index -> f32
-          %st6070 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6649" slot = 0 lines = 8 : index -> f32
-          %st6071 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6654" slot = 0 lines = 8 : index -> f32
-          %st6072 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6659" slot = 0 lines = 8 : index -> f32
-          %st6193 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6000" slot = 0 lines = 8 : index -> f32
-          %st6198 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6347" slot = 0 lines = 8 : index -> f32
-          %st6203 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6510" slot = 0 lines = 8 : index -> f32
-          %st6208 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n6589" slot = 0 lines = 8 : index -> f32
+          %st5465 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5677" slot = 0 lines = 8 : index -> f32
+          %st5470 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5685" slot = 0 lines = 8 : index -> f32
+          %st5475 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5693" slot = 0 lines = 8 : index -> f32
+          %st5504 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4627" slot = 0 lines = 8 : index -> f32
+          %st5536 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4588" slot = 0 lines = 8 : index -> f32
+          %st5547 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4596" slot = 0 lines = 8 : index -> f32
+          %st5589 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4525" slot = 0 lines = 8 : index -> f32
+          %st5600 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4533" slot = 0 lines = 8 : index -> f32
+          %st5772 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n4802" slot = 0 lines = 8 : index -> f32
+          %st5999 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5043" slot = 0 lines = 8 : index -> f32
+          %st6010 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5052" slot = 0 lines = 8 : index -> f32
+          %st6027 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5701" slot = 0 lines = 8 : index -> f32
+          %st6030 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5704" slot = 0 lines = 8 : index -> f32
+          %st6032 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5707" slot = 0 lines = 8 : index -> f32
+          %st6033 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5710" slot = 0 lines = 8 : index -> f32
+          %st6055 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5728" slot = 0 lines = 8 : index -> f32
+          %st6056 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5730" slot = 0 lines = 8 : index -> f32
+          %st6069 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5746" slot = 0 lines = 8 : index -> f32
+          %st6070 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5751" slot = 0 lines = 8 : index -> f32
+          %st6071 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5756" slot = 0 lines = 8 : index -> f32
+          %st6072 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5761" slot = 0 lines = 8 : index -> f32
+          %st6193 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5651" slot = 0 lines = 8 : index -> f32
+          %st6198 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5675" slot = 0 lines = 8 : index -> f32
+          %st6203 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5683" slot = 0 lines = 8 : index -> f32
+          %st6208 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r0.n5691" slot = 0 lines = 8 : index -> f32
           %v5168 = arith.cmpf une, %vc5170, %st5171 : f32
           %v5173 = arith.cmpf ogt, %vc5175, %c5177 : f32
           %v5178 = arith.cmpf ole, %st5179, %c5181 : f32
@@ -7267,54 +7267,54 @@ module {
           %v6199 = arith.subf %v6200, %st6203 : f32
           %v6205 = arith.mulf %v5474, %c6207 : f32
           %v6204 = arith.subf %v6205, %st6208 : f32
-          tapir.line_store %vi5136, %v6189 group = "tap.tap_jupiter_8.r0.n6002" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r0.n4446" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r0.n4451" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5164 group = "tap.tap_jupiter_8.r0.n4458" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5166 group = "tap.tap_jupiter_8.r0.n4464" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5164 group = "tap.tap_jupiter_8.r0.n4473" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5164 group = "tap.tap_jupiter_8.r0.n4474" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5164 group = "tap.tap_jupiter_8.r0.n4494" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5164 group = "tap.tap_jupiter_8.r0.n4495" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5164 group = "tap.tap_jupiter_8.r0.n4509" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5164 group = "tap.tap_jupiter_8.r0.n4510" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r0.n5218" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r0.n5223" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6189 group = "tap.tap_jupiter_8.r0.n5653" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r0.n4419" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r0.n4424" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5164 group = "tap.tap_jupiter_8.r0.n4432" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5166 group = "tap.tap_jupiter_8.r0.n4438" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5164 group = "tap.tap_jupiter_8.r0.n4447" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5164 group = "tap.tap_jupiter_8.r0.n4448" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5164 group = "tap.tap_jupiter_8.r0.n4468" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5164 group = "tap.tap_jupiter_8.r0.n4469" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5164 group = "tap.tap_jupiter_8.r0.n4483" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5164 group = "tap.tap_jupiter_8.r0.n4484" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r0.n5165" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r0.n5170" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5263 group = "tap.tap_jupiter_8.r0.n5178" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5265 group = "tap.tap_jupiter_8.r0.n5184" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5263 group = "tap.tap_jupiter_8.r0.n5193" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5263 group = "tap.tap_jupiter_8.r0.n5194" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5263 group = "tap.tap_jupiter_8.r0.n5214" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5263 group = "tap.tap_jupiter_8.r0.n5215" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5263 group = "tap.tap_jupiter_8.r0.n5229" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v5263 group = "tap.tap_jupiter_8.r0.n5230" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5265 group = "tap.tap_jupiter_8.r0.n5236" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5263 group = "tap.tap_jupiter_8.r0.n5245" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5263 group = "tap.tap_jupiter_8.r0.n5246" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5263 group = "tap.tap_jupiter_8.r0.n5266" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5263 group = "tap.tap_jupiter_8.r0.n5267" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5263 group = "tap.tap_jupiter_8.r0.n5281" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5263 group = "tap.tap_jupiter_8.r0.n5282" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r0.n4291" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v5423 group = "tap.tap_jupiter_8.r0.n4294" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6194 group = "tap.tap_jupiter_8.r0.n6349" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6199 group = "tap.tap_jupiter_8.r0.n6512" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6204 group = "tap.tap_jupiter_8.r0.n6591" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5502 group = "tap.tap_jupiter_8.r0.n4653" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5535 group = "tap.tap_jupiter_8.r0.n4614" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5535 group = "tap.tap_jupiter_8.r0.n4622" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5588 group = "tap.tap_jupiter_8.r0.n4551" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5588 group = "tap.tap_jupiter_8.r0.n4559" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5497 group = "tap.tap_jupiter_8.r0.n4828" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5998 group = "tap.tap_jupiter_8.r0.n5069" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5998 group = "tap.tap_jupiter_8.r0.n5078" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6204 group = "tap.tap_jupiter_8.r0.n6599" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6199 group = "tap.tap_jupiter_8.r0.n6602" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6194 group = "tap.tap_jupiter_8.r0.n6605" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6189 group = "tap.tap_jupiter_8.r0.n6608" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6204 group = "tap.tap_jupiter_8.r0.n6626" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6199 group = "tap.tap_jupiter_8.r0.n6628" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6204 group = "tap.tap_jupiter_8.r0.n6644" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6199 group = "tap.tap_jupiter_8.r0.n6649" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6194 group = "tap.tap_jupiter_8.r0.n6654" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6189 group = "tap.tap_jupiter_8.r0.n6659" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6189 group = "tap.tap_jupiter_8.r0.n6000" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6194 group = "tap.tap_jupiter_8.r0.n6347" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6199 group = "tap.tap_jupiter_8.r0.n6510" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6204 group = "tap.tap_jupiter_8.r0.n6589" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6194 group = "tap.tap_jupiter_8.r0.n5677" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6199 group = "tap.tap_jupiter_8.r0.n5685" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6204 group = "tap.tap_jupiter_8.r0.n5693" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5502 group = "tap.tap_jupiter_8.r0.n4627" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5535 group = "tap.tap_jupiter_8.r0.n4588" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5535 group = "tap.tap_jupiter_8.r0.n4596" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5588 group = "tap.tap_jupiter_8.r0.n4525" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5588 group = "tap.tap_jupiter_8.r0.n4533" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5497 group = "tap.tap_jupiter_8.r0.n4802" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5998 group = "tap.tap_jupiter_8.r0.n5043" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5998 group = "tap.tap_jupiter_8.r0.n5052" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6204 group = "tap.tap_jupiter_8.r0.n5701" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6199 group = "tap.tap_jupiter_8.r0.n5704" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6194 group = "tap.tap_jupiter_8.r0.n5707" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6189 group = "tap.tap_jupiter_8.r0.n5710" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6204 group = "tap.tap_jupiter_8.r0.n5728" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6199 group = "tap.tap_jupiter_8.r0.n5730" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6204 group = "tap.tap_jupiter_8.r0.n5746" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6199 group = "tap.tap_jupiter_8.r0.n5751" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6194 group = "tap.tap_jupiter_8.r0.n5756" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6189 group = "tap.tap_jupiter_8.r0.n5761" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6189 group = "tap.tap_jupiter_8.r0.n5651" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6194 group = "tap.tap_jupiter_8.r0.n5675" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6199 group = "tap.tap_jupiter_8.r0.n5683" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6204 group = "tap.tap_jupiter_8.r0.n5691" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v5139 : f32
         } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         %c6633 = arith.constant 3.14159265 : f32
@@ -7324,54 +7324,54 @@ module {
         %v6629 = math.sin %v6630 : f32
         %ps6648 = tapir.per_sample (%sel5374, %nz5546, %nz5599, %nz5764) states () {
         ^bb0(%x6_0: f32, %x6_1: f32, %x6_2: f32, %x6_3: f32):
-          %st6216 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6002" slot = 0 lines = 8 : index -> f32
-          %st6236 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4446" slot = 0 lines = 8 : index -> f32
-          %st6241 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4451" slot = 0 lines = 8 : index -> f32
-          %st6246 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4458" slot = 0 lines = 8 : index -> f32
-          %st6247 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4464" slot = 0 lines = 8 : index -> f32
-          %st6250 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4473" slot = 0 lines = 8 : index -> f32
-          %st6253 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4474" slot = 0 lines = 8 : index -> f32
-          %st6257 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4494" slot = 0 lines = 8 : index -> f32
-          %st6260 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4495" slot = 0 lines = 8 : index -> f32
-          %st6262 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4509" slot = 0 lines = 8 : index -> f32
-          %st6264 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4510" slot = 0 lines = 8 : index -> f32
-          %st6271 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5218" slot = 0 lines = 8 : index -> f32
-          %st6276 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5223" slot = 0 lines = 8 : index -> f32
-          %st6281 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5230" slot = 0 lines = 8 : index -> f32
-          %st6282 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5236" slot = 0 lines = 8 : index -> f32
-          %st6285 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5245" slot = 0 lines = 8 : index -> f32
-          %st6288 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5246" slot = 0 lines = 8 : index -> f32
-          %st6292 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5266" slot = 0 lines = 8 : index -> f32
-          %st6295 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5267" slot = 0 lines = 8 : index -> f32
-          %st6297 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5281" slot = 0 lines = 8 : index -> f32
-          %st6299 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5282" slot = 0 lines = 8 : index -> f32
+          %st6216 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5653" slot = 0 lines = 8 : index -> f32
+          %st6236 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4419" slot = 0 lines = 8 : index -> f32
+          %st6241 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4424" slot = 0 lines = 8 : index -> f32
+          %st6246 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4432" slot = 0 lines = 8 : index -> f32
+          %st6247 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4438" slot = 0 lines = 8 : index -> f32
+          %st6250 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4447" slot = 0 lines = 8 : index -> f32
+          %st6253 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4448" slot = 0 lines = 8 : index -> f32
+          %st6257 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4468" slot = 0 lines = 8 : index -> f32
+          %st6260 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4469" slot = 0 lines = 8 : index -> f32
+          %st6262 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4483" slot = 0 lines = 8 : index -> f32
+          %st6264 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4484" slot = 0 lines = 8 : index -> f32
+          %st6271 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5165" slot = 0 lines = 8 : index -> f32
+          %st6276 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5170" slot = 0 lines = 8 : index -> f32
+          %st6281 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5178" slot = 0 lines = 8 : index -> f32
+          %st6282 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5184" slot = 0 lines = 8 : index -> f32
+          %st6285 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5193" slot = 0 lines = 8 : index -> f32
+          %st6288 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5194" slot = 0 lines = 8 : index -> f32
+          %st6292 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5214" slot = 0 lines = 8 : index -> f32
+          %st6295 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5215" slot = 0 lines = 8 : index -> f32
+          %st6297 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5229" slot = 0 lines = 8 : index -> f32
+          %st6299 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5230" slot = 0 lines = 8 : index -> f32
           %st6305 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4291" slot = 0 lines = 8 : index -> f32
           %st6308 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4294" slot = 0 lines = 8 : index -> f32
-          %st6313 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6349" slot = 0 lines = 8 : index -> f32
-          %st6318 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6512" slot = 0 lines = 8 : index -> f32
-          %st6323 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6591" slot = 0 lines = 8 : index -> f32
-          %st6344 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4653" slot = 0 lines = 8 : index -> f32
-          %st6359 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4614" slot = 0 lines = 8 : index -> f32
-          %st6362 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4622" slot = 0 lines = 8 : index -> f32
-          %st6380 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4551" slot = 0 lines = 8 : index -> f32
-          %st6383 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4559" slot = 0 lines = 8 : index -> f32
-          %st6463 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4828" slot = 0 lines = 8 : index -> f32
-          %st6578 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5069" slot = 0 lines = 8 : index -> f32
-          %st6581 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5078" slot = 0 lines = 8 : index -> f32
-          %st6591 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6599" slot = 0 lines = 8 : index -> f32
-          %st6594 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6602" slot = 0 lines = 8 : index -> f32
-          %st6596 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6605" slot = 0 lines = 8 : index -> f32
-          %st6597 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6608" slot = 0 lines = 8 : index -> f32
-          %st6613 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6626" slot = 0 lines = 8 : index -> f32
-          %st6614 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6628" slot = 0 lines = 8 : index -> f32
-          %st6618 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6644" slot = 0 lines = 8 : index -> f32
-          %st6619 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6649" slot = 0 lines = 8 : index -> f32
-          %st6620 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6654" slot = 0 lines = 8 : index -> f32
-          %st6621 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6659" slot = 0 lines = 8 : index -> f32
-          %st6638 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6000" slot = 0 lines = 8 : index -> f32
-          %st6641 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6347" slot = 0 lines = 8 : index -> f32
-          %st6644 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6510" slot = 0 lines = 8 : index -> f32
-          %st6647 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n6589" slot = 0 lines = 8 : index -> f32
+          %st6313 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5677" slot = 0 lines = 8 : index -> f32
+          %st6318 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5685" slot = 0 lines = 8 : index -> f32
+          %st6323 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5693" slot = 0 lines = 8 : index -> f32
+          %st6344 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4627" slot = 0 lines = 8 : index -> f32
+          %st6359 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4588" slot = 0 lines = 8 : index -> f32
+          %st6362 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4596" slot = 0 lines = 8 : index -> f32
+          %st6380 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4525" slot = 0 lines = 8 : index -> f32
+          %st6383 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4533" slot = 0 lines = 8 : index -> f32
+          %st6463 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n4802" slot = 0 lines = 8 : index -> f32
+          %st6578 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5043" slot = 0 lines = 8 : index -> f32
+          %st6581 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5052" slot = 0 lines = 8 : index -> f32
+          %st6591 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5701" slot = 0 lines = 8 : index -> f32
+          %st6594 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5704" slot = 0 lines = 8 : index -> f32
+          %st6596 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5707" slot = 0 lines = 8 : index -> f32
+          %st6597 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5710" slot = 0 lines = 8 : index -> f32
+          %st6613 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5728" slot = 0 lines = 8 : index -> f32
+          %st6614 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5730" slot = 0 lines = 8 : index -> f32
+          %st6618 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5746" slot = 0 lines = 8 : index -> f32
+          %st6619 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5751" slot = 0 lines = 8 : index -> f32
+          %st6620 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5756" slot = 0 lines = 8 : index -> f32
+          %st6621 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5761" slot = 0 lines = 8 : index -> f32
+          %st6638 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5651" slot = 0 lines = 8 : index -> f32
+          %st6641 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5675" slot = 0 lines = 8 : index -> f32
+          %st6644 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5683" slot = 0 lines = 8 : index -> f32
+          %st6647 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r6.n5691" slot = 0 lines = 8 : index -> f32
           %v6234 = arith.cmpf une, %vc5170, %st6236 : f32
           %v6238 = arith.cmpf ogt, %vc5175, %c5177 : f32
           %v6240 = arith.cmpf ole, %st6241, %c5181 : f32
@@ -7747,107 +7747,107 @@ module {
           %v6642 = arith.subf %v6643, %st6644 : f32
           %v6646 = arith.mulf %v6322, %c6207 : f32
           %v6645 = arith.subf %v6646, %st6647 : f32
-          tapir.line_store %vi5136, %v6636 group = "tap.tap_jupiter_8.r6.n6002" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r6.n4446" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r6.n4451" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6230 group = "tap.tap_jupiter_8.r6.n4458" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6232 group = "tap.tap_jupiter_8.r6.n4464" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6230 group = "tap.tap_jupiter_8.r6.n4473" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6230 group = "tap.tap_jupiter_8.r6.n4474" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6230 group = "tap.tap_jupiter_8.r6.n4494" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6230 group = "tap.tap_jupiter_8.r6.n4495" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6230 group = "tap.tap_jupiter_8.r6.n4509" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6230 group = "tap.tap_jupiter_8.r6.n4510" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r6.n5218" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r6.n5223" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6636 group = "tap.tap_jupiter_8.r6.n5653" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r6.n4419" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r6.n4424" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6230 group = "tap.tap_jupiter_8.r6.n4432" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6232 group = "tap.tap_jupiter_8.r6.n4438" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6230 group = "tap.tap_jupiter_8.r6.n4447" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6230 group = "tap.tap_jupiter_8.r6.n4448" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6230 group = "tap.tap_jupiter_8.r6.n4468" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6230 group = "tap.tap_jupiter_8.r6.n4469" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6230 group = "tap.tap_jupiter_8.r6.n4483" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6230 group = "tap.tap_jupiter_8.r6.n4484" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r6.n5165" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r6.n5170" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6265 group = "tap.tap_jupiter_8.r6.n5178" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6267 group = "tap.tap_jupiter_8.r6.n5184" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6265 group = "tap.tap_jupiter_8.r6.n5193" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6265 group = "tap.tap_jupiter_8.r6.n5194" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6265 group = "tap.tap_jupiter_8.r6.n5214" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6265 group = "tap.tap_jupiter_8.r6.n5215" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6265 group = "tap.tap_jupiter_8.r6.n5229" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6265 group = "tap.tap_jupiter_8.r6.n5230" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6267 group = "tap.tap_jupiter_8.r6.n5236" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6265 group = "tap.tap_jupiter_8.r6.n5245" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6265 group = "tap.tap_jupiter_8.r6.n5246" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6265 group = "tap.tap_jupiter_8.r6.n5266" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6265 group = "tap.tap_jupiter_8.r6.n5267" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6265 group = "tap.tap_jupiter_8.r6.n5281" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6265 group = "tap.tap_jupiter_8.r6.n5282" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r6.n4291" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6302 group = "tap.tap_jupiter_8.r6.n4294" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6639 group = "tap.tap_jupiter_8.r6.n6349" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6642 group = "tap.tap_jupiter_8.r6.n6512" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6645 group = "tap.tap_jupiter_8.r6.n6591" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6342 group = "tap.tap_jupiter_8.r6.n4653" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6358 group = "tap.tap_jupiter_8.r6.n4614" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6358 group = "tap.tap_jupiter_8.r6.n4622" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6379 group = "tap.tap_jupiter_8.r6.n4551" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6379 group = "tap.tap_jupiter_8.r6.n4559" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6339 group = "tap.tap_jupiter_8.r6.n4828" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6577 group = "tap.tap_jupiter_8.r6.n5069" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6577 group = "tap.tap_jupiter_8.r6.n5078" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6645 group = "tap.tap_jupiter_8.r6.n6599" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6642 group = "tap.tap_jupiter_8.r6.n6602" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6639 group = "tap.tap_jupiter_8.r6.n6605" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6636 group = "tap.tap_jupiter_8.r6.n6608" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6645 group = "tap.tap_jupiter_8.r6.n6626" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6642 group = "tap.tap_jupiter_8.r6.n6628" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6645 group = "tap.tap_jupiter_8.r6.n6644" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6642 group = "tap.tap_jupiter_8.r6.n6649" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6639 group = "tap.tap_jupiter_8.r6.n6654" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6636 group = "tap.tap_jupiter_8.r6.n6659" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6636 group = "tap.tap_jupiter_8.r6.n6000" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6639 group = "tap.tap_jupiter_8.r6.n6347" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6642 group = "tap.tap_jupiter_8.r6.n6510" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6645 group = "tap.tap_jupiter_8.r6.n6589" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6639 group = "tap.tap_jupiter_8.r6.n5677" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6642 group = "tap.tap_jupiter_8.r6.n5685" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6645 group = "tap.tap_jupiter_8.r6.n5693" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6342 group = "tap.tap_jupiter_8.r6.n4627" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6358 group = "tap.tap_jupiter_8.r6.n4588" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6358 group = "tap.tap_jupiter_8.r6.n4596" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6379 group = "tap.tap_jupiter_8.r6.n4525" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6379 group = "tap.tap_jupiter_8.r6.n4533" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6339 group = "tap.tap_jupiter_8.r6.n4802" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6577 group = "tap.tap_jupiter_8.r6.n5043" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6577 group = "tap.tap_jupiter_8.r6.n5052" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6645 group = "tap.tap_jupiter_8.r6.n5701" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6642 group = "tap.tap_jupiter_8.r6.n5704" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6639 group = "tap.tap_jupiter_8.r6.n5707" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6636 group = "tap.tap_jupiter_8.r6.n5710" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6645 group = "tap.tap_jupiter_8.r6.n5728" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6642 group = "tap.tap_jupiter_8.r6.n5730" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6645 group = "tap.tap_jupiter_8.r6.n5746" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6642 group = "tap.tap_jupiter_8.r6.n5751" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6639 group = "tap.tap_jupiter_8.r6.n5756" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6636 group = "tap.tap_jupiter_8.r6.n5761" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6636 group = "tap.tap_jupiter_8.r6.n5651" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6639 group = "tap.tap_jupiter_8.r6.n5675" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6642 group = "tap.tap_jupiter_8.r6.n5683" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6645 group = "tap.tap_jupiter_8.r6.n5691" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v6210 : f32
         } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         tapir.line_store %vi5136, %v6134 group = "tap.tap_jupiter_8.voice.poly" slot = 7 lines = 8 : index, f32
         %ps7079 = tapir.per_sample (%sel5374, %nz5546, %nz5599, %nz5764) states () {
         ^bb0(%x7_0: f32, %x7_1: f32, %x7_2: f32, %x7_3: f32):
-          %st6654 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6002" slot = 0 lines = 8 : index -> f32
-          %st6674 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4446" slot = 0 lines = 8 : index -> f32
-          %st6679 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4451" slot = 0 lines = 8 : index -> f32
-          %st6684 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4458" slot = 0 lines = 8 : index -> f32
-          %st6685 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4464" slot = 0 lines = 8 : index -> f32
-          %st6688 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4473" slot = 0 lines = 8 : index -> f32
-          %st6691 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4474" slot = 0 lines = 8 : index -> f32
-          %st6695 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4494" slot = 0 lines = 8 : index -> f32
-          %st6698 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4495" slot = 0 lines = 8 : index -> f32
-          %st6700 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4509" slot = 0 lines = 8 : index -> f32
-          %st6702 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4510" slot = 0 lines = 8 : index -> f32
-          %st6709 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5218" slot = 0 lines = 8 : index -> f32
-          %st6714 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5223" slot = 0 lines = 8 : index -> f32
-          %st6719 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5230" slot = 0 lines = 8 : index -> f32
-          %st6720 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5236" slot = 0 lines = 8 : index -> f32
-          %st6723 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5245" slot = 0 lines = 8 : index -> f32
-          %st6726 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5246" slot = 0 lines = 8 : index -> f32
-          %st6730 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5266" slot = 0 lines = 8 : index -> f32
-          %st6733 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5267" slot = 0 lines = 8 : index -> f32
-          %st6735 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5281" slot = 0 lines = 8 : index -> f32
-          %st6737 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5282" slot = 0 lines = 8 : index -> f32
+          %st6654 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5653" slot = 0 lines = 8 : index -> f32
+          %st6674 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4419" slot = 0 lines = 8 : index -> f32
+          %st6679 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4424" slot = 0 lines = 8 : index -> f32
+          %st6684 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4432" slot = 0 lines = 8 : index -> f32
+          %st6685 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4438" slot = 0 lines = 8 : index -> f32
+          %st6688 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4447" slot = 0 lines = 8 : index -> f32
+          %st6691 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4448" slot = 0 lines = 8 : index -> f32
+          %st6695 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4468" slot = 0 lines = 8 : index -> f32
+          %st6698 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4469" slot = 0 lines = 8 : index -> f32
+          %st6700 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4483" slot = 0 lines = 8 : index -> f32
+          %st6702 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4484" slot = 0 lines = 8 : index -> f32
+          %st6709 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5165" slot = 0 lines = 8 : index -> f32
+          %st6714 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5170" slot = 0 lines = 8 : index -> f32
+          %st6719 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5178" slot = 0 lines = 8 : index -> f32
+          %st6720 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5184" slot = 0 lines = 8 : index -> f32
+          %st6723 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5193" slot = 0 lines = 8 : index -> f32
+          %st6726 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5194" slot = 0 lines = 8 : index -> f32
+          %st6730 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5214" slot = 0 lines = 8 : index -> f32
+          %st6733 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5215" slot = 0 lines = 8 : index -> f32
+          %st6735 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5229" slot = 0 lines = 8 : index -> f32
+          %st6737 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5230" slot = 0 lines = 8 : index -> f32
           %st6743 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4291" slot = 0 lines = 8 : index -> f32
           %st6746 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4294" slot = 0 lines = 8 : index -> f32
-          %st6751 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6349" slot = 0 lines = 8 : index -> f32
-          %st6756 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6512" slot = 0 lines = 8 : index -> f32
-          %st6761 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6591" slot = 0 lines = 8 : index -> f32
-          %st6782 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4653" slot = 0 lines = 8 : index -> f32
-          %st6797 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4614" slot = 0 lines = 8 : index -> f32
-          %st6800 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4622" slot = 0 lines = 8 : index -> f32
-          %st6818 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4551" slot = 0 lines = 8 : index -> f32
-          %st6821 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4559" slot = 0 lines = 8 : index -> f32
-          %st6901 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4828" slot = 0 lines = 8 : index -> f32
-          %st7016 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5069" slot = 0 lines = 8 : index -> f32
-          %st7019 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5078" slot = 0 lines = 8 : index -> f32
-          %st7029 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6599" slot = 0 lines = 8 : index -> f32
-          %st7032 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6602" slot = 0 lines = 8 : index -> f32
-          %st7034 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6605" slot = 0 lines = 8 : index -> f32
-          %st7035 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6608" slot = 0 lines = 8 : index -> f32
-          %st7051 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6626" slot = 0 lines = 8 : index -> f32
-          %st7052 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6628" slot = 0 lines = 8 : index -> f32
-          %st7056 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6644" slot = 0 lines = 8 : index -> f32
-          %st7057 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6649" slot = 0 lines = 8 : index -> f32
-          %st7058 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6654" slot = 0 lines = 8 : index -> f32
-          %st7059 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6659" slot = 0 lines = 8 : index -> f32
-          %st7069 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6000" slot = 0 lines = 8 : index -> f32
-          %st7072 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6347" slot = 0 lines = 8 : index -> f32
-          %st7075 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6510" slot = 0 lines = 8 : index -> f32
-          %st7078 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n6589" slot = 0 lines = 8 : index -> f32
+          %st6751 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5677" slot = 0 lines = 8 : index -> f32
+          %st6756 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5685" slot = 0 lines = 8 : index -> f32
+          %st6761 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5693" slot = 0 lines = 8 : index -> f32
+          %st6782 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4627" slot = 0 lines = 8 : index -> f32
+          %st6797 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4588" slot = 0 lines = 8 : index -> f32
+          %st6800 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4596" slot = 0 lines = 8 : index -> f32
+          %st6818 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4525" slot = 0 lines = 8 : index -> f32
+          %st6821 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4533" slot = 0 lines = 8 : index -> f32
+          %st6901 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n4802" slot = 0 lines = 8 : index -> f32
+          %st7016 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5043" slot = 0 lines = 8 : index -> f32
+          %st7019 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5052" slot = 0 lines = 8 : index -> f32
+          %st7029 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5701" slot = 0 lines = 8 : index -> f32
+          %st7032 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5704" slot = 0 lines = 8 : index -> f32
+          %st7034 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5707" slot = 0 lines = 8 : index -> f32
+          %st7035 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5710" slot = 0 lines = 8 : index -> f32
+          %st7051 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5728" slot = 0 lines = 8 : index -> f32
+          %st7052 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5730" slot = 0 lines = 8 : index -> f32
+          %st7056 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5746" slot = 0 lines = 8 : index -> f32
+          %st7057 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5751" slot = 0 lines = 8 : index -> f32
+          %st7058 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5756" slot = 0 lines = 8 : index -> f32
+          %st7059 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5761" slot = 0 lines = 8 : index -> f32
+          %st7069 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5651" slot = 0 lines = 8 : index -> f32
+          %st7072 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5675" slot = 0 lines = 8 : index -> f32
+          %st7075 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5683" slot = 0 lines = 8 : index -> f32
+          %st7078 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r7.n5691" slot = 0 lines = 8 : index -> f32
           %v6672 = arith.cmpf une, %vc5170, %st6674 : f32
           %v6676 = arith.cmpf ogt, %vc5175, %c5177 : f32
           %v6678 = arith.cmpf ole, %st6679, %c5181 : f32
@@ -8222,106 +8222,106 @@ module {
           %v7073 = arith.subf %v7074, %st7075 : f32
           %v7077 = arith.mulf %v6760, %c6207 : f32
           %v7076 = arith.subf %v7077, %st7078 : f32
-          tapir.line_store %vi5136, %v7067 group = "tap.tap_jupiter_8.r7.n6002" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r7.n4446" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r7.n4451" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6668 group = "tap.tap_jupiter_8.r7.n4458" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6670 group = "tap.tap_jupiter_8.r7.n4464" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6668 group = "tap.tap_jupiter_8.r7.n4473" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6668 group = "tap.tap_jupiter_8.r7.n4474" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6668 group = "tap.tap_jupiter_8.r7.n4494" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6668 group = "tap.tap_jupiter_8.r7.n4495" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6668 group = "tap.tap_jupiter_8.r7.n4509" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6668 group = "tap.tap_jupiter_8.r7.n4510" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r7.n5218" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r7.n5223" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7067 group = "tap.tap_jupiter_8.r7.n5653" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r7.n4419" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r7.n4424" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6668 group = "tap.tap_jupiter_8.r7.n4432" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6670 group = "tap.tap_jupiter_8.r7.n4438" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6668 group = "tap.tap_jupiter_8.r7.n4447" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6668 group = "tap.tap_jupiter_8.r7.n4448" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6668 group = "tap.tap_jupiter_8.r7.n4468" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6668 group = "tap.tap_jupiter_8.r7.n4469" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6668 group = "tap.tap_jupiter_8.r7.n4483" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6668 group = "tap.tap_jupiter_8.r7.n4484" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r7.n5165" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r7.n5170" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6703 group = "tap.tap_jupiter_8.r7.n5178" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6705 group = "tap.tap_jupiter_8.r7.n5184" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6703 group = "tap.tap_jupiter_8.r7.n5193" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6703 group = "tap.tap_jupiter_8.r7.n5194" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6703 group = "tap.tap_jupiter_8.r7.n5214" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6703 group = "tap.tap_jupiter_8.r7.n5215" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6703 group = "tap.tap_jupiter_8.r7.n5229" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6703 group = "tap.tap_jupiter_8.r7.n5230" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6705 group = "tap.tap_jupiter_8.r7.n5236" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6703 group = "tap.tap_jupiter_8.r7.n5245" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6703 group = "tap.tap_jupiter_8.r7.n5246" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6703 group = "tap.tap_jupiter_8.r7.n5266" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6703 group = "tap.tap_jupiter_8.r7.n5267" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6703 group = "tap.tap_jupiter_8.r7.n5281" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6703 group = "tap.tap_jupiter_8.r7.n5282" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r7.n4291" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6740 group = "tap.tap_jupiter_8.r7.n4294" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7070 group = "tap.tap_jupiter_8.r7.n6349" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7073 group = "tap.tap_jupiter_8.r7.n6512" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7076 group = "tap.tap_jupiter_8.r7.n6591" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6780 group = "tap.tap_jupiter_8.r7.n4653" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6796 group = "tap.tap_jupiter_8.r7.n4614" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6796 group = "tap.tap_jupiter_8.r7.n4622" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6817 group = "tap.tap_jupiter_8.r7.n4551" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6817 group = "tap.tap_jupiter_8.r7.n4559" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6777 group = "tap.tap_jupiter_8.r7.n4828" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7015 group = "tap.tap_jupiter_8.r7.n5069" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7015 group = "tap.tap_jupiter_8.r7.n5078" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7076 group = "tap.tap_jupiter_8.r7.n6599" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7073 group = "tap.tap_jupiter_8.r7.n6602" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7070 group = "tap.tap_jupiter_8.r7.n6605" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7067 group = "tap.tap_jupiter_8.r7.n6608" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7076 group = "tap.tap_jupiter_8.r7.n6626" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7073 group = "tap.tap_jupiter_8.r7.n6628" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7076 group = "tap.tap_jupiter_8.r7.n6644" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7073 group = "tap.tap_jupiter_8.r7.n6649" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7070 group = "tap.tap_jupiter_8.r7.n6654" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7067 group = "tap.tap_jupiter_8.r7.n6659" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7067 group = "tap.tap_jupiter_8.r7.n6000" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7070 group = "tap.tap_jupiter_8.r7.n6347" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7073 group = "tap.tap_jupiter_8.r7.n6510" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7076 group = "tap.tap_jupiter_8.r7.n6589" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7070 group = "tap.tap_jupiter_8.r7.n5677" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7073 group = "tap.tap_jupiter_8.r7.n5685" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7076 group = "tap.tap_jupiter_8.r7.n5693" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6780 group = "tap.tap_jupiter_8.r7.n4627" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6796 group = "tap.tap_jupiter_8.r7.n4588" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6796 group = "tap.tap_jupiter_8.r7.n4596" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6817 group = "tap.tap_jupiter_8.r7.n4525" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6817 group = "tap.tap_jupiter_8.r7.n4533" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6777 group = "tap.tap_jupiter_8.r7.n4802" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7015 group = "tap.tap_jupiter_8.r7.n5043" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7015 group = "tap.tap_jupiter_8.r7.n5052" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7076 group = "tap.tap_jupiter_8.r7.n5701" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7073 group = "tap.tap_jupiter_8.r7.n5704" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7070 group = "tap.tap_jupiter_8.r7.n5707" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7067 group = "tap.tap_jupiter_8.r7.n5710" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7076 group = "tap.tap_jupiter_8.r7.n5728" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7073 group = "tap.tap_jupiter_8.r7.n5730" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7076 group = "tap.tap_jupiter_8.r7.n5746" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7073 group = "tap.tap_jupiter_8.r7.n5751" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7070 group = "tap.tap_jupiter_8.r7.n5756" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7067 group = "tap.tap_jupiter_8.r7.n5761" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7067 group = "tap.tap_jupiter_8.r7.n5651" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7070 group = "tap.tap_jupiter_8.r7.n5675" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7073 group = "tap.tap_jupiter_8.r7.n5683" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7076 group = "tap.tap_jupiter_8.r7.n5691" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v6649 : f32
         } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         %ps7510 = tapir.per_sample (%sel5374, %nz5546, %nz5599, %nz5764) states () {
         ^bb0(%x8_0: f32, %x8_1: f32, %x8_2: f32, %x8_3: f32):
-          %st7085 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6002" slot = 0 lines = 8 : index -> f32
-          %st7105 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4446" slot = 0 lines = 8 : index -> f32
-          %st7110 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4451" slot = 0 lines = 8 : index -> f32
-          %st7115 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4458" slot = 0 lines = 8 : index -> f32
-          %st7116 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4464" slot = 0 lines = 8 : index -> f32
-          %st7119 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4473" slot = 0 lines = 8 : index -> f32
-          %st7122 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4474" slot = 0 lines = 8 : index -> f32
-          %st7126 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4494" slot = 0 lines = 8 : index -> f32
-          %st7129 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4495" slot = 0 lines = 8 : index -> f32
-          %st7131 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4509" slot = 0 lines = 8 : index -> f32
-          %st7133 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4510" slot = 0 lines = 8 : index -> f32
-          %st7140 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5218" slot = 0 lines = 8 : index -> f32
-          %st7145 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5223" slot = 0 lines = 8 : index -> f32
-          %st7150 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5230" slot = 0 lines = 8 : index -> f32
-          %st7151 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5236" slot = 0 lines = 8 : index -> f32
-          %st7154 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5245" slot = 0 lines = 8 : index -> f32
-          %st7157 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5246" slot = 0 lines = 8 : index -> f32
-          %st7161 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5266" slot = 0 lines = 8 : index -> f32
-          %st7164 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5267" slot = 0 lines = 8 : index -> f32
-          %st7166 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5281" slot = 0 lines = 8 : index -> f32
-          %st7168 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5282" slot = 0 lines = 8 : index -> f32
+          %st7085 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5653" slot = 0 lines = 8 : index -> f32
+          %st7105 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4419" slot = 0 lines = 8 : index -> f32
+          %st7110 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4424" slot = 0 lines = 8 : index -> f32
+          %st7115 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4432" slot = 0 lines = 8 : index -> f32
+          %st7116 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4438" slot = 0 lines = 8 : index -> f32
+          %st7119 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4447" slot = 0 lines = 8 : index -> f32
+          %st7122 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4448" slot = 0 lines = 8 : index -> f32
+          %st7126 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4468" slot = 0 lines = 8 : index -> f32
+          %st7129 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4469" slot = 0 lines = 8 : index -> f32
+          %st7131 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4483" slot = 0 lines = 8 : index -> f32
+          %st7133 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4484" slot = 0 lines = 8 : index -> f32
+          %st7140 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5165" slot = 0 lines = 8 : index -> f32
+          %st7145 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5170" slot = 0 lines = 8 : index -> f32
+          %st7150 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5178" slot = 0 lines = 8 : index -> f32
+          %st7151 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5184" slot = 0 lines = 8 : index -> f32
+          %st7154 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5193" slot = 0 lines = 8 : index -> f32
+          %st7157 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5194" slot = 0 lines = 8 : index -> f32
+          %st7161 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5214" slot = 0 lines = 8 : index -> f32
+          %st7164 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5215" slot = 0 lines = 8 : index -> f32
+          %st7166 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5229" slot = 0 lines = 8 : index -> f32
+          %st7168 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5230" slot = 0 lines = 8 : index -> f32
           %st7174 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4291" slot = 0 lines = 8 : index -> f32
           %st7177 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4294" slot = 0 lines = 8 : index -> f32
-          %st7182 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6349" slot = 0 lines = 8 : index -> f32
-          %st7187 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6512" slot = 0 lines = 8 : index -> f32
-          %st7192 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6591" slot = 0 lines = 8 : index -> f32
-          %st7213 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4653" slot = 0 lines = 8 : index -> f32
-          %st7228 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4614" slot = 0 lines = 8 : index -> f32
-          %st7231 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4622" slot = 0 lines = 8 : index -> f32
-          %st7249 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4551" slot = 0 lines = 8 : index -> f32
-          %st7252 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4559" slot = 0 lines = 8 : index -> f32
-          %st7332 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4828" slot = 0 lines = 8 : index -> f32
-          %st7447 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5069" slot = 0 lines = 8 : index -> f32
-          %st7450 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5078" slot = 0 lines = 8 : index -> f32
-          %st7460 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6599" slot = 0 lines = 8 : index -> f32
-          %st7463 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6602" slot = 0 lines = 8 : index -> f32
-          %st7465 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6605" slot = 0 lines = 8 : index -> f32
-          %st7466 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6608" slot = 0 lines = 8 : index -> f32
-          %st7482 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6626" slot = 0 lines = 8 : index -> f32
-          %st7483 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6628" slot = 0 lines = 8 : index -> f32
-          %st7487 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6644" slot = 0 lines = 8 : index -> f32
-          %st7488 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6649" slot = 0 lines = 8 : index -> f32
-          %st7489 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6654" slot = 0 lines = 8 : index -> f32
-          %st7490 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6659" slot = 0 lines = 8 : index -> f32
-          %st7500 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6000" slot = 0 lines = 8 : index -> f32
-          %st7503 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6347" slot = 0 lines = 8 : index -> f32
-          %st7506 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6510" slot = 0 lines = 8 : index -> f32
-          %st7509 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n6589" slot = 0 lines = 8 : index -> f32
+          %st7182 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5677" slot = 0 lines = 8 : index -> f32
+          %st7187 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5685" slot = 0 lines = 8 : index -> f32
+          %st7192 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5693" slot = 0 lines = 8 : index -> f32
+          %st7213 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4627" slot = 0 lines = 8 : index -> f32
+          %st7228 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4588" slot = 0 lines = 8 : index -> f32
+          %st7231 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4596" slot = 0 lines = 8 : index -> f32
+          %st7249 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4525" slot = 0 lines = 8 : index -> f32
+          %st7252 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4533" slot = 0 lines = 8 : index -> f32
+          %st7332 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n4802" slot = 0 lines = 8 : index -> f32
+          %st7447 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5043" slot = 0 lines = 8 : index -> f32
+          %st7450 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5052" slot = 0 lines = 8 : index -> f32
+          %st7460 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5701" slot = 0 lines = 8 : index -> f32
+          %st7463 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5704" slot = 0 lines = 8 : index -> f32
+          %st7465 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5707" slot = 0 lines = 8 : index -> f32
+          %st7466 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5710" slot = 0 lines = 8 : index -> f32
+          %st7482 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5728" slot = 0 lines = 8 : index -> f32
+          %st7483 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5730" slot = 0 lines = 8 : index -> f32
+          %st7487 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5746" slot = 0 lines = 8 : index -> f32
+          %st7488 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5751" slot = 0 lines = 8 : index -> f32
+          %st7489 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5756" slot = 0 lines = 8 : index -> f32
+          %st7490 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5761" slot = 0 lines = 8 : index -> f32
+          %st7500 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5651" slot = 0 lines = 8 : index -> f32
+          %st7503 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5675" slot = 0 lines = 8 : index -> f32
+          %st7506 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5683" slot = 0 lines = 8 : index -> f32
+          %st7509 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r8.n5691" slot = 0 lines = 8 : index -> f32
           %v7103 = arith.cmpf une, %vc5170, %st7105 : f32
           %v7107 = arith.cmpf ogt, %vc5175, %c5177 : f32
           %v7109 = arith.cmpf ole, %st7110, %c5181 : f32
@@ -8696,54 +8696,54 @@ module {
           %v7504 = arith.subf %v7505, %st7506 : f32
           %v7508 = arith.mulf %v7191, %c6207 : f32
           %v7507 = arith.subf %v7508, %st7509 : f32
-          tapir.line_store %vi5136, %v7498 group = "tap.tap_jupiter_8.r8.n6002" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r8.n4446" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r8.n4451" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7099 group = "tap.tap_jupiter_8.r8.n4458" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7101 group = "tap.tap_jupiter_8.r8.n4464" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7099 group = "tap.tap_jupiter_8.r8.n4473" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7099 group = "tap.tap_jupiter_8.r8.n4474" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7099 group = "tap.tap_jupiter_8.r8.n4494" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7099 group = "tap.tap_jupiter_8.r8.n4495" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7099 group = "tap.tap_jupiter_8.r8.n4509" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7099 group = "tap.tap_jupiter_8.r8.n4510" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r8.n5218" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r8.n5223" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7498 group = "tap.tap_jupiter_8.r8.n5653" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r8.n4419" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r8.n4424" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7099 group = "tap.tap_jupiter_8.r8.n4432" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7101 group = "tap.tap_jupiter_8.r8.n4438" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7099 group = "tap.tap_jupiter_8.r8.n4447" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7099 group = "tap.tap_jupiter_8.r8.n4448" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7099 group = "tap.tap_jupiter_8.r8.n4468" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7099 group = "tap.tap_jupiter_8.r8.n4469" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7099 group = "tap.tap_jupiter_8.r8.n4483" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7099 group = "tap.tap_jupiter_8.r8.n4484" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r8.n5165" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r8.n5170" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7134 group = "tap.tap_jupiter_8.r8.n5178" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7136 group = "tap.tap_jupiter_8.r8.n5184" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7134 group = "tap.tap_jupiter_8.r8.n5193" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7134 group = "tap.tap_jupiter_8.r8.n5194" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7134 group = "tap.tap_jupiter_8.r8.n5214" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7134 group = "tap.tap_jupiter_8.r8.n5215" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7134 group = "tap.tap_jupiter_8.r8.n5229" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v7134 group = "tap.tap_jupiter_8.r8.n5230" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7136 group = "tap.tap_jupiter_8.r8.n5236" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7134 group = "tap.tap_jupiter_8.r8.n5245" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7134 group = "tap.tap_jupiter_8.r8.n5246" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7134 group = "tap.tap_jupiter_8.r8.n5266" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7134 group = "tap.tap_jupiter_8.r8.n5267" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7134 group = "tap.tap_jupiter_8.r8.n5281" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7134 group = "tap.tap_jupiter_8.r8.n5282" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r8.n4291" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v7171 group = "tap.tap_jupiter_8.r8.n4294" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7501 group = "tap.tap_jupiter_8.r8.n6349" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7504 group = "tap.tap_jupiter_8.r8.n6512" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7507 group = "tap.tap_jupiter_8.r8.n6591" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7211 group = "tap.tap_jupiter_8.r8.n4653" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7227 group = "tap.tap_jupiter_8.r8.n4614" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7227 group = "tap.tap_jupiter_8.r8.n4622" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7248 group = "tap.tap_jupiter_8.r8.n4551" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7248 group = "tap.tap_jupiter_8.r8.n4559" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7208 group = "tap.tap_jupiter_8.r8.n4828" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7446 group = "tap.tap_jupiter_8.r8.n5069" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7446 group = "tap.tap_jupiter_8.r8.n5078" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7507 group = "tap.tap_jupiter_8.r8.n6599" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7504 group = "tap.tap_jupiter_8.r8.n6602" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7501 group = "tap.tap_jupiter_8.r8.n6605" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7498 group = "tap.tap_jupiter_8.r8.n6608" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7507 group = "tap.tap_jupiter_8.r8.n6626" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7504 group = "tap.tap_jupiter_8.r8.n6628" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7507 group = "tap.tap_jupiter_8.r8.n6644" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7504 group = "tap.tap_jupiter_8.r8.n6649" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7501 group = "tap.tap_jupiter_8.r8.n6654" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7498 group = "tap.tap_jupiter_8.r8.n6659" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7498 group = "tap.tap_jupiter_8.r8.n6000" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7501 group = "tap.tap_jupiter_8.r8.n6347" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7504 group = "tap.tap_jupiter_8.r8.n6510" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7507 group = "tap.tap_jupiter_8.r8.n6589" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7501 group = "tap.tap_jupiter_8.r8.n5677" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7504 group = "tap.tap_jupiter_8.r8.n5685" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7507 group = "tap.tap_jupiter_8.r8.n5693" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7211 group = "tap.tap_jupiter_8.r8.n4627" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7227 group = "tap.tap_jupiter_8.r8.n4588" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7227 group = "tap.tap_jupiter_8.r8.n4596" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7248 group = "tap.tap_jupiter_8.r8.n4525" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7248 group = "tap.tap_jupiter_8.r8.n4533" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7208 group = "tap.tap_jupiter_8.r8.n4802" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7446 group = "tap.tap_jupiter_8.r8.n5043" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7446 group = "tap.tap_jupiter_8.r8.n5052" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7507 group = "tap.tap_jupiter_8.r8.n5701" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7504 group = "tap.tap_jupiter_8.r8.n5704" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7501 group = "tap.tap_jupiter_8.r8.n5707" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7498 group = "tap.tap_jupiter_8.r8.n5710" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7507 group = "tap.tap_jupiter_8.r8.n5728" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7504 group = "tap.tap_jupiter_8.r8.n5730" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7507 group = "tap.tap_jupiter_8.r8.n5746" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7504 group = "tap.tap_jupiter_8.r8.n5751" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7501 group = "tap.tap_jupiter_8.r8.n5756" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7498 group = "tap.tap_jupiter_8.r8.n5761" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7498 group = "tap.tap_jupiter_8.r8.n5651" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7501 group = "tap.tap_jupiter_8.r8.n5675" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7504 group = "tap.tap_jupiter_8.r8.n5683" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7507 group = "tap.tap_jupiter_8.r8.n5691" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v7080 : f32
         } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         %j7511 = tapir.channel_join %ps7079, %ps7510 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>
@@ -8753,26 +8753,26 @@ module {
         tapir.line_store %vi5136, %pk7513 group = "tap.tap_jupiter_8.voice.poly" slot = 11 lines = 8 : index, f32
         %ps7585 = tapir.per_sample (%dz6180) states () {
         ^bb0(%x9_0: f32):
-          %st7521 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4446" slot = 0 lines = 8 : index -> f32
-          %st7526 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4451" slot = 0 lines = 8 : index -> f32
-          %st7531 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4458" slot = 0 lines = 8 : index -> f32
-          %st7532 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4464" slot = 0 lines = 8 : index -> f32
-          %st7535 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4473" slot = 0 lines = 8 : index -> f32
-          %st7538 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4474" slot = 0 lines = 8 : index -> f32
-          %st7542 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4494" slot = 0 lines = 8 : index -> f32
-          %st7545 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4495" slot = 0 lines = 8 : index -> f32
-          %st7547 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4509" slot = 0 lines = 8 : index -> f32
-          %st7549 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4510" slot = 0 lines = 8 : index -> f32
-          %st7556 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5218" slot = 0 lines = 8 : index -> f32
-          %st7561 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5223" slot = 0 lines = 8 : index -> f32
-          %st7566 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5230" slot = 0 lines = 8 : index -> f32
-          %st7567 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5236" slot = 0 lines = 8 : index -> f32
-          %st7570 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5245" slot = 0 lines = 8 : index -> f32
-          %st7573 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5246" slot = 0 lines = 8 : index -> f32
-          %st7577 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5266" slot = 0 lines = 8 : index -> f32
-          %st7580 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5267" slot = 0 lines = 8 : index -> f32
-          %st7582 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5281" slot = 0 lines = 8 : index -> f32
-          %st7584 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5282" slot = 0 lines = 8 : index -> f32
+          %st7521 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4419" slot = 0 lines = 8 : index -> f32
+          %st7526 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4424" slot = 0 lines = 8 : index -> f32
+          %st7531 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4432" slot = 0 lines = 8 : index -> f32
+          %st7532 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4438" slot = 0 lines = 8 : index -> f32
+          %st7535 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4447" slot = 0 lines = 8 : index -> f32
+          %st7538 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4448" slot = 0 lines = 8 : index -> f32
+          %st7542 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4468" slot = 0 lines = 8 : index -> f32
+          %st7545 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4469" slot = 0 lines = 8 : index -> f32
+          %st7547 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4483" slot = 0 lines = 8 : index -> f32
+          %st7549 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n4484" slot = 0 lines = 8 : index -> f32
+          %st7556 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5165" slot = 0 lines = 8 : index -> f32
+          %st7561 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5170" slot = 0 lines = 8 : index -> f32
+          %st7566 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5178" slot = 0 lines = 8 : index -> f32
+          %st7567 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5184" slot = 0 lines = 8 : index -> f32
+          %st7570 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5193" slot = 0 lines = 8 : index -> f32
+          %st7573 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5194" slot = 0 lines = 8 : index -> f32
+          %st7577 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5214" slot = 0 lines = 8 : index -> f32
+          %st7580 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5215" slot = 0 lines = 8 : index -> f32
+          %st7582 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5229" slot = 0 lines = 8 : index -> f32
+          %st7584 = tapir.line_load %vi5136 group = "tap.tap_jupiter_8.r9.n5230" slot = 0 lines = 8 : index -> f32
           %v7519 = arith.cmpf une, %vc5170, %st7521 : f32
           %v7523 = arith.cmpf ogt, %vc5175, %c5177 : f32
           %v7525 = arith.cmpf ole, %st7526, %c5181 : f32
@@ -8820,26 +8820,26 @@ module {
           %v7574 = arith.select %v7575, %v7576, %v7581 : f32
           %v7550 = arith.select %v7551, %v7568, %v7574 : f32
           %v7514 = arith.select %v5161, %v7515, %v7550 : f32
-          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r9.n4446" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r9.n4451" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7515 group = "tap.tap_jupiter_8.r9.n4458" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7517 group = "tap.tap_jupiter_8.r9.n4464" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7515 group = "tap.tap_jupiter_8.r9.n4473" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7515 group = "tap.tap_jupiter_8.r9.n4474" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7515 group = "tap.tap_jupiter_8.r9.n4494" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7515 group = "tap.tap_jupiter_8.r9.n4495" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7515 group = "tap.tap_jupiter_8.r9.n4509" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7515 group = "tap.tap_jupiter_8.r9.n4510" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r9.n5218" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r9.n5223" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r9.n4419" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r9.n4424" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7515 group = "tap.tap_jupiter_8.r9.n4432" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7517 group = "tap.tap_jupiter_8.r9.n4438" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7515 group = "tap.tap_jupiter_8.r9.n4447" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7515 group = "tap.tap_jupiter_8.r9.n4448" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7515 group = "tap.tap_jupiter_8.r9.n4468" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7515 group = "tap.tap_jupiter_8.r9.n4469" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7515 group = "tap.tap_jupiter_8.r9.n4483" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7515 group = "tap.tap_jupiter_8.r9.n4484" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5170 group = "tap.tap_jupiter_8.r9.n5165" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_jupiter_8.r9.n5170" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7550 group = "tap.tap_jupiter_8.r9.n5178" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7552 group = "tap.tap_jupiter_8.r9.n5184" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7550 group = "tap.tap_jupiter_8.r9.n5193" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7550 group = "tap.tap_jupiter_8.r9.n5194" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7550 group = "tap.tap_jupiter_8.r9.n5214" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7550 group = "tap.tap_jupiter_8.r9.n5215" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7550 group = "tap.tap_jupiter_8.r9.n5229" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v7550 group = "tap.tap_jupiter_8.r9.n5230" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7552 group = "tap.tap_jupiter_8.r9.n5236" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7550 group = "tap.tap_jupiter_8.r9.n5245" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7550 group = "tap.tap_jupiter_8.r9.n5246" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7550 group = "tap.tap_jupiter_8.r9.n5266" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7550 group = "tap.tap_jupiter_8.r9.n5267" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7550 group = "tap.tap_jupiter_8.r9.n5281" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7550 group = "tap.tap_jupiter_8.r9.n5282" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v7514 : f32
         } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         %pk7586 = tapir.peak %ps7585 : !tapir.audio<f32, 0, 1> -> f32

@@ -2318,402 +2318,402 @@ module {
         %c1809 = arith.constant 0.5 : f32
         %c1810 = arith.constant 0.0 : f32
         %fr1808 = arith.cmpf ogt, %fr1807, %c1809 : f32
-        %rs1811 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1199" slot = 0 lines = 8 : index -> f32
+        %rs1811 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1173" slot = 0 lines = 8 : index -> f32
         %rs1812 = arith.select %fr1808, %c1810, %rs1811 : f32
-        tapir.line_store %vi1088, %rs1812 group = "tap.tap_harp.r0.n1199" slot = 0 lines = 8 : index, f32
-        %rs1813 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1064" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1812 group = "tap.tap_harp.r0.n1173" slot = 0 lines = 8 : index, f32
+        %rs1813 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1037" slot = 0 lines = 8 : index -> f32
         %rs1814 = arith.select %fr1808, %c1810, %rs1813 : f32
-        tapir.line_store %vi1088, %rs1814 group = "tap.tap_harp.r0.n1064" slot = 0 lines = 8 : index, f32
-        %rs1815 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1069" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1814 group = "tap.tap_harp.r0.n1037" slot = 0 lines = 8 : index, f32
+        %rs1815 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1042" slot = 0 lines = 8 : index -> f32
         %rs1816 = arith.select %fr1808, %c1810, %rs1815 : f32
-        tapir.line_store %vi1088, %rs1816 group = "tap.tap_harp.r0.n1069" slot = 0 lines = 8 : index, f32
-        %rs1817 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1076" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1816 group = "tap.tap_harp.r0.n1042" slot = 0 lines = 8 : index, f32
+        %rs1817 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1050" slot = 0 lines = 8 : index -> f32
         %rs1818 = arith.select %fr1808, %c1810, %rs1817 : f32
-        tapir.line_store %vi1088, %rs1818 group = "tap.tap_harp.r0.n1076" slot = 0 lines = 8 : index, f32
-        %rs1819 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1082" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1818 group = "tap.tap_harp.r0.n1050" slot = 0 lines = 8 : index, f32
+        %rs1819 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1056" slot = 0 lines = 8 : index -> f32
         %rs1820 = arith.select %fr1808, %c1810, %rs1819 : f32
-        tapir.line_store %vi1088, %rs1820 group = "tap.tap_harp.r0.n1082" slot = 0 lines = 8 : index, f32
-        %rs1821 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1091" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1820 group = "tap.tap_harp.r0.n1056" slot = 0 lines = 8 : index, f32
+        %rs1821 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1065" slot = 0 lines = 8 : index -> f32
         %rs1822 = arith.select %fr1808, %c1810, %rs1821 : f32
-        tapir.line_store %vi1088, %rs1822 group = "tap.tap_harp.r0.n1091" slot = 0 lines = 8 : index, f32
-        %rs1823 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1092" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1822 group = "tap.tap_harp.r0.n1065" slot = 0 lines = 8 : index, f32
+        %rs1823 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1066" slot = 0 lines = 8 : index -> f32
         %rs1824 = arith.select %fr1808, %c1810, %rs1823 : f32
-        tapir.line_store %vi1088, %rs1824 group = "tap.tap_harp.r0.n1092" slot = 0 lines = 8 : index, f32
-        %rs1825 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1103" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1824 group = "tap.tap_harp.r0.n1066" slot = 0 lines = 8 : index, f32
+        %rs1825 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1077" slot = 0 lines = 8 : index -> f32
         %rs1826 = arith.select %fr1808, %c1810, %rs1825 : f32
-        tapir.line_store %vi1088, %rs1826 group = "tap.tap_harp.r0.n1103" slot = 0 lines = 8 : index, f32
-        %rs1827 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1104" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1826 group = "tap.tap_harp.r0.n1077" slot = 0 lines = 8 : index, f32
+        %rs1827 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1078" slot = 0 lines = 8 : index -> f32
         %rs1828 = arith.select %fr1808, %c1810, %rs1827 : f32
-        tapir.line_store %vi1088, %rs1828 group = "tap.tap_harp.r0.n1104" slot = 0 lines = 8 : index, f32
-        %rs1829 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1110" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1828 group = "tap.tap_harp.r0.n1078" slot = 0 lines = 8 : index, f32
+        %rs1829 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1084" slot = 0 lines = 8 : index -> f32
         %rs1830 = arith.select %fr1808, %c1810, %rs1829 : f32
-        tapir.line_store %vi1088, %rs1830 group = "tap.tap_harp.r0.n1110" slot = 0 lines = 8 : index, f32
-        %rs1831 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1111" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1830 group = "tap.tap_harp.r0.n1084" slot = 0 lines = 8 : index, f32
+        %rs1831 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1085" slot = 0 lines = 8 : index -> f32
         %rs1832 = arith.select %fr1808, %c1810, %rs1831 : f32
-        tapir.line_store %vi1088, %rs1832 group = "tap.tap_harp.r0.n1111" slot = 0 lines = 8 : index, f32
-        %rs1833 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1246" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1832 group = "tap.tap_harp.r0.n1085" slot = 0 lines = 8 : index, f32
+        %rs1833 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1207" slot = 0 lines = 8 : index -> f32
         %rs1834 = arith.select %fr1808, %c1810, %rs1833 : f32
-        tapir.line_store %vi1088, %rs1834 group = "tap.tap_harp.r0.n1246" slot = 0 lines = 8 : index, f32
+        tapir.line_store %vi1088, %rs1834 group = "tap.tap_harp.r0.n1207" slot = 0 lines = 8 : index, f32
         %rs1835 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n944" slot = 0 lines = 8 : index -> f32
         %rs1836 = arith.select %fr1808, %c1810, %rs1835 : f32
         tapir.line_store %vi1088, %rs1836 group = "tap.tap_harp.r0.n944" slot = 0 lines = 8 : index, f32
-        %rs1837 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1237" slot = 0 lines = 8 : index -> f32
+        %rs1837 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1198" slot = 0 lines = 8 : index -> f32
         %rs1838 = arith.select %fr1808, %c1810, %rs1837 : f32
-        tapir.line_store %vi1088, %rs1838 group = "tap.tap_harp.r0.n1237" slot = 0 lines = 8 : index, f32
-        %rs1839 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1369" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1838 group = "tap.tap_harp.r0.n1198" slot = 0 lines = 8 : index, f32
+        %rs1839 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1303" slot = 0 lines = 8 : index -> f32
         %rs1840 = arith.select %fr1808, %c1810, %rs1839 : f32
-        tapir.line_store %vi1088, %rs1840 group = "tap.tap_harp.r0.n1369" slot = 0 lines = 8 : index, f32
-        %rs1841 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1374" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1840 group = "tap.tap_harp.r0.n1303" slot = 0 lines = 8 : index, f32
+        %rs1841 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1308" slot = 0 lines = 8 : index -> f32
         %rs1842 = arith.select %fr1808, %c1810, %rs1841 : f32
-        tapir.line_store %vi1088, %rs1842 group = "tap.tap_harp.r0.n1374" slot = 0 lines = 8 : index, f32
-        %rs1843 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1381" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1842 group = "tap.tap_harp.r0.n1308" slot = 0 lines = 8 : index, f32
+        %rs1843 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1316" slot = 0 lines = 8 : index -> f32
         %rs1844 = arith.select %fr1808, %c1810, %rs1843 : f32
-        tapir.line_store %vi1088, %rs1844 group = "tap.tap_harp.r0.n1381" slot = 0 lines = 8 : index, f32
-        %rs1845 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1387" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1844 group = "tap.tap_harp.r0.n1316" slot = 0 lines = 8 : index, f32
+        %rs1845 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1322" slot = 0 lines = 8 : index -> f32
         %rs1846 = arith.select %fr1808, %c1810, %rs1845 : f32
-        tapir.line_store %vi1088, %rs1846 group = "tap.tap_harp.r0.n1387" slot = 0 lines = 8 : index, f32
-        %rs1847 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1396" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1846 group = "tap.tap_harp.r0.n1322" slot = 0 lines = 8 : index, f32
+        %rs1847 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1331" slot = 0 lines = 8 : index -> f32
         %rs1848 = arith.select %fr1808, %c1810, %rs1847 : f32
-        tapir.line_store %vi1088, %rs1848 group = "tap.tap_harp.r0.n1396" slot = 0 lines = 8 : index, f32
-        %rs1849 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1397" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1848 group = "tap.tap_harp.r0.n1331" slot = 0 lines = 8 : index, f32
+        %rs1849 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1332" slot = 0 lines = 8 : index -> f32
         %rs1850 = arith.select %fr1808, %c1810, %rs1849 : f32
-        tapir.line_store %vi1088, %rs1850 group = "tap.tap_harp.r0.n1397" slot = 0 lines = 8 : index, f32
-        %rs1851 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1408" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1850 group = "tap.tap_harp.r0.n1332" slot = 0 lines = 8 : index, f32
+        %rs1851 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1343" slot = 0 lines = 8 : index -> f32
         %rs1852 = arith.select %fr1808, %c1810, %rs1851 : f32
-        tapir.line_store %vi1088, %rs1852 group = "tap.tap_harp.r0.n1408" slot = 0 lines = 8 : index, f32
-        %rs1853 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1409" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1852 group = "tap.tap_harp.r0.n1343" slot = 0 lines = 8 : index, f32
+        %rs1853 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1344" slot = 0 lines = 8 : index -> f32
         %rs1854 = arith.select %fr1808, %c1810, %rs1853 : f32
-        tapir.line_store %vi1088, %rs1854 group = "tap.tap_harp.r0.n1409" slot = 0 lines = 8 : index, f32
-        %rs1855 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1415" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1854 group = "tap.tap_harp.r0.n1344" slot = 0 lines = 8 : index, f32
+        %rs1855 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1350" slot = 0 lines = 8 : index -> f32
         %rs1856 = arith.select %fr1808, %c1810, %rs1855 : f32
-        tapir.line_store %vi1088, %rs1856 group = "tap.tap_harp.r0.n1415" slot = 0 lines = 8 : index, f32
-        %rs1857 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1416" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1856 group = "tap.tap_harp.r0.n1350" slot = 0 lines = 8 : index, f32
+        %rs1857 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1351" slot = 0 lines = 8 : index -> f32
         %rs1858 = arith.select %fr1808, %c1810, %rs1857 : f32
-        tapir.line_store %vi1088, %rs1858 group = "tap.tap_harp.r0.n1416" slot = 0 lines = 8 : index, f32
-        %rs1859 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1369" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1858 group = "tap.tap_harp.r0.n1351" slot = 0 lines = 8 : index, f32
+        %rs1859 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1303" slot = 0 lines = 8 : index -> f32
         %rs1860 = arith.select %fr1808, %c1810, %rs1859 : f32
-        tapir.line_store %vi1088, %rs1860 group = "tap.tap_harp.r1.n1369" slot = 0 lines = 8 : index, f32
-        %rs1861 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1374" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1860 group = "tap.tap_harp.r1.n1303" slot = 0 lines = 8 : index, f32
+        %rs1861 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1308" slot = 0 lines = 8 : index -> f32
         %rs1862 = arith.select %fr1808, %c1810, %rs1861 : f32
-        tapir.line_store %vi1088, %rs1862 group = "tap.tap_harp.r1.n1374" slot = 0 lines = 8 : index, f32
-        %rs1863 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1381" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1862 group = "tap.tap_harp.r1.n1308" slot = 0 lines = 8 : index, f32
+        %rs1863 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1316" slot = 0 lines = 8 : index -> f32
         %rs1864 = arith.select %fr1808, %c1810, %rs1863 : f32
-        tapir.line_store %vi1088, %rs1864 group = "tap.tap_harp.r1.n1381" slot = 0 lines = 8 : index, f32
-        %rs1865 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1387" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1864 group = "tap.tap_harp.r1.n1316" slot = 0 lines = 8 : index, f32
+        %rs1865 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1322" slot = 0 lines = 8 : index -> f32
         %rs1866 = arith.select %fr1808, %c1810, %rs1865 : f32
-        tapir.line_store %vi1088, %rs1866 group = "tap.tap_harp.r1.n1387" slot = 0 lines = 8 : index, f32
-        %rs1867 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1396" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1866 group = "tap.tap_harp.r1.n1322" slot = 0 lines = 8 : index, f32
+        %rs1867 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1331" slot = 0 lines = 8 : index -> f32
         %rs1868 = arith.select %fr1808, %c1810, %rs1867 : f32
-        tapir.line_store %vi1088, %rs1868 group = "tap.tap_harp.r1.n1396" slot = 0 lines = 8 : index, f32
-        %rs1869 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1397" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1868 group = "tap.tap_harp.r1.n1331" slot = 0 lines = 8 : index, f32
+        %rs1869 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1332" slot = 0 lines = 8 : index -> f32
         %rs1870 = arith.select %fr1808, %c1810, %rs1869 : f32
-        tapir.line_store %vi1088, %rs1870 group = "tap.tap_harp.r1.n1397" slot = 0 lines = 8 : index, f32
-        %rs1871 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1408" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1870 group = "tap.tap_harp.r1.n1332" slot = 0 lines = 8 : index, f32
+        %rs1871 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1343" slot = 0 lines = 8 : index -> f32
         %rs1872 = arith.select %fr1808, %c1810, %rs1871 : f32
-        tapir.line_store %vi1088, %rs1872 group = "tap.tap_harp.r1.n1408" slot = 0 lines = 8 : index, f32
-        %rs1873 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1409" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1872 group = "tap.tap_harp.r1.n1343" slot = 0 lines = 8 : index, f32
+        %rs1873 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1344" slot = 0 lines = 8 : index -> f32
         %rs1874 = arith.select %fr1808, %c1810, %rs1873 : f32
-        tapir.line_store %vi1088, %rs1874 group = "tap.tap_harp.r1.n1409" slot = 0 lines = 8 : index, f32
-        %rs1875 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1415" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1874 group = "tap.tap_harp.r1.n1344" slot = 0 lines = 8 : index, f32
+        %rs1875 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1350" slot = 0 lines = 8 : index -> f32
         %rs1876 = arith.select %fr1808, %c1810, %rs1875 : f32
-        tapir.line_store %vi1088, %rs1876 group = "tap.tap_harp.r1.n1415" slot = 0 lines = 8 : index, f32
-        %rs1877 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1416" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1876 group = "tap.tap_harp.r1.n1350" slot = 0 lines = 8 : index, f32
+        %rs1877 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1351" slot = 0 lines = 8 : index -> f32
         %rs1878 = arith.select %fr1808, %c1810, %rs1877 : f32
-        tapir.line_store %vi1088, %rs1878 group = "tap.tap_harp.r1.n1416" slot = 0 lines = 8 : index, f32
-        %rs1879 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1197" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1878 group = "tap.tap_harp.r1.n1351" slot = 0 lines = 8 : index, f32
+        %rs1879 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1171" slot = 0 lines = 8 : index -> f32
         %rs1880 = arith.select %fr1808, %c1810, %rs1879 : f32
-        tapir.line_store %vi1088, %rs1880 group = "tap.tap_harp.r0.n1197" slot = 0 lines = 8 : index, f32
-        %rs1881 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1234" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1880 group = "tap.tap_harp.r0.n1171" slot = 0 lines = 8 : index, f32
+        %rs1881 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1195" slot = 0 lines = 8 : index -> f32
         %rs1882 = arith.select %fr1808, %c1810, %rs1881 : f32
-        tapir.line_store %vi1088, %rs1882 group = "tap.tap_harp.r0.n1234" slot = 0 lines = 8 : index, f32
-        %rs1883 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1244" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1882 group = "tap.tap_harp.r0.n1195" slot = 0 lines = 8 : index, f32
+        %rs1883 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1205" slot = 0 lines = 8 : index -> f32
         %rs1884 = arith.select %fr1808, %c1810, %rs1883 : f32
-        tapir.line_store %vi1088, %rs1884 group = "tap.tap_harp.r0.n1244" slot = 0 lines = 8 : index, f32
+        tapir.line_store %vi1088, %rs1884 group = "tap.tap_harp.r0.n1205" slot = 0 lines = 8 : index, f32
         %rs1885 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n937" slot = 0 lines = 8 : index -> f32
         %rs1886 = arith.select %fr1808, %c1810, %rs1885 : f32
         tapir.line_store %vi1088, %rs1886 group = "tap.tap_harp.r0.n937" slot = 0 lines = 8 : index, f32
-        %rs1887 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1199" slot = 0 lines = 8 : index -> f32
+        %rs1887 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1173" slot = 0 lines = 8 : index -> f32
         %rs1888 = arith.select %fr1808, %c1810, %rs1887 : f32
-        tapir.line_store %vi1088, %rs1888 group = "tap.tap_harp.r2.n1199" slot = 0 lines = 8 : index, f32
-        %rs1889 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1064" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1888 group = "tap.tap_harp.r2.n1173" slot = 0 lines = 8 : index, f32
+        %rs1889 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1037" slot = 0 lines = 8 : index -> f32
         %rs1890 = arith.select %fr1808, %c1810, %rs1889 : f32
-        tapir.line_store %vi1088, %rs1890 group = "tap.tap_harp.r2.n1064" slot = 0 lines = 8 : index, f32
-        %rs1891 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1069" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1890 group = "tap.tap_harp.r2.n1037" slot = 0 lines = 8 : index, f32
+        %rs1891 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1042" slot = 0 lines = 8 : index -> f32
         %rs1892 = arith.select %fr1808, %c1810, %rs1891 : f32
-        tapir.line_store %vi1088, %rs1892 group = "tap.tap_harp.r2.n1069" slot = 0 lines = 8 : index, f32
-        %rs1893 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1076" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1892 group = "tap.tap_harp.r2.n1042" slot = 0 lines = 8 : index, f32
+        %rs1893 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1050" slot = 0 lines = 8 : index -> f32
         %rs1894 = arith.select %fr1808, %c1810, %rs1893 : f32
-        tapir.line_store %vi1088, %rs1894 group = "tap.tap_harp.r2.n1076" slot = 0 lines = 8 : index, f32
-        %rs1895 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1082" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1894 group = "tap.tap_harp.r2.n1050" slot = 0 lines = 8 : index, f32
+        %rs1895 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1056" slot = 0 lines = 8 : index -> f32
         %rs1896 = arith.select %fr1808, %c1810, %rs1895 : f32
-        tapir.line_store %vi1088, %rs1896 group = "tap.tap_harp.r2.n1082" slot = 0 lines = 8 : index, f32
-        %rs1897 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1091" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1896 group = "tap.tap_harp.r2.n1056" slot = 0 lines = 8 : index, f32
+        %rs1897 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1065" slot = 0 lines = 8 : index -> f32
         %rs1898 = arith.select %fr1808, %c1810, %rs1897 : f32
-        tapir.line_store %vi1088, %rs1898 group = "tap.tap_harp.r2.n1091" slot = 0 lines = 8 : index, f32
-        %rs1899 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1092" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1898 group = "tap.tap_harp.r2.n1065" slot = 0 lines = 8 : index, f32
+        %rs1899 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1066" slot = 0 lines = 8 : index -> f32
         %rs1900 = arith.select %fr1808, %c1810, %rs1899 : f32
-        tapir.line_store %vi1088, %rs1900 group = "tap.tap_harp.r2.n1092" slot = 0 lines = 8 : index, f32
-        %rs1901 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1103" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1900 group = "tap.tap_harp.r2.n1066" slot = 0 lines = 8 : index, f32
+        %rs1901 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1077" slot = 0 lines = 8 : index -> f32
         %rs1902 = arith.select %fr1808, %c1810, %rs1901 : f32
-        tapir.line_store %vi1088, %rs1902 group = "tap.tap_harp.r2.n1103" slot = 0 lines = 8 : index, f32
-        %rs1903 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1104" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1902 group = "tap.tap_harp.r2.n1077" slot = 0 lines = 8 : index, f32
+        %rs1903 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1078" slot = 0 lines = 8 : index -> f32
         %rs1904 = arith.select %fr1808, %c1810, %rs1903 : f32
-        tapir.line_store %vi1088, %rs1904 group = "tap.tap_harp.r2.n1104" slot = 0 lines = 8 : index, f32
-        %rs1905 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1110" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1904 group = "tap.tap_harp.r2.n1078" slot = 0 lines = 8 : index, f32
+        %rs1905 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1084" slot = 0 lines = 8 : index -> f32
         %rs1906 = arith.select %fr1808, %c1810, %rs1905 : f32
-        tapir.line_store %vi1088, %rs1906 group = "tap.tap_harp.r2.n1110" slot = 0 lines = 8 : index, f32
-        %rs1907 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1111" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1906 group = "tap.tap_harp.r2.n1084" slot = 0 lines = 8 : index, f32
+        %rs1907 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1085" slot = 0 lines = 8 : index -> f32
         %rs1908 = arith.select %fr1808, %c1810, %rs1907 : f32
-        tapir.line_store %vi1088, %rs1908 group = "tap.tap_harp.r2.n1111" slot = 0 lines = 8 : index, f32
-        %rs1909 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1246" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1908 group = "tap.tap_harp.r2.n1085" slot = 0 lines = 8 : index, f32
+        %rs1909 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1207" slot = 0 lines = 8 : index -> f32
         %rs1910 = arith.select %fr1808, %c1810, %rs1909 : f32
-        tapir.line_store %vi1088, %rs1910 group = "tap.tap_harp.r2.n1246" slot = 0 lines = 8 : index, f32
+        tapir.line_store %vi1088, %rs1910 group = "tap.tap_harp.r2.n1207" slot = 0 lines = 8 : index, f32
         %rs1911 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n944" slot = 0 lines = 8 : index -> f32
         %rs1912 = arith.select %fr1808, %c1810, %rs1911 : f32
         tapir.line_store %vi1088, %rs1912 group = "tap.tap_harp.r2.n944" slot = 0 lines = 8 : index, f32
-        %rs1913 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1237" slot = 0 lines = 8 : index -> f32
+        %rs1913 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1198" slot = 0 lines = 8 : index -> f32
         %rs1914 = arith.select %fr1808, %c1810, %rs1913 : f32
-        tapir.line_store %vi1088, %rs1914 group = "tap.tap_harp.r2.n1237" slot = 0 lines = 8 : index, f32
-        %rs1915 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1369" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1914 group = "tap.tap_harp.r2.n1198" slot = 0 lines = 8 : index, f32
+        %rs1915 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1303" slot = 0 lines = 8 : index -> f32
         %rs1916 = arith.select %fr1808, %c1810, %rs1915 : f32
-        tapir.line_store %vi1088, %rs1916 group = "tap.tap_harp.r2.n1369" slot = 0 lines = 8 : index, f32
-        %rs1917 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1374" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1916 group = "tap.tap_harp.r2.n1303" slot = 0 lines = 8 : index, f32
+        %rs1917 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1308" slot = 0 lines = 8 : index -> f32
         %rs1918 = arith.select %fr1808, %c1810, %rs1917 : f32
-        tapir.line_store %vi1088, %rs1918 group = "tap.tap_harp.r2.n1374" slot = 0 lines = 8 : index, f32
-        %rs1919 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1381" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1918 group = "tap.tap_harp.r2.n1308" slot = 0 lines = 8 : index, f32
+        %rs1919 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1316" slot = 0 lines = 8 : index -> f32
         %rs1920 = arith.select %fr1808, %c1810, %rs1919 : f32
-        tapir.line_store %vi1088, %rs1920 group = "tap.tap_harp.r2.n1381" slot = 0 lines = 8 : index, f32
-        %rs1921 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1387" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1920 group = "tap.tap_harp.r2.n1316" slot = 0 lines = 8 : index, f32
+        %rs1921 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1322" slot = 0 lines = 8 : index -> f32
         %rs1922 = arith.select %fr1808, %c1810, %rs1921 : f32
-        tapir.line_store %vi1088, %rs1922 group = "tap.tap_harp.r2.n1387" slot = 0 lines = 8 : index, f32
-        %rs1923 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1396" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1922 group = "tap.tap_harp.r2.n1322" slot = 0 lines = 8 : index, f32
+        %rs1923 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1331" slot = 0 lines = 8 : index -> f32
         %rs1924 = arith.select %fr1808, %c1810, %rs1923 : f32
-        tapir.line_store %vi1088, %rs1924 group = "tap.tap_harp.r2.n1396" slot = 0 lines = 8 : index, f32
-        %rs1925 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1397" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1924 group = "tap.tap_harp.r2.n1331" slot = 0 lines = 8 : index, f32
+        %rs1925 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1332" slot = 0 lines = 8 : index -> f32
         %rs1926 = arith.select %fr1808, %c1810, %rs1925 : f32
-        tapir.line_store %vi1088, %rs1926 group = "tap.tap_harp.r2.n1397" slot = 0 lines = 8 : index, f32
-        %rs1927 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1408" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1926 group = "tap.tap_harp.r2.n1332" slot = 0 lines = 8 : index, f32
+        %rs1927 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1343" slot = 0 lines = 8 : index -> f32
         %rs1928 = arith.select %fr1808, %c1810, %rs1927 : f32
-        tapir.line_store %vi1088, %rs1928 group = "tap.tap_harp.r2.n1408" slot = 0 lines = 8 : index, f32
-        %rs1929 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1409" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1928 group = "tap.tap_harp.r2.n1343" slot = 0 lines = 8 : index, f32
+        %rs1929 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1344" slot = 0 lines = 8 : index -> f32
         %rs1930 = arith.select %fr1808, %c1810, %rs1929 : f32
-        tapir.line_store %vi1088, %rs1930 group = "tap.tap_harp.r2.n1409" slot = 0 lines = 8 : index, f32
-        %rs1931 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1415" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1930 group = "tap.tap_harp.r2.n1344" slot = 0 lines = 8 : index, f32
+        %rs1931 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1350" slot = 0 lines = 8 : index -> f32
         %rs1932 = arith.select %fr1808, %c1810, %rs1931 : f32
-        tapir.line_store %vi1088, %rs1932 group = "tap.tap_harp.r2.n1415" slot = 0 lines = 8 : index, f32
-        %rs1933 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1416" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1932 group = "tap.tap_harp.r2.n1350" slot = 0 lines = 8 : index, f32
+        %rs1933 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1351" slot = 0 lines = 8 : index -> f32
         %rs1934 = arith.select %fr1808, %c1810, %rs1933 : f32
-        tapir.line_store %vi1088, %rs1934 group = "tap.tap_harp.r2.n1416" slot = 0 lines = 8 : index, f32
-        %rs1935 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1197" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1934 group = "tap.tap_harp.r2.n1351" slot = 0 lines = 8 : index, f32
+        %rs1935 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1171" slot = 0 lines = 8 : index -> f32
         %rs1936 = arith.select %fr1808, %c1810, %rs1935 : f32
-        tapir.line_store %vi1088, %rs1936 group = "tap.tap_harp.r2.n1197" slot = 0 lines = 8 : index, f32
-        %rs1937 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1234" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1936 group = "tap.tap_harp.r2.n1171" slot = 0 lines = 8 : index, f32
+        %rs1937 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1195" slot = 0 lines = 8 : index -> f32
         %rs1938 = arith.select %fr1808, %c1810, %rs1937 : f32
-        tapir.line_store %vi1088, %rs1938 group = "tap.tap_harp.r2.n1234" slot = 0 lines = 8 : index, f32
-        %rs1939 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1244" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1938 group = "tap.tap_harp.r2.n1195" slot = 0 lines = 8 : index, f32
+        %rs1939 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1205" slot = 0 lines = 8 : index -> f32
         %rs1940 = arith.select %fr1808, %c1810, %rs1939 : f32
-        tapir.line_store %vi1088, %rs1940 group = "tap.tap_harp.r2.n1244" slot = 0 lines = 8 : index, f32
+        tapir.line_store %vi1088, %rs1940 group = "tap.tap_harp.r2.n1205" slot = 0 lines = 8 : index, f32
         %rs1941 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n937" slot = 0 lines = 8 : index -> f32
         %rs1942 = arith.select %fr1808, %c1810, %rs1941 : f32
         tapir.line_store %vi1088, %rs1942 group = "tap.tap_harp.r2.n937" slot = 0 lines = 8 : index, f32
-        %rs1943 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1199" slot = 0 lines = 8 : index -> f32
+        %rs1943 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1173" slot = 0 lines = 8 : index -> f32
         %rs1944 = arith.select %fr1808, %c1810, %rs1943 : f32
-        tapir.line_store %vi1088, %rs1944 group = "tap.tap_harp.r3.n1199" slot = 0 lines = 8 : index, f32
-        %rs1945 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1064" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1944 group = "tap.tap_harp.r3.n1173" slot = 0 lines = 8 : index, f32
+        %rs1945 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1037" slot = 0 lines = 8 : index -> f32
         %rs1946 = arith.select %fr1808, %c1810, %rs1945 : f32
-        tapir.line_store %vi1088, %rs1946 group = "tap.tap_harp.r3.n1064" slot = 0 lines = 8 : index, f32
-        %rs1947 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1069" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1946 group = "tap.tap_harp.r3.n1037" slot = 0 lines = 8 : index, f32
+        %rs1947 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1042" slot = 0 lines = 8 : index -> f32
         %rs1948 = arith.select %fr1808, %c1810, %rs1947 : f32
-        tapir.line_store %vi1088, %rs1948 group = "tap.tap_harp.r3.n1069" slot = 0 lines = 8 : index, f32
-        %rs1949 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1076" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1948 group = "tap.tap_harp.r3.n1042" slot = 0 lines = 8 : index, f32
+        %rs1949 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1050" slot = 0 lines = 8 : index -> f32
         %rs1950 = arith.select %fr1808, %c1810, %rs1949 : f32
-        tapir.line_store %vi1088, %rs1950 group = "tap.tap_harp.r3.n1076" slot = 0 lines = 8 : index, f32
-        %rs1951 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1082" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1950 group = "tap.tap_harp.r3.n1050" slot = 0 lines = 8 : index, f32
+        %rs1951 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1056" slot = 0 lines = 8 : index -> f32
         %rs1952 = arith.select %fr1808, %c1810, %rs1951 : f32
-        tapir.line_store %vi1088, %rs1952 group = "tap.tap_harp.r3.n1082" slot = 0 lines = 8 : index, f32
-        %rs1953 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1091" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1952 group = "tap.tap_harp.r3.n1056" slot = 0 lines = 8 : index, f32
+        %rs1953 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1065" slot = 0 lines = 8 : index -> f32
         %rs1954 = arith.select %fr1808, %c1810, %rs1953 : f32
-        tapir.line_store %vi1088, %rs1954 group = "tap.tap_harp.r3.n1091" slot = 0 lines = 8 : index, f32
-        %rs1955 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1092" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1954 group = "tap.tap_harp.r3.n1065" slot = 0 lines = 8 : index, f32
+        %rs1955 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1066" slot = 0 lines = 8 : index -> f32
         %rs1956 = arith.select %fr1808, %c1810, %rs1955 : f32
-        tapir.line_store %vi1088, %rs1956 group = "tap.tap_harp.r3.n1092" slot = 0 lines = 8 : index, f32
-        %rs1957 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1103" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1956 group = "tap.tap_harp.r3.n1066" slot = 0 lines = 8 : index, f32
+        %rs1957 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1077" slot = 0 lines = 8 : index -> f32
         %rs1958 = arith.select %fr1808, %c1810, %rs1957 : f32
-        tapir.line_store %vi1088, %rs1958 group = "tap.tap_harp.r3.n1103" slot = 0 lines = 8 : index, f32
-        %rs1959 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1104" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1958 group = "tap.tap_harp.r3.n1077" slot = 0 lines = 8 : index, f32
+        %rs1959 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1078" slot = 0 lines = 8 : index -> f32
         %rs1960 = arith.select %fr1808, %c1810, %rs1959 : f32
-        tapir.line_store %vi1088, %rs1960 group = "tap.tap_harp.r3.n1104" slot = 0 lines = 8 : index, f32
-        %rs1961 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1110" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1960 group = "tap.tap_harp.r3.n1078" slot = 0 lines = 8 : index, f32
+        %rs1961 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1084" slot = 0 lines = 8 : index -> f32
         %rs1962 = arith.select %fr1808, %c1810, %rs1961 : f32
-        tapir.line_store %vi1088, %rs1962 group = "tap.tap_harp.r3.n1110" slot = 0 lines = 8 : index, f32
-        %rs1963 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1111" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1962 group = "tap.tap_harp.r3.n1084" slot = 0 lines = 8 : index, f32
+        %rs1963 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1085" slot = 0 lines = 8 : index -> f32
         %rs1964 = arith.select %fr1808, %c1810, %rs1963 : f32
-        tapir.line_store %vi1088, %rs1964 group = "tap.tap_harp.r3.n1111" slot = 0 lines = 8 : index, f32
-        %rs1965 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1246" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1964 group = "tap.tap_harp.r3.n1085" slot = 0 lines = 8 : index, f32
+        %rs1965 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1207" slot = 0 lines = 8 : index -> f32
         %rs1966 = arith.select %fr1808, %c1810, %rs1965 : f32
-        tapir.line_store %vi1088, %rs1966 group = "tap.tap_harp.r3.n1246" slot = 0 lines = 8 : index, f32
+        tapir.line_store %vi1088, %rs1966 group = "tap.tap_harp.r3.n1207" slot = 0 lines = 8 : index, f32
         %rs1967 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n944" slot = 0 lines = 8 : index -> f32
         %rs1968 = arith.select %fr1808, %c1810, %rs1967 : f32
         tapir.line_store %vi1088, %rs1968 group = "tap.tap_harp.r3.n944" slot = 0 lines = 8 : index, f32
-        %rs1969 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1237" slot = 0 lines = 8 : index -> f32
+        %rs1969 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1198" slot = 0 lines = 8 : index -> f32
         %rs1970 = arith.select %fr1808, %c1810, %rs1969 : f32
-        tapir.line_store %vi1088, %rs1970 group = "tap.tap_harp.r3.n1237" slot = 0 lines = 8 : index, f32
-        %rs1971 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1369" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1970 group = "tap.tap_harp.r3.n1198" slot = 0 lines = 8 : index, f32
+        %rs1971 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1303" slot = 0 lines = 8 : index -> f32
         %rs1972 = arith.select %fr1808, %c1810, %rs1971 : f32
-        tapir.line_store %vi1088, %rs1972 group = "tap.tap_harp.r3.n1369" slot = 0 lines = 8 : index, f32
-        %rs1973 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1374" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1972 group = "tap.tap_harp.r3.n1303" slot = 0 lines = 8 : index, f32
+        %rs1973 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1308" slot = 0 lines = 8 : index -> f32
         %rs1974 = arith.select %fr1808, %c1810, %rs1973 : f32
-        tapir.line_store %vi1088, %rs1974 group = "tap.tap_harp.r3.n1374" slot = 0 lines = 8 : index, f32
-        %rs1975 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1381" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1974 group = "tap.tap_harp.r3.n1308" slot = 0 lines = 8 : index, f32
+        %rs1975 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1316" slot = 0 lines = 8 : index -> f32
         %rs1976 = arith.select %fr1808, %c1810, %rs1975 : f32
-        tapir.line_store %vi1088, %rs1976 group = "tap.tap_harp.r3.n1381" slot = 0 lines = 8 : index, f32
-        %rs1977 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1387" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1976 group = "tap.tap_harp.r3.n1316" slot = 0 lines = 8 : index, f32
+        %rs1977 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1322" slot = 0 lines = 8 : index -> f32
         %rs1978 = arith.select %fr1808, %c1810, %rs1977 : f32
-        tapir.line_store %vi1088, %rs1978 group = "tap.tap_harp.r3.n1387" slot = 0 lines = 8 : index, f32
-        %rs1979 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1396" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1978 group = "tap.tap_harp.r3.n1322" slot = 0 lines = 8 : index, f32
+        %rs1979 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1331" slot = 0 lines = 8 : index -> f32
         %rs1980 = arith.select %fr1808, %c1810, %rs1979 : f32
-        tapir.line_store %vi1088, %rs1980 group = "tap.tap_harp.r3.n1396" slot = 0 lines = 8 : index, f32
-        %rs1981 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1397" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1980 group = "tap.tap_harp.r3.n1331" slot = 0 lines = 8 : index, f32
+        %rs1981 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1332" slot = 0 lines = 8 : index -> f32
         %rs1982 = arith.select %fr1808, %c1810, %rs1981 : f32
-        tapir.line_store %vi1088, %rs1982 group = "tap.tap_harp.r3.n1397" slot = 0 lines = 8 : index, f32
-        %rs1983 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1408" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1982 group = "tap.tap_harp.r3.n1332" slot = 0 lines = 8 : index, f32
+        %rs1983 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1343" slot = 0 lines = 8 : index -> f32
         %rs1984 = arith.select %fr1808, %c1810, %rs1983 : f32
-        tapir.line_store %vi1088, %rs1984 group = "tap.tap_harp.r3.n1408" slot = 0 lines = 8 : index, f32
-        %rs1985 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1409" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1984 group = "tap.tap_harp.r3.n1343" slot = 0 lines = 8 : index, f32
+        %rs1985 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1344" slot = 0 lines = 8 : index -> f32
         %rs1986 = arith.select %fr1808, %c1810, %rs1985 : f32
-        tapir.line_store %vi1088, %rs1986 group = "tap.tap_harp.r3.n1409" slot = 0 lines = 8 : index, f32
-        %rs1987 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1415" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1986 group = "tap.tap_harp.r3.n1344" slot = 0 lines = 8 : index, f32
+        %rs1987 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1350" slot = 0 lines = 8 : index -> f32
         %rs1988 = arith.select %fr1808, %c1810, %rs1987 : f32
-        tapir.line_store %vi1088, %rs1988 group = "tap.tap_harp.r3.n1415" slot = 0 lines = 8 : index, f32
-        %rs1989 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1416" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1988 group = "tap.tap_harp.r3.n1350" slot = 0 lines = 8 : index, f32
+        %rs1989 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1351" slot = 0 lines = 8 : index -> f32
         %rs1990 = arith.select %fr1808, %c1810, %rs1989 : f32
-        tapir.line_store %vi1088, %rs1990 group = "tap.tap_harp.r3.n1416" slot = 0 lines = 8 : index, f32
-        %rs1991 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1197" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1990 group = "tap.tap_harp.r3.n1351" slot = 0 lines = 8 : index, f32
+        %rs1991 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1171" slot = 0 lines = 8 : index -> f32
         %rs1992 = arith.select %fr1808, %c1810, %rs1991 : f32
-        tapir.line_store %vi1088, %rs1992 group = "tap.tap_harp.r3.n1197" slot = 0 lines = 8 : index, f32
-        %rs1993 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1234" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1992 group = "tap.tap_harp.r3.n1171" slot = 0 lines = 8 : index, f32
+        %rs1993 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1195" slot = 0 lines = 8 : index -> f32
         %rs1994 = arith.select %fr1808, %c1810, %rs1993 : f32
-        tapir.line_store %vi1088, %rs1994 group = "tap.tap_harp.r3.n1234" slot = 0 lines = 8 : index, f32
-        %rs1995 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1244" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs1994 group = "tap.tap_harp.r3.n1195" slot = 0 lines = 8 : index, f32
+        %rs1995 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1205" slot = 0 lines = 8 : index -> f32
         %rs1996 = arith.select %fr1808, %c1810, %rs1995 : f32
-        tapir.line_store %vi1088, %rs1996 group = "tap.tap_harp.r3.n1244" slot = 0 lines = 8 : index, f32
+        tapir.line_store %vi1088, %rs1996 group = "tap.tap_harp.r3.n1205" slot = 0 lines = 8 : index, f32
         %rs1997 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n937" slot = 0 lines = 8 : index -> f32
         %rs1998 = arith.select %fr1808, %c1810, %rs1997 : f32
         tapir.line_store %vi1088, %rs1998 group = "tap.tap_harp.r3.n937" slot = 0 lines = 8 : index, f32
-        %rs1999 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1199" slot = 0 lines = 8 : index -> f32
+        %rs1999 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1173" slot = 0 lines = 8 : index -> f32
         %rs2000 = arith.select %fr1808, %c1810, %rs1999 : f32
-        tapir.line_store %vi1088, %rs2000 group = "tap.tap_harp.r4.n1199" slot = 0 lines = 8 : index, f32
-        %rs2001 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1064" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2000 group = "tap.tap_harp.r4.n1173" slot = 0 lines = 8 : index, f32
+        %rs2001 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1037" slot = 0 lines = 8 : index -> f32
         %rs2002 = arith.select %fr1808, %c1810, %rs2001 : f32
-        tapir.line_store %vi1088, %rs2002 group = "tap.tap_harp.r4.n1064" slot = 0 lines = 8 : index, f32
-        %rs2003 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1069" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2002 group = "tap.tap_harp.r4.n1037" slot = 0 lines = 8 : index, f32
+        %rs2003 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1042" slot = 0 lines = 8 : index -> f32
         %rs2004 = arith.select %fr1808, %c1810, %rs2003 : f32
-        tapir.line_store %vi1088, %rs2004 group = "tap.tap_harp.r4.n1069" slot = 0 lines = 8 : index, f32
-        %rs2005 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1076" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2004 group = "tap.tap_harp.r4.n1042" slot = 0 lines = 8 : index, f32
+        %rs2005 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1050" slot = 0 lines = 8 : index -> f32
         %rs2006 = arith.select %fr1808, %c1810, %rs2005 : f32
-        tapir.line_store %vi1088, %rs2006 group = "tap.tap_harp.r4.n1076" slot = 0 lines = 8 : index, f32
-        %rs2007 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1082" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2006 group = "tap.tap_harp.r4.n1050" slot = 0 lines = 8 : index, f32
+        %rs2007 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1056" slot = 0 lines = 8 : index -> f32
         %rs2008 = arith.select %fr1808, %c1810, %rs2007 : f32
-        tapir.line_store %vi1088, %rs2008 group = "tap.tap_harp.r4.n1082" slot = 0 lines = 8 : index, f32
-        %rs2009 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1091" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2008 group = "tap.tap_harp.r4.n1056" slot = 0 lines = 8 : index, f32
+        %rs2009 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1065" slot = 0 lines = 8 : index -> f32
         %rs2010 = arith.select %fr1808, %c1810, %rs2009 : f32
-        tapir.line_store %vi1088, %rs2010 group = "tap.tap_harp.r4.n1091" slot = 0 lines = 8 : index, f32
-        %rs2011 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1092" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2010 group = "tap.tap_harp.r4.n1065" slot = 0 lines = 8 : index, f32
+        %rs2011 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1066" slot = 0 lines = 8 : index -> f32
         %rs2012 = arith.select %fr1808, %c1810, %rs2011 : f32
-        tapir.line_store %vi1088, %rs2012 group = "tap.tap_harp.r4.n1092" slot = 0 lines = 8 : index, f32
-        %rs2013 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1103" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2012 group = "tap.tap_harp.r4.n1066" slot = 0 lines = 8 : index, f32
+        %rs2013 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1077" slot = 0 lines = 8 : index -> f32
         %rs2014 = arith.select %fr1808, %c1810, %rs2013 : f32
-        tapir.line_store %vi1088, %rs2014 group = "tap.tap_harp.r4.n1103" slot = 0 lines = 8 : index, f32
-        %rs2015 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1104" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2014 group = "tap.tap_harp.r4.n1077" slot = 0 lines = 8 : index, f32
+        %rs2015 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1078" slot = 0 lines = 8 : index -> f32
         %rs2016 = arith.select %fr1808, %c1810, %rs2015 : f32
-        tapir.line_store %vi1088, %rs2016 group = "tap.tap_harp.r4.n1104" slot = 0 lines = 8 : index, f32
-        %rs2017 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1110" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2016 group = "tap.tap_harp.r4.n1078" slot = 0 lines = 8 : index, f32
+        %rs2017 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1084" slot = 0 lines = 8 : index -> f32
         %rs2018 = arith.select %fr1808, %c1810, %rs2017 : f32
-        tapir.line_store %vi1088, %rs2018 group = "tap.tap_harp.r4.n1110" slot = 0 lines = 8 : index, f32
-        %rs2019 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1111" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2018 group = "tap.tap_harp.r4.n1084" slot = 0 lines = 8 : index, f32
+        %rs2019 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1085" slot = 0 lines = 8 : index -> f32
         %rs2020 = arith.select %fr1808, %c1810, %rs2019 : f32
-        tapir.line_store %vi1088, %rs2020 group = "tap.tap_harp.r4.n1111" slot = 0 lines = 8 : index, f32
-        %rs2021 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1246" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2020 group = "tap.tap_harp.r4.n1085" slot = 0 lines = 8 : index, f32
+        %rs2021 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1207" slot = 0 lines = 8 : index -> f32
         %rs2022 = arith.select %fr1808, %c1810, %rs2021 : f32
-        tapir.line_store %vi1088, %rs2022 group = "tap.tap_harp.r4.n1246" slot = 0 lines = 8 : index, f32
+        tapir.line_store %vi1088, %rs2022 group = "tap.tap_harp.r4.n1207" slot = 0 lines = 8 : index, f32
         %rs2023 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n944" slot = 0 lines = 8 : index -> f32
         %rs2024 = arith.select %fr1808, %c1810, %rs2023 : f32
         tapir.line_store %vi1088, %rs2024 group = "tap.tap_harp.r4.n944" slot = 0 lines = 8 : index, f32
-        %rs2025 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1237" slot = 0 lines = 8 : index -> f32
+        %rs2025 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1198" slot = 0 lines = 8 : index -> f32
         %rs2026 = arith.select %fr1808, %c1810, %rs2025 : f32
-        tapir.line_store %vi1088, %rs2026 group = "tap.tap_harp.r4.n1237" slot = 0 lines = 8 : index, f32
-        %rs2027 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1369" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2026 group = "tap.tap_harp.r4.n1198" slot = 0 lines = 8 : index, f32
+        %rs2027 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1303" slot = 0 lines = 8 : index -> f32
         %rs2028 = arith.select %fr1808, %c1810, %rs2027 : f32
-        tapir.line_store %vi1088, %rs2028 group = "tap.tap_harp.r4.n1369" slot = 0 lines = 8 : index, f32
-        %rs2029 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1374" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2028 group = "tap.tap_harp.r4.n1303" slot = 0 lines = 8 : index, f32
+        %rs2029 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1308" slot = 0 lines = 8 : index -> f32
         %rs2030 = arith.select %fr1808, %c1810, %rs2029 : f32
-        tapir.line_store %vi1088, %rs2030 group = "tap.tap_harp.r4.n1374" slot = 0 lines = 8 : index, f32
-        %rs2031 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1381" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2030 group = "tap.tap_harp.r4.n1308" slot = 0 lines = 8 : index, f32
+        %rs2031 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1316" slot = 0 lines = 8 : index -> f32
         %rs2032 = arith.select %fr1808, %c1810, %rs2031 : f32
-        tapir.line_store %vi1088, %rs2032 group = "tap.tap_harp.r4.n1381" slot = 0 lines = 8 : index, f32
-        %rs2033 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1387" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2032 group = "tap.tap_harp.r4.n1316" slot = 0 lines = 8 : index, f32
+        %rs2033 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1322" slot = 0 lines = 8 : index -> f32
         %rs2034 = arith.select %fr1808, %c1810, %rs2033 : f32
-        tapir.line_store %vi1088, %rs2034 group = "tap.tap_harp.r4.n1387" slot = 0 lines = 8 : index, f32
-        %rs2035 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1396" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2034 group = "tap.tap_harp.r4.n1322" slot = 0 lines = 8 : index, f32
+        %rs2035 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1331" slot = 0 lines = 8 : index -> f32
         %rs2036 = arith.select %fr1808, %c1810, %rs2035 : f32
-        tapir.line_store %vi1088, %rs2036 group = "tap.tap_harp.r4.n1396" slot = 0 lines = 8 : index, f32
-        %rs2037 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1397" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2036 group = "tap.tap_harp.r4.n1331" slot = 0 lines = 8 : index, f32
+        %rs2037 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1332" slot = 0 lines = 8 : index -> f32
         %rs2038 = arith.select %fr1808, %c1810, %rs2037 : f32
-        tapir.line_store %vi1088, %rs2038 group = "tap.tap_harp.r4.n1397" slot = 0 lines = 8 : index, f32
-        %rs2039 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1408" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2038 group = "tap.tap_harp.r4.n1332" slot = 0 lines = 8 : index, f32
+        %rs2039 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1343" slot = 0 lines = 8 : index -> f32
         %rs2040 = arith.select %fr1808, %c1810, %rs2039 : f32
-        tapir.line_store %vi1088, %rs2040 group = "tap.tap_harp.r4.n1408" slot = 0 lines = 8 : index, f32
-        %rs2041 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1409" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2040 group = "tap.tap_harp.r4.n1343" slot = 0 lines = 8 : index, f32
+        %rs2041 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1344" slot = 0 lines = 8 : index -> f32
         %rs2042 = arith.select %fr1808, %c1810, %rs2041 : f32
-        tapir.line_store %vi1088, %rs2042 group = "tap.tap_harp.r4.n1409" slot = 0 lines = 8 : index, f32
-        %rs2043 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1415" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2042 group = "tap.tap_harp.r4.n1344" slot = 0 lines = 8 : index, f32
+        %rs2043 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1350" slot = 0 lines = 8 : index -> f32
         %rs2044 = arith.select %fr1808, %c1810, %rs2043 : f32
-        tapir.line_store %vi1088, %rs2044 group = "tap.tap_harp.r4.n1415" slot = 0 lines = 8 : index, f32
-        %rs2045 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1416" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2044 group = "tap.tap_harp.r4.n1350" slot = 0 lines = 8 : index, f32
+        %rs2045 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1351" slot = 0 lines = 8 : index -> f32
         %rs2046 = arith.select %fr1808, %c1810, %rs2045 : f32
-        tapir.line_store %vi1088, %rs2046 group = "tap.tap_harp.r4.n1416" slot = 0 lines = 8 : index, f32
-        %rs2047 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1197" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2046 group = "tap.tap_harp.r4.n1351" slot = 0 lines = 8 : index, f32
+        %rs2047 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1171" slot = 0 lines = 8 : index -> f32
         %rs2048 = arith.select %fr1808, %c1810, %rs2047 : f32
-        tapir.line_store %vi1088, %rs2048 group = "tap.tap_harp.r4.n1197" slot = 0 lines = 8 : index, f32
-        %rs2049 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1234" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2048 group = "tap.tap_harp.r4.n1171" slot = 0 lines = 8 : index, f32
+        %rs2049 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1195" slot = 0 lines = 8 : index -> f32
         %rs2050 = arith.select %fr1808, %c1810, %rs2049 : f32
-        tapir.line_store %vi1088, %rs2050 group = "tap.tap_harp.r4.n1234" slot = 0 lines = 8 : index, f32
-        %rs2051 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1244" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2050 group = "tap.tap_harp.r4.n1195" slot = 0 lines = 8 : index, f32
+        %rs2051 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1205" slot = 0 lines = 8 : index -> f32
         %rs2052 = arith.select %fr1808, %c1810, %rs2051 : f32
-        tapir.line_store %vi1088, %rs2052 group = "tap.tap_harp.r4.n1244" slot = 0 lines = 8 : index, f32
+        tapir.line_store %vi1088, %rs2052 group = "tap.tap_harp.r4.n1205" slot = 0 lines = 8 : index, f32
         %rs2053 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n937" slot = 0 lines = 8 : index -> f32
         %rs2054 = arith.select %fr1808, %c1810, %rs2053 : f32
         tapir.line_store %vi1088, %rs2054 group = "tap.tap_harp.r4.n937" slot = 0 lines = 8 : index, f32
-        %rs2055 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1064" slot = 0 lines = 8 : index -> f32
+        %rs2055 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1037" slot = 0 lines = 8 : index -> f32
         %rs2056 = arith.select %fr1808, %c1810, %rs2055 : f32
-        tapir.line_store %vi1088, %rs2056 group = "tap.tap_harp.r5.n1064" slot = 0 lines = 8 : index, f32
-        %rs2057 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1069" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2056 group = "tap.tap_harp.r5.n1037" slot = 0 lines = 8 : index, f32
+        %rs2057 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1042" slot = 0 lines = 8 : index -> f32
         %rs2058 = arith.select %fr1808, %c1810, %rs2057 : f32
-        tapir.line_store %vi1088, %rs2058 group = "tap.tap_harp.r5.n1069" slot = 0 lines = 8 : index, f32
-        %rs2059 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1076" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2058 group = "tap.tap_harp.r5.n1042" slot = 0 lines = 8 : index, f32
+        %rs2059 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1050" slot = 0 lines = 8 : index -> f32
         %rs2060 = arith.select %fr1808, %c1810, %rs2059 : f32
-        tapir.line_store %vi1088, %rs2060 group = "tap.tap_harp.r5.n1076" slot = 0 lines = 8 : index, f32
-        %rs2061 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1082" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2060 group = "tap.tap_harp.r5.n1050" slot = 0 lines = 8 : index, f32
+        %rs2061 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1056" slot = 0 lines = 8 : index -> f32
         %rs2062 = arith.select %fr1808, %c1810, %rs2061 : f32
-        tapir.line_store %vi1088, %rs2062 group = "tap.tap_harp.r5.n1082" slot = 0 lines = 8 : index, f32
-        %rs2063 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1091" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2062 group = "tap.tap_harp.r5.n1056" slot = 0 lines = 8 : index, f32
+        %rs2063 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1065" slot = 0 lines = 8 : index -> f32
         %rs2064 = arith.select %fr1808, %c1810, %rs2063 : f32
-        tapir.line_store %vi1088, %rs2064 group = "tap.tap_harp.r5.n1091" slot = 0 lines = 8 : index, f32
-        %rs2065 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1092" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2064 group = "tap.tap_harp.r5.n1065" slot = 0 lines = 8 : index, f32
+        %rs2065 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1066" slot = 0 lines = 8 : index -> f32
         %rs2066 = arith.select %fr1808, %c1810, %rs2065 : f32
-        tapir.line_store %vi1088, %rs2066 group = "tap.tap_harp.r5.n1092" slot = 0 lines = 8 : index, f32
-        %rs2067 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1103" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2066 group = "tap.tap_harp.r5.n1066" slot = 0 lines = 8 : index, f32
+        %rs2067 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1077" slot = 0 lines = 8 : index -> f32
         %rs2068 = arith.select %fr1808, %c1810, %rs2067 : f32
-        tapir.line_store %vi1088, %rs2068 group = "tap.tap_harp.r5.n1103" slot = 0 lines = 8 : index, f32
-        %rs2069 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1104" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2068 group = "tap.tap_harp.r5.n1077" slot = 0 lines = 8 : index, f32
+        %rs2069 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1078" slot = 0 lines = 8 : index -> f32
         %rs2070 = arith.select %fr1808, %c1810, %rs2069 : f32
-        tapir.line_store %vi1088, %rs2070 group = "tap.tap_harp.r5.n1104" slot = 0 lines = 8 : index, f32
-        %rs2071 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1110" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2070 group = "tap.tap_harp.r5.n1078" slot = 0 lines = 8 : index, f32
+        %rs2071 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1084" slot = 0 lines = 8 : index -> f32
         %rs2072 = arith.select %fr1808, %c1810, %rs2071 : f32
-        tapir.line_store %vi1088, %rs2072 group = "tap.tap_harp.r5.n1110" slot = 0 lines = 8 : index, f32
-        %rs2073 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1111" slot = 0 lines = 8 : index -> f32
+        tapir.line_store %vi1088, %rs2072 group = "tap.tap_harp.r5.n1084" slot = 0 lines = 8 : index, f32
+        %rs2073 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1085" slot = 0 lines = 8 : index -> f32
         %rs2074 = arith.select %fr1808, %c1810, %rs2073 : f32
-        tapir.line_store %vi1088, %rs2074 group = "tap.tap_harp.r5.n1111" slot = 0 lines = 8 : index, f32
+        tapir.line_store %vi1088, %rs2074 group = "tap.tap_harp.r5.n1085" slot = 0 lines = 8 : index, f32
         %c1108 = arith.constant 2.0 : f32
         %vc1116 = tapir.line_load %vi1088 group = "tap.tap_harp.voice.poly" slot = 4 lines = 8 : index -> f32
         %vc1121 = tapir.line_load %vi1088 group = "tap.tap_harp.voice.poly" slot = 1 lines = 8 : index -> f32
@@ -2781,16 +2781,16 @@ module {
         %v1310 = arith.cmpf ogt, %vc1121, %c1312 : f32
         %ps1350 = tapir.per_sample (%dz1349) states () {
         ^bb0(%x1_0: f32):
-          %st1320 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1369" slot = 0 lines = 8 : index -> f32
-          %st1325 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1374" slot = 0 lines = 8 : index -> f32
-          %st1330 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1381" slot = 0 lines = 8 : index -> f32
-          %st1331 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1387" slot = 0 lines = 8 : index -> f32
-          %st1334 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1396" slot = 0 lines = 8 : index -> f32
-          %st1337 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1397" slot = 0 lines = 8 : index -> f32
-          %st1341 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1408" slot = 0 lines = 8 : index -> f32
-          %st1344 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1409" slot = 0 lines = 8 : index -> f32
-          %st1346 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1415" slot = 0 lines = 8 : index -> f32
-          %st1348 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1416" slot = 0 lines = 8 : index -> f32
+          %st1320 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1303" slot = 0 lines = 8 : index -> f32
+          %st1325 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1308" slot = 0 lines = 8 : index -> f32
+          %st1330 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1316" slot = 0 lines = 8 : index -> f32
+          %st1331 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1322" slot = 0 lines = 8 : index -> f32
+          %st1334 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1331" slot = 0 lines = 8 : index -> f32
+          %st1337 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1332" slot = 0 lines = 8 : index -> f32
+          %st1341 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1343" slot = 0 lines = 8 : index -> f32
+          %st1344 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1344" slot = 0 lines = 8 : index -> f32
+          %st1346 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1350" slot = 0 lines = 8 : index -> f32
+          %st1348 = tapir.line_load %vi1088 group = "tap.tap_harp.r1.n1351" slot = 0 lines = 8 : index -> f32
           %v1318 = arith.cmpf une, %vc1116, %st1320 : f32
           %v1322 = arith.cmpf ogt, %vc1121, %c1226 : f32
           %v1324 = arith.cmpf ole, %st1325, %c1230 : f32
@@ -2814,16 +2814,16 @@ module {
           %v1345 = arith.subf %st1346, %v1347 : f32
           %v1338 = arith.select %v1339, %v1340, %v1345 : f32
           %v1314 = arith.select %v1315, %v1332, %v1338 : f32
-          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r1.n1369" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r1.n1374" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1314 group = "tap.tap_harp.r1.n1381" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1316 group = "tap.tap_harp.r1.n1387" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1314 group = "tap.tap_harp.r1.n1396" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1314 group = "tap.tap_harp.r1.n1397" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1314 group = "tap.tap_harp.r1.n1408" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1314 group = "tap.tap_harp.r1.n1409" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1314 group = "tap.tap_harp.r1.n1415" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1314 group = "tap.tap_harp.r1.n1416" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r1.n1303" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r1.n1308" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1314 group = "tap.tap_harp.r1.n1316" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1316 group = "tap.tap_harp.r1.n1322" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1314 group = "tap.tap_harp.r1.n1331" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1314 group = "tap.tap_harp.r1.n1332" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1314 group = "tap.tap_harp.r1.n1343" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1314 group = "tap.tap_harp.r1.n1344" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1314 group = "tap.tap_harp.r1.n1350" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1314 group = "tap.tap_harp.r1.n1351" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v1314 : f32
         } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         %pk1351 = tapir.peak %ps1350 : !tapir.audio<f32, 0, 1> -> f32
@@ -2850,33 +2850,33 @@ module {
         %c1395 = arith.constant 48000.0 : f32
         %ps1397 = tapir.per_sample (%dz1349) states () {
         ^bb0(%x0_0: f32):
-          %st1097 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1199" slot = 0 lines = 8 : index -> f32
-          %st1117 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1064" slot = 0 lines = 8 : index -> f32
-          %st1125 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1069" slot = 0 lines = 8 : index -> f32
-          %st1136 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1076" slot = 0 lines = 8 : index -> f32
-          %st1141 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1082" slot = 0 lines = 8 : index -> f32
-          %st1146 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1091" slot = 0 lines = 8 : index -> f32
-          %st1151 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1092" slot = 0 lines = 8 : index -> f32
-          %st1161 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1103" slot = 0 lines = 8 : index -> f32
-          %st1166 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1104" slot = 0 lines = 8 : index -> f32
-          %st1170 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1110" slot = 0 lines = 8 : index -> f32
-          %st1172 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1111" slot = 0 lines = 8 : index -> f32
-          %st1197 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1246" slot = 0 lines = 8 : index -> f32
+          %st1097 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1173" slot = 0 lines = 8 : index -> f32
+          %st1117 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1037" slot = 0 lines = 8 : index -> f32
+          %st1125 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1042" slot = 0 lines = 8 : index -> f32
+          %st1136 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1050" slot = 0 lines = 8 : index -> f32
+          %st1141 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1056" slot = 0 lines = 8 : index -> f32
+          %st1146 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1065" slot = 0 lines = 8 : index -> f32
+          %st1151 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1066" slot = 0 lines = 8 : index -> f32
+          %st1161 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1077" slot = 0 lines = 8 : index -> f32
+          %st1166 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1078" slot = 0 lines = 8 : index -> f32
+          %st1170 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1084" slot = 0 lines = 8 : index -> f32
+          %st1172 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1085" slot = 0 lines = 8 : index -> f32
+          %st1197 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1207" slot = 0 lines = 8 : index -> f32
           %st1206 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n944" slot = 0 lines = 8 : index -> f32
-          %st1214 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1237" slot = 0 lines = 8 : index -> f32
-          %st1221 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1369" slot = 0 lines = 8 : index -> f32
-          %st1228 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1374" slot = 0 lines = 8 : index -> f32
-          %st1239 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1381" slot = 0 lines = 8 : index -> f32
-          %st1244 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1387" slot = 0 lines = 8 : index -> f32
-          %st1249 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1396" slot = 0 lines = 8 : index -> f32
-          %st1254 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1397" slot = 0 lines = 8 : index -> f32
-          %st1264 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1408" slot = 0 lines = 8 : index -> f32
-          %st1269 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1409" slot = 0 lines = 8 : index -> f32
-          %st1273 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1415" slot = 0 lines = 8 : index -> f32
-          %st1275 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1416" slot = 0 lines = 8 : index -> f32
-          %st1362 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1197" slot = 0 lines = 8 : index -> f32
-          %st1367 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1234" slot = 0 lines = 8 : index -> f32
-          %st1372 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1244" slot = 0 lines = 8 : index -> f32
+          %st1214 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1198" slot = 0 lines = 8 : index -> f32
+          %st1221 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1303" slot = 0 lines = 8 : index -> f32
+          %st1228 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1308" slot = 0 lines = 8 : index -> f32
+          %st1239 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1316" slot = 0 lines = 8 : index -> f32
+          %st1244 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1322" slot = 0 lines = 8 : index -> f32
+          %st1249 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1331" slot = 0 lines = 8 : index -> f32
+          %st1254 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1332" slot = 0 lines = 8 : index -> f32
+          %st1264 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1343" slot = 0 lines = 8 : index -> f32
+          %st1269 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1344" slot = 0 lines = 8 : index -> f32
+          %st1273 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1350" slot = 0 lines = 8 : index -> f32
+          %st1275 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1351" slot = 0 lines = 8 : index -> f32
+          %st1362 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1171" slot = 0 lines = 8 : index -> f32
+          %st1367 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1195" slot = 0 lines = 8 : index -> f32
+          %st1372 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n1205" slot = 0 lines = 8 : index -> f32
           %st1375 = tapir.line_load %vi1088 group = "tap.tap_harp.r0.n937" slot = 0 lines = 8 : index -> f32
           %v1114 = arith.cmpf une, %vc1116, %st1117 : f32
           %v1119 = arith.cmpf ogt, %vc1121, %c1123 : f32
@@ -2965,33 +2965,33 @@ module {
           %v1374 = arith.addf %st1375, %v1376 : f32
           %v1396 = math.floor %v1374 : f32
           %v1373 = arith.subf %v1374, %v1396 : f32
-          tapir.line_store %vi1088, %v1358 group = "tap.tap_harp.r0.n1199" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r0.n1064" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r0.n1069" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1110 group = "tap.tap_harp.r0.n1076" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1112 group = "tap.tap_harp.r0.n1082" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1110 group = "tap.tap_harp.r0.n1091" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1110 group = "tap.tap_harp.r0.n1092" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1110 group = "tap.tap_harp.r0.n1103" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1110 group = "tap.tap_harp.r0.n1104" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1110 group = "tap.tap_harp.r0.n1110" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1110 group = "tap.tap_harp.r0.n1111" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1363 group = "tap.tap_harp.r0.n1246" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1358 group = "tap.tap_harp.r0.n1173" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r0.n1037" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r0.n1042" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1110 group = "tap.tap_harp.r0.n1050" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1112 group = "tap.tap_harp.r0.n1056" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1110 group = "tap.tap_harp.r0.n1065" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1110 group = "tap.tap_harp.r0.n1066" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1110 group = "tap.tap_harp.r0.n1077" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1110 group = "tap.tap_harp.r0.n1078" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1110 group = "tap.tap_harp.r0.n1084" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1110 group = "tap.tap_harp.r0.n1085" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1363 group = "tap.tap_harp.r0.n1207" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi1088, %v1373 group = "tap.tap_harp.r0.n944" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1358 group = "tap.tap_harp.r0.n1237" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r0.n1369" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r0.n1374" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1215 group = "tap.tap_harp.r0.n1381" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1217 group = "tap.tap_harp.r0.n1387" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1215 group = "tap.tap_harp.r0.n1396" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1215 group = "tap.tap_harp.r0.n1397" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1215 group = "tap.tap_harp.r0.n1408" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1215 group = "tap.tap_harp.r0.n1409" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1215 group = "tap.tap_harp.r0.n1415" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1215 group = "tap.tap_harp.r0.n1416" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1358 group = "tap.tap_harp.r0.n1197" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1363 group = "tap.tap_harp.r0.n1234" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1363 group = "tap.tap_harp.r0.n1244" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1358 group = "tap.tap_harp.r0.n1198" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r0.n1303" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r0.n1308" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1215 group = "tap.tap_harp.r0.n1316" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1217 group = "tap.tap_harp.r0.n1322" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1215 group = "tap.tap_harp.r0.n1331" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1215 group = "tap.tap_harp.r0.n1332" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1215 group = "tap.tap_harp.r0.n1343" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1215 group = "tap.tap_harp.r0.n1344" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1215 group = "tap.tap_harp.r0.n1350" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1215 group = "tap.tap_harp.r0.n1351" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1358 group = "tap.tap_harp.r0.n1171" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1363 group = "tap.tap_harp.r0.n1195" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1363 group = "tap.tap_harp.r0.n1205" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi1088, %v1373 group = "tap.tap_harp.r0.n937" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v1091 : f32
         } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
@@ -3002,33 +3002,33 @@ module {
         %v1501 = math.sin %v1502 : f32
         %ps1525 = tapir.per_sample (%dz1349) states () {
         ^bb0(%x2_0: f32):
-          %st1404 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1199" slot = 0 lines = 8 : index -> f32
-          %st1421 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1064" slot = 0 lines = 8 : index -> f32
-          %st1426 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1069" slot = 0 lines = 8 : index -> f32
-          %st1431 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1076" slot = 0 lines = 8 : index -> f32
-          %st1432 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1082" slot = 0 lines = 8 : index -> f32
-          %st1435 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1091" slot = 0 lines = 8 : index -> f32
-          %st1438 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1092" slot = 0 lines = 8 : index -> f32
-          %st1442 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1103" slot = 0 lines = 8 : index -> f32
-          %st1445 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1104" slot = 0 lines = 8 : index -> f32
-          %st1447 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1110" slot = 0 lines = 8 : index -> f32
-          %st1449 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1111" slot = 0 lines = 8 : index -> f32
-          %st1454 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1246" slot = 0 lines = 8 : index -> f32
+          %st1404 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1173" slot = 0 lines = 8 : index -> f32
+          %st1421 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1037" slot = 0 lines = 8 : index -> f32
+          %st1426 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1042" slot = 0 lines = 8 : index -> f32
+          %st1431 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1050" slot = 0 lines = 8 : index -> f32
+          %st1432 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1056" slot = 0 lines = 8 : index -> f32
+          %st1435 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1065" slot = 0 lines = 8 : index -> f32
+          %st1438 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1066" slot = 0 lines = 8 : index -> f32
+          %st1442 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1077" slot = 0 lines = 8 : index -> f32
+          %st1445 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1078" slot = 0 lines = 8 : index -> f32
+          %st1447 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1084" slot = 0 lines = 8 : index -> f32
+          %st1449 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1085" slot = 0 lines = 8 : index -> f32
+          %st1454 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1207" slot = 0 lines = 8 : index -> f32
           %st1463 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n944" slot = 0 lines = 8 : index -> f32
-          %st1465 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1237" slot = 0 lines = 8 : index -> f32
-          %st1472 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1369" slot = 0 lines = 8 : index -> f32
-          %st1477 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1374" slot = 0 lines = 8 : index -> f32
-          %st1482 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1381" slot = 0 lines = 8 : index -> f32
-          %st1483 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1387" slot = 0 lines = 8 : index -> f32
-          %st1486 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1396" slot = 0 lines = 8 : index -> f32
-          %st1489 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1397" slot = 0 lines = 8 : index -> f32
-          %st1493 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1408" slot = 0 lines = 8 : index -> f32
-          %st1496 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1409" slot = 0 lines = 8 : index -> f32
-          %st1498 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1415" slot = 0 lines = 8 : index -> f32
-          %st1500 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1416" slot = 0 lines = 8 : index -> f32
-          %st1510 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1197" slot = 0 lines = 8 : index -> f32
-          %st1515 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1234" slot = 0 lines = 8 : index -> f32
-          %st1518 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1244" slot = 0 lines = 8 : index -> f32
+          %st1465 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1198" slot = 0 lines = 8 : index -> f32
+          %st1472 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1303" slot = 0 lines = 8 : index -> f32
+          %st1477 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1308" slot = 0 lines = 8 : index -> f32
+          %st1482 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1316" slot = 0 lines = 8 : index -> f32
+          %st1483 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1322" slot = 0 lines = 8 : index -> f32
+          %st1486 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1331" slot = 0 lines = 8 : index -> f32
+          %st1489 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1332" slot = 0 lines = 8 : index -> f32
+          %st1493 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1343" slot = 0 lines = 8 : index -> f32
+          %st1496 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1344" slot = 0 lines = 8 : index -> f32
+          %st1498 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1350" slot = 0 lines = 8 : index -> f32
+          %st1500 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1351" slot = 0 lines = 8 : index -> f32
+          %st1510 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1171" slot = 0 lines = 8 : index -> f32
+          %st1515 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1195" slot = 0 lines = 8 : index -> f32
+          %st1518 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n1205" slot = 0 lines = 8 : index -> f32
           %st1521 = tapir.line_load %vi1088 group = "tap.tap_harp.r2.n937" slot = 0 lines = 8 : index -> f32
           %v1419 = arith.cmpf une, %vc1116, %st1421 : f32
           %v1423 = arith.cmpf ogt, %vc1121, %c1123 : f32
@@ -3117,66 +3117,66 @@ module {
           %v1520 = arith.addf %st1521, %v1522 : f32
           %v1524 = math.floor %v1520 : f32
           %v1519 = arith.subf %v1520, %v1524 : f32
-          tapir.line_store %vi1088, %v1508 group = "tap.tap_harp.r2.n1199" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r2.n1064" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r2.n1069" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1415 group = "tap.tap_harp.r2.n1076" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1417 group = "tap.tap_harp.r2.n1082" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1415 group = "tap.tap_harp.r2.n1091" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1415 group = "tap.tap_harp.r2.n1092" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1415 group = "tap.tap_harp.r2.n1103" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1415 group = "tap.tap_harp.r2.n1104" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1415 group = "tap.tap_harp.r2.n1110" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1415 group = "tap.tap_harp.r2.n1111" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1511 group = "tap.tap_harp.r2.n1246" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1508 group = "tap.tap_harp.r2.n1173" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r2.n1037" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r2.n1042" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1415 group = "tap.tap_harp.r2.n1050" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1417 group = "tap.tap_harp.r2.n1056" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1415 group = "tap.tap_harp.r2.n1065" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1415 group = "tap.tap_harp.r2.n1066" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1415 group = "tap.tap_harp.r2.n1077" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1415 group = "tap.tap_harp.r2.n1078" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1415 group = "tap.tap_harp.r2.n1084" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1415 group = "tap.tap_harp.r2.n1085" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1511 group = "tap.tap_harp.r2.n1207" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi1088, %v1519 group = "tap.tap_harp.r2.n944" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1508 group = "tap.tap_harp.r2.n1237" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r2.n1369" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r2.n1374" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1466 group = "tap.tap_harp.r2.n1381" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1468 group = "tap.tap_harp.r2.n1387" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1466 group = "tap.tap_harp.r2.n1396" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1466 group = "tap.tap_harp.r2.n1397" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1466 group = "tap.tap_harp.r2.n1408" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1466 group = "tap.tap_harp.r2.n1409" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1466 group = "tap.tap_harp.r2.n1415" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1466 group = "tap.tap_harp.r2.n1416" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1508 group = "tap.tap_harp.r2.n1197" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1511 group = "tap.tap_harp.r2.n1234" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1511 group = "tap.tap_harp.r2.n1244" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1508 group = "tap.tap_harp.r2.n1198" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r2.n1303" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r2.n1308" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1466 group = "tap.tap_harp.r2.n1316" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1468 group = "tap.tap_harp.r2.n1322" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1466 group = "tap.tap_harp.r2.n1331" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1466 group = "tap.tap_harp.r2.n1332" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1466 group = "tap.tap_harp.r2.n1343" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1466 group = "tap.tap_harp.r2.n1344" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1466 group = "tap.tap_harp.r2.n1350" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1466 group = "tap.tap_harp.r2.n1351" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1508 group = "tap.tap_harp.r2.n1171" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1511 group = "tap.tap_harp.r2.n1195" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1511 group = "tap.tap_harp.r2.n1205" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi1088, %v1519 group = "tap.tap_harp.r2.n937" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v1398 : f32
         } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         tapir.line_store %vi1088, %v1303 group = "tap.tap_harp.voice.poly" slot = 7 lines = 8 : index, f32
         %ps1645 = tapir.per_sample (%dz1349) states () {
         ^bb0(%x3_0: f32):
-          %st1531 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1199" slot = 0 lines = 8 : index -> f32
-          %st1548 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1064" slot = 0 lines = 8 : index -> f32
-          %st1553 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1069" slot = 0 lines = 8 : index -> f32
-          %st1558 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1076" slot = 0 lines = 8 : index -> f32
-          %st1559 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1082" slot = 0 lines = 8 : index -> f32
-          %st1562 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1091" slot = 0 lines = 8 : index -> f32
-          %st1565 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1092" slot = 0 lines = 8 : index -> f32
-          %st1569 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1103" slot = 0 lines = 8 : index -> f32
-          %st1572 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1104" slot = 0 lines = 8 : index -> f32
-          %st1574 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1110" slot = 0 lines = 8 : index -> f32
-          %st1576 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1111" slot = 0 lines = 8 : index -> f32
-          %st1581 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1246" slot = 0 lines = 8 : index -> f32
+          %st1531 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1173" slot = 0 lines = 8 : index -> f32
+          %st1548 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1037" slot = 0 lines = 8 : index -> f32
+          %st1553 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1042" slot = 0 lines = 8 : index -> f32
+          %st1558 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1050" slot = 0 lines = 8 : index -> f32
+          %st1559 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1056" slot = 0 lines = 8 : index -> f32
+          %st1562 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1065" slot = 0 lines = 8 : index -> f32
+          %st1565 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1066" slot = 0 lines = 8 : index -> f32
+          %st1569 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1077" slot = 0 lines = 8 : index -> f32
+          %st1572 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1078" slot = 0 lines = 8 : index -> f32
+          %st1574 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1084" slot = 0 lines = 8 : index -> f32
+          %st1576 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1085" slot = 0 lines = 8 : index -> f32
+          %st1581 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1207" slot = 0 lines = 8 : index -> f32
           %st1590 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n944" slot = 0 lines = 8 : index -> f32
-          %st1592 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1237" slot = 0 lines = 8 : index -> f32
-          %st1599 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1369" slot = 0 lines = 8 : index -> f32
-          %st1604 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1374" slot = 0 lines = 8 : index -> f32
-          %st1609 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1381" slot = 0 lines = 8 : index -> f32
-          %st1610 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1387" slot = 0 lines = 8 : index -> f32
-          %st1613 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1396" slot = 0 lines = 8 : index -> f32
-          %st1616 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1397" slot = 0 lines = 8 : index -> f32
-          %st1620 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1408" slot = 0 lines = 8 : index -> f32
-          %st1623 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1409" slot = 0 lines = 8 : index -> f32
-          %st1625 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1415" slot = 0 lines = 8 : index -> f32
-          %st1627 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1416" slot = 0 lines = 8 : index -> f32
-          %st1630 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1197" slot = 0 lines = 8 : index -> f32
-          %st1635 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1234" slot = 0 lines = 8 : index -> f32
-          %st1638 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1244" slot = 0 lines = 8 : index -> f32
+          %st1592 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1198" slot = 0 lines = 8 : index -> f32
+          %st1599 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1303" slot = 0 lines = 8 : index -> f32
+          %st1604 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1308" slot = 0 lines = 8 : index -> f32
+          %st1609 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1316" slot = 0 lines = 8 : index -> f32
+          %st1610 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1322" slot = 0 lines = 8 : index -> f32
+          %st1613 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1331" slot = 0 lines = 8 : index -> f32
+          %st1616 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1332" slot = 0 lines = 8 : index -> f32
+          %st1620 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1343" slot = 0 lines = 8 : index -> f32
+          %st1623 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1344" slot = 0 lines = 8 : index -> f32
+          %st1625 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1350" slot = 0 lines = 8 : index -> f32
+          %st1627 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1351" slot = 0 lines = 8 : index -> f32
+          %st1630 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1171" slot = 0 lines = 8 : index -> f32
+          %st1635 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1195" slot = 0 lines = 8 : index -> f32
+          %st1638 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n1205" slot = 0 lines = 8 : index -> f32
           %st1641 = tapir.line_load %vi1088 group = "tap.tap_harp.r3.n937" slot = 0 lines = 8 : index -> f32
           %v1546 = arith.cmpf une, %vc1116, %st1548 : f32
           %v1550 = arith.cmpf ogt, %vc1121, %c1123 : f32
@@ -3264,65 +3264,65 @@ module {
           %v1640 = arith.addf %st1641, %v1642 : f32
           %v1644 = math.floor %v1640 : f32
           %v1639 = arith.subf %v1640, %v1644 : f32
-          tapir.line_store %vi1088, %v1628 group = "tap.tap_harp.r3.n1199" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r3.n1064" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r3.n1069" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1542 group = "tap.tap_harp.r3.n1076" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1544 group = "tap.tap_harp.r3.n1082" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1542 group = "tap.tap_harp.r3.n1091" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1542 group = "tap.tap_harp.r3.n1092" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1542 group = "tap.tap_harp.r3.n1103" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1542 group = "tap.tap_harp.r3.n1104" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1542 group = "tap.tap_harp.r3.n1110" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1542 group = "tap.tap_harp.r3.n1111" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1631 group = "tap.tap_harp.r3.n1246" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1628 group = "tap.tap_harp.r3.n1173" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r3.n1037" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r3.n1042" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1542 group = "tap.tap_harp.r3.n1050" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1544 group = "tap.tap_harp.r3.n1056" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1542 group = "tap.tap_harp.r3.n1065" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1542 group = "tap.tap_harp.r3.n1066" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1542 group = "tap.tap_harp.r3.n1077" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1542 group = "tap.tap_harp.r3.n1078" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1542 group = "tap.tap_harp.r3.n1084" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1542 group = "tap.tap_harp.r3.n1085" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1631 group = "tap.tap_harp.r3.n1207" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi1088, %v1639 group = "tap.tap_harp.r3.n944" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1628 group = "tap.tap_harp.r3.n1237" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r3.n1369" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r3.n1374" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1593 group = "tap.tap_harp.r3.n1381" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1595 group = "tap.tap_harp.r3.n1387" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1593 group = "tap.tap_harp.r3.n1396" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1593 group = "tap.tap_harp.r3.n1397" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1593 group = "tap.tap_harp.r3.n1408" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1593 group = "tap.tap_harp.r3.n1409" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1593 group = "tap.tap_harp.r3.n1415" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1593 group = "tap.tap_harp.r3.n1416" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1628 group = "tap.tap_harp.r3.n1197" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1631 group = "tap.tap_harp.r3.n1234" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1631 group = "tap.tap_harp.r3.n1244" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1628 group = "tap.tap_harp.r3.n1198" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r3.n1303" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r3.n1308" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1593 group = "tap.tap_harp.r3.n1316" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1595 group = "tap.tap_harp.r3.n1322" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1593 group = "tap.tap_harp.r3.n1331" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1593 group = "tap.tap_harp.r3.n1332" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1593 group = "tap.tap_harp.r3.n1343" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1593 group = "tap.tap_harp.r3.n1344" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1593 group = "tap.tap_harp.r3.n1350" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1593 group = "tap.tap_harp.r3.n1351" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1628 group = "tap.tap_harp.r3.n1171" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1631 group = "tap.tap_harp.r3.n1195" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1631 group = "tap.tap_harp.r3.n1205" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi1088, %v1639 group = "tap.tap_harp.r3.n937" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v1526 : f32
         } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         %ps1765 = tapir.per_sample (%dz1349) states () {
         ^bb0(%x4_0: f32):
-          %st1651 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1199" slot = 0 lines = 8 : index -> f32
-          %st1668 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1064" slot = 0 lines = 8 : index -> f32
-          %st1673 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1069" slot = 0 lines = 8 : index -> f32
-          %st1678 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1076" slot = 0 lines = 8 : index -> f32
-          %st1679 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1082" slot = 0 lines = 8 : index -> f32
-          %st1682 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1091" slot = 0 lines = 8 : index -> f32
-          %st1685 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1092" slot = 0 lines = 8 : index -> f32
-          %st1689 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1103" slot = 0 lines = 8 : index -> f32
-          %st1692 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1104" slot = 0 lines = 8 : index -> f32
-          %st1694 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1110" slot = 0 lines = 8 : index -> f32
-          %st1696 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1111" slot = 0 lines = 8 : index -> f32
-          %st1701 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1246" slot = 0 lines = 8 : index -> f32
+          %st1651 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1173" slot = 0 lines = 8 : index -> f32
+          %st1668 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1037" slot = 0 lines = 8 : index -> f32
+          %st1673 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1042" slot = 0 lines = 8 : index -> f32
+          %st1678 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1050" slot = 0 lines = 8 : index -> f32
+          %st1679 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1056" slot = 0 lines = 8 : index -> f32
+          %st1682 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1065" slot = 0 lines = 8 : index -> f32
+          %st1685 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1066" slot = 0 lines = 8 : index -> f32
+          %st1689 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1077" slot = 0 lines = 8 : index -> f32
+          %st1692 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1078" slot = 0 lines = 8 : index -> f32
+          %st1694 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1084" slot = 0 lines = 8 : index -> f32
+          %st1696 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1085" slot = 0 lines = 8 : index -> f32
+          %st1701 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1207" slot = 0 lines = 8 : index -> f32
           %st1710 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n944" slot = 0 lines = 8 : index -> f32
-          %st1712 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1237" slot = 0 lines = 8 : index -> f32
-          %st1719 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1369" slot = 0 lines = 8 : index -> f32
-          %st1724 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1374" slot = 0 lines = 8 : index -> f32
-          %st1729 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1381" slot = 0 lines = 8 : index -> f32
-          %st1730 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1387" slot = 0 lines = 8 : index -> f32
-          %st1733 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1396" slot = 0 lines = 8 : index -> f32
-          %st1736 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1397" slot = 0 lines = 8 : index -> f32
-          %st1740 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1408" slot = 0 lines = 8 : index -> f32
-          %st1743 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1409" slot = 0 lines = 8 : index -> f32
-          %st1745 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1415" slot = 0 lines = 8 : index -> f32
-          %st1747 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1416" slot = 0 lines = 8 : index -> f32
-          %st1750 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1197" slot = 0 lines = 8 : index -> f32
-          %st1755 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1234" slot = 0 lines = 8 : index -> f32
-          %st1758 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1244" slot = 0 lines = 8 : index -> f32
+          %st1712 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1198" slot = 0 lines = 8 : index -> f32
+          %st1719 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1303" slot = 0 lines = 8 : index -> f32
+          %st1724 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1308" slot = 0 lines = 8 : index -> f32
+          %st1729 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1316" slot = 0 lines = 8 : index -> f32
+          %st1730 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1322" slot = 0 lines = 8 : index -> f32
+          %st1733 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1331" slot = 0 lines = 8 : index -> f32
+          %st1736 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1332" slot = 0 lines = 8 : index -> f32
+          %st1740 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1343" slot = 0 lines = 8 : index -> f32
+          %st1743 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1344" slot = 0 lines = 8 : index -> f32
+          %st1745 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1350" slot = 0 lines = 8 : index -> f32
+          %st1747 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1351" slot = 0 lines = 8 : index -> f32
+          %st1750 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1171" slot = 0 lines = 8 : index -> f32
+          %st1755 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1195" slot = 0 lines = 8 : index -> f32
+          %st1758 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n1205" slot = 0 lines = 8 : index -> f32
           %st1761 = tapir.line_load %vi1088 group = "tap.tap_harp.r4.n937" slot = 0 lines = 8 : index -> f32
           %v1666 = arith.cmpf une, %vc1116, %st1668 : f32
           %v1670 = arith.cmpf ogt, %vc1121, %c1123 : f32
@@ -3410,33 +3410,33 @@ module {
           %v1760 = arith.addf %st1761, %v1762 : f32
           %v1764 = math.floor %v1760 : f32
           %v1759 = arith.subf %v1760, %v1764 : f32
-          tapir.line_store %vi1088, %v1748 group = "tap.tap_harp.r4.n1199" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r4.n1064" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r4.n1069" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1662 group = "tap.tap_harp.r4.n1076" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1664 group = "tap.tap_harp.r4.n1082" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1662 group = "tap.tap_harp.r4.n1091" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1662 group = "tap.tap_harp.r4.n1092" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1662 group = "tap.tap_harp.r4.n1103" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1662 group = "tap.tap_harp.r4.n1104" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1662 group = "tap.tap_harp.r4.n1110" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1662 group = "tap.tap_harp.r4.n1111" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1751 group = "tap.tap_harp.r4.n1246" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1748 group = "tap.tap_harp.r4.n1173" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r4.n1037" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r4.n1042" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1662 group = "tap.tap_harp.r4.n1050" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1664 group = "tap.tap_harp.r4.n1056" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1662 group = "tap.tap_harp.r4.n1065" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1662 group = "tap.tap_harp.r4.n1066" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1662 group = "tap.tap_harp.r4.n1077" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1662 group = "tap.tap_harp.r4.n1078" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1662 group = "tap.tap_harp.r4.n1084" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1662 group = "tap.tap_harp.r4.n1085" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1751 group = "tap.tap_harp.r4.n1207" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi1088, %v1759 group = "tap.tap_harp.r4.n944" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1748 group = "tap.tap_harp.r4.n1237" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r4.n1369" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r4.n1374" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1713 group = "tap.tap_harp.r4.n1381" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1715 group = "tap.tap_harp.r4.n1387" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1713 group = "tap.tap_harp.r4.n1396" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1713 group = "tap.tap_harp.r4.n1397" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1713 group = "tap.tap_harp.r4.n1408" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1713 group = "tap.tap_harp.r4.n1409" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1713 group = "tap.tap_harp.r4.n1415" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1713 group = "tap.tap_harp.r4.n1416" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1748 group = "tap.tap_harp.r4.n1197" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1751 group = "tap.tap_harp.r4.n1234" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1751 group = "tap.tap_harp.r4.n1244" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1748 group = "tap.tap_harp.r4.n1198" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r4.n1303" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r4.n1308" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1713 group = "tap.tap_harp.r4.n1316" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1715 group = "tap.tap_harp.r4.n1322" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1713 group = "tap.tap_harp.r4.n1331" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1713 group = "tap.tap_harp.r4.n1332" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1713 group = "tap.tap_harp.r4.n1343" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1713 group = "tap.tap_harp.r4.n1344" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1713 group = "tap.tap_harp.r4.n1350" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1713 group = "tap.tap_harp.r4.n1351" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1748 group = "tap.tap_harp.r4.n1171" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1751 group = "tap.tap_harp.r4.n1195" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1751 group = "tap.tap_harp.r4.n1205" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi1088, %v1759 group = "tap.tap_harp.r4.n937" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v1646 : f32
         } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
@@ -3447,16 +3447,16 @@ module {
         tapir.line_store %vi1088, %pk1768 group = "tap.tap_harp.voice.poly" slot = 11 lines = 8 : index, f32
         %ps1804 = tapir.per_sample (%dz1349) states () {
         ^bb0(%x5_0: f32):
-          %st1775 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1064" slot = 0 lines = 8 : index -> f32
-          %st1780 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1069" slot = 0 lines = 8 : index -> f32
-          %st1785 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1076" slot = 0 lines = 8 : index -> f32
-          %st1786 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1082" slot = 0 lines = 8 : index -> f32
-          %st1789 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1091" slot = 0 lines = 8 : index -> f32
-          %st1792 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1092" slot = 0 lines = 8 : index -> f32
-          %st1796 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1103" slot = 0 lines = 8 : index -> f32
-          %st1799 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1104" slot = 0 lines = 8 : index -> f32
-          %st1801 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1110" slot = 0 lines = 8 : index -> f32
-          %st1803 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1111" slot = 0 lines = 8 : index -> f32
+          %st1775 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1037" slot = 0 lines = 8 : index -> f32
+          %st1780 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1042" slot = 0 lines = 8 : index -> f32
+          %st1785 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1050" slot = 0 lines = 8 : index -> f32
+          %st1786 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1056" slot = 0 lines = 8 : index -> f32
+          %st1789 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1065" slot = 0 lines = 8 : index -> f32
+          %st1792 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1066" slot = 0 lines = 8 : index -> f32
+          %st1796 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1077" slot = 0 lines = 8 : index -> f32
+          %st1799 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1078" slot = 0 lines = 8 : index -> f32
+          %st1801 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1084" slot = 0 lines = 8 : index -> f32
+          %st1803 = tapir.line_load %vi1088 group = "tap.tap_harp.r5.n1085" slot = 0 lines = 8 : index -> f32
           %v1773 = arith.cmpf une, %vc1116, %st1775 : f32
           %v1777 = arith.cmpf ogt, %vc1121, %c1123 : f32
           %v1779 = arith.cmpf ole, %st1780, %c1127 : f32
@@ -3480,16 +3480,16 @@ module {
           %v1800 = arith.subf %st1801, %v1802 : f32
           %v1793 = arith.select %v1794, %v1795, %v1800 : f32
           %v1769 = arith.select %v1770, %v1787, %v1793 : f32
-          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r5.n1064" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r5.n1069" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1769 group = "tap.tap_harp.r5.n1076" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1771 group = "tap.tap_harp.r5.n1082" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1769 group = "tap.tap_harp.r5.n1091" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1769 group = "tap.tap_harp.r5.n1092" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1769 group = "tap.tap_harp.r5.n1103" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1769 group = "tap.tap_harp.r5.n1104" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1769 group = "tap.tap_harp.r5.n1110" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi1088, %v1769 group = "tap.tap_harp.r5.n1111" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1116 group = "tap.tap_harp.r5.n1037" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %vc1121 group = "tap.tap_harp.r5.n1042" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1769 group = "tap.tap_harp.r5.n1050" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1771 group = "tap.tap_harp.r5.n1056" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1769 group = "tap.tap_harp.r5.n1065" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1769 group = "tap.tap_harp.r5.n1066" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1769 group = "tap.tap_harp.r5.n1077" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1769 group = "tap.tap_harp.r5.n1078" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1769 group = "tap.tap_harp.r5.n1084" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi1088, %v1769 group = "tap.tap_harp.r5.n1085" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v1769 : f32
         } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         %pk1805 = tapir.peak %ps1804 : !tapir.audio<f32, 0, 1> -> f32

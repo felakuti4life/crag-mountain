@@ -7323,16 +7323,16 @@
   "tap/drums/dice": {
    "flow": {
     "deps": {
-     "tap/drums/dice.tapir.mlir": "1e7e8f2c8ccbaf5ef4b38b5aadb789c9"
+     "tap/drums/dice.tapir.mlir": "e9cb2d8bd781972452e6c1c91556b391"
     },
     "key": "4f0e14bfd73500afda39af13a5a1a903",
     "outputs": {
-     "compiler_flow.json.gz": "7bd7d9bca3f3b611503a3fdf5e10d49a"
+     "compiler_flow.json.gz": "98bdc2f13f38add7dd4cfcb702c54bd7"
     }
    },
    "mca": {
     "deps": {
-     "tap/drums/dice.tapir.mlir": "1e7e8f2c8ccbaf5ef4b38b5aadb789c9"
+     "tap/drums/dice.tapir.mlir": "e9cb2d8bd781972452e6c1c91556b391"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -7345,12 +7345,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/drums/dice.tapir.mlir": "1e7e8f2c8ccbaf5ef4b38b5aadb789c9"
+     "tap/drums/dice.tapir.mlir": "e9cb2d8bd781972452e6c1c91556b391"
     },
     "key": "8a60b818b9fb29013fa782c589e7a8a0",
     "outputs": {
      "dice.wasm": "a9acb977af920fb485ca174d10f9926f",
-     "dice.wasm.tapirdebug.json": "5fc148bf37b4f9a7fb13b09a7e0087a2",
+     "dice.wasm.tapirdebug.json": "28ebf9d8fff233cc5dbabdcb2dac53d6",
      "dice.wasm.tapirmeta": "1ec8f290c08692ccf1aa8f13da62fd48"
     }
    }
@@ -7623,16 +7623,16 @@
   "tap/sequencing/arp": {
    "flow": {
     "deps": {
-     "tap/sequencing/arp.tapir.mlir": "3a72f964484152247b0b3c9acf0be9fc"
+     "tap/sequencing/arp.tapir.mlir": "fbd36d265046baee5c8ce78e80e6e5f1"
     },
     "key": "7caaef58c55d57f6153b61ba009fabff",
     "outputs": {
-     "compiler_flow.json.gz": "00339b082a76c7f41b1e660b93ee80f6"
+     "compiler_flow.json.gz": "bef83c346d66704005d9c48cab51cc49"
     }
    },
    "mca": {
     "deps": {
-     "tap/sequencing/arp.tapir.mlir": "3a72f964484152247b0b3c9acf0be9fc"
+     "tap/sequencing/arp.tapir.mlir": "fbd36d265046baee5c8ce78e80e6e5f1"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -7645,12 +7645,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/sequencing/arp.tapir.mlir": "3a72f964484152247b0b3c9acf0be9fc"
+     "tap/sequencing/arp.tapir.mlir": "fbd36d265046baee5c8ce78e80e6e5f1"
     },
     "key": "7c627598c7c2320515a1f1d486fbf552",
     "outputs": {
      "arp.wasm": "aa03e709e82cf1a2ae7164b4a94cd7a6",
-     "arp.wasm.tapirdebug.json": "cb1be3e983e015f4750d460d73e0b2dd",
+     "arp.wasm.tapirdebug.json": "23d84dcea6e940ba3befe2abecbf1162",
      "arp.wasm.tapirmeta": "b3476f3a7532c266fccec00bd64d0b8a"
     }
    }
@@ -7658,16 +7658,16 @@
   "tap/sequencing/bassline": {
    "flow": {
     "deps": {
-     "tap/sequencing/bassline.tapir.mlir": "80624b849140e25d91806a2dcc595433"
+     "tap/sequencing/bassline.tapir.mlir": "99dc0e27c3fe4cd068d5f43222bbaa4b"
     },
     "key": "1eff45ddfafadb0831d665b23ad9466d",
     "outputs": {
-     "compiler_flow.json.gz": "00670781067db07f4d3574dd034b81f1"
+     "compiler_flow.json.gz": "c492d54985cfd381b0a747c9bd76fd19"
     }
    },
    "mca": {
     "deps": {
-     "tap/sequencing/bassline.tapir.mlir": "80624b849140e25d91806a2dcc595433"
+     "tap/sequencing/bassline.tapir.mlir": "99dc0e27c3fe4cd068d5f43222bbaa4b"
     },
     "key": "b13bc4f8fc1b7c71cbdf2d06ae07b1a4",
     "outputs": {
@@ -7680,12 +7680,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/sequencing/bassline.tapir.mlir": "80624b849140e25d91806a2dcc595433"
+     "tap/sequencing/bassline.tapir.mlir": "99dc0e27c3fe4cd068d5f43222bbaa4b"
     },
     "key": "34e75a3a641664b3c022b4768036ff5c",
     "outputs": {
      "bassline.wasm": "87ef20ccd2b5de49bef354ee07d31b21",
-     "bassline.wasm.tapirdebug.json": "eff2647d7e3a4a39b5f6d80fe2f140e0",
+     "bassline.wasm.tapirdebug.json": "f41cdae198f695f590505c078543ed78",
      "bassline.wasm.tapirmeta": "b4cdb034095fc6ad36c55d5db7b666a3"
     }
    }
@@ -7728,16 +7728,16 @@
   "tap/sequencing/ensemble": {
    "flow": {
     "deps": {
-     "tap/sequencing/ensemble.tapir.mlir": "c4b117abcb754fd2bd699b09ede3eca4"
+     "tap/sequencing/ensemble.tapir.mlir": "a7112f855b7bbb381ee88c0e97629642"
     },
     "key": "99b7fa550d58e1c73e7adc11e48df4f6",
     "outputs": {
-     "compiler_flow.json.gz": "4fae3d30fdf6e9a100a85f973704d551"
+     "compiler_flow.json.gz": "dd258fd2f42890c695c23c4ce7cdd5be"
     }
    },
    "mca": {
     "deps": {
-     "tap/sequencing/ensemble.tapir.mlir": "c4b117abcb754fd2bd699b09ede3eca4"
+     "tap/sequencing/ensemble.tapir.mlir": "a7112f855b7bbb381ee88c0e97629642"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -7750,12 +7750,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/sequencing/ensemble.tapir.mlir": "c4b117abcb754fd2bd699b09ede3eca4"
+     "tap/sequencing/ensemble.tapir.mlir": "a7112f855b7bbb381ee88c0e97629642"
     },
     "key": "c289259355dd5c27c1042856faba2440",
     "outputs": {
      "ensemble.wasm": "807f9a337115eb1614b6d6e3978d374d",
-     "ensemble.wasm.tapirdebug.json": "9150611eb1bdc6fdc421e997b87786fa",
+     "ensemble.wasm.tapirdebug.json": "4d68aace42b1bcfa21ca7a2000c6337d",
      "ensemble.wasm.tapirmeta": "95fd12180db105f93acf8787ecc443a3"
     }
    }
@@ -7763,16 +7763,16 @@
   "tap/sequencing/euclid": {
    "flow": {
     "deps": {
-     "tap/sequencing/euclid.tapir.mlir": "caa6d4bb060a03ebc082b61e6fa7f352"
+     "tap/sequencing/euclid.tapir.mlir": "d9e17b5af20e47808771c1d06240581c"
     },
     "key": "7946dff7dfb14e542e8290e550c10055",
     "outputs": {
-     "compiler_flow.json.gz": "57c0dcc163fd0826d8ef410c1826845d"
+     "compiler_flow.json.gz": "42ab0563d6e78882845fccdc6f8cca7d"
     }
    },
    "mca": {
     "deps": {
-     "tap/sequencing/euclid.tapir.mlir": "caa6d4bb060a03ebc082b61e6fa7f352"
+     "tap/sequencing/euclid.tapir.mlir": "d9e17b5af20e47808771c1d06240581c"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -7785,12 +7785,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/sequencing/euclid.tapir.mlir": "caa6d4bb060a03ebc082b61e6fa7f352"
+     "tap/sequencing/euclid.tapir.mlir": "d9e17b5af20e47808771c1d06240581c"
     },
     "key": "61024dd38867a5bf8348221d37f20ede",
     "outputs": {
      "euclid.wasm": "14ba3ce37a0abdcb7125683e53026927",
-     "euclid.wasm.tapirdebug.json": "208ef01a89ba0143915932bc14fa13f5",
+     "euclid.wasm.tapirdebug.json": "4428265a59d2d2ce59a4d2708a579291",
      "euclid.wasm.tapirmeta": "8d3376338158a070b675e647183a4394"
     }
    }
@@ -8423,16 +8423,16 @@
   "tap/strings/bow": {
    "flow": {
     "deps": {
-     "tap/strings/bow.tapir.mlir": "cfcc8fde8729d5556840bf2ec04d171e"
+     "tap/strings/bow.tapir.mlir": "a8dfebb98453f5cb837c02b72cdcd434"
     },
     "key": "80f7ec68c09112a563e62baf7135d810",
     "outputs": {
-     "compiler_flow.json.gz": "d2003fb130ced828a7a4717dc3e1ae13"
+     "compiler_flow.json.gz": "f7ee15ff65c4aa6b9cdacbc496f3e2a3"
     }
    },
    "mca": {
     "deps": {
-     "tap/strings/bow.tapir.mlir": "cfcc8fde8729d5556840bf2ec04d171e"
+     "tap/strings/bow.tapir.mlir": "a8dfebb98453f5cb837c02b72cdcd434"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -8445,12 +8445,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/strings/bow.tapir.mlir": "cfcc8fde8729d5556840bf2ec04d171e"
+     "tap/strings/bow.tapir.mlir": "a8dfebb98453f5cb837c02b72cdcd434"
     },
     "key": "fa9cf1b3a5fc44c76529cf03e6ba9713",
     "outputs": {
      "bow.wasm": "76aca91cab9ad1d82262098b492910ed",
-     "bow.wasm.tapirdebug.json": "b2a1779c878d11db25312a0cf4fdda0b",
+     "bow.wasm.tapirdebug.json": "c3109a70252ba392a40f10a49e3ffe25",
      "bow.wasm.tapirmeta": "ae2eb01c1837d2b9530f7ea806968ff7"
     }
    }
@@ -8458,16 +8458,16 @@
   "tap/strings/cello": {
    "flow": {
     "deps": {
-     "tap/strings/cello.tapir.mlir": "429fd1a7cddf71d232f2f95be133e2da"
+     "tap/strings/cello.tapir.mlir": "efc43f4cc1e586e1e800846d78652784"
     },
     "key": "691053f3fbb3f6681d00c1e2e2d1afa7",
     "outputs": {
-     "compiler_flow.json.gz": "8ec05e1805a1d2e9af0a4f706c2db6d3"
+     "compiler_flow.json.gz": "45e5844ea46717c1e06792ef386fac73"
     }
    },
    "mca": {
     "deps": {
-     "tap/strings/cello.tapir.mlir": "429fd1a7cddf71d232f2f95be133e2da"
+     "tap/strings/cello.tapir.mlir": "efc43f4cc1e586e1e800846d78652784"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -8480,12 +8480,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/strings/cello.tapir.mlir": "429fd1a7cddf71d232f2f95be133e2da"
+     "tap/strings/cello.tapir.mlir": "efc43f4cc1e586e1e800846d78652784"
     },
     "key": "17137996980e4f089bbacaf43c19d904",
     "outputs": {
      "cello.wasm": "d3e863697ac9d33d6d2b22086ddd49ee",
-     "cello.wasm.tapirdebug.json": "65de52fd0004bd14a242c299257362d9",
+     "cello.wasm.tapirdebug.json": "ac4b975a9f29644c5cd828e96bdddd66",
      "cello.wasm.tapirmeta": "6008f2c2f081b0c3bc09da0b79f60965"
     }
    }
@@ -8493,16 +8493,16 @@
   "tap/strings/clavichord": {
    "flow": {
     "deps": {
-     "tap/strings/clavichord.tapir.mlir": "4b702b60f49bfa1086f708d95ef61c4c"
+     "tap/strings/clavichord.tapir.mlir": "b892035a927ab65560afffc11c3a5991"
     },
     "key": "d22ce0efc3dc8bb98cae7445f85f7587",
     "outputs": {
-     "compiler_flow.json.gz": "eb98292e22b0db7274e5ea8d7d7bb225"
+     "compiler_flow.json.gz": "1792e99839556aab56cc9fcfd20387d6"
     }
    },
    "mca": {
     "deps": {
-     "tap/strings/clavichord.tapir.mlir": "4b702b60f49bfa1086f708d95ef61c4c"
+     "tap/strings/clavichord.tapir.mlir": "b892035a927ab65560afffc11c3a5991"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -8515,12 +8515,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/strings/clavichord.tapir.mlir": "4b702b60f49bfa1086f708d95ef61c4c"
+     "tap/strings/clavichord.tapir.mlir": "b892035a927ab65560afffc11c3a5991"
     },
     "key": "f82fb10d250302f4d884bba8e5a6d9c0",
     "outputs": {
      "clavichord.wasm": "d0749e4fbaf3bd2e00ac72e4fe2abd07",
-     "clavichord.wasm.tapirdebug.json": "2c803a9040ce5000e09e8ba55a507c84",
+     "clavichord.wasm.tapirdebug.json": "35466a31895a3d2bba0df867911cbee7",
      "clavichord.wasm.tapirmeta": "c8a94ce1124b31c60a108e047ebae4a3"
     }
    }
@@ -8528,16 +8528,16 @@
   "tap/strings/double-bass": {
    "flow": {
     "deps": {
-     "tap/strings/double-bass.tapir.mlir": "3d8bd931097fbf6edfc7f6b7511dd688"
+     "tap/strings/double-bass.tapir.mlir": "0fe31781010233ff3feb14a0af07b9fa"
     },
     "key": "cf4ffc3299b214cdeab3044551b65cf0",
     "outputs": {
-     "compiler_flow.json.gz": "3ca85c53c0e9e9e97bd47b09dc2466cf"
+     "compiler_flow.json.gz": "21de684fb919c23a05fd175c6fa0fc7e"
     }
    },
    "mca": {
     "deps": {
-     "tap/strings/double-bass.tapir.mlir": "3d8bd931097fbf6edfc7f6b7511dd688"
+     "tap/strings/double-bass.tapir.mlir": "0fe31781010233ff3feb14a0af07b9fa"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -8550,12 +8550,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/strings/double-bass.tapir.mlir": "3d8bd931097fbf6edfc7f6b7511dd688"
+     "tap/strings/double-bass.tapir.mlir": "0fe31781010233ff3feb14a0af07b9fa"
     },
     "key": "eed7d833442ed8ac0e5278a0999d5ec6",
     "outputs": {
      "double-bass.wasm": "cd5d031e0d317eed052c8fe09786d8b3",
-     "double-bass.wasm.tapirdebug.json": "06954ad10d7bae5623b1ade881965bc3",
+     "double-bass.wasm.tapirdebug.json": "197813cf302ae20ad5ffe48f99a2560d",
      "double-bass.wasm.tapirmeta": "43e9b5ee269d774d6ac8c5d9a90058a1"
     }
    }
@@ -8563,16 +8563,16 @@
   "tap/strings/dulcimer": {
    "flow": {
     "deps": {
-     "tap/strings/dulcimer.tapir.mlir": "193bf2eff5cef185a6abf14e93dc5b46"
+     "tap/strings/dulcimer.tapir.mlir": "a1e7a87c20c68e067e84a0b2e88df5ed"
     },
     "key": "aedfdf5963cb3aa66736f82329d8abc1",
     "outputs": {
-     "compiler_flow.json.gz": "49d7a17a18e678f5a167a1ca800d1bde"
+     "compiler_flow.json.gz": "c5bda6525ff3f8313a4b00a4cc186608"
     }
    },
    "mca": {
     "deps": {
-     "tap/strings/dulcimer.tapir.mlir": "193bf2eff5cef185a6abf14e93dc5b46"
+     "tap/strings/dulcimer.tapir.mlir": "a1e7a87c20c68e067e84a0b2e88df5ed"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -8585,12 +8585,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/strings/dulcimer.tapir.mlir": "193bf2eff5cef185a6abf14e93dc5b46"
+     "tap/strings/dulcimer.tapir.mlir": "a1e7a87c20c68e067e84a0b2e88df5ed"
     },
     "key": "6ecba39cbc324b1e7856a1cb66b9adf4",
     "outputs": {
      "dulcimer.wasm": "9865c29141f7430c8e5e6302d283c09c",
-     "dulcimer.wasm.tapirdebug.json": "8d59077c94f12723f9f8e8b2889147a3",
+     "dulcimer.wasm.tapirdebug.json": "2e798a0d74ef9b0551749d6c42a9f7ec",
      "dulcimer.wasm.tapirmeta": "90165830ffb7124f99c2bb9db6892668"
     }
    }
@@ -8598,51 +8598,86 @@
   "tap/strings/piano": {
    "flow": {
     "deps": {
-     "tap/strings/piano.tapir.mlir": "21b388303bd0220d81660d7eb5e3aeb9"
+     "tap/strings/piano.tapir.mlir": "2c32d080906490362934b977af5587f8"
     },
     "key": "c67c3c07193fc7a76b34209dcb0f7bd5",
     "outputs": {
-     "compiler_flow.json.gz": "e02d5c0e5af631ab490bc751c829ed50"
+     "compiler_flow.json.gz": "50d1e02e264d59f83952c63a0ac67cfa"
     }
    },
    "mca": {
     "deps": {
-     "tap/strings/piano.tapir.mlir": "21b388303bd0220d81660d7eb5e3aeb9"
+     "tap/strings/piano.tapir.mlir": "2c32d080906490362934b977af5587f8"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
-     "piano.mca.json": "96e0cf15aa978657d49e3d298324a16d"
+     "piano.mca.json": "5cdecc0a645e98d57baa7fc8de101d10"
     }
    },
    "source": {
-    "digest": "d69b1b6eeb4e1c93e46001e8613dc61a",
-    "updated": "2026-12-24T08:45:54.518994+00:00"
+    "digest": "b8f3f31344ee5cd1c9d62d4f10e19930",
+    "updated": "2026-12-26T12:07:54.510369+00:00"
    },
    "wasm": {
     "deps": {
-     "tap/strings/piano.tapir.mlir": "21b388303bd0220d81660d7eb5e3aeb9"
+     "tap/strings/piano.tapir.mlir": "2c32d080906490362934b977af5587f8"
     },
     "key": "17c565d92e4de9f0320784a1e1ed860f",
     "outputs": {
-     "piano.wasm": "7c8f1574cb389dbec999b2eb6124fe4f",
-     "piano.wasm.tapirdebug.json": "a9da2d82a9c6419736525e03853fe07b",
+     "piano.wasm": "00381c91c6d694934f57f61bf8e1ee4e",
+     "piano.wasm.tapirdebug.json": "a71db8f70bed7823f071aad525e50f02",
      "piano.wasm.tapirmeta": "1107a294c5a06e83554905cb0c0372de"
+    }
+   }
+  },
+  "tap/strings/prepared-piano": {
+   "flow": {
+    "deps": {
+     "tap/strings/prepared-piano.tapir.mlir": "10db6a2948b011215ea9cb2078ece068"
+    },
+    "key": "bbfb8e866e5940576f42f9ef6f4d7282",
+    "outputs": {
+     "compiler_flow.json.gz": "3641a2ea1f0beb06d4817a67c3a76529"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/strings/prepared-piano.tapir.mlir": "10db6a2948b011215ea9cb2078ece068"
+    },
+    "key": "978cad27dfe24649feeadc54b7544742",
+    "outputs": {
+     "prepared-piano.mca.json": "35d60985aee94d6d2684442247593cf6"
+    }
+   },
+   "source": {
+    "digest": "d522a585c71166fc6db25bd055a95663",
+    "updated": "2026-12-26T12:07:54.510369+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/strings/prepared-piano.tapir.mlir": "10db6a2948b011215ea9cb2078ece068"
+    },
+    "key": "bd8c4c6fc1296a1ceec27b0c10082c57",
+    "outputs": {
+     "prepared-piano.wasm": "70bd0b0f7288c32c8e682229c2d804f2",
+     "prepared-piano.wasm.tapirdebug.json": "e8848da10ac542fddad2453c34f404ef",
+     "prepared-piano.wasm.tapirmeta": "bf6f658592b2822a9f5b4b59ec16682d"
     }
    }
   },
   "tap/strings/struck": {
    "flow": {
     "deps": {
-     "tap/strings/struck.tapir.mlir": "ad11336a64dec9b95df1ac0fc2645f35"
+     "tap/strings/struck.tapir.mlir": "10389341449a90f34fdca4a042fa6586"
     },
     "key": "58993b4ff82b35b88211616a4bc8f352",
     "outputs": {
-     "compiler_flow.json.gz": "a53cea51cd8d6188fe0ffcc791257b30"
+     "compiler_flow.json.gz": "f1cf7425e53204ebb50a7bfba1f519cf"
     }
    },
    "mca": {
     "deps": {
-     "tap/strings/struck.tapir.mlir": "ad11336a64dec9b95df1ac0fc2645f35"
+     "tap/strings/struck.tapir.mlir": "10389341449a90f34fdca4a042fa6586"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -8655,12 +8690,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/strings/struck.tapir.mlir": "ad11336a64dec9b95df1ac0fc2645f35"
+     "tap/strings/struck.tapir.mlir": "10389341449a90f34fdca4a042fa6586"
     },
     "key": "3b10861574e8a96c8e8f584930fe4a0d",
     "outputs": {
      "struck.wasm": "70bbb2d69e6465971e777ea20adba5ab",
-     "struck.wasm.tapirdebug.json": "2e64becb4106d5da4c0627fae8f57ed5",
+     "struck.wasm.tapirdebug.json": "66173e83bb98733741ac8cc9f8f99229",
      "struck.wasm.tapirmeta": "87bd107caab0e0f1f92f47790fdd7205"
     }
    }
@@ -8668,16 +8703,16 @@
   "tap/strings/viola": {
    "flow": {
     "deps": {
-     "tap/strings/viola.tapir.mlir": "1f8508939ab5f6bc2295ccbde9fbadd3"
+     "tap/strings/viola.tapir.mlir": "c2fe239bebfb8334ffdc9e349de7941e"
     },
     "key": "8964f91cf38a7ee8e811beaf5a880b49",
     "outputs": {
-     "compiler_flow.json.gz": "b131b6016447f0131c0d0567d76b08cf"
+     "compiler_flow.json.gz": "917d7d64c6811f7d34bd589b327a1858"
     }
    },
    "mca": {
     "deps": {
-     "tap/strings/viola.tapir.mlir": "1f8508939ab5f6bc2295ccbde9fbadd3"
+     "tap/strings/viola.tapir.mlir": "c2fe239bebfb8334ffdc9e349de7941e"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -8690,12 +8725,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/strings/viola.tapir.mlir": "1f8508939ab5f6bc2295ccbde9fbadd3"
+     "tap/strings/viola.tapir.mlir": "c2fe239bebfb8334ffdc9e349de7941e"
     },
     "key": "69c2eb9a1b42122d1b338af2c91cb188",
     "outputs": {
      "viola.wasm": "681bff9d82ba1f2374ba43cdf30874e8",
-     "viola.wasm.tapirdebug.json": "c54b13062b452610621fa1da8fc6ecc8",
+     "viola.wasm.tapirdebug.json": "b33fa1a2c287493e6cf0c5ff160a6bb4",
      "viola.wasm.tapirmeta": "d3e772d241945d6940259e3ea6c95ff9"
     }
    }
@@ -8703,16 +8738,16 @@
   "tap/strings/violin": {
    "flow": {
     "deps": {
-     "tap/strings/violin.tapir.mlir": "51697a4601b04413f79193ec4cff583d"
+     "tap/strings/violin.tapir.mlir": "00530e815d524403dec7f6bb6169a763"
     },
     "key": "42e308d637f6e78643ab2d583438b8fd",
     "outputs": {
-     "compiler_flow.json.gz": "01da0e1b2a6652a8b5976bf0748acdaf"
+     "compiler_flow.json.gz": "b2da24782cbf9e15181bbc700243e6ef"
     }
    },
    "mca": {
     "deps": {
-     "tap/strings/violin.tapir.mlir": "51697a4601b04413f79193ec4cff583d"
+     "tap/strings/violin.tapir.mlir": "00530e815d524403dec7f6bb6169a763"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -8725,12 +8760,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/strings/violin.tapir.mlir": "51697a4601b04413f79193ec4cff583d"
+     "tap/strings/violin.tapir.mlir": "00530e815d524403dec7f6bb6169a763"
     },
     "key": "a1debc43f96af88f252736c5a2820f99",
     "outputs": {
      "violin.wasm": "5e9dc435c9bc2512f342998b543c8fce",
-     "violin.wasm.tapirdebug.json": "2718388ebd5c05c80d530ddb1ab3315f",
+     "violin.wasm.tapirdebug.json": "4d49ba847ef33c2d82ed3636515d5f38",
      "violin.wasm.tapirmeta": "23f4c00ac6cad9147f4a193657a230c9"
     }
    }
@@ -8738,16 +8773,16 @@
   "tap/synths/mono-retrigger": {
    "flow": {
     "deps": {
-     "tap/synths/mono-retrigger.tapir.mlir": "d26be58aa702c9196d1c19e4c5f6911d"
+     "tap/synths/mono-retrigger.tapir.mlir": "965d4a1a11b870376fffc83eb67543f8"
     },
     "key": "44efdd4e4d3e0ac5e342ad4c633b3bbc",
     "outputs": {
-     "compiler_flow.json.gz": "f1e6b5152489dd94e1ce97e685d7c81b"
+     "compiler_flow.json.gz": "33e66f047592f4e45bcebb26ecc68486"
     }
    },
    "mca": {
     "deps": {
-     "tap/synths/mono-retrigger.tapir.mlir": "d26be58aa702c9196d1c19e4c5f6911d"
+     "tap/synths/mono-retrigger.tapir.mlir": "965d4a1a11b870376fffc83eb67543f8"
     },
     "key": "b13bc4f8fc1b7c71cbdf2d06ae07b1a4",
     "outputs": {
@@ -8760,12 +8795,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/synths/mono-retrigger.tapir.mlir": "d26be58aa702c9196d1c19e4c5f6911d"
+     "tap/synths/mono-retrigger.tapir.mlir": "965d4a1a11b870376fffc83eb67543f8"
     },
     "key": "03aa7908055c38c29567172a2d09da7b",
     "outputs": {
      "mono-retrigger.wasm": "6a04ef4850cb3cbbeac239ee814ed4a5",
-     "mono-retrigger.wasm.tapirdebug.json": "203897fd02df4b208bcd610d4539a6b3",
+     "mono-retrigger.wasm.tapirdebug.json": "a47ea1ace6326eb4ff485d9343e9fa0c",
      "mono-retrigger.wasm.tapirmeta": "3b098041135e33aa537aa80d76c0416b"
     }
    }
@@ -8843,16 +8878,16 @@
   "tap/synths/poly/arp-2600": {
    "flow": {
     "deps": {
-     "tap/synths/poly/arp-2600.tapir.mlir": "0b7531c2f32b7cfb2aa345b507b6492a"
+     "tap/synths/poly/arp-2600.tapir.mlir": "0181985d8696f0ea6de854401ede9b0e"
     },
     "key": "e39a455c7f68f54aab090983ea1e461f",
     "outputs": {
-     "compiler_flow.json.gz": "c04a38207516b2128a2266190eb3be33"
+     "compiler_flow.json.gz": "ce609763b86628887b63ab4aa0d04add"
     }
    },
    "mca": {
     "deps": {
-     "tap/synths/poly/arp-2600.tapir.mlir": "0b7531c2f32b7cfb2aa345b507b6492a"
+     "tap/synths/poly/arp-2600.tapir.mlir": "0181985d8696f0ea6de854401ede9b0e"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -8865,12 +8900,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/synths/poly/arp-2600.tapir.mlir": "0b7531c2f32b7cfb2aa345b507b6492a"
+     "tap/synths/poly/arp-2600.tapir.mlir": "0181985d8696f0ea6de854401ede9b0e"
     },
     "key": "8c614067ac869444a3cfbf028fb63fc0",
     "outputs": {
-     "arp-2600.wasm": "238ced9f78406c8e7489eb2ebad98d0a",
-     "arp-2600.wasm.tapirdebug.json": "392703c7fe51e6de1100a06e8296aa96",
+     "arp-2600.wasm": "eb64fbf80bbd0466434d6f561e911f9a",
+     "arp-2600.wasm.tapirdebug.json": "580bd2578b506f409588ac5c59fca17f",
      "arp-2600.wasm.tapirmeta": "9e901105f3235df258ed45dca18efafc"
     }
    }
@@ -8878,16 +8913,16 @@
   "tap/synths/poly/dx7": {
    "flow": {
     "deps": {
-     "tap/synths/poly/dx7.tapir.mlir": "42c835545810559a02c8136acc8bcb2a"
+     "tap/synths/poly/dx7.tapir.mlir": "05df8ccddbf37ea71efbb417374e8a41"
     },
     "key": "d97c42afd37e5b6c7de1236b99fa223d",
     "outputs": {
-     "compiler_flow.json.gz": "0a444d38fc243df4e4c67eae564f6c58"
+     "compiler_flow.json.gz": "0768df1c19ed73c2ecc5b725051d2932"
     }
    },
    "mca": {
     "deps": {
-     "tap/synths/poly/dx7.tapir.mlir": "42c835545810559a02c8136acc8bcb2a"
+     "tap/synths/poly/dx7.tapir.mlir": "05df8ccddbf37ea71efbb417374e8a41"
     },
     "key": "b13bc4f8fc1b7c71cbdf2d06ae07b1a4",
     "outputs": {
@@ -8900,12 +8935,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/synths/poly/dx7.tapir.mlir": "42c835545810559a02c8136acc8bcb2a"
+     "tap/synths/poly/dx7.tapir.mlir": "05df8ccddbf37ea71efbb417374e8a41"
     },
     "key": "7a6e356909b62ecc758d15044d2ca4ed",
     "outputs": {
      "dx7.wasm": "76463a4332e030dbd4fc679968fb69a2",
-     "dx7.wasm.tapirdebug.json": "ad43296a0fd166e5bff757b7ed8d7dd2",
+     "dx7.wasm.tapirdebug.json": "ef823ae5d05e48bc6181aa256c7828db",
      "dx7.wasm.tapirmeta": "cddc46625e84482200ae83df8dda502a"
     }
    }
@@ -8913,16 +8948,16 @@
   "tap/synths/poly/jupiter-8": {
    "flow": {
     "deps": {
-     "tap/synths/poly/jupiter-8.tapir.mlir": "346a10630019fd5d5d9111c507a7b3dd"
+     "tap/synths/poly/jupiter-8.tapir.mlir": "4d02a3641a32e085e0ce94e08edcd67c"
     },
     "key": "87289f7c0b76684ce289ef1712df7c06",
     "outputs": {
-     "compiler_flow.json.gz": "f1966d2e7f47cdc661b9da62c573755b"
+     "compiler_flow.json.gz": "0cfa75293fb7dd1f3ab04e444fe1afea"
     }
    },
    "mca": {
     "deps": {
-     "tap/synths/poly/jupiter-8.tapir.mlir": "346a10630019fd5d5d9111c507a7b3dd"
+     "tap/synths/poly/jupiter-8.tapir.mlir": "4d02a3641a32e085e0ce94e08edcd67c"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -8935,12 +8970,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/synths/poly/jupiter-8.tapir.mlir": "346a10630019fd5d5d9111c507a7b3dd"
+     "tap/synths/poly/jupiter-8.tapir.mlir": "4d02a3641a32e085e0ce94e08edcd67c"
     },
     "key": "434c09471184f3e24c3c166b33f54131",
     "outputs": {
      "jupiter-8.wasm": "ded756005b8538d88ba6c00e1457f33b",
-     "jupiter-8.wasm.tapirdebug.json": "8fe8098b4b0874260c044eb0ccbebf2b",
+     "jupiter-8.wasm.tapirdebug.json": "ca8fa829527c51552fbc46a61a4f4b68",
      "jupiter-8.wasm.tapirmeta": "8346cdfe07cc80b268b6cbb45b697a84"
     }
    }
@@ -8948,16 +8983,16 @@
   "tap/synths/poly/prophet-rev2": {
    "flow": {
     "deps": {
-     "tap/synths/poly/prophet-rev2.tapir.mlir": "96e11de002ac8987642fc2a932c2af0c"
+     "tap/synths/poly/prophet-rev2.tapir.mlir": "8f38e0dca31a3e21f04292fbdf8d7363"
     },
     "key": "2e4391dc4ad413285ea053ef8f661099",
     "outputs": {
-     "compiler_flow.json.gz": "8536188ed1e7a02737deb075b1728404"
+     "compiler_flow.json.gz": "b378a2156875977417d6bb4f41f91c3e"
     }
    },
    "mca": {
     "deps": {
-     "tap/synths/poly/prophet-rev2.tapir.mlir": "96e11de002ac8987642fc2a932c2af0c"
+     "tap/synths/poly/prophet-rev2.tapir.mlir": "8f38e0dca31a3e21f04292fbdf8d7363"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -8970,12 +9005,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/synths/poly/prophet-rev2.tapir.mlir": "96e11de002ac8987642fc2a932c2af0c"
+     "tap/synths/poly/prophet-rev2.tapir.mlir": "8f38e0dca31a3e21f04292fbdf8d7363"
     },
     "key": "fdd88f1c527e1ca409784a869944bd8f",
     "outputs": {
      "prophet-rev2.wasm": "78bc85133e5c27cdcd2074adc7f63d8a",
-     "prophet-rev2.wasm.tapirdebug.json": "bcab4be7c5ff0ac42c54b1cb2a7f11de",
+     "prophet-rev2.wasm.tapirdebug.json": "c31910456535be87c8629bf15da34160",
      "prophet-rev2.wasm.tapirmeta": "060ec6b08de2d016d6fc58bc40ee3cc4"
     }
    }
@@ -9088,16 +9123,16 @@
   "tap/visualizers/drops": {
    "flow": {
     "deps": {
-     "tap/visualizers/drops.tapir.mlir": "9f8fb4764f991fd96c85d04c14eaacd5"
+     "tap/visualizers/drops.tapir.mlir": "05efef6c4f253eb0f6046583fc055ffd"
     },
     "key": "081d1059ea69eb4a81ec311e63869464",
     "outputs": {
-     "compiler_flow.json.gz": "ab43771f3a652701fbfad301e198f9e5"
+     "compiler_flow.json.gz": "135e179281b1444ca8c51c5364119ad9"
     }
    },
    "mca": {
     "deps": {
-     "tap/visualizers/drops.tapir.mlir": "9f8fb4764f991fd96c85d04c14eaacd5"
+     "tap/visualizers/drops.tapir.mlir": "05efef6c4f253eb0f6046583fc055ffd"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -9110,12 +9145,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/visualizers/drops.tapir.mlir": "9f8fb4764f991fd96c85d04c14eaacd5"
+     "tap/visualizers/drops.tapir.mlir": "05efef6c4f253eb0f6046583fc055ffd"
     },
     "key": "4ae6d50827311b1e7466fdcb76e0206f",
     "outputs": {
      "drops.wasm": "34c651bcc490cd77f5f66143635059f5",
-     "drops.wasm.tapirdebug.json": "440a910b14274d653cae743bead7809c",
+     "drops.wasm.tapirdebug.json": "6a75be4aec30d0688f5fc1e031d4f10b",
      "drops.wasm.tapirmeta": "ce5b6cd764686709b17997ca00ce858e"
     }
    }
@@ -9263,16 +9298,16 @@
   "tap/visualizers/harp": {
    "flow": {
     "deps": {
-     "tap/visualizers/harp.tapir.mlir": "d7a6138e3e6f8f77ea39e79e83302042"
+     "tap/visualizers/harp.tapir.mlir": "c2efce69c2473f6e4a6fc5ed03d13cd7"
     },
     "key": "d34cf5a5bea486fc609a7f59a66cd6b6",
     "outputs": {
-     "compiler_flow.json.gz": "3a6212f94658685ab7558654c50443a2"
+     "compiler_flow.json.gz": "8b14ac6db234969a188162a737330792"
     }
    },
    "mca": {
     "deps": {
-     "tap/visualizers/harp.tapir.mlir": "d7a6138e3e6f8f77ea39e79e83302042"
+     "tap/visualizers/harp.tapir.mlir": "c2efce69c2473f6e4a6fc5ed03d13cd7"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -9285,12 +9320,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/visualizers/harp.tapir.mlir": "d7a6138e3e6f8f77ea39e79e83302042"
+     "tap/visualizers/harp.tapir.mlir": "c2efce69c2473f6e4a6fc5ed03d13cd7"
     },
     "key": "3387298ff58515176f7faa60564f543c",
     "outputs": {
      "harp.wasm": "11ee8cd93c9957ff3cb3e821d8672a5f",
-     "harp.wasm.tapirdebug.json": "200bc9792993bdf8173fc09ef96b2f54",
+     "harp.wasm.tapirdebug.json": "dd1efa17a903c95474a05dfb5d438d92",
      "harp.wasm.tapirmeta": "3526a96075f6fad370e2e623a45d65a9"
     }
    }
@@ -9333,16 +9368,16 @@
   "tap/visualizers/iris": {
    "flow": {
     "deps": {
-     "tap/visualizers/iris.tapir.mlir": "f56fd82e252ca8cefd919d28076b7d25"
+     "tap/visualizers/iris.tapir.mlir": "ce3750d321676292ae927b908007744c"
     },
     "key": "15c6f0f755531fc3ac2db90485ea15fb",
     "outputs": {
-     "compiler_flow.json.gz": "3fff05f5a8b8d35f3c3cf7312e06ab0b"
+     "compiler_flow.json.gz": "53894617c8f0d4fb34f9f3870773317b"
     }
    },
    "mca": {
     "deps": {
-     "tap/visualizers/iris.tapir.mlir": "f56fd82e252ca8cefd919d28076b7d25"
+     "tap/visualizers/iris.tapir.mlir": "ce3750d321676292ae927b908007744c"
     },
     "key": "b13bc4f8fc1b7c71cbdf2d06ae07b1a4",
     "outputs": {
@@ -9355,12 +9390,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/visualizers/iris.tapir.mlir": "f56fd82e252ca8cefd919d28076b7d25"
+     "tap/visualizers/iris.tapir.mlir": "ce3750d321676292ae927b908007744c"
     },
     "key": "c062a6c0a4448076dcbfbf0d42c58850",
     "outputs": {
      "iris.wasm": "1613502f39221c59c2a0ad2f8c99ba30",
-     "iris.wasm.tapirdebug.json": "0714725443aec4a95fa2cd2c7b42dc67",
+     "iris.wasm.tapirdebug.json": "ae414f03a2a9d1cbbc47ebc3fae989ca",
      "iris.wasm.tapirmeta": "031a98d0d97e4e9407bd933cbb754794"
     }
    }
@@ -9473,16 +9508,16 @@
   "tap/visualizers/lanes": {
    "flow": {
     "deps": {
-     "tap/visualizers/lanes.tapir.mlir": "e2bf1efeb6e9c0588d4f3cacaaabf0f2"
+     "tap/visualizers/lanes.tapir.mlir": "a45a279eaca409dae2dd1eb9a167deb2"
     },
     "key": "1b1d70bf792b72540b7b942a319824b5",
     "outputs": {
-     "compiler_flow.json.gz": "a6c778d7b063390172671326b349f84c"
+     "compiler_flow.json.gz": "ad8097be5e1619febe289138e72d310d"
     }
    },
    "mca": {
     "deps": {
-     "tap/visualizers/lanes.tapir.mlir": "e2bf1efeb6e9c0588d4f3cacaaabf0f2"
+     "tap/visualizers/lanes.tapir.mlir": "a45a279eaca409dae2dd1eb9a167deb2"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -9495,12 +9530,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/visualizers/lanes.tapir.mlir": "e2bf1efeb6e9c0588d4f3cacaaabf0f2"
+     "tap/visualizers/lanes.tapir.mlir": "a45a279eaca409dae2dd1eb9a167deb2"
     },
     "key": "f3d2e0c6f639c3308b1f85da42593119",
     "outputs": {
      "lanes.wasm": "be2fb3b374cf13a59a8f24dc7bbb2d46",
-     "lanes.wasm.tapirdebug.json": "07d049db8e70b29d43912539b15ec664",
+     "lanes.wasm.tapirdebug.json": "3017e80ea71e0ab84ca4d4046d87cb3a",
      "lanes.wasm.tapirmeta": "d31b73cde1b442283e621ac5dd3b96ca"
     }
    }
@@ -9546,16 +9581,16 @@
   "tap/visualizers/mirror": {
    "flow": {
     "deps": {
-     "tap/visualizers/mirror.tapir.mlir": "ecea4ea6fc059569c899f65ddfd1c72d"
+     "tap/visualizers/mirror.tapir.mlir": "f4ba27e30807f3e3ebd7aaa2a1b18b5b"
     },
     "key": "0e3eb746b9e94c21ab3692a9544ed1b1",
     "outputs": {
-     "compiler_flow.json.gz": "d88111e23615623e446ffc466bce371a"
+     "compiler_flow.json.gz": "ce2c5b7440fcfd42b5ae0b17c1ceceb8"
     }
    },
    "mca": {
     "deps": {
-     "tap/visualizers/mirror.tapir.mlir": "ecea4ea6fc059569c899f65ddfd1c72d"
+     "tap/visualizers/mirror.tapir.mlir": "f4ba27e30807f3e3ebd7aaa2a1b18b5b"
     },
     "key": "b13bc4f8fc1b7c71cbdf2d06ae07b1a4",
     "outputs": {
@@ -9568,12 +9603,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/visualizers/mirror.tapir.mlir": "ecea4ea6fc059569c899f65ddfd1c72d"
+     "tap/visualizers/mirror.tapir.mlir": "f4ba27e30807f3e3ebd7aaa2a1b18b5b"
     },
     "key": "85054c867ce4779a871319ff28498425",
     "outputs": {
      "mirror.wasm": "32bb50a9c5a987044ebdff773af9be11",
-     "mirror.wasm.tapirdebug.json": "62ab3faff4036bbcbeff37cda2739073",
+     "mirror.wasm.tapirdebug.json": "fb523f34064f211173d42735bd430837",
      "mirror.wasm.tapirmeta": "3814f383700bd8c303848da5828ca980"
     }
    }
@@ -9861,16 +9896,16 @@
   "tap/visualizers/roll": {
    "flow": {
     "deps": {
-     "tap/visualizers/roll.tapir.mlir": "2d6c401b31b9ca7d388ac942c50ec0e4"
+     "tap/visualizers/roll.tapir.mlir": "22ec444bbf7e3854c8841f45984ef914"
     },
     "key": "1b9b8051e4dbd4d24d7a1f1e4c9608ab",
     "outputs": {
-     "compiler_flow.json.gz": "1685d0e3c6d808cbcf7d44e7ff9a4548"
+     "compiler_flow.json.gz": "75bfaeec014961347f753538fcb40e29"
     }
    },
    "mca": {
     "deps": {
-     "tap/visualizers/roll.tapir.mlir": "2d6c401b31b9ca7d388ac942c50ec0e4"
+     "tap/visualizers/roll.tapir.mlir": "22ec444bbf7e3854c8841f45984ef914"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -9883,12 +9918,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/visualizers/roll.tapir.mlir": "2d6c401b31b9ca7d388ac942c50ec0e4"
+     "tap/visualizers/roll.tapir.mlir": "22ec444bbf7e3854c8841f45984ef914"
     },
     "key": "c95971dd58e7eac7676682ee40ce5bac",
     "outputs": {
      "roll.wasm": "0cc7b390aa9c1c8515c560c67d57d154",
-     "roll.wasm.tapirdebug.json": "d8a231500ddff11cfbd7a1d0e93b79fa",
+     "roll.wasm.tapirdebug.json": "5b120f58b6fa66df49db31c408cc31c1",
      "roll.wasm.tapirmeta": "239bd0c666edae63122b43fcf08bee6a"
     }
    }
@@ -9966,16 +10001,16 @@
   "tap/visualizers/sieve": {
    "flow": {
     "deps": {
-     "tap/visualizers/sieve.tapir.mlir": "8b74a57cce5060592246e924d6677af6"
+     "tap/visualizers/sieve.tapir.mlir": "595495a893be18049c750ec4c26d15a0"
     },
     "key": "37e24fd9caa3ecafaed5635c7d8f5004",
     "outputs": {
-     "compiler_flow.json.gz": "8a570ff3ae997f12a57eeed301a1e0db"
+     "compiler_flow.json.gz": "f65bb2dc425af99ade917ef210082712"
     }
    },
    "mca": {
     "deps": {
-     "tap/visualizers/sieve.tapir.mlir": "8b74a57cce5060592246e924d6677af6"
+     "tap/visualizers/sieve.tapir.mlir": "595495a893be18049c750ec4c26d15a0"
     },
     "key": "b13bc4f8fc1b7c71cbdf2d06ae07b1a4",
     "outputs": {
@@ -9988,12 +10023,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/visualizers/sieve.tapir.mlir": "8b74a57cce5060592246e924d6677af6"
+     "tap/visualizers/sieve.tapir.mlir": "595495a893be18049c750ec4c26d15a0"
     },
     "key": "6ea68f0873fa896714b024491db4a0f9",
     "outputs": {
      "sieve.wasm": "b5eea416f454949d120dc43b2e81173e",
-     "sieve.wasm.tapirdebug.json": "fbfbd24c6aa26e0e968c7632d77373f6",
+     "sieve.wasm.tapirdebug.json": "ac7d3c9539d7fdb59fd939d1c64e7db8",
      "sieve.wasm.tapirmeta": "f2429bba24a17ca1fb98abe942804b0f"
     }
    }
@@ -10036,16 +10071,16 @@
   "tap/visualizers/solo": {
    "flow": {
     "deps": {
-     "tap/visualizers/solo.tapir.mlir": "8cac3cfc7114eb1c3ea8d8eb5bc063ae"
+     "tap/visualizers/solo.tapir.mlir": "f0de1d8f6493fd1d07406515fc0c3616"
     },
     "key": "5d12b7eed2d8fc59878288c383d8b794",
     "outputs": {
-     "compiler_flow.json.gz": "5848f2a091cf5137330edae4812ece22"
+     "compiler_flow.json.gz": "b4f867e7bd2d820bfe9c51b5f5660b6f"
     }
    },
    "mca": {
     "deps": {
-     "tap/visualizers/solo.tapir.mlir": "8cac3cfc7114eb1c3ea8d8eb5bc063ae"
+     "tap/visualizers/solo.tapir.mlir": "f0de1d8f6493fd1d07406515fc0c3616"
     },
     "key": "b13bc4f8fc1b7c71cbdf2d06ae07b1a4",
     "outputs": {
@@ -10058,12 +10093,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/visualizers/solo.tapir.mlir": "8cac3cfc7114eb1c3ea8d8eb5bc063ae"
+     "tap/visualizers/solo.tapir.mlir": "f0de1d8f6493fd1d07406515fc0c3616"
     },
     "key": "67223118580ee4c51c34f3d38397d6a4",
     "outputs": {
      "solo.wasm": "abc3e33872eaccb0e6804ee264c26dfc",
-     "solo.wasm.tapirdebug.json": "b504c2f6be6d7f16a87c308f61bbe856",
+     "solo.wasm.tapirdebug.json": "90d0f256c7897cbc502ab104b361b4a5",
      "solo.wasm.tapirmeta": "6bfc1c4153c14d4cdc72a41c4a13d215"
     }
    }
@@ -10246,16 +10281,16 @@
   "tap/visualizers/tide": {
    "flow": {
     "deps": {
-     "tap/visualizers/tide.tapir.mlir": "509c6403ad49f126248faad12b95cf6f"
+     "tap/visualizers/tide.tapir.mlir": "36b9678ceccb12e33f4d0cdd5261a90b"
     },
     "key": "375067a4879db726f811aed9b378cc16",
     "outputs": {
-     "compiler_flow.json.gz": "f77acbebd1f2c173d85ba39c3d1f5ef8"
+     "compiler_flow.json.gz": "e5d72c4c5025727225d89aa54640621e"
     }
    },
    "mca": {
     "deps": {
-     "tap/visualizers/tide.tapir.mlir": "509c6403ad49f126248faad12b95cf6f"
+     "tap/visualizers/tide.tapir.mlir": "36b9678ceccb12e33f4d0cdd5261a90b"
     },
     "key": "b13bc4f8fc1b7c71cbdf2d06ae07b1a4",
     "outputs": {
@@ -10268,12 +10303,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/visualizers/tide.tapir.mlir": "509c6403ad49f126248faad12b95cf6f"
+     "tap/visualizers/tide.tapir.mlir": "36b9678ceccb12e33f4d0cdd5261a90b"
     },
     "key": "e6884c508383e47bd49f97e140bf9efd",
     "outputs": {
      "tide.wasm": "2c5d63718286d00b6cc92972d8ca00e6",
-     "tide.wasm.tapirdebug.json": "baff115e759573af09c3c2f04590e6b6",
+     "tide.wasm.tapirdebug.json": "e6d599786206141dbe900a1ac8d0d3ad",
      "tide.wasm.tapirmeta": "42448165730c3c2ad78cdcb1397c5a8e"
     }
    }
@@ -10316,16 +10351,16 @@
   "tap/visualizers/wheel": {
    "flow": {
     "deps": {
-     "tap/visualizers/wheel.tapir.mlir": "94734452213efec87ca4b9e3ed99e8fe"
+     "tap/visualizers/wheel.tapir.mlir": "0bc9937651a567edf135fcdeabadb039"
     },
     "key": "1f13cd66ceb4e16c23f844b68ed22e68",
     "outputs": {
-     "compiler_flow.json.gz": "a296bc1366635e6f582c77e002aaa3e5"
+     "compiler_flow.json.gz": "4430520f46bfb470a25d92891a1b7542"
     }
    },
    "mca": {
     "deps": {
-     "tap/visualizers/wheel.tapir.mlir": "94734452213efec87ca4b9e3ed99e8fe"
+     "tap/visualizers/wheel.tapir.mlir": "0bc9937651a567edf135fcdeabadb039"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10338,12 +10373,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/visualizers/wheel.tapir.mlir": "94734452213efec87ca4b9e3ed99e8fe"
+     "tap/visualizers/wheel.tapir.mlir": "0bc9937651a567edf135fcdeabadb039"
     },
     "key": "f15c3753a4f657c0765d34940cf5164e",
     "outputs": {
      "wheel.wasm": "ecf0c0db60ed71d523d85b8e2dea5125",
-     "wheel.wasm.tapirdebug.json": "d70d55ffc8c3b215d7be73b2fbce8675",
+     "wheel.wasm.tapirdebug.json": "ff19e0acddbb331a0c6bbd70dba581f9",
      "wheel.wasm.tapirmeta": "6826db37609420f173c2f3f6604655d9"
     }
    }
@@ -10386,16 +10421,16 @@
   "tap/voices/pluck": {
    "flow": {
     "deps": {
-     "tap/voices/pluck.tapir.mlir": "4a0839e995d2391004d2070601a7f7c6"
+     "tap/voices/pluck.tapir.mlir": "8bd40d62617d09ba3dd40064ea8c1e53"
     },
     "key": "8aa90692a18c18ee9fd8d3173e30f518",
     "outputs": {
-     "compiler_flow.json.gz": "956619e03dc4daba684fdb9331c44330"
+     "compiler_flow.json.gz": "01e047cec7b13723349ae143d30dea7a"
     }
    },
    "mca": {
     "deps": {
-     "tap/voices/pluck.tapir.mlir": "4a0839e995d2391004d2070601a7f7c6"
+     "tap/voices/pluck.tapir.mlir": "8bd40d62617d09ba3dd40064ea8c1e53"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10408,12 +10443,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/voices/pluck.tapir.mlir": "4a0839e995d2391004d2070601a7f7c6"
+     "tap/voices/pluck.tapir.mlir": "8bd40d62617d09ba3dd40064ea8c1e53"
     },
     "key": "bbf0942ec1920548b2c2ed34cdf7fbd9",
     "outputs": {
      "pluck.wasm": "0f02b2c32d183de3839e7d3e86abe215",
-     "pluck.wasm.tapirdebug.json": "69c6a8ec886fe070a8ffdb1ef9231949",
+     "pluck.wasm.tapirdebug.json": "9f79183e6cacaf4bf2e8e5d62379ac2d",
      "pluck.wasm.tapirmeta": "47cf72331af37dadba43152796569fde"
     }
    }
@@ -10421,16 +10456,16 @@
   "tap/voices/poly-synth": {
    "flow": {
     "deps": {
-     "tap/voices/poly-synth.tapir.mlir": "c97d4a0943257c78ddd3804371251232"
+     "tap/voices/poly-synth.tapir.mlir": "64552a0ad19c39b75f2824e74bc73715"
     },
     "key": "8c961b624554e789a31ddd45a856b50e",
     "outputs": {
-     "compiler_flow.json.gz": "8aca14ab5fd93dd99769e05d25daccba"
+     "compiler_flow.json.gz": "651e499733fbf195c31102b11e37cb45"
     }
    },
    "mca": {
     "deps": {
-     "tap/voices/poly-synth.tapir.mlir": "c97d4a0943257c78ddd3804371251232"
+     "tap/voices/poly-synth.tapir.mlir": "64552a0ad19c39b75f2824e74bc73715"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10443,12 +10478,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/voices/poly-synth.tapir.mlir": "c97d4a0943257c78ddd3804371251232"
+     "tap/voices/poly-synth.tapir.mlir": "64552a0ad19c39b75f2824e74bc73715"
     },
     "key": "7dbd7e0d6451fe5e9da52d92e45751b9",
     "outputs": {
      "poly-synth.wasm": "f733f49768c0cd02028b8d748211a0ae",
-     "poly-synth.wasm.tapirdebug.json": "2f5aee32aa8fe2cb30c0bfc76ca77cfd",
+     "poly-synth.wasm.tapirdebug.json": "ed9cd1cba28d48dc1d2c722026604972",
      "poly-synth.wasm.tapirmeta": "e8c73b3fc653a85c80a2d96d936a59e0"
     }
    }
@@ -10456,16 +10491,16 @@
   "tap/wind/aeolian": {
    "flow": {
     "deps": {
-     "tap/wind/aeolian.tapir.mlir": "236b10fb5cf2f2ed5333e5ec1642f1c2"
+     "tap/wind/aeolian.tapir.mlir": "002a7bc16b6c13c9fc87c07aedd2ecbc"
     },
     "key": "cf5c23a78d1d704a60acaf91bc4c4c2a",
     "outputs": {
-     "compiler_flow.json.gz": "d5769a1fc9968251398db97e8cce5320"
+     "compiler_flow.json.gz": "12af288fd5bbe6b6e9672a051f375f07"
     }
    },
    "mca": {
     "deps": {
-     "tap/wind/aeolian.tapir.mlir": "236b10fb5cf2f2ed5333e5ec1642f1c2"
+     "tap/wind/aeolian.tapir.mlir": "002a7bc16b6c13c9fc87c07aedd2ecbc"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10478,12 +10513,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/wind/aeolian.tapir.mlir": "236b10fb5cf2f2ed5333e5ec1642f1c2"
+     "tap/wind/aeolian.tapir.mlir": "002a7bc16b6c13c9fc87c07aedd2ecbc"
     },
     "key": "b5ffdb11ba07117f259288c24e37053f",
     "outputs": {
      "aeolian.wasm": "1d2f991c19f627633fbb93c8b4472c5d",
-     "aeolian.wasm.tapirdebug.json": "9142dfb913e0b430ff561421b1504562",
+     "aeolian.wasm.tapirdebug.json": "4fa5cb703981df48b53657f60ac68831",
      "aeolian.wasm.tapirmeta": "b595f11540860fdba77e5e1251188f8f"
     }
    }
@@ -10491,16 +10526,16 @@
   "tap/wind/gap-whistle": {
    "flow": {
     "deps": {
-     "tap/wind/gap-whistle.tapir.mlir": "c5e6333bcac4baa43b124ffa3131d7c9"
+     "tap/wind/gap-whistle.tapir.mlir": "86e677f8304a4426fd11dfcdedc11c36"
     },
     "key": "deadff2157017742f9092ddf452615d5",
     "outputs": {
-     "compiler_flow.json.gz": "f9359c5a9c41efbded6be0e847749f51"
+     "compiler_flow.json.gz": "9f9bf34c854204b61a227c9170dc04a9"
     }
    },
    "mca": {
     "deps": {
-     "tap/wind/gap-whistle.tapir.mlir": "c5e6333bcac4baa43b124ffa3131d7c9"
+     "tap/wind/gap-whistle.tapir.mlir": "86e677f8304a4426fd11dfcdedc11c36"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10513,12 +10548,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/wind/gap-whistle.tapir.mlir": "c5e6333bcac4baa43b124ffa3131d7c9"
+     "tap/wind/gap-whistle.tapir.mlir": "86e677f8304a4426fd11dfcdedc11c36"
     },
     "key": "b17e7a7719184494b7cf739273b508e9",
     "outputs": {
      "gap-whistle.wasm": "df49e46c68bbd850f9068973a88f8f99",
-     "gap-whistle.wasm.tapirdebug.json": "e98653bf50b26ce6e6bd398351d8f2e8",
+     "gap-whistle.wasm.tapirdebug.json": "25ca47153e374b36f97aff54dfa8af4a",
      "gap-whistle.wasm.tapirmeta": "be4bee8c9e5ae7ee6f436d63724ceef3"
     }
    }
@@ -10526,16 +10561,16 @@
   "tap/wind/mic-wind": {
    "flow": {
     "deps": {
-     "tap/wind/mic-wind.tapir.mlir": "aa3314b89500610fc3155fe501c26ff5"
+     "tap/wind/mic-wind.tapir.mlir": "3d78e6ec97ee87c3cbd1b0b040b21b60"
     },
     "key": "ad62517a4908e0efadcd8357d8791869",
     "outputs": {
-     "compiler_flow.json.gz": "6e8053446c258ff3216f480561dfb359"
+     "compiler_flow.json.gz": "6a31499f8f342489a023bcde1aa45c8d"
     }
    },
    "mca": {
     "deps": {
-     "tap/wind/mic-wind.tapir.mlir": "aa3314b89500610fc3155fe501c26ff5"
+     "tap/wind/mic-wind.tapir.mlir": "3d78e6ec97ee87c3cbd1b0b040b21b60"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10548,12 +10583,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/wind/mic-wind.tapir.mlir": "aa3314b89500610fc3155fe501c26ff5"
+     "tap/wind/mic-wind.tapir.mlir": "3d78e6ec97ee87c3cbd1b0b040b21b60"
     },
     "key": "3ec5ca418066d76d52ac61b8fa91da61",
     "outputs": {
      "mic-wind.wasm": "3eb4f880cb61ef87a498886e98fd4525",
-     "mic-wind.wasm.tapirdebug.json": "e188e744513c0d4b58ec90130df36cbf",
+     "mic-wind.wasm.tapirdebug.json": "951ebdbb07f31b07650454bd51b3eea7",
      "mic-wind.wasm.tapirmeta": "35ddbc4828ced2914b323c39879c068f"
     }
    }
@@ -10561,16 +10596,16 @@
   "tap/wind/rattle": {
    "flow": {
     "deps": {
-     "tap/wind/rattle.tapir.mlir": "5c95145db093c214bb9698ff8b271b06"
+     "tap/wind/rattle.tapir.mlir": "f1164fd602895714bacf94348886f54e"
     },
     "key": "d7a971a8281dc61174090ab63b381584",
     "outputs": {
-     "compiler_flow.json.gz": "b6e194789965c019a235ddd7e5dd9229"
+     "compiler_flow.json.gz": "856e9a86202d2539860e8ea6c517eb7a"
     }
    },
    "mca": {
     "deps": {
-     "tap/wind/rattle.tapir.mlir": "5c95145db093c214bb9698ff8b271b06"
+     "tap/wind/rattle.tapir.mlir": "f1164fd602895714bacf94348886f54e"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10583,12 +10618,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/wind/rattle.tapir.mlir": "5c95145db093c214bb9698ff8b271b06"
+     "tap/wind/rattle.tapir.mlir": "f1164fd602895714bacf94348886f54e"
     },
     "key": "ee963c16fa4b80dbcf890ecb9b419b47",
     "outputs": {
      "rattle.wasm": "27f98f5bc5b93742942917941074118e",
-     "rattle.wasm.tapirdebug.json": "e0d0049f51104df5321fe44f9753118c",
+     "rattle.wasm.tapirdebug.json": "601bfcae3021b42313d8520e3049ad8f",
      "rattle.wasm.tapirmeta": "f2073adeed4488360b77c61e19ba7d8f"
     }
    }
@@ -10596,16 +10631,16 @@
   "tap/wind/storm": {
    "flow": {
     "deps": {
-     "tap/wind/storm.tapir.mlir": "0eebf06adcca693a26cfe878384173b0"
+     "tap/wind/storm.tapir.mlir": "79e0616791726f88ce29a8b4a3b1fead"
     },
     "key": "76d23ee0a94f95d7ce816637ff00041f",
     "outputs": {
-     "compiler_flow.json.gz": "1e95e91818ec1fd80a7ae95c9d4d22c8"
+     "compiler_flow.json.gz": "b2d4768a0e69890b8dc61ab3b0373aaa"
     }
    },
    "mca": {
     "deps": {
-     "tap/wind/storm.tapir.mlir": "0eebf06adcca693a26cfe878384173b0"
+     "tap/wind/storm.tapir.mlir": "79e0616791726f88ce29a8b4a3b1fead"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10618,12 +10653,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/wind/storm.tapir.mlir": "0eebf06adcca693a26cfe878384173b0"
+     "tap/wind/storm.tapir.mlir": "79e0616791726f88ce29a8b4a3b1fead"
     },
     "key": "52435c4750d9e34849e5c79c6519a93b",
     "outputs": {
      "storm.wasm": "ea8e2949b4250e9320c0f76a65bb040c",
-     "storm.wasm.tapirdebug.json": "a1ee68c3bcc56256f6231035799af77e",
+     "storm.wasm.tapirdebug.json": "86e3da1ec2a0547a34db308fb64222cc",
      "storm.wasm.tapirmeta": "eb7b888653f94473a60ebfd3766274cd"
     }
    }
@@ -10631,16 +10666,16 @@
   "tap/wind/wind": {
    "flow": {
     "deps": {
-     "tap/wind/wind.tapir.mlir": "131b3c9285abf0aeda2a662fb3201c33"
+     "tap/wind/wind.tapir.mlir": "49c9c5f4d7e83b4d5a0a6a5b458bf1b6"
     },
     "key": "7a4e5c32ae5298072375bf4b66a6d152",
     "outputs": {
-     "compiler_flow.json.gz": "493c35b1fcf7b5f6bdd79112dccddb22"
+     "compiler_flow.json.gz": "68d9f2503239739a3c28bfbf23f819a1"
     }
    },
    "mca": {
     "deps": {
-     "tap/wind/wind.tapir.mlir": "131b3c9285abf0aeda2a662fb3201c33"
+     "tap/wind/wind.tapir.mlir": "49c9c5f4d7e83b4d5a0a6a5b458bf1b6"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10653,12 +10688,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/wind/wind.tapir.mlir": "131b3c9285abf0aeda2a662fb3201c33"
+     "tap/wind/wind.tapir.mlir": "49c9c5f4d7e83b4d5a0a6a5b458bf1b6"
     },
     "key": "ba72183ccc14a19f8cdccdf5e3ab956b",
     "outputs": {
      "wind.wasm": "02a14f8fc445b5b2268ad40ed8b81542",
-     "wind.wasm.tapirdebug.json": "ecf577b2436a3ac94bd8f14de366f72f",
+     "wind.wasm.tapirdebug.json": "49332cb4d0c17cf3872f1855c5641151",
      "wind.wasm.tapirmeta": "8c9d3547f66ade7a5f95d2fb43c19c21"
     }
    }
@@ -10666,16 +10701,16 @@
   "tap/wind/wind-harp": {
    "flow": {
     "deps": {
-     "tap/wind/wind-harp.tapir.mlir": "49914a3b1a92ce2559a7732787ff531b"
+     "tap/wind/wind-harp.tapir.mlir": "bd54f5365dd9dd6af1af10c8481c61fd"
     },
     "key": "87d8ae9f9c07704e09aedda5048eadc6",
     "outputs": {
-     "compiler_flow.json.gz": "233aa39c199ddf36cc2c887e4d6b0fd2"
+     "compiler_flow.json.gz": "758fb7040493eb3b297a29011787a2df"
     }
    },
    "mca": {
     "deps": {
-     "tap/wind/wind-harp.tapir.mlir": "49914a3b1a92ce2559a7732787ff531b"
+     "tap/wind/wind-harp.tapir.mlir": "bd54f5365dd9dd6af1af10c8481c61fd"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10688,12 +10723,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/wind/wind-harp.tapir.mlir": "49914a3b1a92ce2559a7732787ff531b"
+     "tap/wind/wind-harp.tapir.mlir": "bd54f5365dd9dd6af1af10c8481c61fd"
     },
     "key": "f8d66f5a719eb097170ca2ea3d2c1ae0",
     "outputs": {
      "wind-harp.wasm": "8ab1234b5ecebb4336106fcfcd0d8203",
-     "wind-harp.wasm.tapirdebug.json": "60e9bf5498b6e36362acb1b4b02e4e62",
+     "wind-harp.wasm.tapirdebug.json": "4a1ab8957d8094601be9a70581e77c1f",
      "wind-harp.wasm.tapirmeta": "5d206442b72608b02e9f059252ba9aec"
     }
    }
@@ -10701,16 +10736,16 @@
   "tap/woodwinds/breath": {
    "flow": {
     "deps": {
-     "tap/woodwinds/breath.tapir.mlir": "3c7fd7ea7543ecc64bb7cbb6f0ebe292"
+     "tap/woodwinds/breath.tapir.mlir": "cecb497033196b22f931158e9d35b452"
     },
     "key": "3705fd058c76d0ba2bbb30bc0d6574f2",
     "outputs": {
-     "compiler_flow.json.gz": "afbcf7dc84fab88808baa156a4593c28"
+     "compiler_flow.json.gz": "878985126dff98742c50911f74d5d612"
     }
    },
    "mca": {
     "deps": {
-     "tap/woodwinds/breath.tapir.mlir": "3c7fd7ea7543ecc64bb7cbb6f0ebe292"
+     "tap/woodwinds/breath.tapir.mlir": "cecb497033196b22f931158e9d35b452"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10723,12 +10758,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/woodwinds/breath.tapir.mlir": "3c7fd7ea7543ecc64bb7cbb6f0ebe292"
+     "tap/woodwinds/breath.tapir.mlir": "cecb497033196b22f931158e9d35b452"
     },
     "key": "5a528c740ea2256b090fcea50062dcc1",
     "outputs": {
      "breath.wasm": "2c28d778d1468a9eaedaff4477a36bc6",
-     "breath.wasm.tapirdebug.json": "924803c11553de6a07f0711ff19139c7",
+     "breath.wasm.tapirdebug.json": "56d89472aa4772f266c5e39daba2ea4e",
      "breath.wasm.tapirmeta": "131f407674e68c6e0f9728bcd673b01e"
     }
    }
@@ -10736,16 +10771,16 @@
   "tap/woodwinds/clarinet": {
    "flow": {
     "deps": {
-     "tap/woodwinds/clarinet.tapir.mlir": "6ac0a99c22118ae6864d3541dc8282c9"
+     "tap/woodwinds/clarinet.tapir.mlir": "d6a0ee882626e5c4fbb0ce2b94e28234"
     },
     "key": "e595f3e0f86d908cad741742f4a2c531",
     "outputs": {
-     "compiler_flow.json.gz": "aad37176663a1b82db2ae0a5e1f05210"
+     "compiler_flow.json.gz": "ea19658917a5817ee3b0f9afd7efe038"
     }
    },
    "mca": {
     "deps": {
-     "tap/woodwinds/clarinet.tapir.mlir": "6ac0a99c22118ae6864d3541dc8282c9"
+     "tap/woodwinds/clarinet.tapir.mlir": "d6a0ee882626e5c4fbb0ce2b94e28234"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10758,12 +10793,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/woodwinds/clarinet.tapir.mlir": "6ac0a99c22118ae6864d3541dc8282c9"
+     "tap/woodwinds/clarinet.tapir.mlir": "d6a0ee882626e5c4fbb0ce2b94e28234"
     },
     "key": "3234dd7d47cc0f6d1dfe4f8a2ba68455",
     "outputs": {
      "clarinet.wasm": "5216b6e86ff5e5effe08f30296acdaa1",
-     "clarinet.wasm.tapirdebug.json": "466cf44130a0c3733e972aea14ed8c6d",
+     "clarinet.wasm.tapirdebug.json": "56f92ef5aa168f1f65908829f2b2527c",
      "clarinet.wasm.tapirmeta": "6d307d7f06983f0845be687beba43a1a"
     }
    }
@@ -10771,16 +10806,16 @@
   "tap/woodwinds/flute": {
    "flow": {
     "deps": {
-     "tap/woodwinds/flute.tapir.mlir": "d4aea0e10411663da0298b8231759cca"
+     "tap/woodwinds/flute.tapir.mlir": "8beaf2ac80acdff8b78276c137d0f943"
     },
     "key": "5ea2a31004d330b70e209239324006f2",
     "outputs": {
-     "compiler_flow.json.gz": "bab1e424e1379fef0454d1b161f6ad44"
+     "compiler_flow.json.gz": "79363acd0a8bdb0c09a6c0817b298498"
     }
    },
    "mca": {
     "deps": {
-     "tap/woodwinds/flute.tapir.mlir": "d4aea0e10411663da0298b8231759cca"
+     "tap/woodwinds/flute.tapir.mlir": "8beaf2ac80acdff8b78276c137d0f943"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10793,12 +10828,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/woodwinds/flute.tapir.mlir": "d4aea0e10411663da0298b8231759cca"
+     "tap/woodwinds/flute.tapir.mlir": "8beaf2ac80acdff8b78276c137d0f943"
     },
     "key": "af931c7bef5f25a0118ff31f406f564b",
     "outputs": {
      "flute.wasm": "623e63baa9ccc82148b117a861d962f2",
-     "flute.wasm.tapirdebug.json": "764b8adf733fb3c44a6a99de2f6ac7ee",
+     "flute.wasm.tapirdebug.json": "fa3cb1b2b1e5871941f5327f47e209c8",
      "flute.wasm.tapirmeta": "f283900aedb1476d1837e6e26bb8f50a"
     }
    }
@@ -10806,16 +10841,16 @@
   "tap/woodwinds/measure/probe": {
    "flow": {
     "deps": {
-     "tap/woodwinds/measure/probe.tapir.mlir": "5988e75e4f85c99642f1055dd7d33cb1"
+     "tap/woodwinds/measure/probe.tapir.mlir": "a92b3a098e680850853f844e50848d61"
     },
     "key": "a7469ca242fec1992462e78263f58ec3",
     "outputs": {
-     "compiler_flow.json.gz": "00e96c990ce96dfec68decfcad9d8eee"
+     "compiler_flow.json.gz": "2ffdf44c23e3ee19c7c842e86b907965"
     }
    },
    "mca": {
     "deps": {
-     "tap/woodwinds/measure/probe.tapir.mlir": "5988e75e4f85c99642f1055dd7d33cb1"
+     "tap/woodwinds/measure/probe.tapir.mlir": "a92b3a098e680850853f844e50848d61"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10828,7 +10863,7 @@
    },
    "wasm": {
     "deps": {
-     "tap/woodwinds/measure/probe.tapir.mlir": "5988e75e4f85c99642f1055dd7d33cb1",
+     "tap/woodwinds/measure/probe.tapir.mlir": "a92b3a098e680850853f844e50848d61",
      "visualizers/loudness-history.tapir.mlir": "ba34f31058750121c47492b9351db934",
      "visualizers/loudness-meter.tapir.mlir": "394ee043691837c4a609a939268d9e2e",
      "visualizers/oscilloscope.tapir.mlir": "42e2d3e679d093abb51d91dd6f718d3f"
@@ -10836,7 +10871,7 @@
     "key": "95ec8d6a52bd23cb9cdd76018337f957",
     "outputs": {
      "probe.wasm": "e6b93d61eb3453feb50bb5d6e6d2ea7e",
-     "probe.wasm.tapirdebug.json": "cd03bcf7678dc95197d383a9c17f0aa3",
+     "probe.wasm.tapirdebug.json": "95cd03b4cf211b54dff176c53a2dd0ab",
      "probe.wasm.tapirmeta": "5e12aff51b30f668d590f5cc48e6a48f"
     }
    }
@@ -10844,16 +10879,16 @@
   "tap/woodwinds/oboe": {
    "flow": {
     "deps": {
-     "tap/woodwinds/oboe.tapir.mlir": "06272f66a0997d6b4eb959ba3acb1296"
+     "tap/woodwinds/oboe.tapir.mlir": "c9b0d712f3968838721a0da1df6f5ded"
     },
     "key": "8d3df0bea3be9426fc39a2238bc1fcb2",
     "outputs": {
-     "compiler_flow.json.gz": "3ad9aca2c12e1e1a2f00850134bbda82"
+     "compiler_flow.json.gz": "bc8bf49d1e9432eba26bdfd4d3012438"
     }
    },
    "mca": {
     "deps": {
-     "tap/woodwinds/oboe.tapir.mlir": "06272f66a0997d6b4eb959ba3acb1296"
+     "tap/woodwinds/oboe.tapir.mlir": "c9b0d712f3968838721a0da1df6f5ded"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10866,12 +10901,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/woodwinds/oboe.tapir.mlir": "06272f66a0997d6b4eb959ba3acb1296"
+     "tap/woodwinds/oboe.tapir.mlir": "c9b0d712f3968838721a0da1df6f5ded"
     },
     "key": "aff54387e7141298d63d9e1374c77fe7",
     "outputs": {
      "oboe.wasm": "8eb02333e3c0a00a70ec0127590d36e0",
-     "oboe.wasm.tapirdebug.json": "ab27229d06786956906790870c57ff1f",
+     "oboe.wasm.tapirdebug.json": "f0a25d67fe3c803d8e16b34f3d5516d1",
      "oboe.wasm.tapirmeta": "58666b1d7abe82547adecbf3783c6a4e"
     }
    }
@@ -10879,16 +10914,16 @@
   "tap/woodwinds/recorder": {
    "flow": {
     "deps": {
-     "tap/woodwinds/recorder.tapir.mlir": "79a9ea0ca444b8357a7f3519eee05160"
+     "tap/woodwinds/recorder.tapir.mlir": "f535f9fa77ff27459afc56bef22ff0b4"
     },
     "key": "a3afb6c047d154dfc2e5cfb994d1ec7b",
     "outputs": {
-     "compiler_flow.json.gz": "9aa5ba74678021bf9aa15f3e60742eea"
+     "compiler_flow.json.gz": "32c7e3cca170aef8191f9512af640b9b"
     }
    },
    "mca": {
     "deps": {
-     "tap/woodwinds/recorder.tapir.mlir": "79a9ea0ca444b8357a7f3519eee05160"
+     "tap/woodwinds/recorder.tapir.mlir": "f535f9fa77ff27459afc56bef22ff0b4"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10901,12 +10936,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/woodwinds/recorder.tapir.mlir": "79a9ea0ca444b8357a7f3519eee05160"
+     "tap/woodwinds/recorder.tapir.mlir": "f535f9fa77ff27459afc56bef22ff0b4"
     },
     "key": "2b7b03b5f5ed8a73e4670aab427a49ae",
     "outputs": {
      "recorder.wasm": "7a681f34f838928f549a4c6037e13efd",
-     "recorder.wasm.tapirdebug.json": "f75db7b7dc374e9824a77beb086bba48",
+     "recorder.wasm.tapirdebug.json": "a5f5d1dc2db2ce7870d82017c43638e8",
      "recorder.wasm.tapirmeta": "885810156267efdc751e2b6f3eb947eb"
     }
    }
@@ -10914,16 +10949,16 @@
   "tap/woodwinds/saxophone": {
    "flow": {
     "deps": {
-     "tap/woodwinds/saxophone.tapir.mlir": "4c3cca7e73bb39518750cc38af439517"
+     "tap/woodwinds/saxophone.tapir.mlir": "86a37463c355347d368bf41daab52135"
     },
     "key": "80d1d449e47678495e49a65127610fed",
     "outputs": {
-     "compiler_flow.json.gz": "17401a46a5c2699a91354d3e66e406d2"
+     "compiler_flow.json.gz": "4aee6be42c5c5b23e9866a9d834982e2"
     }
    },
    "mca": {
     "deps": {
-     "tap/woodwinds/saxophone.tapir.mlir": "4c3cca7e73bb39518750cc38af439517"
+     "tap/woodwinds/saxophone.tapir.mlir": "86a37463c355347d368bf41daab52135"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10936,12 +10971,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/woodwinds/saxophone.tapir.mlir": "4c3cca7e73bb39518750cc38af439517"
+     "tap/woodwinds/saxophone.tapir.mlir": "86a37463c355347d368bf41daab52135"
     },
     "key": "392de465a6942a620cf48baa868663f4",
     "outputs": {
      "saxophone.wasm": "2c7ad4fff77c5558cbf8e37b3378c5d1",
-     "saxophone.wasm.tapirdebug.json": "f2e4b282708d245d82f78aa6d67bba12",
+     "saxophone.wasm.tapirdebug.json": "edfc6020e0d242fbcaf3c6e59016e7cf",
      "saxophone.wasm.tapirmeta": "4c8638f06a5f93b307cc3437ca0514ef"
     }
    }
@@ -10949,16 +10984,16 @@
   "tap/woodwinds/slide-whistle": {
    "flow": {
     "deps": {
-     "tap/woodwinds/slide-whistle.tapir.mlir": "02eef633ed47c18d92f0abf053dbb872"
+     "tap/woodwinds/slide-whistle.tapir.mlir": "0b8dc0b9946f1f5daef076bca3a3ba9c"
     },
     "key": "e8a3ec6ebfa0bfa5e984ca17c0a06bad",
     "outputs": {
-     "compiler_flow.json.gz": "4264b808c6cee503a93fa2a5bf664514"
+     "compiler_flow.json.gz": "43217c321d433fa03218470aa1803c82"
     }
    },
    "mca": {
     "deps": {
-     "tap/woodwinds/slide-whistle.tapir.mlir": "02eef633ed47c18d92f0abf053dbb872"
+     "tap/woodwinds/slide-whistle.tapir.mlir": "0b8dc0b9946f1f5daef076bca3a3ba9c"
     },
     "key": "978cad27dfe24649feeadc54b7544742",
     "outputs": {
@@ -10971,12 +11006,12 @@
    },
    "wasm": {
     "deps": {
-     "tap/woodwinds/slide-whistle.tapir.mlir": "02eef633ed47c18d92f0abf053dbb872"
+     "tap/woodwinds/slide-whistle.tapir.mlir": "0b8dc0b9946f1f5daef076bca3a3ba9c"
     },
     "key": "43153e7bb4e33577bc5fd95ce1d50997",
     "outputs": {
      "slide-whistle.wasm": "bd2be9fab8e76b69ca360cc7da5ea7ad",
-     "slide-whistle.wasm.tapirdebug.json": "18837a08741804aa9c36ed0443002f53",
+     "slide-whistle.wasm.tapirdebug.json": "20da17f19194501989a97582ae50d1d2",
      "slide-whistle.wasm.tapirmeta": "8562b37206d5c9b21b54b9237de3a8f1"
     }
    }

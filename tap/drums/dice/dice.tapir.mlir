@@ -5649,71 +5649,71 @@ module {
       %st634 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n617" slot = 0 lines = 1 : index -> f32
       %st684 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n524" slot = 0 lines = 1 : index -> f32
       %st691 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n538" slot = 0 lines = 1 : index -> f32
-      %st732 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n827" slot = 0 lines = 1 : index -> f32
-      %st734 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n856" slot = 0 lines = 1 : index -> f32
-      %st745 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n744" slot = 0 lines = 1 : index -> f32
-      %st750 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n747" slot = 0 lines = 1 : index -> f32
+      %st732 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n813" slot = 0 lines = 1 : index -> f32
+      %st734 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n828" slot = 0 lines = 1 : index -> f32
+      %st745 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n730" slot = 0 lines = 1 : index -> f32
+      %st750 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n733" slot = 0 lines = 1 : index -> f32
       %st757 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n728" slot = 0 lines = 1 : index -> f32
-      %st759 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n757" slot = 0 lines = 1 : index -> f32
-      %st765 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n846" slot = 0 lines = 1 : index -> f32
-      %st771 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n942" slot = 0 lines = 1 : index -> f32
-      %st776 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n945" slot = 0 lines = 1 : index -> f32
+      %st759 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n743" slot = 0 lines = 1 : index -> f32
+      %st765 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n818" slot = 0 lines = 1 : index -> f32
+      %st771 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n900" slot = 0 lines = 1 : index -> f32
+      %st776 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n903" slot = 0 lines = 1 : index -> f32
       %st902 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n585" slot = 0 lines = 1 : index -> f32
-      %st948 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1269" slot = 0 lines = 1 : index -> f32
-      %st1007 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1272" slot = 0 lines = 1 : index -> f32
-      %st1037 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1406" slot = 0 lines = 1 : index -> f32
-      %st1041 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1409" slot = 0 lines = 1 : index -> f32
-      %st1046 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1371" slot = 0 lines = 1 : index -> f32
-      %st1049 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1418" slot = 0 lines = 1 : index -> f32
-      %st1174 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1012" slot = 0 lines = 1 : index -> f32
-      %st1181 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1026" slot = 0 lines = 1 : index -> f32
-      %st1310 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1076" slot = 0 lines = 1 : index -> f32
-      %st1324 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1098" slot = 0 lines = 1 : index -> f32
+      %st948 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1214" slot = 0 lines = 1 : index -> f32
+      %st1007 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1217" slot = 0 lines = 1 : index -> f32
+      %st1037 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1338" slot = 0 lines = 1 : index -> f32
+      %st1041 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1341" slot = 0 lines = 1 : index -> f32
+      %st1046 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1316" slot = 0 lines = 1 : index -> f32
+      %st1049 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1350" slot = 0 lines = 1 : index -> f32
+      %st1174 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n970" slot = 0 lines = 1 : index -> f32
+      %st1181 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n984" slot = 0 lines = 1 : index -> f32
+      %st1310 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1034" slot = 0 lines = 1 : index -> f32
+      %st1324 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1056" slot = 0 lines = 1 : index -> f32
       %c1326 = arith.constant 0.0 : f32
       %v1325 = arith.cmpf une, %st1324, %c1326 : f32
-      %st1330 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1102" slot = 0 lines = 1 : index -> f32
-      %st1335 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1109" slot = 0 lines = 1 : index -> f32
-      %st1466 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1066" slot = 0 lines = 1 : index -> f32
-      %st1494 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1922" slot = 0 lines = 1 : index -> f32
-      %st1498 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1928" slot = 0 lines = 1 : index -> f32
-      %st1501 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1931" slot = 0 lines = 1 : index -> f32
-      %st1506 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1938" slot = 0 lines = 1 : index -> f32
-      %st1610 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1613" slot = 0 lines = 1 : index -> f32
-      %st1619 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1627" slot = 0 lines = 1 : index -> f32
-      %st1627 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1642" slot = 0 lines = 1 : index -> f32
-      %st1635 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1657" slot = 0 lines = 1 : index -> f32
-      %st1643 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1672" slot = 0 lines = 1 : index -> f32
-      %st1651 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1687" slot = 0 lines = 1 : index -> f32
-      %st1657 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1696" slot = 0 lines = 1 : index -> f32
-      %st1666 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1715" slot = 0 lines = 1 : index -> f32
-      %st1678 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1575" slot = 0 lines = 1 : index -> f32
-      %st1718 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1481" slot = 0 lines = 1 : index -> f32
+      %st1330 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1060" slot = 0 lines = 1 : index -> f32
+      %st1335 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1067" slot = 0 lines = 1 : index -> f32
+      %st1466 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1024" slot = 0 lines = 1 : index -> f32
+      %st1494 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1840" slot = 0 lines = 1 : index -> f32
+      %st1498 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1846" slot = 0 lines = 1 : index -> f32
+      %st1501 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1849" slot = 0 lines = 1 : index -> f32
+      %st1506 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1856" slot = 0 lines = 1 : index -> f32
+      %st1610 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1531" slot = 0 lines = 1 : index -> f32
+      %st1619 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1545" slot = 0 lines = 1 : index -> f32
+      %st1627 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1560" slot = 0 lines = 1 : index -> f32
+      %st1635 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1575" slot = 0 lines = 1 : index -> f32
+      %st1643 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1590" slot = 0 lines = 1 : index -> f32
+      %st1651 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1605" slot = 0 lines = 1 : index -> f32
+      %st1657 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1614" slot = 0 lines = 1 : index -> f32
+      %st1666 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1633" slot = 0 lines = 1 : index -> f32
+      %st1678 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1493" slot = 0 lines = 1 : index -> f32
+      %st1718 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1413" slot = 0 lines = 1 : index -> f32
       %c1720 = arith.constant 0.0 : f32
       %v1719 = arith.cmpf une, %st1718, %c1720 : f32
-      %st1724 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1485" slot = 0 lines = 1 : index -> f32
-      %st1729 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1492" slot = 0 lines = 1 : index -> f32
-      %st1765 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1578" slot = 0 lines = 1 : index -> f32
+      %st1724 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1417" slot = 0 lines = 1 : index -> f32
+      %st1729 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1424" slot = 0 lines = 1 : index -> f32
+      %st1765 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1496" slot = 0 lines = 1 : index -> f32
       %st1783 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n96" slot = 0 lines = 1 : index -> f32
-      %st1807 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n825" slot = 0 lines = 1 : index -> f32
-      %st1812 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n843" slot = 0 lines = 1 : index -> f32
-      %st1820 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n854" slot = 0 lines = 1 : index -> f32
-      %st1825 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n755" slot = 0 lines = 1 : index -> f32
+      %st1807 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n811" slot = 0 lines = 1 : index -> f32
+      %st1812 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n815" slot = 0 lines = 1 : index -> f32
+      %st1820 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n826" slot = 0 lines = 1 : index -> f32
+      %st1825 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n741" slot = 0 lines = 1 : index -> f32
       %st1830 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n726" slot = 0 lines = 1 : index -> f32
-      %st1835 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n953" slot = 0 lines = 1 : index -> f32
-      %st1840 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n926" slot = 0 lines = 1 : index -> f32
-      %st1842 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n955" slot = 0 lines = 1 : index -> f32
-      %st1850 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n924" slot = 0 lines = 1 : index -> f32
-      %st1855 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1279" slot = 0 lines = 1 : index -> f32
-      %st1860 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1234" slot = 0 lines = 1 : index -> f32
-      %st1863 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1281" slot = 0 lines = 1 : index -> f32
-      %st1869 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1232" slot = 0 lines = 1 : index -> f32
-      %st1874 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1416" slot = 0 lines = 1 : index -> f32
-      %st1879 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1369" slot = 0 lines = 1 : index -> f32
-      %st1883 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1914" slot = 0 lines = 1 : index -> f32
-      %st1898 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1586" slot = 0 lines = 1 : index -> f32
-      %st1904 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1559" slot = 0 lines = 1 : index -> f32
-      %st1906 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1588" slot = 0 lines = 1 : index -> f32
-      %st1914 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1557" slot = 0 lines = 1 : index -> f32
+      %st1835 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n911" slot = 0 lines = 1 : index -> f32
+      %st1840 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n898" slot = 0 lines = 1 : index -> f32
+      %st1842 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n913" slot = 0 lines = 1 : index -> f32
+      %st1850 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n896" slot = 0 lines = 1 : index -> f32
+      %st1855 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1224" slot = 0 lines = 1 : index -> f32
+      %st1860 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1192" slot = 0 lines = 1 : index -> f32
+      %st1863 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1226" slot = 0 lines = 1 : index -> f32
+      %st1869 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1190" slot = 0 lines = 1 : index -> f32
+      %st1874 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1348" slot = 0 lines = 1 : index -> f32
+      %st1879 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1314" slot = 0 lines = 1 : index -> f32
+      %st1883 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1832" slot = 0 lines = 1 : index -> f32
+      %st1898 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1504" slot = 0 lines = 1 : index -> f32
+      %st1904 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1491" slot = 0 lines = 1 : index -> f32
+      %st1906 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1506" slot = 0 lines = 1 : index -> f32
+      %st1914 = tapir.line_load %iz49 group = "tap.tap_dice.r0.n1489" slot = 0 lines = 1 : index -> f32
       %v48 = arith.addf %st50, %c52 : f32
       %v53 = math.floor %v48 : f32
       %v47 = arith.subf %v48, %v53 : f32
@@ -6801,67 +6801,67 @@ module {
       tapir.line_store %iz49, %v615 group = "tap.tap_dice.r0.n617" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz49, %v681 group = "tap.tap_dice.r0.n524" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz49, %v687 group = "tap.tap_dice.r0.n538" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1803 group = "tap.tap_dice.r0.n827" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1808 group = "tap.tap_dice.r0.n856" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1821 group = "tap.tap_dice.r0.n744" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1826 group = "tap.tap_dice.r0.n747" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1803 group = "tap.tap_dice.r0.n813" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1808 group = "tap.tap_dice.r0.n828" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1821 group = "tap.tap_dice.r0.n730" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1826 group = "tap.tap_dice.r0.n733" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz49, %v1826 group = "tap.tap_dice.r0.n728" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1821 group = "tap.tap_dice.r0.n757" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1803 group = "tap.tap_dice.r0.n846" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1831 group = "tap.tap_dice.r0.n942" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1836 group = "tap.tap_dice.r0.n945" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1821 group = "tap.tap_dice.r0.n743" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1803 group = "tap.tap_dice.r0.n818" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1831 group = "tap.tap_dice.r0.n900" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1836 group = "tap.tap_dice.r0.n903" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz49, %v798 group = "tap.tap_dice.r0.n585" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1851 group = "tap.tap_dice.r0.n1269" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1856 group = "tap.tap_dice.r0.n1272" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1870 group = "tap.tap_dice.r0.n1406" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1875 group = "tap.tap_dice.r0.n1409" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1875 group = "tap.tap_dice.r0.n1371" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1870 group = "tap.tap_dice.r0.n1418" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1061 group = "tap.tap_dice.r0.n1012" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1177 group = "tap.tap_dice.r0.n1026" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1193 group = "tap.tap_dice.r0.n1076" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1880 group = "tap.tap_dice.r0.n1098" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1316 group = "tap.tap_dice.r0.n1102" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1316 group = "tap.tap_dice.r0.n1109" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1371 group = "tap.tap_dice.r0.n1066" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1881 group = "tap.tap_dice.r0.n1922" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1492 group = "tap.tap_dice.r0.n1928" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1490 group = "tap.tap_dice.r0.n1931" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1490 group = "tap.tap_dice.r0.n1938" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1608 group = "tap.tap_dice.r0.n1613" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1617 group = "tap.tap_dice.r0.n1627" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1625 group = "tap.tap_dice.r0.n1642" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1633 group = "tap.tap_dice.r0.n1657" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1641 group = "tap.tap_dice.r0.n1672" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1649 group = "tap.tap_dice.r0.n1687" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1891 group = "tap.tap_dice.r0.n1696" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1664 group = "tap.tap_dice.r0.n1715" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1894 group = "tap.tap_dice.r0.n1575" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1899 group = "tap.tap_dice.r0.n1481" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1710 group = "tap.tap_dice.r0.n1485" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1710 group = "tap.tap_dice.r0.n1492" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1900 group = "tap.tap_dice.r0.n1578" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1851 group = "tap.tap_dice.r0.n1214" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1856 group = "tap.tap_dice.r0.n1217" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1870 group = "tap.tap_dice.r0.n1338" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1875 group = "tap.tap_dice.r0.n1341" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1875 group = "tap.tap_dice.r0.n1316" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1870 group = "tap.tap_dice.r0.n1350" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1061 group = "tap.tap_dice.r0.n970" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1177 group = "tap.tap_dice.r0.n984" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1193 group = "tap.tap_dice.r0.n1034" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1880 group = "tap.tap_dice.r0.n1056" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1316 group = "tap.tap_dice.r0.n1060" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1316 group = "tap.tap_dice.r0.n1067" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1371 group = "tap.tap_dice.r0.n1024" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1881 group = "tap.tap_dice.r0.n1840" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1492 group = "tap.tap_dice.r0.n1846" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1490 group = "tap.tap_dice.r0.n1849" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1490 group = "tap.tap_dice.r0.n1856" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1608 group = "tap.tap_dice.r0.n1531" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1617 group = "tap.tap_dice.r0.n1545" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1625 group = "tap.tap_dice.r0.n1560" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1633 group = "tap.tap_dice.r0.n1575" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1641 group = "tap.tap_dice.r0.n1590" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1649 group = "tap.tap_dice.r0.n1605" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1891 group = "tap.tap_dice.r0.n1614" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1664 group = "tap.tap_dice.r0.n1633" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1894 group = "tap.tap_dice.r0.n1493" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1899 group = "tap.tap_dice.r0.n1413" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1710 group = "tap.tap_dice.r0.n1417" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1710 group = "tap.tap_dice.r0.n1424" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1900 group = "tap.tap_dice.r0.n1496" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz49, %v1781 group = "tap.tap_dice.r0.n96" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1803 group = "tap.tap_dice.r0.n825" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1808 group = "tap.tap_dice.r0.n843" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1808 group = "tap.tap_dice.r0.n854" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1821 group = "tap.tap_dice.r0.n755" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1803 group = "tap.tap_dice.r0.n811" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1808 group = "tap.tap_dice.r0.n815" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1808 group = "tap.tap_dice.r0.n826" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1821 group = "tap.tap_dice.r0.n741" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz49, %v1826 group = "tap.tap_dice.r0.n726" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1831 group = "tap.tap_dice.r0.n953" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1836 group = "tap.tap_dice.r0.n926" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1831 group = "tap.tap_dice.r0.n955" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1836 group = "tap.tap_dice.r0.n924" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1851 group = "tap.tap_dice.r0.n1279" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1856 group = "tap.tap_dice.r0.n1234" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1851 group = "tap.tap_dice.r0.n1281" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1856 group = "tap.tap_dice.r0.n1232" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1870 group = "tap.tap_dice.r0.n1416" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1875 group = "tap.tap_dice.r0.n1369" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1881 group = "tap.tap_dice.r0.n1914" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1894 group = "tap.tap_dice.r0.n1586" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1900 group = "tap.tap_dice.r0.n1559" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1894 group = "tap.tap_dice.r0.n1588" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz49, %v1900 group = "tap.tap_dice.r0.n1557" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1831 group = "tap.tap_dice.r0.n911" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1836 group = "tap.tap_dice.r0.n898" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1831 group = "tap.tap_dice.r0.n913" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1836 group = "tap.tap_dice.r0.n896" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1851 group = "tap.tap_dice.r0.n1224" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1856 group = "tap.tap_dice.r0.n1192" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1851 group = "tap.tap_dice.r0.n1226" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1856 group = "tap.tap_dice.r0.n1190" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1870 group = "tap.tap_dice.r0.n1348" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1875 group = "tap.tap_dice.r0.n1314" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1881 group = "tap.tap_dice.r0.n1832" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1894 group = "tap.tap_dice.r0.n1504" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1900 group = "tap.tap_dice.r0.n1491" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1894 group = "tap.tap_dice.r0.n1506" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz49, %v1900 group = "tap.tap_dice.r0.n1489" slot = 0 lines = 1 : index, f32
       tapir.per_sample_yield %v24 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
     %c2166 = arith.constant 0.707106781 : f32
@@ -6910,72 +6910,72 @@ module {
       %st2294 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n617" slot = 0 lines = 1 : index -> f32
       %st2334 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n524" slot = 0 lines = 1 : index -> f32
       %st2337 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n538" slot = 0 lines = 1 : index -> f32
-      %st2350 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n827" slot = 0 lines = 1 : index -> f32
-      %st2352 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n856" slot = 0 lines = 1 : index -> f32
-      %st2360 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n744" slot = 0 lines = 1 : index -> f32
-      %st2363 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n747" slot = 0 lines = 1 : index -> f32
+      %st2350 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n813" slot = 0 lines = 1 : index -> f32
+      %st2352 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n828" slot = 0 lines = 1 : index -> f32
+      %st2360 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n730" slot = 0 lines = 1 : index -> f32
+      %st2363 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n733" slot = 0 lines = 1 : index -> f32
       %st2366 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n728" slot = 0 lines = 1 : index -> f32
-      %st2368 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n757" slot = 0 lines = 1 : index -> f32
-      %st2370 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n846" slot = 0 lines = 1 : index -> f32
-      %st2374 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n942" slot = 0 lines = 1 : index -> f32
-      %st2377 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n945" slot = 0 lines = 1 : index -> f32
+      %st2368 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n743" slot = 0 lines = 1 : index -> f32
+      %st2370 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n818" slot = 0 lines = 1 : index -> f32
+      %st2374 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n900" slot = 0 lines = 1 : index -> f32
+      %st2377 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n903" slot = 0 lines = 1 : index -> f32
       %st2464 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n585" slot = 0 lines = 1 : index -> f32
-      %st2479 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1269" slot = 0 lines = 1 : index -> f32
-      %st2490 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1272" slot = 0 lines = 1 : index -> f32
-      %st2494 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1406" slot = 0 lines = 1 : index -> f32
-      %st2497 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1409" slot = 0 lines = 1 : index -> f32
-      %st2500 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1371" slot = 0 lines = 1 : index -> f32
-      %st2502 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1418" slot = 0 lines = 1 : index -> f32
-      %st2592 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1012" slot = 0 lines = 1 : index -> f32
-      %st2595 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1026" slot = 0 lines = 1 : index -> f32
-      %st2683 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1076" slot = 0 lines = 1 : index -> f32
-      %st2693 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1098" slot = 0 lines = 1 : index -> f32
+      %st2479 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1214" slot = 0 lines = 1 : index -> f32
+      %st2490 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1217" slot = 0 lines = 1 : index -> f32
+      %st2494 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1338" slot = 0 lines = 1 : index -> f32
+      %st2497 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1341" slot = 0 lines = 1 : index -> f32
+      %st2500 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1316" slot = 0 lines = 1 : index -> f32
+      %st2502 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1350" slot = 0 lines = 1 : index -> f32
+      %st2592 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n970" slot = 0 lines = 1 : index -> f32
+      %st2595 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n984" slot = 0 lines = 1 : index -> f32
+      %st2683 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1034" slot = 0 lines = 1 : index -> f32
+      %st2693 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1056" slot = 0 lines = 1 : index -> f32
       %c2695 = arith.constant 0.0 : f32
       %v2694 = arith.cmpf une, %st2693, %c2695 : f32
-      %st2699 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1102" slot = 0 lines = 1 : index -> f32
-      %st2700 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1109" slot = 0 lines = 1 : index -> f32
-      %st2809 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1066" slot = 0 lines = 1 : index -> f32
-      %st2825 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1922" slot = 0 lines = 1 : index -> f32
-      %st2827 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1928" slot = 0 lines = 1 : index -> f32
-      %st2830 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1931" slot = 0 lines = 1 : index -> f32
-      %st2831 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1938" slot = 0 lines = 1 : index -> f32
-      %st2919 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1737" slot = 0 lines = 1 : index -> f32
-      %st2928 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1751" slot = 0 lines = 1 : index -> f32
-      %st2936 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1766" slot = 0 lines = 1 : index -> f32
-      %st2944 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1781" slot = 0 lines = 1 : index -> f32
-      %st2952 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1796" slot = 0 lines = 1 : index -> f32
-      %st2960 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1811" slot = 0 lines = 1 : index -> f32
-      %st2966 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1820" slot = 0 lines = 1 : index -> f32
-      %st2975 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1839" slot = 0 lines = 1 : index -> f32
-      %st2984 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1851" slot = 0 lines = 1 : index -> f32
+      %st2699 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1060" slot = 0 lines = 1 : index -> f32
+      %st2700 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1067" slot = 0 lines = 1 : index -> f32
+      %st2809 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1024" slot = 0 lines = 1 : index -> f32
+      %st2825 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1840" slot = 0 lines = 1 : index -> f32
+      %st2827 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1846" slot = 0 lines = 1 : index -> f32
+      %st2830 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1849" slot = 0 lines = 1 : index -> f32
+      %st2831 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1856" slot = 0 lines = 1 : index -> f32
+      %st2919 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1655" slot = 0 lines = 1 : index -> f32
+      %st2928 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1669" slot = 0 lines = 1 : index -> f32
+      %st2936 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1684" slot = 0 lines = 1 : index -> f32
+      %st2944 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1699" slot = 0 lines = 1 : index -> f32
+      %st2952 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1714" slot = 0 lines = 1 : index -> f32
+      %st2960 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1729" slot = 0 lines = 1 : index -> f32
+      %st2966 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1738" slot = 0 lines = 1 : index -> f32
+      %st2975 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1757" slot = 0 lines = 1 : index -> f32
+      %st2984 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1769" slot = 0 lines = 1 : index -> f32
       %st2987 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n96" slot = 0 lines = 1 : index -> f32
-      %st2997 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n825" slot = 0 lines = 1 : index -> f32
-      %st3002 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n843" slot = 0 lines = 1 : index -> f32
-      %st3004 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n854" slot = 0 lines = 1 : index -> f32
-      %st3007 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n755" slot = 0 lines = 1 : index -> f32
+      %st2997 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n811" slot = 0 lines = 1 : index -> f32
+      %st3002 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n815" slot = 0 lines = 1 : index -> f32
+      %st3004 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n826" slot = 0 lines = 1 : index -> f32
+      %st3007 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n741" slot = 0 lines = 1 : index -> f32
       %st3010 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n726" slot = 0 lines = 1 : index -> f32
-      %st3013 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n953" slot = 0 lines = 1 : index -> f32
-      %st3018 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n926" slot = 0 lines = 1 : index -> f32
-      %st3020 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n955" slot = 0 lines = 1 : index -> f32
-      %st3022 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n924" slot = 0 lines = 1 : index -> f32
-      %st3025 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1279" slot = 0 lines = 1 : index -> f32
-      %st3030 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1234" slot = 0 lines = 1 : index -> f32
-      %st3032 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1281" slot = 0 lines = 1 : index -> f32
-      %st3034 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1232" slot = 0 lines = 1 : index -> f32
-      %st3037 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1416" slot = 0 lines = 1 : index -> f32
-      %st3040 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1369" slot = 0 lines = 1 : index -> f32
-      %st3044 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1914" slot = 0 lines = 1 : index -> f32
-      %st3054 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1575" slot = 0 lines = 1 : index -> f32
-      %st3075 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1481" slot = 0 lines = 1 : index -> f32
+      %st3013 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n911" slot = 0 lines = 1 : index -> f32
+      %st3018 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n898" slot = 0 lines = 1 : index -> f32
+      %st3020 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n913" slot = 0 lines = 1 : index -> f32
+      %st3022 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n896" slot = 0 lines = 1 : index -> f32
+      %st3025 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1224" slot = 0 lines = 1 : index -> f32
+      %st3030 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1192" slot = 0 lines = 1 : index -> f32
+      %st3032 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1226" slot = 0 lines = 1 : index -> f32
+      %st3034 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1190" slot = 0 lines = 1 : index -> f32
+      %st3037 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1348" slot = 0 lines = 1 : index -> f32
+      %st3040 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1314" slot = 0 lines = 1 : index -> f32
+      %st3044 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1832" slot = 0 lines = 1 : index -> f32
+      %st3054 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1493" slot = 0 lines = 1 : index -> f32
+      %st3075 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1413" slot = 0 lines = 1 : index -> f32
       %c3077 = arith.constant 0.0 : f32
       %v3076 = arith.cmpf une, %st3075, %c3077 : f32
-      %st3081 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1485" slot = 0 lines = 1 : index -> f32
-      %st3082 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1492" slot = 0 lines = 1 : index -> f32
-      %st3114 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1578" slot = 0 lines = 1 : index -> f32
-      %st3117 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1586" slot = 0 lines = 1 : index -> f32
-      %st3123 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1559" slot = 0 lines = 1 : index -> f32
-      %st3125 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1588" slot = 0 lines = 1 : index -> f32
-      %st3127 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1557" slot = 0 lines = 1 : index -> f32
+      %st3081 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1417" slot = 0 lines = 1 : index -> f32
+      %st3082 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1424" slot = 0 lines = 1 : index -> f32
+      %st3114 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1496" slot = 0 lines = 1 : index -> f32
+      %st3117 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1504" slot = 0 lines = 1 : index -> f32
+      %st3123 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1491" slot = 0 lines = 1 : index -> f32
+      %st3125 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1506" slot = 0 lines = 1 : index -> f32
+      %st3127 = tapir.line_load %iz1941 group = "tap.tap_dice.r1.n1489" slot = 0 lines = 1 : index -> f32
       %v1940 = arith.addf %st1942, %c52 : f32
       %v1943 = math.floor %v1940 : f32
       %v1939 = arith.subf %v1940, %v1943 : f32
@@ -8063,68 +8063,68 @@ module {
       tapir.line_store %iz1941, %v2281 group = "tap.tap_dice.r1.n617" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz1941, %v2333 group = "tap.tap_dice.r1.n524" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz1941, %v2335 group = "tap.tap_dice.r1.n538" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2995 group = "tap.tap_dice.r1.n827" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2998 group = "tap.tap_dice.r1.n856" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3005 group = "tap.tap_dice.r1.n744" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3008 group = "tap.tap_dice.r1.n747" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2995 group = "tap.tap_dice.r1.n813" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2998 group = "tap.tap_dice.r1.n828" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3005 group = "tap.tap_dice.r1.n730" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3008 group = "tap.tap_dice.r1.n733" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz1941, %v3008 group = "tap.tap_dice.r1.n728" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3005 group = "tap.tap_dice.r1.n757" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2995 group = "tap.tap_dice.r1.n846" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3011 group = "tap.tap_dice.r1.n942" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3014 group = "tap.tap_dice.r1.n945" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3005 group = "tap.tap_dice.r1.n743" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2995 group = "tap.tap_dice.r1.n818" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3011 group = "tap.tap_dice.r1.n900" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3014 group = "tap.tap_dice.r1.n903" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz1941, %v2384 group = "tap.tap_dice.r1.n585" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3023 group = "tap.tap_dice.r1.n1269" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3026 group = "tap.tap_dice.r1.n1272" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3035 group = "tap.tap_dice.r1.n1406" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3038 group = "tap.tap_dice.r1.n1409" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3038 group = "tap.tap_dice.r1.n1371" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3035 group = "tap.tap_dice.r1.n1418" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2510 group = "tap.tap_dice.r1.n1012" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2593 group = "tap.tap_dice.r1.n1026" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2598 group = "tap.tap_dice.r1.n1076" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3041 group = "tap.tap_dice.r1.n1098" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2687 group = "tap.tap_dice.r1.n1102" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2687 group = "tap.tap_dice.r1.n1109" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2732 group = "tap.tap_dice.r1.n1066" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3042 group = "tap.tap_dice.r1.n1922" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2823 group = "tap.tap_dice.r1.n1928" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2821 group = "tap.tap_dice.r1.n1931" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2821 group = "tap.tap_dice.r1.n1938" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2917 group = "tap.tap_dice.r1.n1737" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2926 group = "tap.tap_dice.r1.n1751" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2934 group = "tap.tap_dice.r1.n1766" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2942 group = "tap.tap_dice.r1.n1781" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2950 group = "tap.tap_dice.r1.n1796" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2958 group = "tap.tap_dice.r1.n1811" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3048 group = "tap.tap_dice.r1.n1820" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2973 group = "tap.tap_dice.r1.n1839" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3051 group = "tap.tap_dice.r1.n1851" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3023 group = "tap.tap_dice.r1.n1214" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3026 group = "tap.tap_dice.r1.n1217" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3035 group = "tap.tap_dice.r1.n1338" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3038 group = "tap.tap_dice.r1.n1341" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3038 group = "tap.tap_dice.r1.n1316" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3035 group = "tap.tap_dice.r1.n1350" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2510 group = "tap.tap_dice.r1.n970" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2593 group = "tap.tap_dice.r1.n984" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2598 group = "tap.tap_dice.r1.n1034" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3041 group = "tap.tap_dice.r1.n1056" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2687 group = "tap.tap_dice.r1.n1060" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2687 group = "tap.tap_dice.r1.n1067" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2732 group = "tap.tap_dice.r1.n1024" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3042 group = "tap.tap_dice.r1.n1840" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2823 group = "tap.tap_dice.r1.n1846" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2821 group = "tap.tap_dice.r1.n1849" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2821 group = "tap.tap_dice.r1.n1856" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2917 group = "tap.tap_dice.r1.n1655" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2926 group = "tap.tap_dice.r1.n1669" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2934 group = "tap.tap_dice.r1.n1684" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2942 group = "tap.tap_dice.r1.n1699" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2950 group = "tap.tap_dice.r1.n1714" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2958 group = "tap.tap_dice.r1.n1729" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3048 group = "tap.tap_dice.r1.n1738" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2973 group = "tap.tap_dice.r1.n1757" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3051 group = "tap.tap_dice.r1.n1769" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz1941, %v2985 group = "tap.tap_dice.r1.n96" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2995 group = "tap.tap_dice.r1.n825" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2998 group = "tap.tap_dice.r1.n843" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v2998 group = "tap.tap_dice.r1.n854" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3005 group = "tap.tap_dice.r1.n755" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2995 group = "tap.tap_dice.r1.n811" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2998 group = "tap.tap_dice.r1.n815" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v2998 group = "tap.tap_dice.r1.n826" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3005 group = "tap.tap_dice.r1.n741" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz1941, %v3008 group = "tap.tap_dice.r1.n726" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3011 group = "tap.tap_dice.r1.n953" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3014 group = "tap.tap_dice.r1.n926" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3011 group = "tap.tap_dice.r1.n955" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3014 group = "tap.tap_dice.r1.n924" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3023 group = "tap.tap_dice.r1.n1279" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3026 group = "tap.tap_dice.r1.n1234" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3023 group = "tap.tap_dice.r1.n1281" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3026 group = "tap.tap_dice.r1.n1232" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3035 group = "tap.tap_dice.r1.n1416" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3038 group = "tap.tap_dice.r1.n1369" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3042 group = "tap.tap_dice.r1.n1914" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3115 group = "tap.tap_dice.r1.n1575" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3118 group = "tap.tap_dice.r1.n1481" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3069 group = "tap.tap_dice.r1.n1485" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3069 group = "tap.tap_dice.r1.n1492" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3119 group = "tap.tap_dice.r1.n1578" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3115 group = "tap.tap_dice.r1.n1586" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3119 group = "tap.tap_dice.r1.n1559" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3115 group = "tap.tap_dice.r1.n1588" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz1941, %v3119 group = "tap.tap_dice.r1.n1557" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3011 group = "tap.tap_dice.r1.n911" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3014 group = "tap.tap_dice.r1.n898" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3011 group = "tap.tap_dice.r1.n913" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3014 group = "tap.tap_dice.r1.n896" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3023 group = "tap.tap_dice.r1.n1224" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3026 group = "tap.tap_dice.r1.n1192" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3023 group = "tap.tap_dice.r1.n1226" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3026 group = "tap.tap_dice.r1.n1190" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3035 group = "tap.tap_dice.r1.n1348" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3038 group = "tap.tap_dice.r1.n1314" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3042 group = "tap.tap_dice.r1.n1832" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3115 group = "tap.tap_dice.r1.n1493" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3118 group = "tap.tap_dice.r1.n1413" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3069 group = "tap.tap_dice.r1.n1417" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3069 group = "tap.tap_dice.r1.n1424" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3119 group = "tap.tap_dice.r1.n1496" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3115 group = "tap.tap_dice.r1.n1504" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3119 group = "tap.tap_dice.r1.n1491" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3115 group = "tap.tap_dice.r1.n1506" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz1941, %v3119 group = "tap.tap_dice.r1.n1489" slot = 0 lines = 1 : index, f32
       tapir.per_sample_yield %v1916 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
     %bus3129 = tapir.channel_join %ps1915, %ps3128 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>
@@ -8651,15 +8651,15 @@ module {
       %st3641 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n144" slot = 0 lines = 1 : index -> f32
       %st3643 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n146" slot = 0 lines = 1 : index -> f32
       %st3657 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n67" slot = 0 lines = 1 : index -> f32
-      %st3731 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n1012" slot = 0 lines = 1 : index -> f32
-      %st3734 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n1026" slot = 0 lines = 1 : index -> f32
-      %st3822 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n1076" slot = 0 lines = 1 : index -> f32
-      %st3832 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n1098" slot = 0 lines = 1 : index -> f32
+      %st3731 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n970" slot = 0 lines = 1 : index -> f32
+      %st3734 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n984" slot = 0 lines = 1 : index -> f32
+      %st3822 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n1034" slot = 0 lines = 1 : index -> f32
+      %st3832 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n1056" slot = 0 lines = 1 : index -> f32
       %c3834 = arith.constant 0.0 : f32
       %v3833 = arith.cmpf une, %st3832, %c3834 : f32
-      %st3838 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n1102" slot = 0 lines = 1 : index -> f32
-      %st3839 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n1109" slot = 0 lines = 1 : index -> f32
-      %st3948 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n1066" slot = 0 lines = 1 : index -> f32
+      %st3838 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n1060" slot = 0 lines = 1 : index -> f32
+      %st3839 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n1067" slot = 0 lines = 1 : index -> f32
+      %st3948 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n1024" slot = 0 lines = 1 : index -> f32
       %st3951 = tapir.line_load %iz3630 group = "tap.tap_dice.r5.n96" slot = 0 lines = 1 : index -> f32
       %v3629 = arith.addf %st3631, %c52 : f32
       %v3632 = math.floor %v3629 : f32
@@ -8990,13 +8990,13 @@ module {
       tapir.line_store %iz3630, %v3624 group = "tap.tap_dice.r5.n144" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz3630, %c1794 group = "tap.tap_dice.r5.n146" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz3630, %v3956 group = "tap.tap_dice.r5.n67" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3630, %v3620 group = "tap.tap_dice.r5.n1012" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3630, %v3732 group = "tap.tap_dice.r5.n1026" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3630, %v3737 group = "tap.tap_dice.r5.n1076" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3630, %v3958 group = "tap.tap_dice.r5.n1098" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3630, %v3826 group = "tap.tap_dice.r5.n1102" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3630, %v3826 group = "tap.tap_dice.r5.n1109" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3630, %v3871 group = "tap.tap_dice.r5.n1066" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3630, %v3620 group = "tap.tap_dice.r5.n970" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3630, %v3732 group = "tap.tap_dice.r5.n984" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3630, %v3737 group = "tap.tap_dice.r5.n1034" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3630, %v3958 group = "tap.tap_dice.r5.n1056" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3630, %v3826 group = "tap.tap_dice.r5.n1060" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3630, %v3826 group = "tap.tap_dice.r5.n1067" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3630, %v3871 group = "tap.tap_dice.r5.n1024" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz3630, %v3949 group = "tap.tap_dice.r5.n96" slot = 0 lines = 1 : index, f32
       tapir.per_sample_yield %v3614 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)

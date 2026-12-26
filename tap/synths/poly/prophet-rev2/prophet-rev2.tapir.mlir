@@ -6288,16 +6288,16 @@ module {
         %v6230 = arith.cmpf ogt, %vc5180, %c6232 : f32
         %ps6270 = tapir.per_sample (%dz6269) states () {
         ^bb0(%x5_0: f32):
-          %st6240 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n6674" slot = 0 lines = 8 : index -> f32
-          %st6245 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n6679" slot = 0 lines = 8 : index -> f32
-          %st6250 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n6686" slot = 0 lines = 8 : index -> f32
-          %st6251 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n6692" slot = 0 lines = 8 : index -> f32
-          %st6254 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n6701" slot = 0 lines = 8 : index -> f32
-          %st6257 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n6702" slot = 0 lines = 8 : index -> f32
-          %st6261 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n6722" slot = 0 lines = 8 : index -> f32
-          %st6264 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n6723" slot = 0 lines = 8 : index -> f32
-          %st6266 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n6737" slot = 0 lines = 8 : index -> f32
-          %st6268 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n6738" slot = 0 lines = 8 : index -> f32
+          %st6240 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n5775" slot = 0 lines = 8 : index -> f32
+          %st6245 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n5780" slot = 0 lines = 8 : index -> f32
+          %st6250 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n5788" slot = 0 lines = 8 : index -> f32
+          %st6251 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n5794" slot = 0 lines = 8 : index -> f32
+          %st6254 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n5803" slot = 0 lines = 8 : index -> f32
+          %st6257 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n5804" slot = 0 lines = 8 : index -> f32
+          %st6261 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n5824" slot = 0 lines = 8 : index -> f32
+          %st6264 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n5825" slot = 0 lines = 8 : index -> f32
+          %st6266 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n5839" slot = 0 lines = 8 : index -> f32
+          %st6268 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r5.n5840" slot = 0 lines = 8 : index -> f32
           %v6238 = arith.cmpf une, %vc5175, %st6240 : f32
           %v6242 = arith.cmpf ogt, %vc5180, %c6095 : f32
           %v6244 = arith.cmpf ole, %st6245, %c6099 : f32
@@ -6321,16 +6321,16 @@ module {
           %v6265 = arith.subf %st6266, %v6267 : f32
           %v6258 = arith.select %v6259, %v6260, %v6265 : f32
           %v6234 = arith.select %v6235, %v6252, %v6258 : f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r5.n6674" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r5.n6679" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6234 group = "tap.tap_prophet_rev2.r5.n6686" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6236 group = "tap.tap_prophet_rev2.r5.n6692" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6234 group = "tap.tap_prophet_rev2.r5.n6701" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6234 group = "tap.tap_prophet_rev2.r5.n6702" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6234 group = "tap.tap_prophet_rev2.r5.n6722" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6234 group = "tap.tap_prophet_rev2.r5.n6723" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6234 group = "tap.tap_prophet_rev2.r5.n6737" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6234 group = "tap.tap_prophet_rev2.r5.n6738" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r5.n5775" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r5.n5780" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6234 group = "tap.tap_prophet_rev2.r5.n5788" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6236 group = "tap.tap_prophet_rev2.r5.n5794" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6234 group = "tap.tap_prophet_rev2.r5.n5803" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6234 group = "tap.tap_prophet_rev2.r5.n5804" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6234 group = "tap.tap_prophet_rev2.r5.n5824" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6234 group = "tap.tap_prophet_rev2.r5.n5825" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6234 group = "tap.tap_prophet_rev2.r5.n5839" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6234 group = "tap.tap_prophet_rev2.r5.n5840" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v6234 : f32
         } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         %pk6271 = tapir.peak %ps6270 : !tapir.audio<f32, 0, 1> -> f32
@@ -6347,17 +6347,17 @@ module {
         %c6296 = arith.constant 2.0 : f32
         %ps6298 = tapir.per_sample (%sel5310, %nz5413, %nz5454, %nz6011) states () {
         ^bb0(%x0_0: f32, %x0_1: f32, %x0_2: f32, %x0_3: f32):
-          %st5146 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5871" slot = 0 lines = 8 : index -> f32
-          %st5176 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5081" slot = 0 lines = 8 : index -> f32
-          %st5184 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5086" slot = 0 lines = 8 : index -> f32
-          %st5195 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5093" slot = 0 lines = 8 : index -> f32
-          %st5200 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5099" slot = 0 lines = 8 : index -> f32
-          %st5205 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5108" slot = 0 lines = 8 : index -> f32
-          %st5210 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5109" slot = 0 lines = 8 : index -> f32
-          %st5232 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5129" slot = 0 lines = 8 : index -> f32
-          %st5235 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5130" slot = 0 lines = 8 : index -> f32
-          %st5251 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5144" slot = 0 lines = 8 : index -> f32
-          %st5253 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5145" slot = 0 lines = 8 : index -> f32
+          %st5146 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5548" slot = 0 lines = 8 : index -> f32
+          %st5176 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5054" slot = 0 lines = 8 : index -> f32
+          %st5184 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5059" slot = 0 lines = 8 : index -> f32
+          %st5195 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5067" slot = 0 lines = 8 : index -> f32
+          %st5200 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5073" slot = 0 lines = 8 : index -> f32
+          %st5205 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5082" slot = 0 lines = 8 : index -> f32
+          %st5210 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5083" slot = 0 lines = 8 : index -> f32
+          %st5232 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5103" slot = 0 lines = 8 : index -> f32
+          %st5235 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5104" slot = 0 lines = 8 : index -> f32
+          %st5251 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5118" slot = 0 lines = 8 : index -> f32
+          %st5253 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5119" slot = 0 lines = 8 : index -> f32
           %st5273 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n4292" slot = 0 lines = 8 : index -> f32
           %st5292 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n4305" slot = 0 lines = 8 : index -> f32
           %st5384 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n4419" slot = 0 lines = 8 : index -> f32
@@ -6366,34 +6366,34 @@ module {
           %st5444 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n4332" slot = 0 lines = 8 : index -> f32
           %st5455 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n4340" slot = 0 lines = 8 : index -> f32
           %st5466 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n4440" slot = 0 lines = 8 : index -> f32
-          %st5680 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6218" slot = 0 lines = 8 : index -> f32
-          %st5685 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6381" slot = 0 lines = 8 : index -> f32
-          %st5690 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6460" slot = 0 lines = 8 : index -> f32
+          %st5680 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5572" slot = 0 lines = 8 : index -> f32
+          %st5685 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5580" slot = 0 lines = 8 : index -> f32
+          %st5690 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5588" slot = 0 lines = 8 : index -> f32
           %st5921 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n4847" slot = 0 lines = 8 : index -> f32
-          %st6032 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6468" slot = 0 lines = 8 : index -> f32
-          %st6035 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6471" slot = 0 lines = 8 : index -> f32
-          %st6037 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6474" slot = 0 lines = 8 : index -> f32
-          %st6038 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6477" slot = 0 lines = 8 : index -> f32
-          %st6060 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6495" slot = 0 lines = 8 : index -> f32
-          %st6061 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6497" slot = 0 lines = 8 : index -> f32
-          %st6074 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6513" slot = 0 lines = 8 : index -> f32
-          %st6075 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6518" slot = 0 lines = 8 : index -> f32
-          %st6076 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6523" slot = 0 lines = 8 : index -> f32
-          %st6077 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6528" slot = 0 lines = 8 : index -> f32
-          %st6090 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6674" slot = 0 lines = 8 : index -> f32
-          %st6097 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6679" slot = 0 lines = 8 : index -> f32
-          %st6108 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6686" slot = 0 lines = 8 : index -> f32
-          %st6113 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6692" slot = 0 lines = 8 : index -> f32
-          %st6118 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6701" slot = 0 lines = 8 : index -> f32
-          %st6123 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6702" slot = 0 lines = 8 : index -> f32
-          %st6145 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6722" slot = 0 lines = 8 : index -> f32
-          %st6148 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6723" slot = 0 lines = 8 : index -> f32
-          %st6164 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6737" slot = 0 lines = 8 : index -> f32
-          %st6166 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6738" slot = 0 lines = 8 : index -> f32
-          %st6282 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5869" slot = 0 lines = 8 : index -> f32
-          %st6287 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6216" slot = 0 lines = 8 : index -> f32
-          %st6292 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6379" slot = 0 lines = 8 : index -> f32
-          %st6297 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n6458" slot = 0 lines = 8 : index -> f32
+          %st6032 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5596" slot = 0 lines = 8 : index -> f32
+          %st6035 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5599" slot = 0 lines = 8 : index -> f32
+          %st6037 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5602" slot = 0 lines = 8 : index -> f32
+          %st6038 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5605" slot = 0 lines = 8 : index -> f32
+          %st6060 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5623" slot = 0 lines = 8 : index -> f32
+          %st6061 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5625" slot = 0 lines = 8 : index -> f32
+          %st6074 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5641" slot = 0 lines = 8 : index -> f32
+          %st6075 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5646" slot = 0 lines = 8 : index -> f32
+          %st6076 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5651" slot = 0 lines = 8 : index -> f32
+          %st6077 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5656" slot = 0 lines = 8 : index -> f32
+          %st6090 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5775" slot = 0 lines = 8 : index -> f32
+          %st6097 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5780" slot = 0 lines = 8 : index -> f32
+          %st6108 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5788" slot = 0 lines = 8 : index -> f32
+          %st6113 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5794" slot = 0 lines = 8 : index -> f32
+          %st6118 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5803" slot = 0 lines = 8 : index -> f32
+          %st6123 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5804" slot = 0 lines = 8 : index -> f32
+          %st6145 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5824" slot = 0 lines = 8 : index -> f32
+          %st6148 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5825" slot = 0 lines = 8 : index -> f32
+          %st6164 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5839" slot = 0 lines = 8 : index -> f32
+          %st6166 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5840" slot = 0 lines = 8 : index -> f32
+          %st6282 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5546" slot = 0 lines = 8 : index -> f32
+          %st6287 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5570" slot = 0 lines = 8 : index -> f32
+          %st6292 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5578" slot = 0 lines = 8 : index -> f32
+          %st6297 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r0.n5586" slot = 0 lines = 8 : index -> f32
           %v5173 = arith.cmpf une, %vc5175, %st5176 : f32
           %v5178 = arith.cmpf ogt, %vc5180, %c5182 : f32
           %v5183 = arith.cmpf ole, %st5184, %c5186 : f32
@@ -6822,17 +6822,17 @@ module {
           %v6288 = arith.subf %v6289, %st6292 : f32
           %v6294 = arith.mulf %v5689, %c6296 : f32
           %v6293 = arith.subf %v6294, %st6297 : f32
-          tapir.line_store %vi5136, %v6278 group = "tap.tap_prophet_rev2.r0.n5871" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r0.n5081" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r0.n5086" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5169 group = "tap.tap_prophet_rev2.r0.n5093" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5171 group = "tap.tap_prophet_rev2.r0.n5099" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5169 group = "tap.tap_prophet_rev2.r0.n5108" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5169 group = "tap.tap_prophet_rev2.r0.n5109" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5169 group = "tap.tap_prophet_rev2.r0.n5129" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5169 group = "tap.tap_prophet_rev2.r0.n5130" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5169 group = "tap.tap_prophet_rev2.r0.n5144" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v5169 group = "tap.tap_prophet_rev2.r0.n5145" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6278 group = "tap.tap_prophet_rev2.r0.n5548" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r0.n5054" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r0.n5059" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5169 group = "tap.tap_prophet_rev2.r0.n5067" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5171 group = "tap.tap_prophet_rev2.r0.n5073" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5169 group = "tap.tap_prophet_rev2.r0.n5082" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5169 group = "tap.tap_prophet_rev2.r0.n5083" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5169 group = "tap.tap_prophet_rev2.r0.n5103" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5169 group = "tap.tap_prophet_rev2.r0.n5104" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5169 group = "tap.tap_prophet_rev2.r0.n5118" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v5169 group = "tap.tap_prophet_rev2.r0.n5119" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v5272 group = "tap.tap_prophet_rev2.r0.n4292" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v5272 group = "tap.tap_prophet_rev2.r0.n4305" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v5382 group = "tap.tap_prophet_rev2.r0.n4419" slot = 0 lines = 8 : index, f32
@@ -6841,34 +6841,34 @@ module {
           tapir.line_store %vi5136, %v5443 group = "tap.tap_prophet_rev2.r0.n4332" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v5443 group = "tap.tap_prophet_rev2.r0.n4340" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v5377 group = "tap.tap_prophet_rev2.r0.n4440" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6283 group = "tap.tap_prophet_rev2.r0.n6218" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6288 group = "tap.tap_prophet_rev2.r0.n6381" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6293 group = "tap.tap_prophet_rev2.r0.n6460" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6283 group = "tap.tap_prophet_rev2.r0.n5572" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6288 group = "tap.tap_prophet_rev2.r0.n5580" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6293 group = "tap.tap_prophet_rev2.r0.n5588" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v5919 group = "tap.tap_prophet_rev2.r0.n4847" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6293 group = "tap.tap_prophet_rev2.r0.n6468" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6288 group = "tap.tap_prophet_rev2.r0.n6471" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6283 group = "tap.tap_prophet_rev2.r0.n6474" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6278 group = "tap.tap_prophet_rev2.r0.n6477" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6293 group = "tap.tap_prophet_rev2.r0.n6495" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6288 group = "tap.tap_prophet_rev2.r0.n6497" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6293 group = "tap.tap_prophet_rev2.r0.n6513" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6288 group = "tap.tap_prophet_rev2.r0.n6518" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6283 group = "tap.tap_prophet_rev2.r0.n6523" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6278 group = "tap.tap_prophet_rev2.r0.n6528" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r0.n6674" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r0.n6679" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6084 group = "tap.tap_prophet_rev2.r0.n6686" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6086 group = "tap.tap_prophet_rev2.r0.n6692" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6084 group = "tap.tap_prophet_rev2.r0.n6701" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6084 group = "tap.tap_prophet_rev2.r0.n6702" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6084 group = "tap.tap_prophet_rev2.r0.n6722" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6084 group = "tap.tap_prophet_rev2.r0.n6723" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6084 group = "tap.tap_prophet_rev2.r0.n6737" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6084 group = "tap.tap_prophet_rev2.r0.n6738" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6278 group = "tap.tap_prophet_rev2.r0.n5869" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6283 group = "tap.tap_prophet_rev2.r0.n6216" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6288 group = "tap.tap_prophet_rev2.r0.n6379" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6293 group = "tap.tap_prophet_rev2.r0.n6458" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6293 group = "tap.tap_prophet_rev2.r0.n5596" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6288 group = "tap.tap_prophet_rev2.r0.n5599" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6283 group = "tap.tap_prophet_rev2.r0.n5602" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6278 group = "tap.tap_prophet_rev2.r0.n5605" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6293 group = "tap.tap_prophet_rev2.r0.n5623" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6288 group = "tap.tap_prophet_rev2.r0.n5625" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6293 group = "tap.tap_prophet_rev2.r0.n5641" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6288 group = "tap.tap_prophet_rev2.r0.n5646" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6283 group = "tap.tap_prophet_rev2.r0.n5651" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6278 group = "tap.tap_prophet_rev2.r0.n5656" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r0.n5775" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r0.n5780" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6084 group = "tap.tap_prophet_rev2.r0.n5788" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6086 group = "tap.tap_prophet_rev2.r0.n5794" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6084 group = "tap.tap_prophet_rev2.r0.n5803" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6084 group = "tap.tap_prophet_rev2.r0.n5804" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6084 group = "tap.tap_prophet_rev2.r0.n5824" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6084 group = "tap.tap_prophet_rev2.r0.n5825" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6084 group = "tap.tap_prophet_rev2.r0.n5839" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6084 group = "tap.tap_prophet_rev2.r0.n5840" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6278 group = "tap.tap_prophet_rev2.r0.n5546" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6283 group = "tap.tap_prophet_rev2.r0.n5570" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6288 group = "tap.tap_prophet_rev2.r0.n5578" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6293 group = "tap.tap_prophet_rev2.r0.n5586" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v5139 : f32
         } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         %c6774 = arith.constant 3.14159265 : f32
@@ -6878,17 +6878,17 @@ module {
         %v6770 = math.sin %v6771 : f32
         %ps6789 = tapir.per_sample (%sel5310, %nz5413, %nz5454, %nz6011) states () {
         ^bb0(%x6_0: f32, %x6_1: f32, %x6_2: f32, %x6_3: f32):
-          %st6306 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5871" slot = 0 lines = 8 : index -> f32
-          %st6326 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5081" slot = 0 lines = 8 : index -> f32
-          %st6331 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5086" slot = 0 lines = 8 : index -> f32
-          %st6336 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5093" slot = 0 lines = 8 : index -> f32
-          %st6337 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5099" slot = 0 lines = 8 : index -> f32
-          %st6340 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5108" slot = 0 lines = 8 : index -> f32
-          %st6343 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5109" slot = 0 lines = 8 : index -> f32
-          %st6347 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5129" slot = 0 lines = 8 : index -> f32
-          %st6350 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5130" slot = 0 lines = 8 : index -> f32
-          %st6352 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5144" slot = 0 lines = 8 : index -> f32
-          %st6354 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5145" slot = 0 lines = 8 : index -> f32
+          %st6306 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5548" slot = 0 lines = 8 : index -> f32
+          %st6326 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5054" slot = 0 lines = 8 : index -> f32
+          %st6331 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5059" slot = 0 lines = 8 : index -> f32
+          %st6336 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5067" slot = 0 lines = 8 : index -> f32
+          %st6337 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5073" slot = 0 lines = 8 : index -> f32
+          %st6340 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5082" slot = 0 lines = 8 : index -> f32
+          %st6343 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5083" slot = 0 lines = 8 : index -> f32
+          %st6347 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5103" slot = 0 lines = 8 : index -> f32
+          %st6350 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5104" slot = 0 lines = 8 : index -> f32
+          %st6352 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5118" slot = 0 lines = 8 : index -> f32
+          %st6354 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5119" slot = 0 lines = 8 : index -> f32
           %st6360 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n4292" slot = 0 lines = 8 : index -> f32
           %st6364 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n4305" slot = 0 lines = 8 : index -> f32
           %st6377 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n4419" slot = 0 lines = 8 : index -> f32
@@ -6897,34 +6897,34 @@ module {
           %st6407 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n4332" slot = 0 lines = 8 : index -> f32
           %st6410 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n4340" slot = 0 lines = 8 : index -> f32
           %st6413 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n4440" slot = 0 lines = 8 : index -> f32
-          %st6516 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6218" slot = 0 lines = 8 : index -> f32
-          %st6521 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6381" slot = 0 lines = 8 : index -> f32
-          %st6526 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6460" slot = 0 lines = 8 : index -> f32
+          %st6516 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5572" slot = 0 lines = 8 : index -> f32
+          %st6521 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5580" slot = 0 lines = 8 : index -> f32
+          %st6526 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5588" slot = 0 lines = 8 : index -> f32
           %st6649 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n4847" slot = 0 lines = 8 : index -> f32
-          %st6702 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6468" slot = 0 lines = 8 : index -> f32
-          %st6705 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6471" slot = 0 lines = 8 : index -> f32
-          %st6707 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6474" slot = 0 lines = 8 : index -> f32
-          %st6708 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6477" slot = 0 lines = 8 : index -> f32
-          %st6724 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6495" slot = 0 lines = 8 : index -> f32
-          %st6725 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6497" slot = 0 lines = 8 : index -> f32
-          %st6729 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6513" slot = 0 lines = 8 : index -> f32
-          %st6730 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6518" slot = 0 lines = 8 : index -> f32
-          %st6731 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6523" slot = 0 lines = 8 : index -> f32
-          %st6732 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6528" slot = 0 lines = 8 : index -> f32
-          %st6741 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6674" slot = 0 lines = 8 : index -> f32
-          %st6746 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6679" slot = 0 lines = 8 : index -> f32
-          %st6751 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6686" slot = 0 lines = 8 : index -> f32
-          %st6752 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6692" slot = 0 lines = 8 : index -> f32
-          %st6755 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6701" slot = 0 lines = 8 : index -> f32
-          %st6758 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6702" slot = 0 lines = 8 : index -> f32
-          %st6762 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6722" slot = 0 lines = 8 : index -> f32
-          %st6765 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6723" slot = 0 lines = 8 : index -> f32
-          %st6767 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6737" slot = 0 lines = 8 : index -> f32
-          %st6769 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6738" slot = 0 lines = 8 : index -> f32
-          %st6779 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5869" slot = 0 lines = 8 : index -> f32
-          %st6782 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6216" slot = 0 lines = 8 : index -> f32
-          %st6785 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6379" slot = 0 lines = 8 : index -> f32
-          %st6788 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n6458" slot = 0 lines = 8 : index -> f32
+          %st6702 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5596" slot = 0 lines = 8 : index -> f32
+          %st6705 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5599" slot = 0 lines = 8 : index -> f32
+          %st6707 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5602" slot = 0 lines = 8 : index -> f32
+          %st6708 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5605" slot = 0 lines = 8 : index -> f32
+          %st6724 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5623" slot = 0 lines = 8 : index -> f32
+          %st6725 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5625" slot = 0 lines = 8 : index -> f32
+          %st6729 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5641" slot = 0 lines = 8 : index -> f32
+          %st6730 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5646" slot = 0 lines = 8 : index -> f32
+          %st6731 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5651" slot = 0 lines = 8 : index -> f32
+          %st6732 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5656" slot = 0 lines = 8 : index -> f32
+          %st6741 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5775" slot = 0 lines = 8 : index -> f32
+          %st6746 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5780" slot = 0 lines = 8 : index -> f32
+          %st6751 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5788" slot = 0 lines = 8 : index -> f32
+          %st6752 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5794" slot = 0 lines = 8 : index -> f32
+          %st6755 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5803" slot = 0 lines = 8 : index -> f32
+          %st6758 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5804" slot = 0 lines = 8 : index -> f32
+          %st6762 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5824" slot = 0 lines = 8 : index -> f32
+          %st6765 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5825" slot = 0 lines = 8 : index -> f32
+          %st6767 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5839" slot = 0 lines = 8 : index -> f32
+          %st6769 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5840" slot = 0 lines = 8 : index -> f32
+          %st6779 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5546" slot = 0 lines = 8 : index -> f32
+          %st6782 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5570" slot = 0 lines = 8 : index -> f32
+          %st6785 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5578" slot = 0 lines = 8 : index -> f32
+          %st6788 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r6.n5586" slot = 0 lines = 8 : index -> f32
           %v6324 = arith.cmpf une, %vc5175, %st6326 : f32
           %v6328 = arith.cmpf ogt, %vc5180, %c5182 : f32
           %v6330 = arith.cmpf ole, %st6331, %c5186 : f32
@@ -7353,17 +7353,17 @@ module {
           %v6783 = arith.subf %v6784, %st6785 : f32
           %v6787 = arith.mulf %v6525, %c6296 : f32
           %v6786 = arith.subf %v6787, %st6788 : f32
-          tapir.line_store %vi5136, %v6777 group = "tap.tap_prophet_rev2.r6.n5871" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r6.n5081" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r6.n5086" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6320 group = "tap.tap_prophet_rev2.r6.n5093" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6322 group = "tap.tap_prophet_rev2.r6.n5099" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6320 group = "tap.tap_prophet_rev2.r6.n5108" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6320 group = "tap.tap_prophet_rev2.r6.n5109" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6320 group = "tap.tap_prophet_rev2.r6.n5129" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6320 group = "tap.tap_prophet_rev2.r6.n5130" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6320 group = "tap.tap_prophet_rev2.r6.n5144" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6320 group = "tap.tap_prophet_rev2.r6.n5145" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6777 group = "tap.tap_prophet_rev2.r6.n5548" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r6.n5054" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r6.n5059" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6320 group = "tap.tap_prophet_rev2.r6.n5067" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6322 group = "tap.tap_prophet_rev2.r6.n5073" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6320 group = "tap.tap_prophet_rev2.r6.n5082" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6320 group = "tap.tap_prophet_rev2.r6.n5083" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6320 group = "tap.tap_prophet_rev2.r6.n5103" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6320 group = "tap.tap_prophet_rev2.r6.n5104" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6320 group = "tap.tap_prophet_rev2.r6.n5118" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6320 group = "tap.tap_prophet_rev2.r6.n5119" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6359 group = "tap.tap_prophet_rev2.r6.n4292" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6359 group = "tap.tap_prophet_rev2.r6.n4305" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6375 group = "tap.tap_prophet_rev2.r6.n4419" slot = 0 lines = 8 : index, f32
@@ -7372,50 +7372,50 @@ module {
           tapir.line_store %vi5136, %v6406 group = "tap.tap_prophet_rev2.r6.n4332" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6406 group = "tap.tap_prophet_rev2.r6.n4340" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6372 group = "tap.tap_prophet_rev2.r6.n4440" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6780 group = "tap.tap_prophet_rev2.r6.n6218" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6783 group = "tap.tap_prophet_rev2.r6.n6381" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6786 group = "tap.tap_prophet_rev2.r6.n6460" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6780 group = "tap.tap_prophet_rev2.r6.n5572" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6783 group = "tap.tap_prophet_rev2.r6.n5580" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6786 group = "tap.tap_prophet_rev2.r6.n5588" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6647 group = "tap.tap_prophet_rev2.r6.n4847" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6786 group = "tap.tap_prophet_rev2.r6.n6468" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6783 group = "tap.tap_prophet_rev2.r6.n6471" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6780 group = "tap.tap_prophet_rev2.r6.n6474" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6777 group = "tap.tap_prophet_rev2.r6.n6477" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6786 group = "tap.tap_prophet_rev2.r6.n6495" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6783 group = "tap.tap_prophet_rev2.r6.n6497" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6786 group = "tap.tap_prophet_rev2.r6.n6513" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6783 group = "tap.tap_prophet_rev2.r6.n6518" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6780 group = "tap.tap_prophet_rev2.r6.n6523" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6777 group = "tap.tap_prophet_rev2.r6.n6528" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r6.n6674" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r6.n6679" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6735 group = "tap.tap_prophet_rev2.r6.n6686" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6737 group = "tap.tap_prophet_rev2.r6.n6692" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6735 group = "tap.tap_prophet_rev2.r6.n6701" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6735 group = "tap.tap_prophet_rev2.r6.n6702" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6735 group = "tap.tap_prophet_rev2.r6.n6722" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6735 group = "tap.tap_prophet_rev2.r6.n6723" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6735 group = "tap.tap_prophet_rev2.r6.n6737" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6735 group = "tap.tap_prophet_rev2.r6.n6738" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6777 group = "tap.tap_prophet_rev2.r6.n5869" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6780 group = "tap.tap_prophet_rev2.r6.n6216" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6783 group = "tap.tap_prophet_rev2.r6.n6379" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6786 group = "tap.tap_prophet_rev2.r6.n6458" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6786 group = "tap.tap_prophet_rev2.r6.n5596" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6783 group = "tap.tap_prophet_rev2.r6.n5599" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6780 group = "tap.tap_prophet_rev2.r6.n5602" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6777 group = "tap.tap_prophet_rev2.r6.n5605" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6786 group = "tap.tap_prophet_rev2.r6.n5623" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6783 group = "tap.tap_prophet_rev2.r6.n5625" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6786 group = "tap.tap_prophet_rev2.r6.n5641" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6783 group = "tap.tap_prophet_rev2.r6.n5646" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6780 group = "tap.tap_prophet_rev2.r6.n5651" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6777 group = "tap.tap_prophet_rev2.r6.n5656" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r6.n5775" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r6.n5780" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6735 group = "tap.tap_prophet_rev2.r6.n5788" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6737 group = "tap.tap_prophet_rev2.r6.n5794" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6735 group = "tap.tap_prophet_rev2.r6.n5803" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6735 group = "tap.tap_prophet_rev2.r6.n5804" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6735 group = "tap.tap_prophet_rev2.r6.n5824" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6735 group = "tap.tap_prophet_rev2.r6.n5825" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6735 group = "tap.tap_prophet_rev2.r6.n5839" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6735 group = "tap.tap_prophet_rev2.r6.n5840" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6777 group = "tap.tap_prophet_rev2.r6.n5546" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6780 group = "tap.tap_prophet_rev2.r6.n5570" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6783 group = "tap.tap_prophet_rev2.r6.n5578" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6786 group = "tap.tap_prophet_rev2.r6.n5586" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v6299 : f32
         } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         tapir.line_store %vi5136, %v6223 group = "tap.tap_prophet_rev2.voice.poly" slot = 7 lines = 8 : index, f32
         %ps7272 = tapir.per_sample (%sel5310, %nz5413, %nz5454, %nz6011) states () {
         ^bb0(%x7_0: f32, %x7_1: f32, %x7_2: f32, %x7_3: f32):
-          %st6796 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5871" slot = 0 lines = 8 : index -> f32
-          %st6816 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5081" slot = 0 lines = 8 : index -> f32
-          %st6821 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5086" slot = 0 lines = 8 : index -> f32
-          %st6826 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5093" slot = 0 lines = 8 : index -> f32
-          %st6827 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5099" slot = 0 lines = 8 : index -> f32
-          %st6830 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5108" slot = 0 lines = 8 : index -> f32
-          %st6833 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5109" slot = 0 lines = 8 : index -> f32
-          %st6837 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5129" slot = 0 lines = 8 : index -> f32
-          %st6840 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5130" slot = 0 lines = 8 : index -> f32
-          %st6842 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5144" slot = 0 lines = 8 : index -> f32
-          %st6844 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5145" slot = 0 lines = 8 : index -> f32
+          %st6796 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5548" slot = 0 lines = 8 : index -> f32
+          %st6816 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5054" slot = 0 lines = 8 : index -> f32
+          %st6821 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5059" slot = 0 lines = 8 : index -> f32
+          %st6826 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5067" slot = 0 lines = 8 : index -> f32
+          %st6827 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5073" slot = 0 lines = 8 : index -> f32
+          %st6830 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5082" slot = 0 lines = 8 : index -> f32
+          %st6833 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5083" slot = 0 lines = 8 : index -> f32
+          %st6837 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5103" slot = 0 lines = 8 : index -> f32
+          %st6840 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5104" slot = 0 lines = 8 : index -> f32
+          %st6842 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5118" slot = 0 lines = 8 : index -> f32
+          %st6844 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5119" slot = 0 lines = 8 : index -> f32
           %st6850 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n4292" slot = 0 lines = 8 : index -> f32
           %st6854 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n4305" slot = 0 lines = 8 : index -> f32
           %st6867 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n4419" slot = 0 lines = 8 : index -> f32
@@ -7424,34 +7424,34 @@ module {
           %st6897 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n4332" slot = 0 lines = 8 : index -> f32
           %st6900 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n4340" slot = 0 lines = 8 : index -> f32
           %st6903 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n4440" slot = 0 lines = 8 : index -> f32
-          %st7006 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6218" slot = 0 lines = 8 : index -> f32
-          %st7011 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6381" slot = 0 lines = 8 : index -> f32
-          %st7016 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6460" slot = 0 lines = 8 : index -> f32
+          %st7006 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5572" slot = 0 lines = 8 : index -> f32
+          %st7011 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5580" slot = 0 lines = 8 : index -> f32
+          %st7016 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5588" slot = 0 lines = 8 : index -> f32
           %st7139 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n4847" slot = 0 lines = 8 : index -> f32
-          %st7192 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6468" slot = 0 lines = 8 : index -> f32
-          %st7195 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6471" slot = 0 lines = 8 : index -> f32
-          %st7197 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6474" slot = 0 lines = 8 : index -> f32
-          %st7198 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6477" slot = 0 lines = 8 : index -> f32
-          %st7214 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6495" slot = 0 lines = 8 : index -> f32
-          %st7215 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6497" slot = 0 lines = 8 : index -> f32
-          %st7219 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6513" slot = 0 lines = 8 : index -> f32
-          %st7220 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6518" slot = 0 lines = 8 : index -> f32
-          %st7221 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6523" slot = 0 lines = 8 : index -> f32
-          %st7222 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6528" slot = 0 lines = 8 : index -> f32
-          %st7231 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6674" slot = 0 lines = 8 : index -> f32
-          %st7236 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6679" slot = 0 lines = 8 : index -> f32
-          %st7241 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6686" slot = 0 lines = 8 : index -> f32
-          %st7242 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6692" slot = 0 lines = 8 : index -> f32
-          %st7245 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6701" slot = 0 lines = 8 : index -> f32
-          %st7248 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6702" slot = 0 lines = 8 : index -> f32
-          %st7252 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6722" slot = 0 lines = 8 : index -> f32
-          %st7255 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6723" slot = 0 lines = 8 : index -> f32
-          %st7257 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6737" slot = 0 lines = 8 : index -> f32
-          %st7259 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6738" slot = 0 lines = 8 : index -> f32
-          %st7262 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5869" slot = 0 lines = 8 : index -> f32
-          %st7265 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6216" slot = 0 lines = 8 : index -> f32
-          %st7268 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6379" slot = 0 lines = 8 : index -> f32
-          %st7271 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n6458" slot = 0 lines = 8 : index -> f32
+          %st7192 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5596" slot = 0 lines = 8 : index -> f32
+          %st7195 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5599" slot = 0 lines = 8 : index -> f32
+          %st7197 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5602" slot = 0 lines = 8 : index -> f32
+          %st7198 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5605" slot = 0 lines = 8 : index -> f32
+          %st7214 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5623" slot = 0 lines = 8 : index -> f32
+          %st7215 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5625" slot = 0 lines = 8 : index -> f32
+          %st7219 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5641" slot = 0 lines = 8 : index -> f32
+          %st7220 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5646" slot = 0 lines = 8 : index -> f32
+          %st7221 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5651" slot = 0 lines = 8 : index -> f32
+          %st7222 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5656" slot = 0 lines = 8 : index -> f32
+          %st7231 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5775" slot = 0 lines = 8 : index -> f32
+          %st7236 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5780" slot = 0 lines = 8 : index -> f32
+          %st7241 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5788" slot = 0 lines = 8 : index -> f32
+          %st7242 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5794" slot = 0 lines = 8 : index -> f32
+          %st7245 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5803" slot = 0 lines = 8 : index -> f32
+          %st7248 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5804" slot = 0 lines = 8 : index -> f32
+          %st7252 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5824" slot = 0 lines = 8 : index -> f32
+          %st7255 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5825" slot = 0 lines = 8 : index -> f32
+          %st7257 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5839" slot = 0 lines = 8 : index -> f32
+          %st7259 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5840" slot = 0 lines = 8 : index -> f32
+          %st7262 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5546" slot = 0 lines = 8 : index -> f32
+          %st7265 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5570" slot = 0 lines = 8 : index -> f32
+          %st7268 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5578" slot = 0 lines = 8 : index -> f32
+          %st7271 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r7.n5586" slot = 0 lines = 8 : index -> f32
           %v6814 = arith.cmpf une, %vc5175, %st6816 : f32
           %v6818 = arith.cmpf ogt, %vc5180, %c5182 : f32
           %v6820 = arith.cmpf ole, %st6821, %c5186 : f32
@@ -7879,17 +7879,17 @@ module {
           %v7266 = arith.subf %v7267, %st7268 : f32
           %v7270 = arith.mulf %v7015, %c6296 : f32
           %v7269 = arith.subf %v7270, %st7271 : f32
-          tapir.line_store %vi5136, %v7260 group = "tap.tap_prophet_rev2.r7.n5871" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r7.n5081" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r7.n5086" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6810 group = "tap.tap_prophet_rev2.r7.n5093" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6812 group = "tap.tap_prophet_rev2.r7.n5099" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6810 group = "tap.tap_prophet_rev2.r7.n5108" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6810 group = "tap.tap_prophet_rev2.r7.n5109" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6810 group = "tap.tap_prophet_rev2.r7.n5129" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6810 group = "tap.tap_prophet_rev2.r7.n5130" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6810 group = "tap.tap_prophet_rev2.r7.n5144" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v6810 group = "tap.tap_prophet_rev2.r7.n5145" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7260 group = "tap.tap_prophet_rev2.r7.n5548" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r7.n5054" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r7.n5059" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6810 group = "tap.tap_prophet_rev2.r7.n5067" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6812 group = "tap.tap_prophet_rev2.r7.n5073" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6810 group = "tap.tap_prophet_rev2.r7.n5082" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6810 group = "tap.tap_prophet_rev2.r7.n5083" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6810 group = "tap.tap_prophet_rev2.r7.n5103" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6810 group = "tap.tap_prophet_rev2.r7.n5104" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6810 group = "tap.tap_prophet_rev2.r7.n5118" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v6810 group = "tap.tap_prophet_rev2.r7.n5119" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6849 group = "tap.tap_prophet_rev2.r7.n4292" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6849 group = "tap.tap_prophet_rev2.r7.n4305" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6865 group = "tap.tap_prophet_rev2.r7.n4419" slot = 0 lines = 8 : index, f32
@@ -7898,49 +7898,49 @@ module {
           tapir.line_store %vi5136, %v6896 group = "tap.tap_prophet_rev2.r7.n4332" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6896 group = "tap.tap_prophet_rev2.r7.n4340" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v6862 group = "tap.tap_prophet_rev2.r7.n4440" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7263 group = "tap.tap_prophet_rev2.r7.n6218" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7266 group = "tap.tap_prophet_rev2.r7.n6381" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7269 group = "tap.tap_prophet_rev2.r7.n6460" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7263 group = "tap.tap_prophet_rev2.r7.n5572" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7266 group = "tap.tap_prophet_rev2.r7.n5580" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7269 group = "tap.tap_prophet_rev2.r7.n5588" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v7137 group = "tap.tap_prophet_rev2.r7.n4847" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7269 group = "tap.tap_prophet_rev2.r7.n6468" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7266 group = "tap.tap_prophet_rev2.r7.n6471" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7263 group = "tap.tap_prophet_rev2.r7.n6474" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7260 group = "tap.tap_prophet_rev2.r7.n6477" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7269 group = "tap.tap_prophet_rev2.r7.n6495" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7266 group = "tap.tap_prophet_rev2.r7.n6497" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7269 group = "tap.tap_prophet_rev2.r7.n6513" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7266 group = "tap.tap_prophet_rev2.r7.n6518" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7263 group = "tap.tap_prophet_rev2.r7.n6523" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7260 group = "tap.tap_prophet_rev2.r7.n6528" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r7.n6674" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r7.n6679" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7225 group = "tap.tap_prophet_rev2.r7.n6686" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7227 group = "tap.tap_prophet_rev2.r7.n6692" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7225 group = "tap.tap_prophet_rev2.r7.n6701" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7225 group = "tap.tap_prophet_rev2.r7.n6702" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7225 group = "tap.tap_prophet_rev2.r7.n6722" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7225 group = "tap.tap_prophet_rev2.r7.n6723" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7225 group = "tap.tap_prophet_rev2.r7.n6737" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7225 group = "tap.tap_prophet_rev2.r7.n6738" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7260 group = "tap.tap_prophet_rev2.r7.n5869" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7263 group = "tap.tap_prophet_rev2.r7.n6216" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7266 group = "tap.tap_prophet_rev2.r7.n6379" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7269 group = "tap.tap_prophet_rev2.r7.n6458" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7269 group = "tap.tap_prophet_rev2.r7.n5596" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7266 group = "tap.tap_prophet_rev2.r7.n5599" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7263 group = "tap.tap_prophet_rev2.r7.n5602" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7260 group = "tap.tap_prophet_rev2.r7.n5605" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7269 group = "tap.tap_prophet_rev2.r7.n5623" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7266 group = "tap.tap_prophet_rev2.r7.n5625" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7269 group = "tap.tap_prophet_rev2.r7.n5641" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7266 group = "tap.tap_prophet_rev2.r7.n5646" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7263 group = "tap.tap_prophet_rev2.r7.n5651" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7260 group = "tap.tap_prophet_rev2.r7.n5656" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r7.n5775" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r7.n5780" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7225 group = "tap.tap_prophet_rev2.r7.n5788" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7227 group = "tap.tap_prophet_rev2.r7.n5794" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7225 group = "tap.tap_prophet_rev2.r7.n5803" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7225 group = "tap.tap_prophet_rev2.r7.n5804" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7225 group = "tap.tap_prophet_rev2.r7.n5824" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7225 group = "tap.tap_prophet_rev2.r7.n5825" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7225 group = "tap.tap_prophet_rev2.r7.n5839" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7225 group = "tap.tap_prophet_rev2.r7.n5840" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7260 group = "tap.tap_prophet_rev2.r7.n5546" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7263 group = "tap.tap_prophet_rev2.r7.n5570" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7266 group = "tap.tap_prophet_rev2.r7.n5578" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7269 group = "tap.tap_prophet_rev2.r7.n5586" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v6790 : f32
         } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         %ps7755 = tapir.per_sample (%sel5310, %nz5413, %nz5454, %nz6011) states () {
         ^bb0(%x8_0: f32, %x8_1: f32, %x8_2: f32, %x8_3: f32):
-          %st7279 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5871" slot = 0 lines = 8 : index -> f32
-          %st7299 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5081" slot = 0 lines = 8 : index -> f32
-          %st7304 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5086" slot = 0 lines = 8 : index -> f32
-          %st7309 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5093" slot = 0 lines = 8 : index -> f32
-          %st7310 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5099" slot = 0 lines = 8 : index -> f32
-          %st7313 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5108" slot = 0 lines = 8 : index -> f32
-          %st7316 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5109" slot = 0 lines = 8 : index -> f32
-          %st7320 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5129" slot = 0 lines = 8 : index -> f32
-          %st7323 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5130" slot = 0 lines = 8 : index -> f32
-          %st7325 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5144" slot = 0 lines = 8 : index -> f32
-          %st7327 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5145" slot = 0 lines = 8 : index -> f32
+          %st7279 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5548" slot = 0 lines = 8 : index -> f32
+          %st7299 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5054" slot = 0 lines = 8 : index -> f32
+          %st7304 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5059" slot = 0 lines = 8 : index -> f32
+          %st7309 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5067" slot = 0 lines = 8 : index -> f32
+          %st7310 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5073" slot = 0 lines = 8 : index -> f32
+          %st7313 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5082" slot = 0 lines = 8 : index -> f32
+          %st7316 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5083" slot = 0 lines = 8 : index -> f32
+          %st7320 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5103" slot = 0 lines = 8 : index -> f32
+          %st7323 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5104" slot = 0 lines = 8 : index -> f32
+          %st7325 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5118" slot = 0 lines = 8 : index -> f32
+          %st7327 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5119" slot = 0 lines = 8 : index -> f32
           %st7333 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n4292" slot = 0 lines = 8 : index -> f32
           %st7337 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n4305" slot = 0 lines = 8 : index -> f32
           %st7350 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n4419" slot = 0 lines = 8 : index -> f32
@@ -7949,34 +7949,34 @@ module {
           %st7380 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n4332" slot = 0 lines = 8 : index -> f32
           %st7383 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n4340" slot = 0 lines = 8 : index -> f32
           %st7386 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n4440" slot = 0 lines = 8 : index -> f32
-          %st7489 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6218" slot = 0 lines = 8 : index -> f32
-          %st7494 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6381" slot = 0 lines = 8 : index -> f32
-          %st7499 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6460" slot = 0 lines = 8 : index -> f32
+          %st7489 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5572" slot = 0 lines = 8 : index -> f32
+          %st7494 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5580" slot = 0 lines = 8 : index -> f32
+          %st7499 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5588" slot = 0 lines = 8 : index -> f32
           %st7622 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n4847" slot = 0 lines = 8 : index -> f32
-          %st7675 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6468" slot = 0 lines = 8 : index -> f32
-          %st7678 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6471" slot = 0 lines = 8 : index -> f32
-          %st7680 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6474" slot = 0 lines = 8 : index -> f32
-          %st7681 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6477" slot = 0 lines = 8 : index -> f32
-          %st7697 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6495" slot = 0 lines = 8 : index -> f32
-          %st7698 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6497" slot = 0 lines = 8 : index -> f32
-          %st7702 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6513" slot = 0 lines = 8 : index -> f32
-          %st7703 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6518" slot = 0 lines = 8 : index -> f32
-          %st7704 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6523" slot = 0 lines = 8 : index -> f32
-          %st7705 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6528" slot = 0 lines = 8 : index -> f32
-          %st7714 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6674" slot = 0 lines = 8 : index -> f32
-          %st7719 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6679" slot = 0 lines = 8 : index -> f32
-          %st7724 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6686" slot = 0 lines = 8 : index -> f32
-          %st7725 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6692" slot = 0 lines = 8 : index -> f32
-          %st7728 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6701" slot = 0 lines = 8 : index -> f32
-          %st7731 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6702" slot = 0 lines = 8 : index -> f32
-          %st7735 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6722" slot = 0 lines = 8 : index -> f32
-          %st7738 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6723" slot = 0 lines = 8 : index -> f32
-          %st7740 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6737" slot = 0 lines = 8 : index -> f32
-          %st7742 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6738" slot = 0 lines = 8 : index -> f32
-          %st7745 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5869" slot = 0 lines = 8 : index -> f32
-          %st7748 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6216" slot = 0 lines = 8 : index -> f32
-          %st7751 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6379" slot = 0 lines = 8 : index -> f32
-          %st7754 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n6458" slot = 0 lines = 8 : index -> f32
+          %st7675 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5596" slot = 0 lines = 8 : index -> f32
+          %st7678 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5599" slot = 0 lines = 8 : index -> f32
+          %st7680 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5602" slot = 0 lines = 8 : index -> f32
+          %st7681 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5605" slot = 0 lines = 8 : index -> f32
+          %st7697 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5623" slot = 0 lines = 8 : index -> f32
+          %st7698 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5625" slot = 0 lines = 8 : index -> f32
+          %st7702 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5641" slot = 0 lines = 8 : index -> f32
+          %st7703 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5646" slot = 0 lines = 8 : index -> f32
+          %st7704 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5651" slot = 0 lines = 8 : index -> f32
+          %st7705 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5656" slot = 0 lines = 8 : index -> f32
+          %st7714 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5775" slot = 0 lines = 8 : index -> f32
+          %st7719 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5780" slot = 0 lines = 8 : index -> f32
+          %st7724 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5788" slot = 0 lines = 8 : index -> f32
+          %st7725 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5794" slot = 0 lines = 8 : index -> f32
+          %st7728 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5803" slot = 0 lines = 8 : index -> f32
+          %st7731 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5804" slot = 0 lines = 8 : index -> f32
+          %st7735 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5824" slot = 0 lines = 8 : index -> f32
+          %st7738 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5825" slot = 0 lines = 8 : index -> f32
+          %st7740 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5839" slot = 0 lines = 8 : index -> f32
+          %st7742 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5840" slot = 0 lines = 8 : index -> f32
+          %st7745 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5546" slot = 0 lines = 8 : index -> f32
+          %st7748 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5570" slot = 0 lines = 8 : index -> f32
+          %st7751 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5578" slot = 0 lines = 8 : index -> f32
+          %st7754 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r8.n5586" slot = 0 lines = 8 : index -> f32
           %v7297 = arith.cmpf une, %vc5175, %st7299 : f32
           %v7301 = arith.cmpf ogt, %vc5180, %c5182 : f32
           %v7303 = arith.cmpf ole, %st7304, %c5186 : f32
@@ -8404,17 +8404,17 @@ module {
           %v7749 = arith.subf %v7750, %st7751 : f32
           %v7753 = arith.mulf %v7498, %c6296 : f32
           %v7752 = arith.subf %v7753, %st7754 : f32
-          tapir.line_store %vi5136, %v7743 group = "tap.tap_prophet_rev2.r8.n5871" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r8.n5081" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r8.n5086" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7293 group = "tap.tap_prophet_rev2.r8.n5093" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7295 group = "tap.tap_prophet_rev2.r8.n5099" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7293 group = "tap.tap_prophet_rev2.r8.n5108" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7293 group = "tap.tap_prophet_rev2.r8.n5109" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7293 group = "tap.tap_prophet_rev2.r8.n5129" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7293 group = "tap.tap_prophet_rev2.r8.n5130" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7293 group = "tap.tap_prophet_rev2.r8.n5144" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7293 group = "tap.tap_prophet_rev2.r8.n5145" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7743 group = "tap.tap_prophet_rev2.r8.n5548" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r8.n5054" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r8.n5059" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7293 group = "tap.tap_prophet_rev2.r8.n5067" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7295 group = "tap.tap_prophet_rev2.r8.n5073" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7293 group = "tap.tap_prophet_rev2.r8.n5082" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7293 group = "tap.tap_prophet_rev2.r8.n5083" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7293 group = "tap.tap_prophet_rev2.r8.n5103" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7293 group = "tap.tap_prophet_rev2.r8.n5104" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7293 group = "tap.tap_prophet_rev2.r8.n5118" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7293 group = "tap.tap_prophet_rev2.r8.n5119" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v7332 group = "tap.tap_prophet_rev2.r8.n4292" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v7332 group = "tap.tap_prophet_rev2.r8.n4305" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v7348 group = "tap.tap_prophet_rev2.r8.n4419" slot = 0 lines = 8 : index, f32
@@ -8423,34 +8423,34 @@ module {
           tapir.line_store %vi5136, %v7379 group = "tap.tap_prophet_rev2.r8.n4332" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v7379 group = "tap.tap_prophet_rev2.r8.n4340" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v7345 group = "tap.tap_prophet_rev2.r8.n4440" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7746 group = "tap.tap_prophet_rev2.r8.n6218" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7749 group = "tap.tap_prophet_rev2.r8.n6381" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7752 group = "tap.tap_prophet_rev2.r8.n6460" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7746 group = "tap.tap_prophet_rev2.r8.n5572" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7749 group = "tap.tap_prophet_rev2.r8.n5580" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7752 group = "tap.tap_prophet_rev2.r8.n5588" slot = 0 lines = 8 : index, f32
           tapir.line_store %vi5136, %v7620 group = "tap.tap_prophet_rev2.r8.n4847" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7752 group = "tap.tap_prophet_rev2.r8.n6468" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7749 group = "tap.tap_prophet_rev2.r8.n6471" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7746 group = "tap.tap_prophet_rev2.r8.n6474" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7743 group = "tap.tap_prophet_rev2.r8.n6477" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7752 group = "tap.tap_prophet_rev2.r8.n6495" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7749 group = "tap.tap_prophet_rev2.r8.n6497" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7752 group = "tap.tap_prophet_rev2.r8.n6513" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7749 group = "tap.tap_prophet_rev2.r8.n6518" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7746 group = "tap.tap_prophet_rev2.r8.n6523" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7743 group = "tap.tap_prophet_rev2.r8.n6528" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r8.n6674" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r8.n6679" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7708 group = "tap.tap_prophet_rev2.r8.n6686" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7710 group = "tap.tap_prophet_rev2.r8.n6692" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7708 group = "tap.tap_prophet_rev2.r8.n6701" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7708 group = "tap.tap_prophet_rev2.r8.n6702" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7708 group = "tap.tap_prophet_rev2.r8.n6722" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7708 group = "tap.tap_prophet_rev2.r8.n6723" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7708 group = "tap.tap_prophet_rev2.r8.n6737" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7708 group = "tap.tap_prophet_rev2.r8.n6738" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7743 group = "tap.tap_prophet_rev2.r8.n5869" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7746 group = "tap.tap_prophet_rev2.r8.n6216" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7749 group = "tap.tap_prophet_rev2.r8.n6379" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7752 group = "tap.tap_prophet_rev2.r8.n6458" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7752 group = "tap.tap_prophet_rev2.r8.n5596" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7749 group = "tap.tap_prophet_rev2.r8.n5599" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7746 group = "tap.tap_prophet_rev2.r8.n5602" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7743 group = "tap.tap_prophet_rev2.r8.n5605" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7752 group = "tap.tap_prophet_rev2.r8.n5623" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7749 group = "tap.tap_prophet_rev2.r8.n5625" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7752 group = "tap.tap_prophet_rev2.r8.n5641" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7749 group = "tap.tap_prophet_rev2.r8.n5646" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7746 group = "tap.tap_prophet_rev2.r8.n5651" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7743 group = "tap.tap_prophet_rev2.r8.n5656" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r8.n5775" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r8.n5780" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7708 group = "tap.tap_prophet_rev2.r8.n5788" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7710 group = "tap.tap_prophet_rev2.r8.n5794" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7708 group = "tap.tap_prophet_rev2.r8.n5803" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7708 group = "tap.tap_prophet_rev2.r8.n5804" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7708 group = "tap.tap_prophet_rev2.r8.n5824" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7708 group = "tap.tap_prophet_rev2.r8.n5825" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7708 group = "tap.tap_prophet_rev2.r8.n5839" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7708 group = "tap.tap_prophet_rev2.r8.n5840" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7743 group = "tap.tap_prophet_rev2.r8.n5546" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7746 group = "tap.tap_prophet_rev2.r8.n5570" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7749 group = "tap.tap_prophet_rev2.r8.n5578" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7752 group = "tap.tap_prophet_rev2.r8.n5586" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v7273 : f32
         } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         %j7756 = tapir.channel_join %ps7272, %ps7755 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>
@@ -8460,16 +8460,16 @@ module {
         tapir.line_store %vi5136, %pk7758 group = "tap.tap_prophet_rev2.voice.poly" slot = 11 lines = 8 : index, f32
         %ps7794 = tapir.per_sample (%dz6269) states () {
         ^bb0(%x9_0: f32):
-          %st7765 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5081" slot = 0 lines = 8 : index -> f32
-          %st7770 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5086" slot = 0 lines = 8 : index -> f32
-          %st7775 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5093" slot = 0 lines = 8 : index -> f32
-          %st7776 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5099" slot = 0 lines = 8 : index -> f32
-          %st7779 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5108" slot = 0 lines = 8 : index -> f32
-          %st7782 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5109" slot = 0 lines = 8 : index -> f32
-          %st7786 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5129" slot = 0 lines = 8 : index -> f32
-          %st7789 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5130" slot = 0 lines = 8 : index -> f32
-          %st7791 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5144" slot = 0 lines = 8 : index -> f32
-          %st7793 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5145" slot = 0 lines = 8 : index -> f32
+          %st7765 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5054" slot = 0 lines = 8 : index -> f32
+          %st7770 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5059" slot = 0 lines = 8 : index -> f32
+          %st7775 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5067" slot = 0 lines = 8 : index -> f32
+          %st7776 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5073" slot = 0 lines = 8 : index -> f32
+          %st7779 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5082" slot = 0 lines = 8 : index -> f32
+          %st7782 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5083" slot = 0 lines = 8 : index -> f32
+          %st7786 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5103" slot = 0 lines = 8 : index -> f32
+          %st7789 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5104" slot = 0 lines = 8 : index -> f32
+          %st7791 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5118" slot = 0 lines = 8 : index -> f32
+          %st7793 = tapir.line_load %vi5136 group = "tap.tap_prophet_rev2.r9.n5119" slot = 0 lines = 8 : index -> f32
           %v7763 = arith.cmpf une, %vc5175, %st7765 : f32
           %v7767 = arith.cmpf ogt, %vc5180, %c5182 : f32
           %v7769 = arith.cmpf ole, %st7770, %c5186 : f32
@@ -8493,16 +8493,16 @@ module {
           %v7790 = arith.subf %st7791, %v7792 : f32
           %v7783 = arith.select %v7784, %v7785, %v7790 : f32
           %v7759 = arith.select %v7760, %v7777, %v7783 : f32
-          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r9.n5081" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r9.n5086" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7759 group = "tap.tap_prophet_rev2.r9.n5093" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7761 group = "tap.tap_prophet_rev2.r9.n5099" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7759 group = "tap.tap_prophet_rev2.r9.n5108" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7759 group = "tap.tap_prophet_rev2.r9.n5109" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7759 group = "tap.tap_prophet_rev2.r9.n5129" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7759 group = "tap.tap_prophet_rev2.r9.n5130" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7759 group = "tap.tap_prophet_rev2.r9.n5144" slot = 0 lines = 8 : index, f32
-          tapir.line_store %vi5136, %v7759 group = "tap.tap_prophet_rev2.r9.n5145" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5175 group = "tap.tap_prophet_rev2.r9.n5054" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %vc5180 group = "tap.tap_prophet_rev2.r9.n5059" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7759 group = "tap.tap_prophet_rev2.r9.n5067" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7761 group = "tap.tap_prophet_rev2.r9.n5073" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7759 group = "tap.tap_prophet_rev2.r9.n5082" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7759 group = "tap.tap_prophet_rev2.r9.n5083" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7759 group = "tap.tap_prophet_rev2.r9.n5103" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7759 group = "tap.tap_prophet_rev2.r9.n5104" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7759 group = "tap.tap_prophet_rev2.r9.n5118" slot = 0 lines = 8 : index, f32
+          tapir.line_store %vi5136, %v7759 group = "tap.tap_prophet_rev2.r9.n5119" slot = 0 lines = 8 : index, f32
           tapir.per_sample_yield %v7759 : f32
         } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
         %pk7795 = tapir.peak %ps7794 : !tapir.audio<f32, 0, 1> -> f32

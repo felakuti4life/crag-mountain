@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "gen_datetime": "2026-12-26 08:05 UTC",
-  "git_commit": "900f3fa",
+  "gen_datetime": "2026-12-26 12:09 UTC",
+  "git_commit": "d0a1cb2",
   "targets": [
     {
       "stem": "big_muff_full",
@@ -2651,6 +2651,17 @@
       "meta": "tap/strings/piano/piano.wasm.tapirmeta",
       "debug": "tap/strings/piano/piano.wasm.tapirdebug.json",
       "source": "tap/strings/piano/piano.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "prepared-piano",
+      "subdir": "tap/strings",
+      "name": "prepared-piano",
+      "wasm": "tap/strings/prepared-piano/prepared-piano.wasm",
+      "meta": "tap/strings/prepared-piano/prepared-piano.wasm.tapirmeta",
+      "debug": "tap/strings/prepared-piano/prepared-piano.wasm.tapirdebug.json",
+      "source": "tap/strings/prepared-piano/prepared-piano.tapir.mlir",
       "sources": null,
       "short_desc": ""
     },

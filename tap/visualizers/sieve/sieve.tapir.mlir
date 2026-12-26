@@ -2160,18 +2160,18 @@ module {
     %ps198 = tapir.per_sample (%osc29, %osc63, %osc68, %osc73, %osc78, %nz82, %osc97, %osc137) states () {
     ^bb0(%x0_0: f32, %x0_1: f32, %x0_2: f32, %x0_3: f32, %x0_4: f32, %x0_5: f32, %x0_6: f32, %x0_7: f32):
       %iz47 = arith.constant 0 : index
-      %st48 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n166" slot = 0 lines = 1 : index -> f32
-      %st104 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n169" slot = 0 lines = 1 : index -> f32
-      %st153 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n317" slot = 0 lines = 1 : index -> f32
-      %st157 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n320" slot = 0 lines = 1 : index -> f32
-      %st164 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n176" slot = 0 lines = 1 : index -> f32
+      %st48 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n153" slot = 0 lines = 1 : index -> f32
+      %st104 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n156" slot = 0 lines = 1 : index -> f32
+      %st153 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n291" slot = 0 lines = 1 : index -> f32
+      %st157 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n294" slot = 0 lines = 1 : index -> f32
+      %st164 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n163" slot = 0 lines = 1 : index -> f32
       %st169 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n131" slot = 0 lines = 1 : index -> f32
-      %st172 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n178" slot = 0 lines = 1 : index -> f32
+      %st172 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n165" slot = 0 lines = 1 : index -> f32
       %st178 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n129" slot = 0 lines = 1 : index -> f32
-      %st183 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n327" slot = 0 lines = 1 : index -> f32
-      %st188 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n282" slot = 0 lines = 1 : index -> f32
-      %st191 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n329" slot = 0 lines = 1 : index -> f32
-      %st197 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n280" slot = 0 lines = 1 : index -> f32
+      %st183 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n301" slot = 0 lines = 1 : index -> f32
+      %st188 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n269" slot = 0 lines = 1 : index -> f32
+      %st191 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n303" slot = 0 lines = 1 : index -> f32
+      %st197 = tapir.line_load %iz47 group = "tap.tap_sieve.r0.n267" slot = 0 lines = 1 : index -> f32
       %v24 = arith.mulf %x0_0, %c31 : f32
       %v21 = arith.addf %c23, %v24 : f32
       %v20 = arith.mulf %v21, %c33 : f32
@@ -2247,18 +2247,18 @@ module {
       %v186 = arith.addf %v187, %v192 : f32
       %v185 = arith.mulf %v186, %c196 : f32
       %v184 = arith.subf %v185, %st197 : f32
-      tapir.line_store %iz47, %v160 group = "tap.tap_sieve.r0.n166" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz47, %v165 group = "tap.tap_sieve.r0.n169" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz47, %v179 group = "tap.tap_sieve.r0.n317" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz47, %v184 group = "tap.tap_sieve.r0.n320" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz47, %v160 group = "tap.tap_sieve.r0.n176" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz47, %v160 group = "tap.tap_sieve.r0.n153" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz47, %v165 group = "tap.tap_sieve.r0.n156" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz47, %v179 group = "tap.tap_sieve.r0.n291" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz47, %v184 group = "tap.tap_sieve.r0.n294" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz47, %v160 group = "tap.tap_sieve.r0.n163" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz47, %v165 group = "tap.tap_sieve.r0.n131" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz47, %v160 group = "tap.tap_sieve.r0.n178" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz47, %v160 group = "tap.tap_sieve.r0.n165" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz47, %v165 group = "tap.tap_sieve.r0.n129" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz47, %v179 group = "tap.tap_sieve.r0.n327" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz47, %v184 group = "tap.tap_sieve.r0.n282" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz47, %v179 group = "tap.tap_sieve.r0.n329" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz47, %v184 group = "tap.tap_sieve.r0.n280" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz47, %v179 group = "tap.tap_sieve.r0.n301" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz47, %v184 group = "tap.tap_sieve.r0.n269" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz47, %v179 group = "tap.tap_sieve.r0.n303" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz47, %v184 group = "tap.tap_sieve.r0.n267" slot = 0 lines = 1 : index, f32
       tapir.per_sample_yield %v0 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
     %ps211 = tapir.per_sample (%osc63, %osc68, %osc73, %osc78, %nz82, %osc97) states () {
