@@ -1,0 +1,187 @@
+meta { rate = 48000; channels = 1; visualizer = "tuner"; }
+
+use track from "pitch-detector";
+use mask, lit, digit, letter, sharp from "segments";
+
+// A tuner: the note a sound is nearest to, and how many cents it is off.
+//
+// `Tuning` says which notes there are to be near.  Chromatic has all twelve,
+// each of the others the open strings of an instrument, so that a string a
+// tone flat is still called by its own name.
+//
+// The three rows of stripes are a strobe.  They stand still when the note is
+// in tune, run to the right when it is sharp and to the left when it is flat;
+// each row is twice as fine as the one above it, and so shows half the error.
+
+// The open strings, as notes: four to six of them, 0 where there is none.
+strings(t, k) =
+  if t == 1 then (if k == 0 then 40 else if k == 1 then 45 else if k == 2 then 50 else if k == 3 then 55 else if k == 4 then 59 else 64)
+  else if t == 2 then (if k == 0 then 28 else if k == 1 then 33 else if k == 2 then 38 else if k == 3 then 43 else 0)
+  else if t == 3 then (if k == 0 then 67 else if k == 1 then 60 else if k == 2 then 64 else if k == 3 then 69 else 0)
+  else (if k == 0 then 55 else if k == 1 then 62 else if k == 2 then 69 else if k == 3 then 76 else 0);
+
+private def nearest(pitch, t, k: c, best) {
+  s   = strings(t, k);
+  now = if s > 0 && abs(pitch - s) < abs(pitch - best) then s else best;
+  return if k >= 5 then now else nearest(pitch, t, k + 1, now);
+}
+
+viz tuner 512x256 (sig, hz, goal, err, heard, tuning, a4) {
+  state turn = 0;
+  state needle = 0;
+  state was = 0;
+  state glow = 0;
+  state level = 0;
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+
+  isOn  = heard[n - 1] > 0.5;
+  known = goal[n - 1] > 0;
+  note  = goal[n - 1];
+  c     = err[n - 1];
+  needle = if note != was then c else needle + (c - needle) * (1 - exp(-1 / (50ms * fps)));
+  was   = note;
+  glow  = if isOn then 1 else glow * exp(-1 / (900ms * fps));
+  if isOn { turn = frac(turn + clamp(c, -60, 60) / 24 / fps); }
+
+  // Green within two cents, amber by twelve, red beyond.
+  far = abs(needle);
+  hue = mix(mix(#35e08a, #ffb52e, sat((far - 2) / 10)), #ff4a36, sat((far - 12) / 25));
+  ink = mix(#39404e, hue, glow);
+  inTune = known && far < 2;
+
+  fill(#08090c);
+
+  // The strobe: a dark drum behind a slot.
+  for r in 0..3 {
+    y0 = 104 + r * 24;
+    fine = 2 ^ r;
+    for x in 0..W {
+      u = frac((x - W / 2) / 128 * fine - turn * fine + 0.25);
+      s = sat((0.25 - abs(u - 0.5)) * 128 / fine + 0.5);
+      e = 1 - ((x - W / 2) / (W / 2)) ^ 2 * 0.75;
+      rect(x .. x + 1, y0 .. y0 + 21, mix(#0e1117, ink, s * (0.18 + 0.82 * glow)) * e);
+    }
+  }
+
+  // The needle's scale, with the green it is to stand in.
+  mid = W / 2;
+  rect(56 .. 457, 196 .. 208, #12161e);
+  rect(mid - 8 .. mid + 9, 196 .. 208, if inTune then mix(#1c5a3c, #35e08a, glow * 0.7) else #173526);
+  for k in 0..21 {
+    rect(56 + k * 20 .. 57 + k * 20, (if k % 5 == 0 then 188 else 192) .. 196, #4a5262);
+  }
+  text(44, 178, "-50");
+  text(146, 178, "-25");
+  text(mid - 3, 178, "0");
+  text(346, 178, "+25");
+  text(446, 178, "+50");
+  if known {
+    at = mid + clamp(needle, -50, 50) * 4;
+    rect(min(at, mid) .. max(at, mid) + 1, 200 .. 204, ink * 0.6);
+    rect(at - 2 .. at + 3, 188 .. 212, mix(ink, #ffffff, 0.35 * glow));
+    if needle > 50  { for k in 0..8 { vline(464 + k, 202 - (8 - k) .. 203 + (8 - k), ink); } }
+    if needle < -50 { for k in 0..8 { vline(48 - k, 202 - (8 - k) .. 203 + (8 - k), ink); } }
+  }
+
+  // The note, large.
+  pc   = note - 12 * floor(note / 12);
+  dark = #12151d;
+  big  = mask(if known then letter(pc) else 17);
+  oct  = mask(if known then floor(note / 12) - 1 else 18);
+  for s in [[8, 44, 8, 16, 0], [43, 51, 13, 46, 1], [43, 51, 54, 87, 2], [8, 44, 84, 92, 3],
+            [1, 9, 54, 87, 4], [1, 9, 13, 46, 5], [8, 44, 46, 54, 6]] {
+    rect(222 + s[0] .. 222 + s[1], s[2] .. s[3], if lit(big, s[4]) then ink else dark);
+  }
+  for s in [[3, 15, 60, 63, 0], [15, 18, 62, 75, 1], [15, 18, 78, 91, 2], [3, 15, 90, 93, 3],
+            [0, 3, 78, 91, 4], [0, 3, 62, 75, 5], [3, 15, 75, 78, 6]] {
+    rect(284 + s[0] .. 284 + s[1], s[2] .. s[3], if lit(oct, s[4]) then ink else dark);
+  }
+  mark = if known && sharp(pc) then ink else dark;
+  rect(288 .. 291, 10 .. 34, mark);
+  rect(297 .. 300, 10 .. 34, mark);
+  rect(283 .. 305, 16 .. 19, mark);
+  rect(283 .. 305, 25 .. 28, mark);
+
+  // What it is off by, and what it is in hertz.
+  f = abs(clamp(needle, -99.9, 99.9)) + 0.05;
+  h = min(hz[n - 1], 9999.94) + 0.05;
+  for g in [[1, 40, 0], [0, 62, 0], [-1, 88, 0], [3, 366, 1], [2, 388, 1], [1, 410, 1], [0, 432, 1], [-1, 458, 1]] {
+    v = if g[2] > 0.5 then h else f;
+    m = mask(if known then (if g[0] < 0 then floor(v * 10) % 10 else digit(v, g[0])) else 18);
+    for s in [[3, 14, 40, 43, 0], [14, 17, 42, 55, 1], [14, 17, 58, 71, 2], [3, 14, 70, 73, 3],
+              [0, 3, 58, 71, 4], [0, 3, 42, 55, 5], [3, 14, 55, 58, 6]] {
+      rect(g[1] + s[0] .. g[1] + s[1], s[2] .. s[3], if lit(m, s[4]) then ink else dark);
+    }
+  }
+  rect(82 .. 85, 70 .. 73, if known then ink else dark);
+  rect(452 .. 455, 70 .. 73, if known then ink else dark);
+  rect(22 .. 34, 55 .. 58, if known then ink else dark);
+  if needle > 0 || !known { rect(26 .. 30, 50 .. 63, if known then ink else dark); }
+  text(40, 22, "CENTS");
+  text(366, 22, "HERTZ");
+  text(366, 82, "A4 =");
+  ref = floor(a4[n - 1] + 0.5);
+  for g in [[2, 402], [1, 414], [0, 426]] {
+    m = mask(digit(ref, g[0]));
+    for s in [[1, 7, 80, 81, 0], [7, 8, 81, 85, 1], [7, 8, 86, 90, 2], [1, 7, 90, 91, 3],
+              [0, 1, 86, 90, 4], [0, 1, 81, 85, 5], [1, 7, 85, 86, 6]] {
+      if lit(m, s[4]) { rect(g[1] + s[0] .. g[1] + s[1], s[2] .. s[3], #a9b2c4); }
+    }
+  }
+
+  // A lamp for each note there is to be near.
+  t     = floor(tuning[n - 1] + 0.5);
+  lamps = if t == 0 then 12 else if t == 1 then 6 else 4;
+  wide  = 400 / lamps;
+  for k in 0..lamps {
+    own  = if t == 0 then k else strings(t, k);
+    p    = own - 12 * floor(own / 12);
+    isIt = known && (if t == 0 then pc == p else note == own);
+    x0   = 56 + k * wide;
+    rect(x0 + 1 .. x0 + wide - 1, 220 .. 250, if isIt then mix(#1a1f2a, ink, 0.25 + 0.6 * glow) else #10141b);
+    tint = if isIt then mix(#c8d0de, #ffffff, glow) else #7b869c;
+    m    = mask(letter(p));
+    xc   = floor(x0 + wide / 2) - 5;
+    for s in [[2, 8, 227, 229, 0], [8, 10, 228, 235, 1], [8, 10, 236, 243, 2], [2, 8, 242, 244, 3],
+              [0, 2, 236, 243, 4], [0, 2, 228, 235, 5], [2, 8, 235, 237, 6]] {
+      if lit(m, s[4]) { rect(xc + s[0] .. xc + s[1], s[2] .. s[3], tint); }
+    }
+    if sharp(p) {
+      rect(xc + 12 .. xc + 13, 226 .. 232, tint);
+      rect(xc + 15 .. xc + 16, 226 .. 232, tint);
+      rect(xc + 11 .. xc + 17, 227 .. 228, tint);
+      rect(xc + 11 .. xc + 17, 230 .. 231, tint);
+    }
+  }
+
+  // How loud it is, up the left edge.
+  level = smooth(sqrt(mean(i < n) sig[i] * sig[i]), 5ms, 200ms);
+  rect(6 .. 10, 104 .. 250, #12151d);
+  rect(6 .. 10, 250 - 146 * sat(1 + db(max(level, 0.000001)) / 60) .. 250, #6f87c8);
+}
+
+param tuning = chromatic | guitar | bass | ukulele | violin "Tuning";
+param a4     = 440hz [415hz..466hz] step 0.5 "A4";
+param gate   = -50db [-80db..-20db] "Gate";
+
+which = match tuning { chromatic => 0, guitar => 1, bass => 2, ukulele => 3, violin => 4 };
+heard = track(in);
+isOn  = heard.level > gate && heard.sure > 0.6;
+hz    = if isOn then heard.hz else hz';
+pitch = if hz > 0 then 69 + 12 * log2(max(hz, 1) / plain(a4)) else 0;
+goal  = if hz <= 0 then 0 else if which == 0 then round(pitch) else nearest(pitch, which, 0, 1000);
+err   = if hz > 0 then clamp((pitch - goal) * 100, -1200, 1200) else 0;
+
+out = in;
+out param frequency = hz [0..2400]       "Frequency";
+out param note      = goal [0..127]      "Note";
+out param cents     = err [-1200..1200]  "Cents";
+out param in_tune   = (if isOn && abs(err) < 2 then 1 else 0) [0..1] "In Tune";
+out param voiced    = (if isOn then 1 else 0) [0..1] "Voiced";
+meter lamp_flat  = (if isOn && err < -2 then 1 else 0) [0..1]       "Flat";
+meter lamp_good  = (if isOn && abs(err) <= 2 then 1 else 0) [0..1]  "In Tune";
+meter lamp_sharp = (if isOn && err > 2 then 1 else 0) [0..1]        "Sharp";
+
+tap in, hz, goal, err, if isOn then 1 else 0, which, plain(a4) -> tuner;

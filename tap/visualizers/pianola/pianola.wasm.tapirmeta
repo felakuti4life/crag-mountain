@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sample_rate": 48000,
+  "channels": 1,
+  "parameters": [
+  ],
+  "samplers": [],
+  "inlined_samplers": [],
+  "texture_samplers": ["font"],
+  "events": [
+  ],
+  "meters": [
+    {
+      "name": "Output",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 0
+    }
+  ],
+  "line_meters": [
+    {"name": "keys.alive", "type": "bool", "index": 0, "lines": 84, "min": 0.000000e+00, "max": 1.000000e+00},
+    {"name": "keys.level", "type": "float", "index": 1, "lines": 84, "min": 0.000000e+00, "max": 1.000000e+00}
+  ],
+  "visualizers": [
+    {"name": "tap_pianola_pianola", "width": 512, "height": 256, "audio_capture": "pcm", "audio_buf_elems": 512}
+  ],
+  "has_visualizer": true,
+  "has_audio_output": true,
+  "viz_width": 512,
+  "viz_height": 256,
+  "compiled_with": "2a456e1"
+}

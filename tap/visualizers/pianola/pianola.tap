@@ -1,0 +1,118 @@
+meta { rate = 48000; channels = 1; visualizer = "pianola"; }
+
+const PIANOLA_KEYS = 84;       // C1 to B7
+const PIANOLA_LOW  = 24;
+const ROLL = 448;
+
+struct tone { level: float; hz: float; }
+
+// One frequency of a signal: how much of it there is, and what frequency what
+// is there really has.  The signal is turned back by `hz`, so that frequency
+// stands still, and smoothed twice; how fast the rest still turns is how far
+// off it is.  Bass is smoothed for longer, up to 80 ms, and so blurs.
+def tone_at(x, hz) {
+  w   = tau * plain(hz) / sr;
+  c   = cos(w);
+  s   = sin(w);
+  r   = exp(-1 / (clamp(5 / plain(hz), 0.004, 0.08) * sr));
+  ar  = r * (ar' * c - ai' * s) + (1 - r) * x;
+  ai  = r * (ar' * s + ai' * c);
+  br  = r * (br' * c - bi' * s) + (1 - r) * ar;
+  bi  = r * (br' * s + bi' * c) + (1 - r) * ai;
+  re  = br * br' + bi * bi';
+  im  = bi * br' - br * bi';
+  k   = 1 - exp(-1 / (0.005 * sr));
+  off = off' + k * (im * c - re * s - off');
+  pow = pow' + k * (br * br + bi * bi - pow');
+  at  = clamp(plain(hz) * (1 + clamp(off / (max(pow, 1e-12) * w), -0.5, 0.5)), 1, 24000);
+  return tone { level = 2 * sqrt(pow).rms, hz = at.rms };
+}
+
+viz pianola 512x256 {
+  state past[ROLL * PIANOLA_KEYS] = 0;
+  state cur[PIANOLA_KEYS] = 0;
+  state last[PIANOLA_KEYS] = 0;
+  state head = 0;
+  state drift = 0;
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+  hue(h)  = rgb(sat(abs(frac(h) * 6 - 3) - 1), sat(2 - abs(frac(h) * 6 - 2)), sat(2 - abs(frac(h) * 6 - 4)));
+  tone(k) = mix(hue(k * 7 / 12), #ffffff, 0.18);
+  isBlack(k) = k % 12 == 1 || k % 12 == 3 || k % 12 == 6 || k % 12 == 8 || k % 12 == 10;
+  lv(v)   = sat(1 + db(max(v, 0.000001)) / 54);
+  of(k)   = if k < 0 || k >= PIANOLA_KEYS then 0 else keys[k].level;
+
+  drift = drift + 1 / (12ms * fps);
+  cols  = min(floor(drift), ROLL);
+  drift = drift - floor(drift);
+  for k in 0..PIANOLA_KEYS {
+    // A key that a neighbour outsounds is only that neighbour's blur.
+    over   = max(of(k - 1), of(k + 1));
+    cur[k] = lv(of(k)) * (if of(k) >= over then 1 else 0.55 * sat(of(k) / max(over, 0.000001)) ^ 3);
+  }
+  for j in 0..cols {
+    c = (head + 1 + j) % ROLL;
+    for k in 0..PIANOLA_KEYS { past[c * PIANOLA_KEYS + k] = lerp(last[k], cur[k], (j + 1) / cols); }
+  }
+  head = (head + cols) % ROLL;
+  for k in 0..PIANOLA_KEYS { last[k] = cur[k]; }
+
+  fill(#07070c);
+  FOOT = H - 2;
+  for k in 0..PIANOLA_KEYS {
+    y0   = FOOT - 3 * (k + 1);
+    ink  = tone(k);
+    back = if isBlack(k) then #0a0a11 else #101019;
+    for x in 0..ROLL {
+      v = past[((head + 1 + x) % ROLL) * PIANOLA_KEYS + k];
+      a = 0.45 + 0.55 * sat(x / 60);
+      g = mix(ink * (v * v * 1.1), #ffffff, 0.55 * sat(v * 3 - 2)) * a;
+      rect(x .. x + 1, y0 .. y0 + 3, rgb(back.r + g.r, back.g + g.g, back.b + g.b));
+    }
+    if k % 12 == 0 { hline(y0 + 2, 0 .. ROLL, #2c2c3e); }
+  }
+
+  // The keyboard, on its end, at the moment the picture has come to.
+  for k in 0..PIANOLA_KEYS {
+    y0   = FOOT - 3 * (k + 1);
+    idle = if isBlack(k) then #16161c else #c9c4b6;
+    v    = sat(cur[k] * 1.5 - 0.4);
+    long = if isBlack(k) then 36 else 58;
+    rect(ROLL + 4 .. ROLL + 62, y0 .. y0 + 3, #c9c4b6);
+    rect(ROLL + 4 .. ROLL + 4 + long, y0 .. y0 + 3, mix(idle, tone(k), v));
+    if k % 12 == 0 || k % 12 == 5 { hline(y0 + 2, ROLL + 4 .. ROLL + 62, #6a665c); }
+  }
+  for q in [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6]] {
+    if q[1] > 0 { hline(FOOT - 36 * q[0], 0 .. 5, #8a8aa6); }
+  }
+  text(6, FOOT - 9, "C1");
+  text(6, FOOT - 45, "C2");
+  text(6, FOOT - 81, "C3");
+  text(6, FOOT - 117, "C4");
+  text(6, FOOT - 153, "C5");
+  text(6, FOOT - 189, "C6");
+  text(6, FOOT - 225, "C7");
+}
+
+// A tune over chords that change every two seconds, each note struck and dying away.
+root(b)  = if b % 4 == 0 then 48 else if b % 4 == 1 then 45 else if b % 4 == 2 then 41 else 43;
+third(b) = if b % 4 == 1 then 3 else 4;
+step     = floor(now * 4hz);
+bar      = floor(step / 8);
+since    = frac(phasor(4hz));
+climb(s) = if s % 4 == 0 then 0 else if s % 4 == 1 then third(bar) else if s % 4 == 2 then 7 else 12;
+struck(note, t, fall) = (sine(mtof(note)) + 0.5 * sine(2 * mtof(note)) + 0.25 * sine(3 * mtof(note))
+                         + 0.12 * sine(4 * mtof(note))) * exp(-fall * t) * min(t * 60, 1);
+tune = struck(root(bar) + 24 + climb(step) + (if step % 8 > 3 then 12 else 0), since, 3) * 0.3;
+bass = struck(root(bar) - 12, frac(phasor(0.5hz)), 2.5) * 0.4;
+pad  = (saw(mtof(root(bar))) + saw(mtof(root(bar) + third(bar))) + saw(mtof(root(bar) + 7))).lpf(700hz) * 0.07;
+sig  = (tune + bass + pad) * 0.6;
+
+keys = voices(PIANOLA_KEYS, count = PIANOLA_KEYS) v {
+  out = 0;
+  meter level = tone_at(sig, mtof(PIANOLA_LOW + v.index)).level [0..1];
+}
+
+tap sig -> pianola;
+out = sig + keys;              // silent, but a bank that nothing uses is left out of the graph

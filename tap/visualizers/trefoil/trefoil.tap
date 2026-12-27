@@ -1,0 +1,115 @@
+meta { rate = 48000; channels = 2; visualizer = "trefoil"; }
+
+const LEAF = 160;
+
+// The three bands a screen each.  The splits add back up in level, so a sound
+// that sits on one is shown a little in both.
+def trefoil_low(x, split = 200hz)              = x.lpf(split).lpf(split);
+def trefoil_mid(x, split = 200hz, top = 3khz)  = x.hpf(split).hpf(split).lpf(top).lpf(top);
+def trefoil_high(x, top = 3khz)                = x.hpf(top).hpf(top);
+
+viz trefoil 512x256 (low_l, low_r, mid_l, mid_r, high_l, high_r) {
+  state lit[3 * LEAF * LEAF] = 0;
+  state size[3] = 0;
+  state alike[3] = 0;
+  state lean[3] = 0;
+  state level[3] = 0;
+
+  sat(v)  = clamp(v, 0, 1);
+  lv(v)   = sat(1 + db(max(v, 0.000001)) / 60);
+  toward(from, to, time) = lerp(to, from, exp(-1 / (time * fps)));
+  l_of(b, i) = if b == 0 then low_l[i] else if b == 1 then mid_l[i] else high_l[i];
+  r_of(b, i) = if b == 0 then low_r[i] else if b == 1 then mid_r[i] else high_r[i];
+
+  keep = exp(-1 / (150ms * fps));
+  for c in 0..3 * LEAF * LEAF { lit[c] = lit[c] * keep; }
+
+  for b in 0..3 {
+    loud = max(i < n) max(abs(l_of(b, i)), abs(r_of(b, i)));
+    both = mean(i < n) l_of(b, i) * r_of(b, i);
+    pl   = mean(i < n) l_of(b, i) ^ 2;
+    pr   = mean(i < n) r_of(b, i) ^ 2;
+    here = pl + pr > 0.0000001;
+    size[b]  = if loud > size[b] then toward(size[b], loud, 8ms) else toward(size[b], loud, 700ms);
+    alike[b] = toward(alike[b], if here then clamp(both / sqrt(max(pl * pr, 0.00000000000001)), -1, 1) else 0, 120ms);
+    lean[b]  = toward(lean[b], if here then (pr - pl) / (pl + pr) else 0, 150ms);
+    level[b] = toward(level[b], lv(sqrt(0.5 * (pl + pr))), 80ms);
+    zoom = 0.46 * LEAF / max(size[b] * 1.45, 0.01);
+    for i in 0..n - 1 {
+      l0 = l_of(b, i);
+      r0 = r_of(b, i);
+      l1 = l_of(b, i + 1);
+      r1 = r_of(b, i + 1);
+      for h in 0..3 {
+        l = lerp(l0, l1, h / 3);
+        r = lerp(r0, r1, h / 3);
+        x = floor(LEAF / 2 + clamp((r - l) * 0.7071 * zoom, 1 - LEAF / 2, LEAF / 2 - 1));
+        y = floor(LEAF / 2 - clamp((l + r) * 0.7071 * zoom, 1 - LEAF / 2, LEAF / 2 - 1));
+        c = (b * LEAF + y) * LEAF + x;
+        lit[c] = min(lit[c] + 0.4, 2.6);
+      }
+    }
+  }
+
+  fill(#06070a);
+  Y0 = 18;
+  for b in 0..3 {
+    X0   = 8 + b * (LEAF + 8);
+    tint = if b == 0 then #ffb14a else if b == 1 then #4fe3b4 else #8ea2ff;
+    for y in 0..LEAF {
+      for x in 0..LEAF {
+        dx = x - LEAF / 2 + 0.5;
+        dy = y - LEAF / 2 + 0.5;
+        d  = abs(dx) + abs(dy);
+        half = LEAF * 0.5;
+        axis = abs(dx) < 0.6 || abs(dy) < 0.6;
+        rim  = abs(d - half) < 0.8;
+        back = if d > half then #06070a else if rim || axis then #242c33
+               else if abs(abs(dx) - abs(dy)) < 0.7 then #161c21 else #0c1014;
+        v    = lit[(b * LEAF + y) * LEAF + x];
+        glow = mix(tint, #ffffff, sat(v - 1) * 0.8) * sat(v);
+        px(X0 + x, Y0 + y, rgb(back.r + glow.r, back.g + glow.g, back.b + glow.b));
+      }
+    }
+    // Alike, from -1 to 1; then left or right; then how loud.
+    for x in 0..LEAF {
+      u  = x / (LEAF - 1) * 2 - 1;
+      a  = alike[b];
+      p  = lean[b];
+      isIn   = (u >= 0 && u <= a) || (u < 0 && u >= a);
+      isLean = abs(u - p) < 0.035;
+      rect(X0 + x .. X0 + x + 1, 194 .. 202,
+           if isIn then (if u < 0 then mix(#ffb030, #ff3030, 0 - u) else mix(tint * 0.6, tint, u)) else #141a20);
+      rect(X0 + x .. X0 + x + 1, 216 .. 222, if isLean then #ffffff else #141a20);
+      rect(X0 + x .. X0 + x + 1, 236 .. 244, if x / LEAF < level[b] then tint * (0.4 + 0.6 * x / LEAF) else #141a20);
+    }
+    vline(X0 + LEAF / 2, 192 .. 204, #c8d2da);
+    vline(X0 + LEAF / 2, 214 .. 224, #59636c);
+    text(X0, 184, "-1");
+    text(X0 + LEAF - 12, 184, "+1");
+    text(X0 + 60, 184, "ALIKE");
+    text(X0, 206, "L");
+    text(X0 + LEAF - 6, 206, "R");
+    text(X0, 226, "LEVEL");
+  }
+  text(8 + 70, 4, "LOW");
+  text(176 + 70, 4, "MID");
+  text(344 + 66, 4, "HIGH");
+}
+
+lfo(f) = 0.5 + 0.5 * sine(f);
+bass   = saw(55hz).lpf(220hz) * 0.8;
+turned = lfo(0.09hz);
+bass_r = bass * (1 - 1.8 * turned);
+where  = 0.5 + 0.4 * sine(0.21hz);
+chord  = (saw(330hz) + saw(415.3hz) + saw(493.9hz)).lpf(2500hz) * 0.3;
+twin   = (saw(331.7hz) + saw(413.9hz) + saw(495.8hz)).lpf(2500hz) * 0.3;
+wide   = lfo(0.13hz);
+hat    = (square(6hz) * 0.5 + 0.5).lpf(40hz);
+l      = bass + chord * cos(where * pi / 2) + noise().hpf(5khz) * 0.2 * hat;
+r      = bass_r + lerp(chord, twin, wide) * sin(where * pi / 2) + noise().hpf(5khz) * 0.2 * hat;
+mix    = stereo { l = l * 0.35, r = r * 0.35 };
+
+tap trefoil_low(mix.l), trefoil_low(mix.r), trefoil_mid(mix.l), trefoil_mid(mix.r),
+    trefoil_high(mix.l), trefoil_high(mix.r) -> trefoil;
+out = mix;

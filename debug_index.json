@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "gen_datetime": "2026-12-26 23:44 UTC",
-  "git_commit": "2a456e1",
+  "gen_datetime": "2026-12-27 00:31 UTC",
+  "git_commit": "b063a6a",
   "targets": [
     {
       "stem": "big_muff_full",
@@ -2325,6 +2325,50 @@
       "short_desc": ""
     },
     {
+      "stem": "bpm-estimator",
+      "subdir": "tap/analyzers",
+      "name": "bpm-estimator",
+      "wasm": "tap/analyzers/bpm-estimator/bpm-estimator.wasm",
+      "meta": "tap/analyzers/bpm-estimator/bpm-estimator.wasm.tapirmeta",
+      "debug": "tap/analyzers/bpm-estimator/bpm-estimator.wasm.tapirdebug.json",
+      "source": "tap/analyzers/bpm-estimator/bpm-estimator.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "lufs-meter",
+      "subdir": "tap/analyzers",
+      "name": "lufs-meter",
+      "wasm": "tap/analyzers/lufs-meter/lufs-meter.wasm",
+      "meta": "tap/analyzers/lufs-meter/lufs-meter.wasm.tapirmeta",
+      "debug": "tap/analyzers/lufs-meter/lufs-meter.wasm.tapirdebug.json",
+      "source": "tap/analyzers/lufs-meter/lufs-meter.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "pitch-detector",
+      "subdir": "tap/analyzers",
+      "name": "pitch-detector",
+      "wasm": "tap/analyzers/pitch-detector/pitch-detector.wasm",
+      "meta": "tap/analyzers/pitch-detector/pitch-detector.wasm.tapirmeta",
+      "debug": "tap/analyzers/pitch-detector/pitch-detector.wasm.tapirdebug.json",
+      "source": "tap/analyzers/pitch-detector/pitch-detector.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "tuner",
+      "subdir": "tap/analyzers",
+      "name": "tuner",
+      "wasm": "tap/analyzers/tuner/tuner.wasm",
+      "meta": "tap/analyzers/tuner/tuner.wasm.tapirmeta",
+      "debug": "tap/analyzers/tuner/tuner.wasm.tapirdebug.json",
+      "source": "tap/analyzers/tuner/tuner.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
       "stem": "dice",
       "subdir": "tap/drums",
       "name": "dice",
@@ -2809,6 +2853,17 @@
       "short_desc": ""
     },
     {
+      "stem": "fan",
+      "subdir": "tap/visualizers",
+      "name": "fan",
+      "wasm": "tap/visualizers/fan/fan.wasm",
+      "meta": "tap/visualizers/fan/fan.wasm.tapirmeta",
+      "debug": "tap/visualizers/fan/fan.wasm.tapirdebug.json",
+      "source": "tap/visualizers/fan/fan.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
       "stem": "funnel",
       "subdir": "tap/visualizers",
       "name": "funnel",
@@ -2838,6 +2893,17 @@
       "meta": "tap/visualizers/gonio/gonio.wasm.tapirmeta",
       "debug": "tap/visualizers/gonio/gonio.wasm.tapirdebug.json",
       "source": "tap/visualizers/gonio/gonio.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "hairline",
+      "subdir": "tap/visualizers",
+      "name": "hairline",
+      "wasm": "tap/visualizers/hairline/hairline.wasm",
+      "meta": "tap/visualizers/hairline/hairline.wasm.tapirmeta",
+      "debug": "tap/visualizers/hairline/hairline.wasm.tapirdebug.json",
+      "source": "tap/visualizers/hairline/hairline.tapir.mlir",
       "sources": null,
       "short_desc": ""
     },
@@ -2992,6 +3058,17 @@
       "meta": "tap/visualizers/phosphor/phosphor.wasm.tapirmeta",
       "debug": "tap/visualizers/phosphor/phosphor.wasm.tapirdebug.json",
       "source": "tap/visualizers/phosphor/phosphor.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "pianola",
+      "subdir": "tap/visualizers",
+      "name": "pianola",
+      "wasm": "tap/visualizers/pianola/pianola.wasm",
+      "meta": "tap/visualizers/pianola/pianola.wasm.tapirmeta",
+      "debug": "tap/visualizers/pianola/pianola.wasm.tapirdebug.json",
+      "source": "tap/visualizers/pianola/pianola.tapir.mlir",
       "sources": null,
       "short_desc": ""
     },
@@ -3157,6 +3234,17 @@
       "meta": "tap/visualizers/tide/tide.wasm.tapirmeta",
       "debug": "tap/visualizers/tide/tide.wasm.tapirdebug.json",
       "source": "tap/visualizers/tide/tide.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "trefoil",
+      "subdir": "tap/visualizers",
+      "name": "trefoil",
+      "wasm": "tap/visualizers/trefoil/trefoil.wasm",
+      "meta": "tap/visualizers/trefoil/trefoil.wasm.tapirmeta",
+      "debug": "tap/visualizers/trefoil/trefoil.wasm.tapirdebug.json",
+      "source": "tap/visualizers/trefoil/trefoil.tapir.mlir",
       "sources": null,
       "short_desc": ""
     },

@@ -7137,6 +7137,154 @@
     }
    }
   },
+  "tap/analyzers/bpm-estimator": {
+   "flow": {
+    "deps": {
+     "playback/wave_player.tapir.mlir": "34a84d0d375339a7c36aad53b1b76921",
+     "tap/analyzers/bpm-estimator.tapir.mlir": "85b21bfbdf642e1a047145d9f548b501"
+    },
+    "key": "3ffa17664b453f7762c0d7b29b8fe19a",
+    "outputs": {
+     "compiler_flow.json.gz": "d28d4e875f036a31189cd59b53322e4d"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/analyzers/bpm-estimator.tapir.mlir": "85b21bfbdf642e1a047145d9f548b501"
+    },
+    "key": "effc9d8d7f514b881029d75194ee8ea9",
+    "outputs": {
+     "bpm-estimator.mca.json": "008bf9d332faf58159d33c91df6873c9"
+    }
+   },
+   "source": {
+    "digest": "93a62716671c14c33508399ca5f8ced9",
+    "updated": "2026-12-27T00:29:02.032282+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "playback/wave_player.tapir.mlir": "34a84d0d375339a7c36aad53b1b76921",
+     "tap/analyzers/bpm-estimator.tapir.mlir": "85b21bfbdf642e1a047145d9f548b501"
+    },
+    "key": "cf65f0ca378fd063ae237a05b5971bff",
+    "outputs": {
+     "bpm-estimator.wasm": "e6e4531e4639978ba414e945d73c1065",
+     "bpm-estimator.wasm.tapirdebug.json": "76d664a111af33d3208b73192e3ccbeb",
+     "bpm-estimator.wasm.tapirmeta": "f11c5914ce5647f4362559df8a9c5e51"
+    }
+   }
+  },
+  "tap/analyzers/lufs-meter": {
+   "flow": {
+    "deps": {
+     "playback/wave_player.tapir.mlir": "34a84d0d375339a7c36aad53b1b76921",
+     "tap/analyzers/lufs-meter.tapir.mlir": "f169c4cbddd03c0323f913d43fcd5bb2"
+    },
+    "key": "e772b1fb36d6dc4b177463168c88d2e9",
+    "outputs": {
+     "compiler_flow.json.gz": "d9fc0a1a3b51180e668ff23152622f33"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/analyzers/lufs-meter.tapir.mlir": "f169c4cbddd03c0323f913d43fcd5bb2"
+    },
+    "key": "4501496b1639badbb4bd1502e3d54f75",
+    "outputs": {
+     "lufs-meter.mca.json": "99b7d2395f7152cb507bac94424377a4"
+    }
+   },
+   "source": {
+    "digest": "45c5ede22bb10e453caa39a638bbc8e0",
+    "updated": "2026-12-27T00:29:02.032282+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "playback/wave_player.tapir.mlir": "34a84d0d375339a7c36aad53b1b76921",
+     "tap/analyzers/lufs-meter.tapir.mlir": "f169c4cbddd03c0323f913d43fcd5bb2"
+    },
+    "key": "974ea319311f2fe11c2f62edc026f507",
+    "outputs": {
+     "lufs-meter.wasm": "26fdc357582f824c5603bf76fda843c2",
+     "lufs-meter.wasm.tapirdebug.json": "a3ace6993f0f8732b1d90aa418de6d75",
+     "lufs-meter.wasm.tapirmeta": "d46ea70115c86fff13b4d4ea9d1da34e"
+    }
+   }
+  },
+  "tap/analyzers/pitch-detector": {
+   "flow": {
+    "deps": {
+     "playback/wave_player.tapir.mlir": "34a84d0d375339a7c36aad53b1b76921",
+     "tap/analyzers/pitch-detector.tapir.mlir": "7d7ed319c78709f68a820dc18a102d92"
+    },
+    "key": "a2cd76a441596ff235f8bee093e4c068",
+    "outputs": {
+     "compiler_flow.json.gz": "f934869c8ebbbeb58e0ec14a2b61cf7d"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/analyzers/pitch-detector.tapir.mlir": "7d7ed319c78709f68a820dc18a102d92"
+    },
+    "key": "effc9d8d7f514b881029d75194ee8ea9",
+    "outputs": {
+     "pitch-detector.mca.json": "5bd6c68ae31f92bb69e055fe52377c35"
+    }
+   },
+   "source": {
+    "digest": "062a6b628b59d3421efd98050df903ec",
+    "updated": "2026-12-27T00:29:02.032282+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "playback/wave_player.tapir.mlir": "34a84d0d375339a7c36aad53b1b76921",
+     "tap/analyzers/pitch-detector.tapir.mlir": "7d7ed319c78709f68a820dc18a102d92"
+    },
+    "key": "fc7d60182e2791893962a78bb0aa4c25",
+    "outputs": {
+     "pitch-detector.wasm": "645c9b06c8d458fc05d9ee6278ad9318",
+     "pitch-detector.wasm.tapirdebug.json": "7d968bc90ab582b5124283d67338d00b",
+     "pitch-detector.wasm.tapirmeta": "142ccd6cdb6ccaf2ff5fac6ae317ab29"
+    }
+   }
+  },
+  "tap/analyzers/tuner": {
+   "flow": {
+    "deps": {
+     "playback/wave_player.tapir.mlir": "34a84d0d375339a7c36aad53b1b76921",
+     "tap/analyzers/tuner.tapir.mlir": "782917fb5fc3fc7d27177b48a97a4ebd"
+    },
+    "key": "b7bb335aa0c732f1f7612dc79c789737",
+    "outputs": {
+     "compiler_flow.json.gz": "c04f8be633a98dbb4330a4157d15e8ba"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/analyzers/tuner.tapir.mlir": "782917fb5fc3fc7d27177b48a97a4ebd"
+    },
+    "key": "effc9d8d7f514b881029d75194ee8ea9",
+    "outputs": {
+     "tuner.mca.json": "79b56a14cd8d70e05c75de4cbc9f6fe7"
+    }
+   },
+   "source": {
+    "digest": "7a67d9b5726a214f3ea659ea45626733",
+    "updated": "2026-12-27T00:29:02.032282+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "playback/wave_player.tapir.mlir": "34a84d0d375339a7c36aad53b1b76921",
+     "tap/analyzers/tuner.tapir.mlir": "782917fb5fc3fc7d27177b48a97a4ebd"
+    },
+    "key": "4d3866667c3864c7189a020881e0716d",
+    "outputs": {
+     "tuner.wasm": "9e0b7a2148ce77e2f47777cecac12b89",
+     "tuner.wasm.tapirdebug.json": "d922ca7ced52ebb7f2fda370df1ac5eb",
+     "tuner.wasm.tapirmeta": "045226aa87abf4fb6d8dd9dabfa61b57"
+    }
+   }
+  },
   "tap/compressors/feed-forward-compressor": {
    "flow": {
     "deps": {
@@ -9190,6 +9338,41 @@
     }
    }
   },
+  "tap/visualizers/fan": {
+   "flow": {
+    "deps": {
+     "tap/visualizers/fan.tapir.mlir": "c4c9c5b4dfc7d5e6828410b8b2ab8c31"
+    },
+    "key": "3dc9f09f0e26574f499a28af2a43d34a",
+    "outputs": {
+     "compiler_flow.json.gz": "b614b652fb50c35338ceff2e1393d6ef"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/visualizers/fan.tapir.mlir": "c4c9c5b4dfc7d5e6828410b8b2ab8c31"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "fan.mca.json": "bfaa8c0d7575d92973b995699a72ea4d"
+    }
+   },
+   "source": {
+    "digest": "eb0eb92ee369e561071b927ec914088c",
+    "updated": "2026-12-27T00:29:02.038709+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/visualizers/fan.tapir.mlir": "c4c9c5b4dfc7d5e6828410b8b2ab8c31"
+    },
+    "key": "a551f78c8a6934facf4bec775a4a1c85",
+    "outputs": {
+     "fan.wasm": "9a3e241fa2474aaf6fa493429ad85c64",
+     "fan.wasm.tapirdebug.json": "584afd8b9278cba79f9fe09867734e26",
+     "fan.wasm.tapirmeta": "f970ac25d5d285472ddd028ed41f7306"
+    }
+   }
+  },
   "tap/visualizers/funnel": {
    "flow": {
     "deps": {
@@ -9292,6 +9475,41 @@
      "gonio.wasm": "646969bdf07ae58c1af819f59df7db80",
      "gonio.wasm.tapirdebug.json": "333fefefcee84ca6bf50c95371822359",
      "gonio.wasm.tapirmeta": "1bd0cd2a95f5076cfff3f0ecbc19ad60"
+    }
+   }
+  },
+  "tap/visualizers/hairline": {
+   "flow": {
+    "deps": {
+     "tap/visualizers/hairline.tapir.mlir": "bc18185604ff954d9b6c6594d5af0bb7"
+    },
+    "key": "5df5db4c95d12f429fbb03a769eae7f9",
+    "outputs": {
+     "compiler_flow.json.gz": "b3776f1c748b1704e3c3c51cb8809d68"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/visualizers/hairline.tapir.mlir": "bc18185604ff954d9b6c6594d5af0bb7"
+    },
+    "key": "10dbfde0b5cd7fda4f93e4b78089dd48",
+    "outputs": {
+     "hairline.mca.json": "ecd62f3ceb519a0676aa705abf09e7c4"
+    }
+   },
+   "source": {
+    "digest": "8f3bf49521d56649163589ab8b0defc6",
+    "updated": "2026-12-27T00:29:02.038709+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/visualizers/hairline.tapir.mlir": "bc18185604ff954d9b6c6594d5af0bb7"
+    },
+    "key": "df76d28e4f9b0a187efb30ee7c653c7c",
+    "outputs": {
+     "hairline.wasm": "8d8afe1ae41130b2ed75aaab4c620475",
+     "hairline.wasm.tapirdebug.json": "9ea467c5d5129cef8c291ef3afacd6dd",
+     "hairline.wasm.tapirmeta": "a13c00dbe970cd1e629fd82f55e8778b"
     }
    }
   },
@@ -9785,6 +10003,41 @@
      "phosphor.wasm": "69a585154d95bb0c26ffe8a2a0369297",
      "phosphor.wasm.tapirdebug.json": "7f997ef9a12749e0b4354d496a0c2bf2",
      "phosphor.wasm.tapirmeta": "0da11d3db1bf85f61a570e88284d1eb4"
+    }
+   }
+  },
+  "tap/visualizers/pianola": {
+   "flow": {
+    "deps": {
+     "tap/visualizers/pianola.tapir.mlir": "963e8ea803638a88df3e7a2b98254cb9"
+    },
+    "key": "48d88eed5d9eb1b8d8a247f2591f53c8",
+    "outputs": {
+     "compiler_flow.json.gz": "96eb964e6d4a910d85fac4e6f3e723fd"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/visualizers/pianola.tapir.mlir": "963e8ea803638a88df3e7a2b98254cb9"
+    },
+    "key": "10dbfde0b5cd7fda4f93e4b78089dd48",
+    "outputs": {
+     "pianola.mca.json": "5e27672355013d9323ea79221e372177"
+    }
+   },
+   "source": {
+    "digest": "2845b617cb9113725c806871eb42de69",
+    "updated": "2026-12-27T00:29:02.039705+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/visualizers/pianola.tapir.mlir": "963e8ea803638a88df3e7a2b98254cb9"
+    },
+    "key": "30f5be9b9275c2aa1dae11d65f93e5ac",
+    "outputs": {
+     "pianola.wasm": "fcdc52205ee8530578c1ba75b209b886",
+     "pianola.wasm.tapirdebug.json": "ec1851faab42d5125307cebc32fdcae0",
+     "pianola.wasm.tapirmeta": "a8080c80ce5cc08afa3f795ea07c11a3"
     }
    }
   },
@@ -10310,6 +10563,41 @@
      "tide.wasm": "a15409120c0761e1bf18fb7bd11733ba",
      "tide.wasm.tapirdebug.json": "2e131311f73ef642ba284643625cd27c",
      "tide.wasm.tapirmeta": "da7d9dc7bfba4a99236d3c561daf9e6b"
+    }
+   }
+  },
+  "tap/visualizers/trefoil": {
+   "flow": {
+    "deps": {
+     "tap/visualizers/trefoil.tapir.mlir": "14006f3ca824eecf9fdbe1012d04369b"
+    },
+    "key": "af38d1aec5ecb0ea6fdbdb72d356a9de",
+    "outputs": {
+     "compiler_flow.json.gz": "567c16ea308868a44e7c2c4bdf45e628"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/visualizers/trefoil.tapir.mlir": "14006f3ca824eecf9fdbe1012d04369b"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "trefoil.mca.json": "86347b326d9e4448f78e325e2408ff0d"
+    }
+   },
+   "source": {
+    "digest": "4e5f05dd131ad3a8b3b04d6d56a7f29d",
+    "updated": "2026-12-27T00:29:02.041705+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/visualizers/trefoil.tapir.mlir": "14006f3ca824eecf9fdbe1012d04369b"
+    },
+    "key": "88b5c6df6122115b3bba2d5179e9c1a7",
+    "outputs": {
+     "trefoil.wasm": "d1c6e004e95d5e5ca9f5b506e0627b9f",
+     "trefoil.wasm.tapirdebug.json": "3bb17059f90bbb4335549df622e273c4",
+     "trefoil.wasm.tapirmeta": "df3a9dc3914c2e32095fd13d0c88b2bc"
     }
    }
   },

@@ -1,0 +1,121 @@
+meta { rate = 48000; channels = 2; visualizer = "fan"; }
+
+const RAYS = 120;
+
+viz fan 512x256 (left, right) {
+  state near[RAYS] = 0;
+  state now_[RAYS] = 0;
+  state held[RAYS] = 0;
+
+  sat(v)   = clamp(v, 0, 1);
+  lv(v)    = sat(1 + db(max(v, 0.000001)) / 48);
+  at1(t)   = t * (0.7854 + 0.273 * (1 - t));
+  turn(s, m) = (if abs(s) > m then 1.5708 - at1(m / max(abs(s), 0.0000001)) else at1(abs(s) / max(m, 0.0000001)))
+             * (if s < 0 then -1 else 1);
+  ray(a)   = (a / pi + 0.5) * RAYS - 0.5;
+
+  // One pass over the block: how far out each direction reached.
+  keep = exp(-1 / (160ms * fps));
+  sink = 0.16 / fps;
+  for k in 0..RAYS { near[k] = near[k] * keep; }
+  for i in 0..n - 1 {
+    for h in 0..4 {
+      l = lerp(left[i], left[i + 1], h / 4);
+      r = lerp(right[i], right[i + 1], h / 4);
+      m = (l + r) * 0.7071;
+      s = (r - l) * 0.7071;
+      a = if m < 0 then turn(0 - s, 0 - m) else turn(s, m);
+      k = clamp(floor(ray(a) + 0.5), 0, RAYS - 1);
+      near[k] = max(near[k], sqrt(l * l + r * r));
+    }
+  }
+  wrapped(k) = k - RAYS * floor(k / RAYS);
+  for k in 0..RAYS {
+    // A ray speaks for its neighbours too, a little less loudly.
+    e = max(near[k], max(0.8 * max(near[wrapped(k - 1)], near[wrapped(k + 1)]),
+                         0.5 * max(near[wrapped(k - 2)], near[wrapped(k + 2)])));
+    now_[k] = lv(e);
+    held[k] = max(now_[k], held[k] - sink);
+  }
+
+  both  = mean(i < n) left[i] * right[i];
+  pl    = mean(i < n) left[i] * left[i];
+  pr    = mean(i < n) right[i] * right[i];
+  alike = smooth(if pl * pr > 0.00000000000001 then clamp(both / sqrt(pl * pr), -1, 1) else 0, 90ms, 90ms);
+  lean  = smooth(if pl + pr > 0.0000001 then (pr - pl) / (pl + pr) else 0, 150ms, 150ms);
+
+  CX = W / 2;
+  CY = 230;
+  R  = 214;
+
+  for y in 0..CY {
+    for x in 0..W {
+      dx  = x - CX + 0.5;
+      dy  = CY - y - 0.5;
+      d   = sqrt(dx * dx + dy * dy) / R;
+      a   = turn(dx, dy);
+      p   = ray(a);
+      k   = floor(p);
+      e   = lerp(now_[wrapped(k)], now_[wrapped(k + 1)], p - k);
+      h0  = held[wrapped(k)];
+      h1  = held[wrapped(k + 1)];
+      top = lerp(h0, h1, p - k);
+      steep = sqrt(1 + ((h1 - h0) * RAYS / pi / max(top, 0.05)) ^ 2);
+      wide  = abs(a) / 0.7854;
+      out_  = sat((wide - 0.97) * 12);
+      tint  = mix(mix(#2fe0c0, #6c8cff, sat(wide)), #ff3b52, out_);
+      ring  = max(sat(1 - abs(d - 0.25) * R), max(sat(1 - abs(d - 0.5) * R), sat(1 - abs(d - 0.75) * R)));
+      spoke = sat(1 - abs(abs(dx) - dy) * 0.7) + sat(1 - abs(dx));
+      rule  = 0.09 * sat(ring + spoke) + 0.35 * sat(1 - abs(d - 1) * R);
+      floor_ = mix(#0b1016, #190b10, out_);
+      base  = if d > 1 then #05070a else floor_;
+      body  = tint * (0.18 + 0.72 * sat(d / max(e, 0.02)) ^ 2);
+      lit   = if d < e then body else base;
+      edge  = sat(1.2 - abs(d - top) * R * 0.7 / steep) * sat(top * 20);
+      c     = mix(lit, #f4fbff, 0.85 * edge);
+      px(x, y, rgb(c.r + rule, c.g + rule, c.b + rule));
+    }
+  }
+  rect(0 .. W, CY .. H, #05070a);
+  hline(CY, CX - R .. CX + R, #2b3a44);
+  text(CX - 3, 4, "C");
+  text(CX - 170, 66, "L");
+  text(CX + 164, 66, "R");
+  text(16, CY - 12, "ANTI");
+  text(W - 40, CY - 12, "ANTI");
+  text(CX + 0.75 * R - 18, CY - 10, "-12");
+  text(CX + 0.5 * R - 18, CY - 10, "-24");
+  text(CX + 0.25 * R - 18, CY - 10, "-36");
+
+  // How alike the two sides are, and which of them is the louder.
+  for x in 0..180 {
+    u = x / 179 * 2 - 1;
+    isIn = (u >= 0 && u <= alike) || (u < 0 && u >= alike);
+    rect(48 + x .. 49 + x, 240 .. 247,
+         if isIn then (if u < 0 then mix(#ffb030, #ff3030, 0 - u) else mix(#30c0a0, #40ff90, u)) else #121820);
+    isLean = (u >= 0 && u <= lean) || (u < 0 && u >= lean);
+    rect(W - 228 + x .. W - 227 + x, 240 .. 247, if isLean then #9fb8ff else #121820);
+  }
+  vline(138, 237 .. 250, #d0d8e0);
+  vline(W - 138, 237 .. 250, #d0d8e0);
+  text(30, 240, "-1");
+  text(232, 240, "+1");
+  text(W - 238, 240, "L");
+  text(W - 44, 240, "R");
+}
+
+lfo(f) = 0.5 + 0.5 * sine(f);
+beat   = square(1.6hz) * 0.5 + 0.5;
+hit    = max(beat - beat.lpf(5hz), 0).lpf(80hz);
+kick   = sine(54hz + 90hz * hit) * hit * 1.6;
+keys   = (saw(220hz) + saw(277.2hz) + saw(329.6hz)).lpf(1800hz) * 0.16;
+place  = 0.5 + 0.45 * sine(0.17hz);
+air    = lfo(0.11hz);
+wash_l = noise().hpf(2khz) * 0.10 * air;
+wash_r = noise().hpf(2khz) * 0.10 * air;
+under  = sine(146.8hz) * 0.22 * max(sine(0.07hz), 0);
+mix    = stereo { l = kick + keys * cos(place * pi / 2) + wash_l + under,
+                  r = kick + keys * sin(place * pi / 2) + wash_r - under } * 0.5;
+
+tap mix.l, mix.r -> fan;
+out = mix;

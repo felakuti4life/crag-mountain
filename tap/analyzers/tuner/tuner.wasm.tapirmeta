@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "sample_rate": 48000,
+  "channels": 1,
+  "parameters": [
+    {
+      "name": "loop",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 0
+    },
+    {
+      "name": "tuning",
+      "type": "enum",
+      "values": ["chromatic", "guitar", "bass", "ukulele", "violin"],
+      "default": 0,
+      "int_index": 0,
+      "label": "Tuning"
+    },
+    {
+      "name": "a4",
+      "type": "float",
+      "min": 4.150000e+02,
+      "max": 4.660000e+02,
+      "default": 4.400000e+02,
+      "unit": "hz",
+      "float_index": 1,
+      "label": "A4",
+      "step": 5.000000e-01
+    },
+    {
+      "name": "gate",
+      "type": "float",
+      "min": -8.000000e+01,
+      "max": -2.000000e+01,
+      "default": -5.000000e+01,
+      "unit": "dB",
+      "float_index": 2,
+      "label": "Gate"
+    }
+  ],
+  "samplers": ["audio"],
+  "inlined_samplers": [],
+  "texture_samplers": ["font"],
+  "events": [
+    {
+      "name": "start",
+      "type": "void",
+      "void_index": 0
+    },
+    {
+      "name": "stop",
+      "type": "void",
+      "void_index": 1
+    }
+  ],
+  "meters": [
+    {
+      "name": "progress",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 0
+    },
+    {
+      "name": "lamp_flat",
+      "type": "int",
+      "min": 0,
+      "max": 1,
+      "int_index": 0
+    },
+    {
+      "name": "lamp_good",
+      "type": "int",
+      "min": 0,
+      "max": 1,
+      "int_index": 1
+    },
+    {
+      "name": "lamp_sharp",
+      "type": "int",
+      "min": 0,
+      "max": 1,
+      "int_index": 2
+    },
+    {
+      "name": "Output",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 1
+    }
+  ],
+  "param_outputs": [
+    {
+      "name": "frequency",
+      "type": "float",
+      "out_index": 0,
+      "min": 0.000000e+00,
+      "max": 2.400000e+03
+    },
+    {
+      "name": "note",
+      "type": "float",
+      "out_index": 1,
+      "min": 0.000000e+00,
+      "max": 1.270000e+02
+    },
+    {
+      "name": "cents",
+      "type": "float",
+      "out_index": 2,
+      "min": -1.200000e+03,
+      "max": 1.200000e+03
+    },
+    {
+      "name": "in_tune",
+      "type": "int",
+      "out_index": 0,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "voiced",
+      "type": "int",
+      "out_index": 1,
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "visualizers": [
+    {"name": "tap_tuner_tuner", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 3584}
+  ],
+  "has_visualizer": true,
+  "has_audio_output": true,
+  "viz_width": 512,
+  "viz_height": 256,
+  "compiled_with": "2a456e1"
+}

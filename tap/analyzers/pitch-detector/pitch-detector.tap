@@ -1,0 +1,233 @@
+meta { rate = 48000; channels = 1; visualizer = "contour"; }
+
+use mask, lit, digit, letter, sharp from "segments";
+
+// What a sound's pitch is, found in two steps.
+//
+// The first asks how like itself the sound is a little later: at a lag of one
+// cycle it is very nearly the same again, and the shortest lag at which that
+// is so is the cycle.  It is asked at 277 lags, from 20 samples (2400 Hz) to
+// 1640 (29 Hz), of the sound with its top taken off.  A longer lag has to be
+// better by a little for every octave, or a sound would be found an octave or
+// two too low as often as not: two cycles are as like each other as one.
+//
+// That is right to a few cents.  The second step turns the sound back by the
+// nearest note, so that a sound in tune stands still, and reads how fast its
+// fundamental still turns, as a strobe tuner does: that is right to a
+// hundredth of a cent once the note has settled.
+//
+// The lags are in samples of a 48 kHz stream.
+
+struct pitch_read {
+  hz:    float;      // 0 until something has been heard
+  sure:  float;      // how like itself the sound is a cycle later, 0..1
+  level: float;      // rms, linear
+}
+
+private struct lag_scan { score: float; lag: float; c0: float; c1: float; }
+
+private def alike(x, power, k: c) =
+  1 - ((x - x @ k).rms ^ 2).smooth(20ms, 20ms) / (2 * power);
+
+private def scan(x, power, k: c, last: c, step: c, best, lag, c0, c1) {
+  c    = alike(x, power, k);
+  rise = c1 - c0;
+  fall = c1 - c;
+  bend = max(rise + fall, 1e-6);
+  top  = c1 + 0.125 * (rise - fall) ^ 2 / bend;
+  s    = top - 0.03 * log2(k / 20);
+  hit  = rise > 0 && fall >= 0 && c1 > 0.3 && s > best;
+  most = if hit then s else best;
+  at   = if hit then k - step + 0.5 * step * (rise - fall) / bend else lag;
+  return if k + step > last then lag_scan { score = most, lag = at, c0 = c1, c1 = c }
+         else scan(x, power, k + step, last, step, most, at, c1, c);
+}
+
+private def glide(x, time) {
+  y = y' + (1 - exp(-1 / (time * sr))) * (x - y');
+  return y;
+}
+
+def track(x) {
+  body  = x.lpf(900hz).lpf(900hz);
+  power = (body.rms ^ 2).smooth(20ms, 20ms) + 1e-10;
+  high  = scan(body, power, 20, 120, 2, 0, 0, 1, 1);
+  mid   = scan(body, power, 124, 400, 4, high.score, high.lag, high.c0, high.c1);
+  all   = scan(body, power, 408, 1640, 8, mid.score, mid.lag, mid.c0, mid.c1);
+  found = all.lag > 0 && power > 1e-9;
+  sure  = if found then clamp(all.score + 0.03 * log2(max(all.lag, 20) / 20), 0, 1) else 0;
+  rough = if found then plain(sr) / max(all.lag, 1) else rough';
+
+  near  = round(69 + 12 * log2(max(rough, 20) / 440));
+  ref   = 440 * 2 ^ ((near - 69) / 12);
+  turn  = phasor(ref);
+  slow  = 1 / (tau * clamp(ref * 0.08, 5, 60));
+  re    = glide(glide(glide(x * cos(tau * turn), slow), slow), slow);
+  im    = glide(glide(glide(-x * sin(tau * turn), slow), slow), slow);
+  spin  = glide(im * re' - re * im', 0.04);
+  size  = glide(re * re + im * im, 0.04);
+  fine  = (ref + clamp(spin / max(size, 1e-14) * sr / tau, -0.08 * ref, 0.08 * ref)).rms;
+  // The fine reading stands only where there is a fundamental to read, near what the first step said.
+  isFine = abs(log2(max(fine, 1) / max(rough, 1))) < 0.03 && size.peak > 1e-5 * power;
+  return pitch_read {
+    hz    = if rough > 0 then (if isFine then fine else rough) else 0,
+    sure  = sure,
+    level = x.rms.smooth(5ms, 80ms)
+  };
+}
+
+const CONTOUR = 372;
+
+viz contour 512x256 (sig, hz, heard, sure, a4) {
+  state notes[CONTOUR] = 0;
+  state sures[CONTOUR] = 0;
+  state isOn[CONTOUR] = 0;
+  state head = 0;
+  state drift = 0;
+  state was = 0;
+  state lift = 0;
+  state shown = 0;
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+  hue(h)  = rgb(sat(abs(frac(h) * 6 - 3) - 1), sat(2 - abs(frac(h) * 6 - 2)), sat(2 - abs(frac(h) * 6 - 4)));
+  tone(p) = mix(hue(p / 12), #ffffff, 0.3);
+
+  known = hz[n - 1] > 1;
+  on_   = heard[n - 1] > 0.5 && known;
+  note  = if known then 69 + 12 * log2(max(hz[n - 1], 1) / a4[n - 1]) else 60;
+  near  = floor(note + 0.5);
+  cents = (note - near) * 100;
+  shown = if on_ then 1 else shown * exp(-1 / (700ms * fps));
+
+  drift = drift + 1 / (14ms * fps);
+  cols  = min(floor(drift), CONTOUR);
+  drift = drift - floor(drift);
+  for j in 0..cols {
+    c = (head + 1 + j) % CONTOUR;
+    notes[c] = if abs(note - was) < 1 then lerp(was, note, (j + 1) / cols) else note;
+    sures[c] = sure[n - 1];
+    isOn[c]  = if on_ then 1 else 0;
+  }
+  head = (head + cols) % CONTOUR;
+  if cols > 0 { was = note; }
+
+  // The lanes move only when the pitch is about to leave them.
+  if on_ {
+    reach = max(abs(note - 60 - lift) - 8, 0) * (if note > 60 + lift then 1 else -1);
+    lift  = lift + reach * (1 - exp(-1 / (120ms * fps)));
+  }
+  mid = 60 + lift;
+
+  fill(#07080d);
+  X0   = W - CONTOUR;
+  FOOT = 222;
+  LANE = 9;
+  yOf(p) = FOOT / 2 - (p - mid) * LANE;
+  lowest = floor(mid - FOOT / 2 / LANE);
+  for q in 0..27 {
+    p  = lowest + q;
+    pc = p - 12 * floor(p / 12);
+    isBlack = pc == 1 || pc == 3 || pc == 6 || pc == 8 || pc == 10;
+    y0 = floor(yOf(p + 0.5));
+    y1 = min(floor(yOf(p - 0.5)), FOOT);
+    if y1 > 0 && y0 < FOOT {
+      isHere = on_ && p == near;
+      rect(X0 .. W, max(y0, 0) .. y1, if isBlack then #0b0d14 else #12151f);
+      rect(X0 .. W, y1 - 1 .. y1, if pc == 0 then #3a4258 else #0a0b11);
+      rect(X0 - 20 .. X0 - 2, max(y0, 0) .. y1 - 1, if isHere then tone(pc) else if isBlack then #20232e else #a9adba);
+      if y1 < FOOT - 2 && y0 > 1 && pc == 0 { text(X0 - 14, y0 + 1, "C"); }
+    }
+  }
+
+  for x in 0..CONTOUR - 1 {
+    c = (head + 1 + x) % CONTOUR;
+    d = (head + 2 + x) % CONTOUR;
+    a = 0.3 + 0.7 * sat(x / 90);
+    if isOn[c] > 0.5 {
+      ya  = yOf(notes[c]);
+      yb  = if isOn[d] > 0.5 && abs(notes[d] - notes[c]) < 1.5 then yOf(notes[d]) else ya;
+      ink = tone(notes[c]);
+      t   = max(min(ya, yb), 2);
+      b   = min(max(ya, yb), FOOT - 3);
+      if t < FOOT - 3 && b > 2 {
+        rect(X0 + x .. X0 + x + 1, max(t - 4, 0) .. min(b + 5, FOOT), ink * (0.22 * a));
+        rect(X0 + x .. X0 + x + 1, t - 1 .. b + 2, mix(ink, #ffffff, 0.35 * sures[c]) * a);
+      }
+    }
+    v = sat(sures[c]) * (H - FOOT - 6);
+    rect(X0 + x .. X0 + x + 1, FOOT + 4 .. H, #0c0e15);
+    rect(X0 + x .. X0 + x + 1, H - v .. H, mix(#a03a2c, #3fd6a4, sat(sures[c] * 2.5 - 1.4)) * (a * 0.8));
+  }
+  text(X0 + 4, FOOT + 6, "SURE");
+  if on_ {
+    y = clamp(yOf(note), 3, FOOT - 4);
+    rect(W - 5 .. W, y - 3 .. y + 4, #ffffff);
+  }
+
+  // The note by name, then in hertz, then in cents.
+  lamp = mix(#39404e, tone(near), shown);
+  dark = #12151d;
+  pc   = near - 12 * floor(near / 12);
+  big  = mask(if known then letter(pc) else 17);
+  oct  = mask(if known then floor(near / 12) - 1 else 18);
+  for s in [[8, 38, 24, 31, 0], [36, 43, 28, 58, 1], [36, 43, 62, 92, 2], [8, 38, 89, 96, 3],
+            [3, 10, 62, 92, 4], [3, 10, 28, 58, 5], [8, 38, 56, 63, 6]] {
+    rect(4 + s[0] .. 4 + s[1], s[2] .. s[3], if lit(big, s[4]) then lamp else dark);
+  }
+  for s in [[3, 13, 60, 63, 0], [13, 16, 62, 76, 1], [13, 16, 79, 93, 2], [3, 13, 93, 96, 3],
+            [0, 3, 79, 93, 4], [0, 3, 62, 76, 5], [3, 13, 76, 79, 6]] {
+    rect(58 + s[0] .. 58 + s[1], s[2] .. s[3], if lit(oct, s[4]) then lamp else dark);
+  }
+  ink = if known && sharp(pc) then lamp else dark;
+  rect(61 .. 64, 24 .. 46, ink);
+  rect(69 .. 72, 24 .. 46, ink);
+  rect(56 .. 77, 30 .. 33, ink);
+  rect(56 .. 77, 38 .. 41, ink);
+  text(4, 6, "NOTE");
+
+  f = min(hz[n - 1], 9999.94) + 0.05;
+  for g in [[3, 2], [2, 22], [1, 42], [0, 62], [-1, 88]] {
+    m = mask(if known then (if g[0] < 0 then floor(f * 10) % 10 else digit(f, g[0])) else 18);
+    for s in [[3, 12, 122, 125, 0], [12, 15, 124, 134, 1], [12, 15, 136, 146, 2], [3, 12, 145, 148, 3],
+              [0, 3, 136, 146, 4], [0, 3, 124, 134, 5], [3, 12, 134, 137, 6]] {
+      rect(4 + g[1] + s[0] .. 4 + g[1] + s[1], s[2] .. s[3], if lit(m, s[4]) then lamp else dark);
+    }
+  }
+  rect(85 .. 88, 145 .. 148, if known then lamp else dark);
+  text(4, 110, "HERTZ");
+
+  text(4, 164, "CENTS");
+  rect(4 .. 109, 178 .. 188, #12151d);
+  for k in 0..11 { rect(6 + k * 10 .. 7 + k * 10, (if k % 5 == 0 then 174 else 178) .. 188, #39404e); }
+  if known {
+    at = 56 + clamp(cents, -50, 50);
+    rect(min(at, 56) .. max(at, 56) + 1, 181 .. 185, lamp * 0.6);
+    rect(at - 1 .. at + 2, 174 .. 192, mix(lamp, #ffffff, 0.5));
+  }
+  text(4, 194, "-50");
+  text(92, 194, "+50");
+
+  loud = smooth(sqrt(mean(i < n) sig[i] * sig[i]), 5ms, 200ms);
+  text(4, 214, "LEVEL");
+  rect(4 .. 109, 226 .. 232, #12151d);
+  rect(4 .. 4 + 105 * sat(1 + db(max(loud, 0.000001)) / 60), 226 .. 232, #6f87c8);
+}
+
+param a4   = 440hz [415hz..466hz] step 0.5 "A4";
+param gate = -50db [-80db..-20db] "Gate";
+
+heard = track(in);
+isOn  = heard.level > gate && heard.sure > 0.6;
+hz    = if isOn then heard.hz else hz';
+pitch = if hz > 0 then 69 + 12 * log2(max(hz, 1) / plain(a4)) else 0;
+
+out = in;
+out param frequency = hz [0..2400]      "Frequency";
+out param note      = pitch [0..127]    "Note";
+out param cents     = (pitch - round(pitch)) * 100 [-50..50] "Cents";
+out param sure      = heard.sure [0..1] "Sure";
+out param voiced    = (if isOn then 1 else 0) [0..1] "Voiced";
+meter lamp_heard = (if isOn then 1 else 0) [0..1] "Heard";
+
+tap in, hz, if isOn then 1 else 0, heard.sure, plain(a4) -> contour;

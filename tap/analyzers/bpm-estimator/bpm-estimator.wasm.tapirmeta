@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "sample_rate": 48000,
+  "channels": 1,
+  "parameters": [
+    {
+      "name": "loop",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 0
+    },
+    {
+      "name": "preferred",
+      "type": "float",
+      "min": 6.000000e+01,
+      "max": 1.800000e+02,
+      "default": 1.100000e+02,
+      "float_index": 1,
+      "label": "Preferred",
+      "step": 1.000000e+00
+    },
+    {
+      "name": "memory",
+      "type": "float",
+      "min": 4.000000e+00,
+      "max": 1.600000e+01,
+      "default": 1.000000e+01,
+      "float_index": 2,
+      "label": "Memory",
+      "step": 1.000000e+00
+    }
+  ],
+  "samplers": ["audio"],
+  "inlined_samplers": [],
+  "texture_samplers": ["font"],
+  "events": [
+    {
+      "name": "start",
+      "type": "void",
+      "void_index": 0
+    },
+    {
+      "name": "stop",
+      "type": "void",
+      "void_index": 1
+    }
+  ],
+  "meters": [
+    {
+      "name": "progress",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 0
+    },
+    {
+      "name": "lamp_beat",
+      "type": "int",
+      "min": 0,
+      "max": 1,
+      "int_index": 0
+    },
+    {
+      "name": "lamp_sure",
+      "type": "int",
+      "min": 0,
+      "max": 1,
+      "int_index": 1
+    },
+    {
+      "name": "Output",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 1
+    }
+  ],
+  "param_outputs": [
+    {
+      "name": "bpm",
+      "type": "float",
+      "out_index": 0,
+      "min": 0.000000e+00,
+      "max": 2.000000e+02
+    },
+    {
+      "name": "confidence",
+      "type": "float",
+      "out_index": 1,
+      "min": 0.000000e+00,
+      "max": 1.000000e+00
+    },
+    {
+      "name": "phase",
+      "type": "float",
+      "out_index": 2,
+      "min": 0.000000e+00,
+      "max": 1.000000e+00
+    }
+  ],
+  "event_outputs": [
+    {
+      "name": "beat",
+      "type": "void",
+      "fired_index": 0,
+      "value_index": -1
+    }
+  ],
+  "line_meters": [
+    {"name": "combs.alive", "type": "bool", "index": 0, "lines": 136, "min": 0.000000e+00, "max": 1.000000e+00},
+    {"name": "combs.strength", "type": "float", "index": 1, "lines": 136, "min": 0.000000e+00, "max": 4.000000e+00},
+    {"name": "combs.re", "type": "float", "index": 2, "lines": 136, "min": -4.000000e+00, "max": 4.000000e+00},
+    {"name": "combs.im", "type": "float", "index": 3, "lines": 136, "min": -4.000000e+00, "max": 4.000000e+00}
+  ],
+  "visualizers": [
+    {"name": "tap_bpm_estimator_pulse", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 2560}
+  ],
+  "has_visualizer": true,
+  "has_audio_output": true,
+  "viz_width": 512,
+  "viz_height": 256,
+  "compiled_with": "2a456e1"
+}

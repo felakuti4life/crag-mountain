@@ -1,0 +1,106 @@
+meta { rate = 48000; channels = 1; visualizer = "hairline"; }
+
+use tone_at from "pianola";
+
+const HAIRS = 104;
+const HAIR_STEP = 1.06;                                  // about a semitone from one to the next
+hair(k) = 40 * HAIR_STEP ^ k;                            // 40 Hz to 16 kHz
+const TRACE = 440;
+
+viz hairline 512x256 {
+  state past[TRACE * 256] = 0;
+  state row0[HAIRS] = 0;
+  state row1[HAIRS] = 0;
+  state was[HAIRS] = 0;
+  state got[HAIRS] = 0;
+  state head = 0;
+  state drift = 0;
+
+  sat(v)  = clamp(v, 0, 1);
+  frac(v) = v - floor(v);
+  lv(v)   = sat(1 + db(max(v, 0.000001)) / 60);
+  row(f)  = H - 3 - (H - 6) * log(max(f, 1) / 40) / log(hair(HAIRS - 1) / 40);
+  ice(v)  = mix(mix(mix(#04060c, #123a7a, sat(v * 3)), #35c8f0, sat(v * 3 - 1)), #ffffff, sat(v * 3 - 2));
+
+  // Each band is drawn where its sound is, not where the band is: a whole
+  // hump of bands round one partial lands on the same line.
+  for k in 0..HAIRS {
+    f = hairs[k].hz;
+    isNear = f > hair(k - 1.6) && f < hair(k + 1.6);
+    row1[k] = clamp(row(f), 0, H - 1);
+    got[k]  = if isNear then lv(hairs[k].level) else 0;
+  }
+  drift = drift + 1 / (12ms * fps);
+  cols  = min(floor(drift), TRACE);
+  drift = drift - floor(drift);
+  for j in 0..cols {
+    c = (head + 1 + j) % TRACE;
+    t = (j + 1) / cols;
+    for y in 0..H { past[c * H + y] = 0; }
+    for k in 0..HAIRS {
+      v = lerp(was[k], got[k], t);
+      if v > 0.02 {
+        // A band that has just been taken over by another sound jumps; it is not drawn sliding there.
+        isJump = abs(row1[k] - row0[k]) > 6;
+        y = if isJump then row1[k] else lerp(row0[k], row1[k], t);
+        i = floor(y);
+        u = y - i;
+        past[c * H + i]     = max(past[c * H + i], v * sat(1.35 * (1 - u)));
+        past[c * H + i + 1] = max(past[c * H + i + 1], v * sat(1.35 * u));
+      }
+    }
+  }
+  head = (head + cols) % TRACE;
+  if cols > 0 {
+    for k in 0..HAIRS {
+      row0[k] = row1[k];
+      was[k]  = got[k];
+    }
+  }
+
+  for y in 0..H {
+    for x in 0..TRACE {
+      v = past[((head + 1 + x) % TRACE) * H + y];
+      px(x, y, ice(v ^ 1.4) * (0.4 + 0.6 * sat(x / 50)));
+    }
+  }
+  for q in [[50, 0], [100, 1], [200, 0], [500, 0], [1000, 1], [2000, 0], [5000, 0], [10000, 1]] {
+    y = row(q[0]);
+    for x in 0..TRACE { if x % 6 < (if q[1] > 0 then 3 else 1) { px(x, y, mix(ice(past[((head + 1 + x) % TRACE) * H + floor(y)]), #ffb46a, 0.4)); } }
+  }
+  text(4, row(100) - 9, "100");
+  text(4, row(1000) - 9, "1K");
+  text(4, row(10000) - 9, "10K");
+
+  rect(TRACE .. W, 0 .. H, #070910);
+  vline(TRACE, 0 .. H, #24304a);
+  wide = W - TRACE - 8;
+  for k in 0..HAIRS {
+    if got[k] > 0.02 {
+      y = floor(row1[k]);
+      rect(TRACE + 4 .. TRACE + 4 + wide * got[k], y .. y + 1, ice(0.35 + 0.65 * got[k]));
+      rect(TRACE + 3 + wide * got[k] .. TRACE + 5 + wide * got[k], y - 1 .. y + 2, #ffb46a);
+    }
+  }
+}
+
+// Things that a spectrogram smears: glides that cross, a vibrato, a cluster, a click.
+glide  = 2 ^ (2.2 * sine(0.13hz));
+up     = sine(600hz * glide) * 0.25;
+down   = sine(600hz / glide) * 0.25;
+sung   = 220hz * 2 ^ (0.5 * sine(5.2hz) * (0.5 + 0.5 * sine(0.19hz)) / 12);
+voice  = saw(sung).lpf(2400hz) * 0.22;
+tick   = (square(0.5hz) * 0.5 + 0.5);
+click  = (tick - tick').lpf(9khz) * 3;
+high   = sine(5200hz + 500hz * tri(0.35hz)) * 0.06;
+sig    = (up + down + voice + click + high) * 0.7;
+
+hairs = voices(HAIRS, count = HAIRS) v {
+  t   = tone_at(sig, hair(v.index));
+  out = 0;
+  meter level = t.level [0..1];
+  meter hz    = t.hz [0..24000];
+}
+
+tap sig -> hairline;
+out = sig + hairs;             // silent, but a bank that nothing uses is left out of the graph

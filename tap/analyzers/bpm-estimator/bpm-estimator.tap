@@ -1,0 +1,225 @@
+meta { rate = 48000; channels = 1; visualizer = "pulse"; }
+
+use mask, lit, digit from "segments";
+
+// The tempo of music, and where in the beat it is.
+//
+// First, how hard something has just begun: in each of four bands, how far
+// the level stands over what it was a moment ago, in relative terms, so that
+// a quiet passage counts for as much as a loud one.
+//
+// Then 136 combs listen to that, one for each tempo from 55 to 800 a minute in
+// steps of 2%.  A comb is a number that turns once a beat of its own tempo and
+// slowly forgets: beats that come at its tempo all push it the same way, and
+// at any other they cancel.  A tempo is as likely as its own comb and those at
+// two, three and four times it are strong together, for music divides its
+// beats.  The combs either side of the best one tell the tempo between them,
+// and the angle the best stands at tells where in the beat it is now.
+//
+// Whether music is at 75 or at 150 is often a matter of opinion.  `Preferred`
+// settles it: of two answers that fit, the one nearer to it wins.
+
+const COMBS  = 136;
+const TEMPI  = 66;               // how many of them, from the slowest, are answers
+const SLOW   = 55;
+const STEP   = 1.02;
+const TWICE  = 35;               // so many combs up is twice the tempo, and so on
+const THRICE = 55;
+const FOURTH = 70;
+
+comb_bpm(k) = SLOW * STEP ^ k;
+
+private def eased(x, time) {
+  y = y' + (1 - exp(-1 / (time * sr))) * (x - y');
+  return y;
+}
+private def begun(band, dt) {
+  e    = sqrt(eased(eased(band * band, 0.004), 0.004)).rms + 0.001;
+  past = past' + (1 - exp(-dt / 0.05)) * (e - past');
+  return clamp(log(e / max(past', 0.001)), 0, 2.5);
+}
+
+viz pulse 512x256 (hit, since, tempo, sure, phase) {
+  state tape[512] = 0;
+  state marks[512] = 0;
+  state head = 0;
+  state drift = 0;
+  state was = 0;
+  state count = 0;
+  state glow = 0;
+  state top = 0;
+  state last = 0;
+
+  sat(v) = clamp(v, 0, 1);
+  bpm    = tempo[n - 1];
+  p      = phase[n - 1];
+  c      = sure[n - 1];
+  known  = bpm > 0;
+  isBeat = known && p < was - 0.5;
+  was    = p;
+  if isBeat { count = (count + 1) % 4; }
+  glow   = if isBeat then 1 else glow * exp(-1 / (130ms * fps));
+
+  drift = drift + 1 / (10ms * fps);
+  cols  = min(floor(drift), 512);
+  drift = drift - floor(drift);
+  for j in 0..cols {
+    // `hit` falls by a known rule from when it last rose, so what it was between two pictures can be worked out.
+    k  = (head + 1 + j) % 512;
+    to = (cols - 1 - j) * 10ms;
+    tape[k]  = if to <= since[n - 1] then hit[n - 1] * exp(to / 40ms) else last * exp((to - 1 / fps) / 40ms);
+    marks[k] = 0;
+  }
+  head = (head + cols) % 512;
+  last = hit[n - 1];
+  if isBeat {
+    back = min(floor(p * 60 / max(bpm, 1) / 10ms), 60);
+    marks[(head - back + 512) % 512] = if count == 0 then 2 else 1;
+  }
+
+  live = mix(#3a4150, #ffcf5a, sat(c * 1.6 - 0.1));
+  dark = #14161d;
+  fill(#0a0b0f);
+
+  // The tempo.
+  f = bpm + 0.05;
+  for g in [[2, 14], [1, 66], [0, 118], [-1, 180]] {
+    m = mask(if known then (if g[0] < 0 then floor(f * 10) % 10 else digit(f, g[0])) else (if g[0] < 0 then 18 else 17));
+    for s in [[6, 38, 24, 31, 0], [36, 43, 28, 58, 1], [36, 43, 62, 92, 2], [6, 38, 89, 96, 3],
+              [1, 8, 62, 92, 4], [1, 8, 28, 58, 5], [6, 38, 56, 63, 6]] {
+      rect(g[1] + s[0] .. g[1] + s[1], s[2] .. s[3], if lit(m, s[4]) then live else dark);
+    }
+  }
+  rect(167 .. 174, 89 .. 96, if known then live else dark);
+  text(14, 8, "BEATS A MINUTE");
+
+  // Four lamps, one a beat.
+  for k in 0..4 {
+    isIt = known && k == count;
+    rect(14 + k * 54 .. 60 + k * 54, 108 .. 118, if isIt then mix(#3a3322, if k == 0 then #ff6a4a else #ffcf5a, 0.25 + 0.75 * glow) else dark);
+  }
+  text(14, 128, "SURE");
+  rect(50 .. 222, 129 .. 135, dark);
+  rect(50 .. 50 + 172 * sat(c), 129 .. 135, mix(#a03a2c, #3fd6a4, sat(c * 2 - 0.3)));
+
+  // How strong each tempo is.
+  X0 = 246;
+  big = max(k < TEMPI) (combs[k].strength + 0.8 * combs[k + TWICE].strength + 0.25 * combs[k + THRICE].strength + 0.5 * combs[k + FOURTH].strength);
+  top = max(big, 0.02, top * exp(-1 / (2s * fps)));
+  text(X0, 8, "HOW WELL EACH TEMPO FITS");
+  for k in 0..TEMPI {
+    v    = (combs[k].strength + 0.8 * combs[k + TWICE].strength + 0.25 * combs[k + THRICE].strength + 0.5 * combs[k + FOURTH].strength) / top;
+    isIt = known && abs(log(comb_bpm(k) / max(bpm, 1))) < 0.0105;
+    tall = 96 * sat(v) ^ 1.5;
+    rect(X0 + k * 4 - 1 .. X0 + k * 4 + 2, 24 .. 122, #0f1117);
+    rect(X0 + k * 4 - 1 .. X0 + k * 4 + 2, 122 - tall .. 122, if isIt then live else mix(#26406a, #5f9be0, sat(v)));
+  }
+  for q in [[60], [80], [100], [120], [150], [180]] {
+    x = X0 + log(q[0] / SLOW) / log(STEP) * 4;
+    vline(x, 122 .. 126, #596072);
+  }
+  text(X0 + 9, 129, "60");
+  text(X0 + 68, 129, "80");
+  text(X0 + 112, 129, "100");
+  text(X0 + 149, 129, "120");
+  text(X0 + 194, 129, "150");
+  text(X0 + 231, 129, "180");
+
+  // The last five seconds of beginnings, and the beats laid over them.
+  rect(0 .. W, 146 .. H, #0d0f15);
+  hline(146, 0 .. W, #232936);
+  for x in 0..W {
+    k = (head + 1 + x) % 512;
+    a = 0.35 + 0.65 * sat(x / 160);
+    if marks[k] > 0 {
+      rect(x .. x + 1, 150 .. 252, (if marks[k] > 1 then #ff6a4a else #ffcf5a) * (0.75 * a));
+      rect(x - 2 .. x + 3, 150 .. 154, (if marks[k] > 1 then #ff6a4a else #ffcf5a) * a);
+    }
+    tall = 88 * sat(tape[k] / 4);
+    if tall > 0.5 { rect(x .. x + 1, 250 - tall .. 250, mix(#2c5a9a, #a9d4ff, sat(tape[k] / 4)) * a); }
+  }
+}
+
+param preferred = 110 [60..180] step 1 "Preferred";
+param memory    = 10 [4..16] step 1 "Memory";           // in beats
+
+dt    = plain(bs) / plain(sr);
+low   = begun(in.lpf(150hz), dt);
+body  = begun(in.hpf(150hz).lpf(1200hz), dt);
+upper = begun(in.hpf(1200hz).lpf(5khz), dt);
+air   = begun(in.hpf(5khz), dt);
+hit   = low + body + upper + air;
+usual = usual' + (1 - exp(-dt / 1.5)) * (hit - usual');   // what is always there says nothing of the beat
+rate  = rate' + (1 - exp(-dt / 5)) * (hit - rate');
+
+combs = voices(COMBS, count = COMBS) v {
+  bpm  = comb_bpm(v.index);
+  rest = bpm / 60 / memory;                               // how much it forgets a second
+  keep = exp(-rest * dt);
+  turn = tau * bpm / 60 * dt;
+  re = keep * (re' * cos(turn) - im' * sin(turn)) + (hit - usual) * rest * dt;
+  im = keep * (re' * sin(turn) + im' * cos(turn));
+  out = 0;
+  meter strength = sqrt(re * re + im * im) [0..4];
+  meter re = re [-4..4];
+  meter im = im [-4..4];
+}
+
+private def fit(k: c, held) =
+  (combs[k].strength + 0.8 * combs[k + TWICE].strength + 0.25 * combs[k + THRICE].strength + 0.5 * combs[k + FOURTH].strength)
+  * exp(-0.5 * (log2(comb_bpm(k) / preferred) / 0.7) ^ 2)
+  * (if abs(log(comb_bpm(k) / max(held, 1))) < 0.05 then 1.15 else 1);       // it takes some persuading to change
+private def choose(k: c, held, score, at) {
+  s    = fit(k, held);
+  isIt = s > score;
+  most = if isIt then s else score;
+  here = if isIt then k else at;
+  return if k >= TEMPI - 1 then here else choose(k + 1, held, most, here);
+}
+best   = choose(1, tempo', 0, 1);
+before = sum(k in 1..TEMPI - 1) (if best == k then combs[k - 1].strength else 0);
+there  = sum(k in 1..TEMPI - 1) (if best == k then combs[k].strength else 0);
+after  = sum(k in 1..TEMPI - 1) (if best == k then combs[k + 1].strength else 0);
+twice  = sum(k in 1..TEMPI - 1) (if best == k then combs[k + TWICE].strength else 0);
+re     = sum(k in 1..TEMPI - 1) (if best == k then combs[k].re else 0);
+im     = sum(k in 1..TEMPI - 1) (if best == k then combs[k].im else 0);
+re_two = sum(k in 1..TEMPI - 1) (if best == k then combs[k + TWICE].re else 0);
+im_two = sum(k in 1..TEMPI - 1) (if best == k then combs[k + TWICE].im else 0);
+
+// One over the square of a comb's strength is a parabola in the tempo's logarithm, lowest at the tempo.
+down(v) = 1 / max(v * v, 0.000000001);
+bend   = down(before) - 2 * down(there) + down(after);
+aside  = if bend > 0 then clamp(0.5 * (down(before) - down(after)) / max(bend, 0.000000001), -1, 1) else 0;
+certain = if rate > 0.01 then clamp((there + 0.8 * twice) / (1.2 * rate), 0, 1) else 0;
+isHeard = certain > 0.25;
+tempo  = if isHeard then SLOW * STEP ^ (best + aside) else tempo';
+
+// A comb that is a little off its tempo stands a little off the beat, by an angle that is known.
+// Notes off the beat pull that angle to their side; the comb of half beats, which they fall in with, pulls it back.
+lag    = 0.010;
+tilt   = atan2(aside * log(STEP) * tau * memory, 1);
+angle  = (atan2(im, re) + tilt) / tau;
+apart  = (atan2(im_two, re_two) + tilt) / tau - 2 * angle;
+back   = (apart - round(apart)) / 2 * twice / max(there + twice, 0.000001);
+seen   = angle + back + lag * tempo / 60;
+ahead  = tempo / 60 * dt;
+miss   = seen - place' - ahead;
+nudge  = if isHeard then (miss - round(miss)) * (1 - exp(-dt / 0.25)) else 0;
+going  = place' + max(ahead + nudge, 0);
+place  = going - floor(going);
+
+// For the picture, which looks less often: the last beginning, falling away, and how long ago it was.
+fell  = peak' * exp(-dt / 0.04);
+peak  = max(hit, fell);
+since = if hit >= fell then 0 else since' + dt;
+
+// The combs are silent; they are added so that they run, since a bank nobody hears is left out.
+out = in + combs;
+out param bpm        = tempo   [0..200] "BPM";
+out param confidence = certain [0..1]   "Sure";
+out param phase      = place   [0..1]   "Phase";
+out event beat = event(tempo > 0 && place < place' - 0.5, 0);
+meter lamp_beat = (if tempo > 0 && place < 0.2 then 1 else 0) [0..1] "Beat";
+meter lamp_sure = (if certain > 0.6 then 1 else 0) [0..1]            "Sure";
+
+tap peak, since, tempo, certain, place -> pulse;

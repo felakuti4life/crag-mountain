@@ -1,0 +1,242 @@
+meta { rate = 48000; channels = 2; visualizer = "loudness"; }
+
+use mask, lit, digit from "segments";
+
+// Loudness as ITU-R BS.1770 and EBU R 128 measure it.
+//
+// Both sides are weighted by two filters (a shelf for the head, a high-pass
+// for the ear's deafness to bass) and squared.  The mean of that over 400 ms
+// is the momentary loudness, over 3 s the short-term one.  The integrated
+// loudness is the mean of every 400 ms window since the start, ten of them a
+// second, that is above -70 LUFS and no more than 10 LU under the mean of
+// those; so silence and quiet passages do not pull it down.
+//
+// It is worked out once a block from the block's own mean square, so a window
+// ends on a block boundary.
+
+const LUFS_BINS = 160;                          // half an LU each, from -70 up
+const LUFS_FLOOR = -70;
+
+private def biquad(x, b0, b1, b2, a1, a2) {
+  y = b0 * x + b1 * x' + b2 * x'' - a1 * y' - a2 * y'';
+  return y;
+}
+// The weighting's two filters from their analog corners, for any sample rate.
+def k_weighted(x) {
+  k  = tan(pi * 1681.974450955533 / sr);
+  vh = 1.584864701130855;
+  vb = 1.258720930232562;
+  qs = 0.7071752369554196;
+  s0 = 1 + k / qs + k * k;
+  shelf = biquad(x, (vh + vb * k / qs + k * k) / s0, 2 * (k * k - vh) / s0, (vh - vb * k / qs + k * k) / s0,
+                 2 * (k * k - 1) / s0, (1 - k / qs + k * k) / s0);
+  j  = tan(pi * 38.13547087602444 / sr);
+  qh = 0.5003270373238773;
+  h0 = 1 + j / qh + j * j;
+  return biquad(shelf, 1, -2, 1, 2 * (j * j - 1) / h0, (1 - j / qh + j * j) / h0);
+}
+def lufs(power) = if power > 1e-12 then -0.691 + 10 * log10(max(power, 1e-12)) else -120;
+
+// The highest point of the wave between the samples as well as on them: four
+// places a sample, each read through twelve taps of a windowed sinc.
+private def between(x, p: c) =
+  sum(t in 0..11) (x @ t) * sin(pi * (t - 5 - p / 4)) / (pi * (t - 5 - p / 4)) * cos(pi * (t - 5 - p / 4) / 12.5) ^ 2;
+def true_peak(x) = max((x @ 5).peak, between(x, 1).peak, between(x, 2).peak, between(x, 3).peak);
+
+viz loudness 512x256 (left, right, momentary, short, integrated, range, peak, target) {
+  state fast[216] = 0;
+  state slow[216] = 0;
+  state head = 0;
+  state drift = 0;
+  state top = 0;
+
+  sat(v)  = clamp(v, 0, 1);
+  now_(v) = clamp(v, -99.9, 99.9);
+  LOW  = -48;                                       // the foot of every scale; the top is 0
+  TOP  = 14;
+  FOOT = 236;
+  up(v) = sat((v - LOW) / (0 - LOW));
+  yOf(v) = FOOT - up(v) * (FOOT - TOP);
+
+  m = momentary[n - 1];
+  s = short[n - 1];
+  i = integrated[n - 1];
+  t = target[n - 1];
+  // Green on the target, blue under it, amber and red over.
+  tone(v) = if v > t then mix(#46d88a, mix(#ffc23c, #ff3d2e, sat((v - t - 3) / 5)), sat((v - t - 0.5) / 2))
+            else mix(#46d88a, #3f78d0, sat((t - v - 0.5) / 5));
+
+  drift = drift + 1 / (280ms * fps);
+  cols  = min(floor(drift), 216);
+  drift = drift - floor(drift);
+  top   = max(top, up(m));
+  for j in 0..cols {
+    c = (head + 1 + j) % 216;
+    fast[c] = top;
+    slow[c] = up(s);
+  }
+  head = (head + cols) % 216;
+  if cols > 0 { top = 0; }
+
+  fill(#07090d);
+  for q in [[0, 0], [-6, 1], [-12, 2], [-18, 3], [-24, 4], [-30, 5], [-36, 6], [-42, 7]] {
+    hline(yOf(q[0]), 24 .. 340, #171c25);
+  }
+  text(6, yOf(0) - 3, "0");
+  text(2, yOf(-12) - 3, "-12");
+  text(2, yOf(-24) - 3, "-24");
+  text(2, yOf(-36) - 3, "-36");
+
+  mm = smooth(m, 30ms, 120ms);
+  for q in [[28, mm, 0], [58, s, 1], [88, i, 2]] {
+    rect(q[0] .. q[0] + 24, TOP .. FOOT, #10151d);
+    for y in TOP..FOOT {
+      v = LOW + (FOOT - y) / (FOOT - TOP) * (0 - LOW);
+      if v <= q[1] { rect(q[0] .. q[0] + 24, y .. y + 1, tone(v) * (if (FOOT - y) % 4 == 3 then 0.35 else 0.85)); }
+    }
+    hline(yOf(q[1]), q[0] .. q[0] + 24, #ffffff);
+  }
+  text(37, 241, "M");
+  text(67, 241, "S");
+  text(97, 241, "I");
+  text(28, 3, "LUFS");
+
+  X0 = 122;
+  for x in 0..216 {
+    c  = (head + 1 + x) % 216;
+    yf = FOOT - fast[c] * (FOOT - TOP);
+    ys = FOOT - slow[c] * (FOOT - TOP);
+    a  = 0.4 + 0.6 * sat(x / 60);
+    v  = LOW + slow[c] * (0 - LOW);
+    if fast[c] > 0 { rect(X0 + x .. X0 + x + 1, yf .. FOOT, #22304a * a); }
+    if slow[c] > 0 {
+      rect(X0 + x .. X0 + x + 1, max(ys, yf) .. FOOT, tone(v) * (0.28 * a));
+      d  = (head + 2 + min(x, 214)) % 216;
+      y1 = if x < 215 && slow[d] > 0 then FOOT - slow[d] * (FOOT - TOP) else ys;
+      rect(X0 + x .. X0 + x + 1, min(ys, y1) - 1 .. max(ys, y1) + 1, tone(v) * a);
+    }
+    if x % 6 < 3 { rect(X0 + x .. X0 + x + 1, yOf(t) .. yOf(t) + 1, #fff2b0); }
+  }
+  hline(yOf(t), 24 .. 114, #fff2b0);
+  text(X0 + 2, yOf(t) - 10, "TARGET");
+  text(X0, 241, "1 MIN AGO");
+  text(X0 + 196, 241, "NOW");
+
+  // Integrated large; the rest small.
+  rect(346 .. W, 0 .. H, #0b0e14);
+  vline(346, 0 .. H, #232a38);
+  heard = i > -100;
+  ink   = if heard then tone(i) else #2a3240;
+  dark  = #131821;
+  f     = abs(now_(i)) + 0.05;
+  text(354, 6, "INTEGRATED LUFS");
+  rect(354 .. 366, 39 .. 43, if heard && i < 0 then ink else dark);
+  for g in [[1, 372], [0, 406], [-1, 446]] {
+    bars = mask(if heard then (if g[0] < 0 then floor(f * 10) % 10 else digit(f, g[0])) else 17);
+    for b in [[4, 22, 18, 22, 0], [22, 26, 21, 39, 1], [22, 26, 43, 61, 2], [4, 22, 60, 64, 3],
+              [0, 4, 43, 61, 4], [0, 4, 21, 39, 5], [4, 22, 39, 43, 6]] {
+      rect(g[1] + b[0] .. g[1] + b[1], b[2] .. b[3], if lit(bars, b[4]) then ink else dark);
+    }
+  }
+  rect(437 .. 441, 60 .. 64, if heard then ink else dark);
+
+  pk = 20 * log10(max(peak[n - 1], 0.00001));
+  for r in [[84, m, 0, m > -100], [124, s, 1, s > -100], [164, range[n - 1], 2, heard], [204, pk, 3, pk > -99]] {
+    f    = abs(now_(r[1])) + 0.05;
+    over = r[2] == 3 && r[1] > -1;
+    ink  = if r[3] then (if over then #ff4a3a else #dfe6f2) else #2a3240;
+    y0   = r[0];
+    rect(440 .. 446, y0 + 12 .. y0 + 14, if r[3] && r[1] < 0 then ink else dark);
+    for g in [[1, 450], [0, 468], [-1, 490]] {
+      bars = mask(if r[3] then (if g[0] < 0 then floor(f * 10) % 10 else digit(f, g[0])) else 17);
+      for b in [[2, 11, 0, 2, 0], [11, 13, 1, 12, 1], [11, 13, 14, 25, 2], [2, 11, 24, 26, 3],
+                [0, 2, 14, 25, 4], [0, 2, 1, 12, 5], [2, 11, 12, 14, 6]] {
+        rect(g[1] + b[0] .. g[1] + b[1], y0 + b[2] .. y0 + b[3], if lit(bars, b[4]) then ink else dark);
+      }
+    }
+    rect(485 .. 487, y0 + 24 .. y0 + 26, ink);
+    hline(y0 - 8, 354 .. 504, #1a202b);
+  }
+  text(354, 92, "MOMENTARY");
+  text(354, 132, "SHORT TERM");
+  text(354, 172, "RANGE LU");
+  text(354, 212, "TRUE PEAK");
+  text(354, 241, "DBTP");
+}
+
+in: stereo;
+
+param target = -14 [-36..-5] step 0.5 "Target";
+event reset "Reset";
+
+restart = reset.fired;
+power = k_weighted(in.l).rms ^ 2 + k_weighted(in.r).rms ^ 2;
+
+// A tick every tenth of a second, and the mean power of the tenth it closes.
+due   = (if due' >= 0.1 then due' - 0.1 else due') + plain(bs) / plain(sr);
+tick  = due >= 0.1;
+total = (if tick' then 0 else total') + power * bs;
+count = (if tick' then 0 else count') + bs;
+
+// The last `left` tenths, added up: each passes its own on at the tick.
+private def recent(x, tick, left: c) {
+  y = if tick then x else y';
+  return if left > 1 then y + recent(y', tick, left - 1) else y;
+}
+filled    = if restart then 0 else if tick then min(filled' + 1, 30) else filled';
+tenth     = total / max(count, 1);
+momentary = lufs(recent(tenth, tick, 4) / 4);
+short     = lufs(recent(tenth, tick, 30) / max(filled, 1));
+
+// How often each loudness has been, half an LU to a bin.
+isWindow = tick && filled >= 4;
+bin_m = floor((momentary - LUFS_FLOOR) * 2);
+bin_s = floor((short - LUFS_FLOOR) * 2);
+tally = voices(LUFS_BINS, count = LUFS_BINS) v {
+  isMine  = isWindow && bin_m == v.index;
+  isShort = isWindow && filled >= 30 && bin_s == v.index;
+  hits    = if restart then 0 else hits' + (if isMine then 1 else 0);
+  sum_    = if restart then 0 else sum_' + (if isMine then 10 ^ ((momentary + 0.691) / 10) else 0);
+  shorts  = if restart then 0 else shorts' + (if isShort then 1 else 0);
+  out = 0;
+  meter windows = hits   [0..1000000];
+  meter power   = sum_   [0..1000000];
+  meter shorts  = shorts [0..1000000];
+}
+
+mid(k)   = LUFS_FLOOR + 0.5 * k + 0.25;
+in_all   = sum(k < LUFS_BINS) tally[k].windows;
+gate     = lufs(sum(k < LUFS_BINS) tally[k].power / max(in_all, 1)) - 10;
+in_gate  = sum(k < LUFS_BINS) (if mid(k) > gate then tally[k].windows else 0);
+kept     = sum(k < LUFS_BINS) (if mid(k) > gate then tally[k].power else 0);
+integrated = if in_gate > 0 then lufs(kept / max(in_gate, 1)) else -120;
+
+// Loudness range: from the 10th to the 95th percentile of the short-term
+// loudness, leaving out what is 20 LU under its mean.
+in_short   = sum(k < LUFS_BINS) tally[k].shorts;
+gate_short = lufs(sum(k < LUFS_BINS) tally[k].shorts * 10 ^ ((mid(k) + 0.691) / 10) / max(in_short, 1)) - 20;
+in_range   = sum(k < LUFS_BINS) (if mid(k) > gate_short then tally[k].shorts else 0);
+private def percentile(share, k: c, below) {
+  here = if mid(k) > gate_short then tally[k].shorts else 0;
+  want = share * in_range;
+  isAt = below < want && below + here >= want;
+  place = if isAt then mid(k) else 0;
+  return if k + 1 >= LUFS_BINS then place else place + percentile(share, k + 1, below + here);
+}
+range = if in_range > 0 then max(percentile(0.95, 0, 0) - percentile(0.1, 0, 0), 0) else 0;
+
+loudest = max(true_peak(in.l), true_peak(in.r), if restart then 0 else loudest');
+
+// The tally is silent; it is added so that it runs, since a bank nobody hears is left out.
+out = stereo { l = in.l + tally, r = in.r + tally };
+out param momentary_lufs  = momentary  [-120..10] "Momentary";
+out param short_lufs      = short      [-120..10] "Short Term";
+out param integrated_lufs = integrated [-120..10] "Integrated";
+out param range_lu        = range      [0..60]    "Range";
+out param peak_dbtp       = max(loudest, 0.000001).db [-120..12] "True Peak";
+out param over_target     = (if integrated > -100 then integrated - target else 0) [-30..30] "Over Target";
+meter lamp_over = (if integrated > target + 0.5 then 1 else 0) [0..1] "Over";
+meter lamp_near = (if abs(integrated - target) <= 0.5 then 1 else 0) [0..1] "On Target";
+meter lamp_peak = (if loudest > 0.8913 then 1 else 0) [0..1] "Peak";      // over -1 dBTP
+
+tap in.l, in.r, momentary, short, integrated, range, loudest, target -> loudness;
