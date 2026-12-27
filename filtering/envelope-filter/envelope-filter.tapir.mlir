@@ -18,7 +18,7 @@ module {
     %zero_f = arith.constant 0.0   : f32
     %one_f  = arith.constant 1.0   : f32
     %c_min  = arith.constant 0.001 : f32
-    %c_max  = arith.constant 0.499 : f32
+    %c_max  = arith.constant 0.98 : f32
 
     %env_g    = arith.mulf %env, %sensitivity : f32
     %env_lo   = arith.maximumf %env_g, %zero_f : f32

@@ -6,7 +6,7 @@ module {
     %bass   = tapir.param "bass"   min = 0.0 max = 1.0 default = 0.5 : f32
     %mid    = tapir.param "mid"    min = 0.0 max = 1.0 default = 0.5 : f32
     %treble = tapir.param "treble" min = 0.0 max = 1.0 default = 0.5 : f32
-    %cutoff = arith.constant 0.2 : f32
+    %cutoff = arith.constant 0.4 : f32
     %fb, %ff = tapir.get_filter_coeffs %cutoff order = 2 type = "lowpass"
                  : f32, !tapir.coeff_vec, !tapir.coeff_vec
     %lp = tapir.filter %in, %fb, %ff

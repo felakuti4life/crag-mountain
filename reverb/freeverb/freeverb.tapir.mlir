@@ -12,9 +12,9 @@ module {
     %g_inc   = arith.mulf %room, %g_range : f32
     %g       = arith.addf %base_g, %g_inc : f32
 
-    %c_hi  = arith.constant 0.45 : f32
-    %c_lo  = arith.constant 0.01 : f32
-    %c_rng = arith.constant 0.44 : f32
+    %c_hi  = arith.constant 0.90 : f32
+    %c_lo  = arith.constant 0.02 : f32
+    %c_rng = arith.constant 0.88 : f32
     %c_sc  = arith.mulf %damp, %c_rng : f32
     %cutoff = arith.subf %c_hi, %c_sc : f32
 

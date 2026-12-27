@@ -1447,303 +1447,201 @@ module {
     %bs11 = arith.sitofp %bs10 : i32 to f32
     %c13 = arith.constant 0.75 : f32
     %v8 = arith.mulf %bs11, %c13 : f32
-    %c32 = arith.constant 0.5 : f32
-    %v30 = arith.mulf %bs11, %c32 : f32
-    %c50 = arith.constant 0.25 : f32
-    %v48 = arith.mulf %bs11, %c50 : f32
-    %c70 = arith.constant 0.75 : f32
-    %v68 = arith.mulf %bs11, %c70 : f32
-    %c93 = arith.constant 3.14159265 : f32
-    %v91 = arith.divf %c93, %bs11 : f32
-    %c97 = arith.constant 1.0 : f32
-    %dz98 = tapir.impulse : !tapir.audio<f32, 0, 1>
-    %ps99 = tapir.per_sample (%dz98) states () {
+    %c24 = arith.constant 0.5 : f32
+    %v22 = arith.mulf %bs11, %c24 : f32
+    %c35 = arith.constant 0.25 : f32
+    %v33 = arith.mulf %bs11, %c35 : f32
+    %c48 = arith.constant 0.75 : f32
+    %v46 = arith.mulf %bs11, %c48 : f32
+    %c63 = arith.constant 3.14159265 : f32
+    %v61 = arith.divf %c63, %bs11 : f32
+    %c67 = arith.constant 1.0 : f32
+    %dz68 = tapir.impulse : !tapir.audio<f32, 0, 1>
+    %ps69 = tapir.per_sample (%dz68) states () {
     ^bb0(%x2_0: f32):
-      %iz89 = arith.constant 0 : index
-      %st90 = tapir.line_load %iz89 group = "tap.tap_frequency_shifter.r2.n8" slot = 0 lines = 1 : index -> f32
-      %v88 = arith.mulf %st90, %v91 : f32
-      %v87 = math.sin %v88 : f32
-      %v95 = arith.addf %st90, %c97 : f32
-      %v94 = arith.remf %v95, %bs11 : f32
-      tapir.line_store %iz89, %v94 group = "tap.tap_frequency_shifter.r2.n8" slot = 0 lines = 1 : index, f32
-      tapir.per_sample_yield %v87 : f32
+      %iz59 = arith.constant 0 : index
+      %st60 = tapir.line_load %iz59 group = "tap.tap_frequency_shifter.r2.n8" slot = 0 lines = 1 : index -> f32
+      %v58 = arith.mulf %st60, %v61 : f32
+      %v57 = math.sin %v58 : f32
+      %v65 = arith.addf %st60, %c67 : f32
+      %v64 = arith.remf %v65, %bs11 : f32
+      tapir.line_store %iz59, %v64 group = "tap.tap_frequency_shifter.r2.n8" slot = 0 lines = 1 : index, f32
+      tapir.per_sample_yield %v57 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %ps106 = tapir.per_sample (%ps99, %in0) states () {
+    %ps70 = tapir.per_sample (%ps69, %in0) states () {
     ^bb0(%x1_0: f32, %x1_1: f32):
-      %iz71 = arith.constant 0 : index
-      %st72 = tapir.line_load %iz71 group = "tap.tap_frequency_shifter.r1.n28.p" slot = 0 lines = 1 : index -> f32
-      %p73 = arith.fptosi %st72 : f32 to i32
-      %c74 = arith.constant 1.0 : f32
-      %c75 = arith.constant 3072.0 : f32
-      %c76 = arith.constant 3074 : i32
-      %d77 = arith.maximumf %v68, %c74 : f32
-      %d78 = arith.minimumf %d77, %c75 : f32
-      %c79 = arith.constant 0.5 : f32
-      %d80 = arith.addf %d78, %c79 : f32
-      %d81 = arith.fptosi %d80 : f32 to i32
-      %r82 = arith.subi %p73, %d81 : i32
-      %r83 = arith.addi %r82, %c76 : i32
-      %r84 = arith.remsi %r83, %c76 : i32
-      %r85 = arith.index_cast %r84 : i32 to index
-      %dl86 = tapir.line_load %r85 group = "tap.tap_frequency_shifter.r1.n28" slot = 0 lines = 3074 : index -> f32
-      %v67 = arith.mulf %dl86, %x1_0 : f32
-      %c101 = arith.constant 1 : i32
-      %c102 = arith.constant 3074 : i32
-      %w100 = arith.index_cast %p73 : i32 to index
-      tapir.line_store %w100, %x1_1 group = "tap.tap_frequency_shifter.r1.n28" slot = 0 lines = 3074 : index, f32
-      %w103 = arith.addi %p73, %c101 : i32
-      %w104 = arith.remsi %w103, %c102 : i32
-      %w105 = arith.sitofp %w104 : i32 to f32
-      tapir.line_store %iz71, %w105 group = "tap.tap_frequency_shifter.r1.n28.p" slot = 0 lines = 1 : index, f32
-      tapir.per_sample_yield %v67 : f32
+      %c49 = arith.constant 1.0 : f32
+      %d50 = arith.maximumf %v46, %c49 : f32
+      %c51 = arith.constant 3072.0 : f32
+      %d52 = arith.minimumf %d50, %c51 : f32
+      %c53 = arith.constant 0.5 : f32
+      %d54 = arith.addf %d52, %c53 : f32
+      %d55 = arith.fptosi %d54 : f32 to i32
+      %dl56 = tapir.ring_read %d55 ring = "tap.tap_frequency_shifter.r1.n3" max = 3072 : f32
+      %v45 = arith.mulf %dl56, %x1_0 : f32
+      tapir.ring_write %x1_1 ring = "tap.tap_frequency_shifter.r1.n3" max = 3072 : f32
+      tapir.per_sample_yield %v45 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %fq107 = tapir.fft %ps106 : !tapir.audio<f32, 0, 1> -> !tapir.freq<f32, 0, 1>
-    %c113 = arith.constant 48000.0 : f32
-    %bs114 = tapir.block_size : i64
-    %bs115 = arith.trunci %bs114 : i64 to i32
-    %bs116 = arith.sitofp %bs115 : i32 to f32
-    %v111 = arith.divf %c113, %bs116 : f32
-    %v110 = arith.divf %p0, %v111 : f32
-    %v109 = math.round %v110 : f32
-    %v117 = arith.fptosi %v109 : f32 to i32
-    %fq118 = tapir.freq_shift %fq107, %v117 : !tapir.freq<f32, 0, 1>, i32 -> !tapir.freq<f32, 0, 1>
-    %re119, %im120 = tapir.freq_split %fq118 : !tapir.freq<f32, 0, 1> -> !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>
-    %v124 = arith.sitofp %v117 : i32 to f32
-    %c126 = arith.constant -4.71238898 : f32
-    %v122 = arith.mulf %v124, %c126 : f32
-    %v121 = math.cos %v122 : f32
-    %a127 = tapir.scale %re119, %v121 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
-    %v128 = math.sin %v122 : f32
-    %a129 = tapir.scale %im120, %v128 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
-    %c130 = arith.constant -1.0 : f32
-    %a131 = tapir.scale %a129, %c130 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
-    %mix132 = tapir.sum %a127, %a131 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 1>
-    %a133 = tapir.scale %re119, %v128 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
-    %a134 = tapir.scale %im120, %v121 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
-    %mix135 = tapir.sum %a133, %a134 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 1>
-    %fq136 = tapir.freq_join %mix132, %mix135 : !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1> -> !tapir.freq<f32, 0, 1>
-    %a137 = tapir.ifft %fq136 : !tapir.freq<f32, 0, 1> -> !tapir.audio<f32, 0, 1>
-    %c139 = arith.constant 0.5 : f32
-    %c143 = arith.constant 1.0 : f32
-    %v141 = arith.subf %c143, %p1 : f32
-    %c146 = arith.constant 0.75 : f32
-    %v144 = arith.mulf %bs11, %c146 : f32
-    %ps164 = tapir.per_sample (%in0, %ps99) states () {
+    %fq71 = tapir.fft %ps70 : !tapir.audio<f32, 0, 1> -> !tapir.freq<f32, 0, 1>
+    %c77 = arith.constant 48000.0 : f32
+    %bs78 = tapir.block_size : i64
+    %bs79 = arith.trunci %bs78 : i64 to i32
+    %bs80 = arith.sitofp %bs79 : i32 to f32
+    %v75 = arith.divf %c77, %bs80 : f32
+    %v74 = arith.divf %p0, %v75 : f32
+    %v73 = math.round %v74 : f32
+    %v81 = arith.fptosi %v73 : f32 to i32
+    %fq82 = tapir.freq_shift %fq71, %v81 : !tapir.freq<f32, 0, 1>, i32 -> !tapir.freq<f32, 0, 1>
+    %re83, %im84 = tapir.freq_split %fq82 : !tapir.freq<f32, 0, 1> -> !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>
+    %v88 = arith.sitofp %v81 : i32 to f32
+    %c90 = arith.constant -4.71238898 : f32
+    %v86 = arith.mulf %v88, %c90 : f32
+    %v85 = math.cos %v86 : f32
+    %a91 = tapir.scale %re83, %v85 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
+    %v92 = math.sin %v86 : f32
+    %a93 = tapir.scale %im84, %v92 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
+    %c94 = arith.constant -1.0 : f32
+    %a95 = tapir.scale %a93, %c94 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
+    %mix96 = tapir.sum %a91, %a95 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 1>
+    %a97 = tapir.scale %re83, %v92 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
+    %a98 = tapir.scale %im84, %v85 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
+    %mix99 = tapir.sum %a97, %a98 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 1>
+    %fq100 = tapir.freq_join %mix96, %mix99 : !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1> -> !tapir.freq<f32, 0, 1>
+    %a101 = tapir.ifft %fq100 : !tapir.freq<f32, 0, 1> -> !tapir.audio<f32, 0, 1>
+    %c103 = arith.constant 0.5 : f32
+    %c107 = arith.constant 1.0 : f32
+    %v105 = arith.subf %c107, %p1 : f32
+    %c110 = arith.constant 0.75 : f32
+    %v108 = arith.mulf %bs11, %c110 : f32
+    %ps121 = tapir.per_sample (%in0, %ps69) states () {
     ^bb0(%x3_0: f32, %x3_1: f32):
-      %v163 = arith.mulf %x3_0, %x3_1 : f32
-      tapir.per_sample_yield %v163 : f32
+      %v120 = arith.mulf %x3_0, %x3_1 : f32
+      tapir.per_sample_yield %v120 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %fq165 = tapir.fft %ps164 : !tapir.audio<f32, 0, 1> -> !tapir.freq<f32, 0, 1>
-    %fq166 = tapir.freq_shift %fq165, %v117 : !tapir.freq<f32, 0, 1>, i32 -> !tapir.freq<f32, 0, 1>
-    %a167 = tapir.ifft %fq166 : !tapir.freq<f32, 0, 1> -> !tapir.audio<f32, 0, 1>
-    %c178 = arith.constant 0.25 : f32
-    %v176 = arith.mulf %bs11, %c178 : f32
-    %ps201 = tapir.per_sample (%ps99, %in0) states () {
+    %fq122 = tapir.fft %ps121 : !tapir.audio<f32, 0, 1> -> !tapir.freq<f32, 0, 1>
+    %fq123 = tapir.freq_shift %fq122, %v81 : !tapir.freq<f32, 0, 1>, i32 -> !tapir.freq<f32, 0, 1>
+    %a124 = tapir.ifft %fq123 : !tapir.freq<f32, 0, 1> -> !tapir.audio<f32, 0, 1>
+    %c129 = arith.constant 0.25 : f32
+    %v127 = arith.mulf %bs11, %c129 : f32
+    %ps138 = tapir.per_sample (%ps69, %in0) states () {
     ^bb0(%x4_0: f32, %x4_1: f32):
-      %iz179 = arith.constant 0 : index
-      %st180 = tapir.line_load %iz179 group = "tap.tap_frequency_shifter.r4.n18.p" slot = 0 lines = 1 : index -> f32
-      %p181 = arith.fptosi %st180 : f32 to i32
-      %c182 = arith.constant 1.0 : f32
-      %c183 = arith.constant 1024.0 : f32
-      %c184 = arith.constant 1026 : i32
-      %d185 = arith.maximumf %v176, %c182 : f32
-      %d186 = arith.minimumf %d185, %c183 : f32
-      %c187 = arith.constant 0.5 : f32
-      %d188 = arith.addf %d186, %c187 : f32
-      %d189 = arith.fptosi %d188 : f32 to i32
-      %r190 = arith.subi %p181, %d189 : i32
-      %r191 = arith.addi %r190, %c184 : i32
-      %r192 = arith.remsi %r191, %c184 : i32
-      %r193 = arith.index_cast %r192 : i32 to index
-      %dl194 = tapir.line_load %r193 group = "tap.tap_frequency_shifter.r4.n18" slot = 0 lines = 1026 : index -> f32
-      %v175 = arith.mulf %dl194, %x4_0 : f32
-      %c196 = arith.constant 1 : i32
-      %c197 = arith.constant 1026 : i32
-      %w195 = arith.index_cast %p181 : i32 to index
-      tapir.line_store %w195, %x4_1 group = "tap.tap_frequency_shifter.r4.n18" slot = 0 lines = 1026 : index, f32
-      %w198 = arith.addi %p181, %c196 : i32
-      %w199 = arith.remsi %w198, %c197 : i32
-      %w200 = arith.sitofp %w199 : i32 to f32
-      tapir.line_store %iz179, %w200 group = "tap.tap_frequency_shifter.r4.n18.p" slot = 0 lines = 1 : index, f32
-      tapir.per_sample_yield %v175 : f32
+      %c130 = arith.constant 1.0 : f32
+      %d131 = arith.maximumf %v127, %c130 : f32
+      %c132 = arith.constant 1024.0 : f32
+      %d133 = arith.minimumf %d131, %c132 : f32
+      %c134 = arith.constant 0.5 : f32
+      %d135 = arith.addf %d133, %c134 : f32
+      %d136 = arith.fptosi %d135 : f32 to i32
+      %dl137 = tapir.ring_read %d136 ring = "tap.tap_frequency_shifter.r4.n3" max = 3072 : f32
+      %v126 = arith.mulf %dl137, %x4_0 : f32
+      tapir.ring_write %x4_1 ring = "tap.tap_frequency_shifter.r4.n3" max = 3072 : f32
+      tapir.per_sample_yield %v126 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %fq202 = tapir.fft %ps201 : !tapir.audio<f32, 0, 1> -> !tapir.freq<f32, 0, 1>
-    %fq203 = tapir.freq_shift %fq202, %v117 : !tapir.freq<f32, 0, 1>, i32 -> !tapir.freq<f32, 0, 1>
-    %re204, %im205 = tapir.freq_split %fq203 : !tapir.freq<f32, 0, 1> -> !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>
-    %v209 = arith.sitofp %v117 : i32 to f32
-    %c211 = arith.constant -1.57079633 : f32
-    %v207 = arith.mulf %v209, %c211 : f32
-    %v206 = math.cos %v207 : f32
-    %a212 = tapir.scale %re204, %v206 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
-    %v213 = math.sin %v207 : f32
-    %a214 = tapir.scale %im205, %v213 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
-    %c215 = arith.constant -1.0 : f32
-    %a216 = tapir.scale %a214, %c215 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
-    %mix217 = tapir.sum %a212, %a216 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 1>
-    %a218 = tapir.scale %re204, %v213 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
-    %a219 = tapir.scale %im205, %v206 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
-    %mix220 = tapir.sum %a218, %a219 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 1>
-    %fq221 = tapir.freq_join %mix217, %mix220 : !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1> -> !tapir.freq<f32, 0, 1>
-    %a222 = tapir.ifft %fq221 : !tapir.freq<f32, 0, 1> -> !tapir.audio<f32, 0, 1>
-    %c233 = arith.constant 0.5 : f32
-    %v231 = arith.mulf %bs11, %c233 : f32
-    %ps256 = tapir.per_sample (%ps99, %in0) states () {
+    %fq139 = tapir.fft %ps138 : !tapir.audio<f32, 0, 1> -> !tapir.freq<f32, 0, 1>
+    %fq140 = tapir.freq_shift %fq139, %v81 : !tapir.freq<f32, 0, 1>, i32 -> !tapir.freq<f32, 0, 1>
+    %re141, %im142 = tapir.freq_split %fq140 : !tapir.freq<f32, 0, 1> -> !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>
+    %v146 = arith.sitofp %v81 : i32 to f32
+    %c148 = arith.constant -1.57079633 : f32
+    %v144 = arith.mulf %v146, %c148 : f32
+    %v143 = math.cos %v144 : f32
+    %a149 = tapir.scale %re141, %v143 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
+    %v150 = math.sin %v144 : f32
+    %a151 = tapir.scale %im142, %v150 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
+    %c152 = arith.constant -1.0 : f32
+    %a153 = tapir.scale %a151, %c152 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
+    %mix154 = tapir.sum %a149, %a153 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 1>
+    %a155 = tapir.scale %re141, %v150 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
+    %a156 = tapir.scale %im142, %v143 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
+    %mix157 = tapir.sum %a155, %a156 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 1>
+    %fq158 = tapir.freq_join %mix154, %mix157 : !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1> -> !tapir.freq<f32, 0, 1>
+    %a159 = tapir.ifft %fq158 : !tapir.freq<f32, 0, 1> -> !tapir.audio<f32, 0, 1>
+    %c164 = arith.constant 0.5 : f32
+    %v162 = arith.mulf %bs11, %c164 : f32
+    %ps173 = tapir.per_sample (%ps69, %in0) states () {
     ^bb0(%x5_0: f32, %x5_1: f32):
-      %iz234 = arith.constant 0 : index
-      %st235 = tapir.line_load %iz234 group = "tap.tap_frequency_shifter.r5.n23.p" slot = 0 lines = 1 : index -> f32
-      %p236 = arith.fptosi %st235 : f32 to i32
-      %c237 = arith.constant 1.0 : f32
-      %c238 = arith.constant 2048.0 : f32
-      %c239 = arith.constant 2050 : i32
-      %d240 = arith.maximumf %v231, %c237 : f32
-      %d241 = arith.minimumf %d240, %c238 : f32
-      %c242 = arith.constant 0.5 : f32
-      %d243 = arith.addf %d241, %c242 : f32
-      %d244 = arith.fptosi %d243 : f32 to i32
-      %r245 = arith.subi %p236, %d244 : i32
-      %r246 = arith.addi %r245, %c239 : i32
-      %r247 = arith.remsi %r246, %c239 : i32
-      %r248 = arith.index_cast %r247 : i32 to index
-      %dl249 = tapir.line_load %r248 group = "tap.tap_frequency_shifter.r5.n23" slot = 0 lines = 2050 : index -> f32
-      %v230 = arith.mulf %dl249, %x5_0 : f32
-      %c251 = arith.constant 1 : i32
-      %c252 = arith.constant 2050 : i32
-      %w250 = arith.index_cast %p236 : i32 to index
-      tapir.line_store %w250, %x5_1 group = "tap.tap_frequency_shifter.r5.n23" slot = 0 lines = 2050 : index, f32
-      %w253 = arith.addi %p236, %c251 : i32
-      %w254 = arith.remsi %w253, %c252 : i32
-      %w255 = arith.sitofp %w254 : i32 to f32
-      tapir.line_store %iz234, %w255 group = "tap.tap_frequency_shifter.r5.n23.p" slot = 0 lines = 1 : index, f32
-      tapir.per_sample_yield %v230 : f32
+      %c165 = arith.constant 1.0 : f32
+      %d166 = arith.maximumf %v162, %c165 : f32
+      %c167 = arith.constant 2048.0 : f32
+      %d168 = arith.minimumf %d166, %c167 : f32
+      %c169 = arith.constant 0.5 : f32
+      %d170 = arith.addf %d168, %c169 : f32
+      %d171 = arith.fptosi %d170 : f32 to i32
+      %dl172 = tapir.ring_read %d171 ring = "tap.tap_frequency_shifter.r5.n3" max = 3072 : f32
+      %v161 = arith.mulf %dl172, %x5_0 : f32
+      tapir.ring_write %x5_1 ring = "tap.tap_frequency_shifter.r5.n3" max = 3072 : f32
+      tapir.per_sample_yield %v161 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %fq257 = tapir.fft %ps256 : !tapir.audio<f32, 0, 1> -> !tapir.freq<f32, 0, 1>
-    %fq258 = tapir.freq_shift %fq257, %v117 : !tapir.freq<f32, 0, 1>, i32 -> !tapir.freq<f32, 0, 1>
-    %re259, %im260 = tapir.freq_split %fq258 : !tapir.freq<f32, 0, 1> -> !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>
-    %v264 = arith.sitofp %v117 : i32 to f32
-    %c266 = arith.constant -3.14159265 : f32
-    %v262 = arith.mulf %v264, %c266 : f32
-    %v261 = math.cos %v262 : f32
-    %a267 = tapir.scale %re259, %v261 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
-    %v268 = math.sin %v262 : f32
-    %a269 = tapir.scale %im260, %v268 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
-    %c270 = arith.constant -1.0 : f32
-    %a271 = tapir.scale %a269, %c270 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
-    %mix272 = tapir.sum %a267, %a271 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 1>
-    %a273 = tapir.scale %re259, %v268 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
-    %a274 = tapir.scale %im260, %v261 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
-    %mix275 = tapir.sum %a273, %a274 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 1>
-    %fq276 = tapir.freq_join %mix272, %mix275 : !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1> -> !tapir.freq<f32, 0, 1>
-    %a277 = tapir.ifft %fq276 : !tapir.freq<f32, 0, 1> -> !tapir.audio<f32, 0, 1>
-    %ps290 = tapir.per_sample (%a137, %ps99, %a167, %a222, %a277, %in0) states () {
+    %fq174 = tapir.fft %ps173 : !tapir.audio<f32, 0, 1> -> !tapir.freq<f32, 0, 1>
+    %fq175 = tapir.freq_shift %fq174, %v81 : !tapir.freq<f32, 0, 1>, i32 -> !tapir.freq<f32, 0, 1>
+    %re176, %im177 = tapir.freq_split %fq175 : !tapir.freq<f32, 0, 1> -> !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>
+    %v181 = arith.sitofp %v81 : i32 to f32
+    %c183 = arith.constant -3.14159265 : f32
+    %v179 = arith.mulf %v181, %c183 : f32
+    %v178 = math.cos %v179 : f32
+    %a184 = tapir.scale %re176, %v178 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
+    %v185 = math.sin %v179 : f32
+    %a186 = tapir.scale %im177, %v185 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
+    %c187 = arith.constant -1.0 : f32
+    %a188 = tapir.scale %a186, %c187 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
+    %mix189 = tapir.sum %a184, %a188 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 1>
+    %a190 = tapir.scale %re176, %v185 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
+    %a191 = tapir.scale %im177, %v178 : !tapir.audio<f32, 0, 1>, f32 -> !tapir.audio<f32, 0, 1>
+    %mix192 = tapir.sum %a190, %a191 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 1>
+    %fq193 = tapir.freq_join %mix189, %mix192 : !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1> -> !tapir.freq<f32, 0, 1>
+    %a194 = tapir.ifft %fq193 : !tapir.freq<f32, 0, 1> -> !tapir.audio<f32, 0, 1>
+    %ps195 = tapir.per_sample (%a101, %ps69, %a124, %a159, %a194, %in0) states () {
     ^bb0(%x0_0: f32, %x0_1: f32, %x0_2: f32, %x0_3: f32, %x0_4: f32, %x0_5: f32):
-      %iz14 = arith.constant 0 : index
-      %st15 = tapir.line_load %iz14 group = "tap.tap_frequency_shifter.r0.n87.p" slot = 0 lines = 1 : index -> f32
-      %p16 = arith.fptosi %st15 : f32 to i32
-      %st33 = tapir.line_load %iz14 group = "tap.tap_frequency_shifter.r0.n92.p" slot = 0 lines = 1 : index -> f32
-      %p34 = arith.fptosi %st33 : f32 to i32
-      %st51 = tapir.line_load %iz14 group = "tap.tap_frequency_shifter.r0.n98.p" slot = 0 lines = 1 : index -> f32
-      %p52 = arith.fptosi %st51 : f32 to i32
-      %st147 = tapir.line_load %iz14 group = "tap.tap_frequency_shifter.r0.n111.p" slot = 0 lines = 1 : index -> f32
-      %p148 = arith.fptosi %st147 : f32 to i32
-      %c17 = arith.constant 1.0 : f32
-      %c18 = arith.constant 3072.0 : f32
-      %c19 = arith.constant 3074 : i32
-      %d20 = arith.maximumf %v8, %c17 : f32
-      %d21 = arith.minimumf %d20, %c18 : f32
-      %c22 = arith.constant 0.5 : f32
-      %d23 = arith.addf %d21, %c22 : f32
-      %d24 = arith.fptosi %d23 : f32 to i32
-      %r25 = arith.subi %p16, %d24 : i32
-      %r26 = arith.addi %r25, %c19 : i32
-      %r27 = arith.remsi %r26, %c19 : i32
-      %r28 = arith.index_cast %r27 : i32 to index
-      %dl29 = tapir.line_load %r28 group = "tap.tap_frequency_shifter.r0.n87" slot = 0 lines = 3074 : index -> f32
-      %c35 = arith.constant 1.0 : f32
-      %c36 = arith.constant 2048.0 : f32
-      %c37 = arith.constant 2050 : i32
-      %d38 = arith.maximumf %v30, %c35 : f32
-      %d39 = arith.minimumf %d38, %c36 : f32
+      %c14 = arith.constant 1.0 : f32
+      %d15 = arith.maximumf %v8, %c14 : f32
+      %c16 = arith.constant 3072.0 : f32
+      %d17 = arith.minimumf %d15, %c16 : f32
+      %c18 = arith.constant 0.5 : f32
+      %d19 = arith.addf %d17, %c18 : f32
+      %d20 = arith.fptosi %d19 : f32 to i32
+      %dl21 = tapir.ring_read %d20 ring = "tap.tap_frequency_shifter.r0.n84" max = 3072 : f32
+      %c25 = arith.constant 1.0 : f32
+      %d26 = arith.maximumf %v22, %c25 : f32
+      %c27 = arith.constant 2048.0 : f32
+      %d28 = arith.minimumf %d26, %c27 : f32
+      %c29 = arith.constant 0.5 : f32
+      %d30 = arith.addf %d28, %c29 : f32
+      %d31 = arith.fptosi %d30 : f32 to i32
+      %dl32 = tapir.ring_read %d31 ring = "tap.tap_frequency_shifter.r0.n89" max = 2048 : f32
+      %v7 = arith.addf %dl21, %dl32 : f32
+      %c36 = arith.constant 1.0 : f32
+      %d37 = arith.maximumf %v33, %c36 : f32
+      %c38 = arith.constant 1024.0 : f32
+      %d39 = arith.minimumf %d37, %c38 : f32
       %c40 = arith.constant 0.5 : f32
       %d41 = arith.addf %d39, %c40 : f32
       %d42 = arith.fptosi %d41 : f32 to i32
-      %r43 = arith.subi %p34, %d42 : i32
-      %r44 = arith.addi %r43, %c37 : i32
-      %r45 = arith.remsi %r44, %c37 : i32
-      %r46 = arith.index_cast %r45 : i32 to index
-      %dl47 = tapir.line_load %r46 group = "tap.tap_frequency_shifter.r0.n92" slot = 0 lines = 2050 : index -> f32
-      %v7 = arith.addf %dl29, %dl47 : f32
-      %c53 = arith.constant 1.0 : f32
-      %c54 = arith.constant 1024.0 : f32
-      %c55 = arith.constant 1026 : i32
-      %d56 = arith.maximumf %v48, %c53 : f32
-      %d57 = arith.minimumf %d56, %c54 : f32
-      %c58 = arith.constant 0.5 : f32
-      %d59 = arith.addf %d57, %c58 : f32
-      %d60 = arith.fptosi %d59 : f32 to i32
-      %r61 = arith.subi %p52, %d60 : i32
-      %r62 = arith.addi %r61, %c55 : i32
-      %r63 = arith.remsi %r62, %c55 : i32
-      %r64 = arith.index_cast %r63 : i32 to index
-      %dl65 = tapir.line_load %r64 group = "tap.tap_frequency_shifter.r0.n98" slot = 0 lines = 1026 : index -> f32
-      %v6 = arith.addf %v7, %dl65 : f32
-      %v66 = arith.mulf %x0_0, %x0_1 : f32
-      %v5 = arith.addf %v6, %v66 : f32
-      %v4 = arith.mulf %v5, %c139 : f32
+      %dl43 = tapir.ring_read %d42 ring = "tap.tap_frequency_shifter.r0.n95" max = 1024 : f32
+      %v6 = arith.addf %v7, %dl43 : f32
+      %v44 = arith.mulf %x0_0, %x0_1 : f32
+      %v5 = arith.addf %v6, %v44 : f32
+      %v4 = arith.mulf %v5, %c103 : f32
       %v3 = arith.mulf %p1, %v4 : f32
-      %c149 = arith.constant 1.0 : f32
-      %c150 = arith.constant 3072.0 : f32
-      %c151 = arith.constant 3074 : i32
-      %d152 = arith.maximumf %v144, %c149 : f32
-      %d153 = arith.minimumf %d152, %c150 : f32
-      %c154 = arith.constant 0.5 : f32
-      %d155 = arith.addf %d153, %c154 : f32
-      %d156 = arith.fptosi %d155 : f32 to i32
-      %r157 = arith.subi %p148, %d156 : i32
-      %r158 = arith.addi %r157, %c151 : i32
-      %r159 = arith.remsi %r158, %c151 : i32
-      %r160 = arith.index_cast %r159 : i32 to index
-      %dl161 = tapir.line_load %r160 group = "tap.tap_frequency_shifter.r0.n111" slot = 0 lines = 3074 : index -> f32
-      %v140 = arith.mulf %v141, %dl161 : f32
-      %v2 = arith.addf %v3, %v140 : f32
-      %v162 = arith.mulf %x0_2, %x0_1 : f32
-      %v174 = arith.mulf %x0_3, %x0_1 : f32
-      %v229 = arith.mulf %x0_4, %x0_1 : f32
-      %c169 = arith.constant 1 : i32
-      %c170 = arith.constant 3074 : i32
-      %w168 = arith.index_cast %p16 : i32 to index
-      tapir.line_store %w168, %v162 group = "tap.tap_frequency_shifter.r0.n87" slot = 0 lines = 3074 : index, f32
-      %w171 = arith.addi %p16, %c169 : i32
-      %w172 = arith.remsi %w171, %c170 : i32
-      %w173 = arith.sitofp %w172 : i32 to f32
-      tapir.line_store %iz14, %w173 group = "tap.tap_frequency_shifter.r0.n87.p" slot = 0 lines = 1 : index, f32
-      %c224 = arith.constant 1 : i32
-      %c225 = arith.constant 2050 : i32
-      %w223 = arith.index_cast %p34 : i32 to index
-      tapir.line_store %w223, %v174 group = "tap.tap_frequency_shifter.r0.n92" slot = 0 lines = 2050 : index, f32
-      %w226 = arith.addi %p34, %c224 : i32
-      %w227 = arith.remsi %w226, %c225 : i32
-      %w228 = arith.sitofp %w227 : i32 to f32
-      tapir.line_store %iz14, %w228 group = "tap.tap_frequency_shifter.r0.n92.p" slot = 0 lines = 1 : index, f32
-      %c279 = arith.constant 1 : i32
-      %c280 = arith.constant 1026 : i32
-      %w278 = arith.index_cast %p52 : i32 to index
-      tapir.line_store %w278, %v229 group = "tap.tap_frequency_shifter.r0.n98" slot = 0 lines = 1026 : index, f32
-      %w281 = arith.addi %p52, %c279 : i32
-      %w282 = arith.remsi %w281, %c280 : i32
-      %w283 = arith.sitofp %w282 : i32 to f32
-      tapir.line_store %iz14, %w283 group = "tap.tap_frequency_shifter.r0.n98.p" slot = 0 lines = 1 : index, f32
-      %c285 = arith.constant 1 : i32
-      %c286 = arith.constant 3074 : i32
-      %w284 = arith.index_cast %p148 : i32 to index
-      tapir.line_store %w284, %x0_5 group = "tap.tap_frequency_shifter.r0.n111" slot = 0 lines = 3074 : index, f32
-      %w287 = arith.addi %p148, %c285 : i32
-      %w288 = arith.remsi %w287, %c286 : i32
-      %w289 = arith.sitofp %w288 : i32 to f32
-      tapir.line_store %iz14, %w289 group = "tap.tap_frequency_shifter.r0.n111.p" slot = 0 lines = 1 : index, f32
+      %c111 = arith.constant 1.0 : f32
+      %d112 = arith.maximumf %v108, %c111 : f32
+      %c113 = arith.constant 3072.0 : f32
+      %d114 = arith.minimumf %d112, %c113 : f32
+      %c115 = arith.constant 0.5 : f32
+      %d116 = arith.addf %d114, %c115 : f32
+      %d117 = arith.fptosi %d116 : f32 to i32
+      %dl118 = tapir.ring_read %d117 ring = "tap.tap_frequency_shifter.r0.n3" max = 3072 : f32
+      %v104 = arith.mulf %v105, %dl118 : f32
+      %v2 = arith.addf %v3, %v104 : f32
+      %v119 = arith.mulf %x0_2, %x0_1 : f32
+      %v125 = arith.mulf %x0_3, %x0_1 : f32
+      %v160 = arith.mulf %x0_4, %x0_1 : f32
+      tapir.ring_write %v119 ring = "tap.tap_frequency_shifter.r0.n84" max = 3072 : f32
+      tapir.ring_write %v125 ring = "tap.tap_frequency_shifter.r0.n89" max = 2048 : f32
+      tapir.ring_write %v160 ring = "tap.tap_frequency_shifter.r0.n95" max = 1024 : f32
+      tapir.ring_write %x0_5 ring = "tap.tap_frequency_shifter.r0.n3" max = 3072 : f32
       tapir.per_sample_yield %v2 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %bus291 = tapir.channel_join %in0, %ps290 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>
-    tapir.visualizer_ref "mirror"(%bus291) : (!tapir.audio<f32, 0, 2>)
-    tapir.output %ps290 : !tapir.audio<f32, 0, 1>
+    %bus196 = tapir.channel_join %in0, %ps195 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>
+    tapir.visualizer_ref "mirror"(%bus196) : (!tapir.audio<f32, 0, 2>)
+    tapir.output %ps195 : !tapir.audio<f32, 0, 1>
   }
 }

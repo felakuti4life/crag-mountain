@@ -17,7 +17,7 @@ module {
     %nyquist  = arith.divf %sr, %two : f32
     %norm_raw = arith.divf %cutoff_hz, %nyquist : f32
     %c_min    = arith.constant 0.001 : f32
-    %c_max    = arith.constant 0.499 : f32
+    %c_max    = arith.constant 0.98 : f32
     %norm_lo  = arith.maximumf %norm_raw, %c_min : f32
     %norm     = arith.minimumf %norm_lo, %c_max : f32
 

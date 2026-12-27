@@ -2390,9 +2390,9 @@ module {
     %p6 = tapir.param "tock.step_level" min = -60.0 max = 0.0 default = -24.0 unit = "dB" label = "Steps" subtype = "gain" : f32
     %e7, %e8 = tapir.event_void "clock.restart" queue = 1 label = "Restart" : i1, i32
     %v27 = arith.sitofp %e8 : i32 to f32
-    %iz29 = arith.constant 0 : index
-    %st28 = tapir.line_load %iz29 group = "tap.tap_conductor.k.n212" slot = 0 lines = 1 : index -> f32
-    %v25 = arith.select %e7, %v27, %st28 : f32
+    %iz28 = arith.constant 0 : index
+    %st29 = tapir.line_load %iz28 group = "tap.tap_conductor.k.n212" slot = 0 lines = 1 : index -> f32
+    %v25 = arith.select %e7, %v27, %st29 : f32
     %bs30 = tapir.block_size : i64
     %bs31 = arith.trunci %bs30 : i64 to i32
     %bs32 = arith.sitofp %bs31 : i32 to f32
@@ -2405,7 +2405,7 @@ module {
     %c44 = arith.constant 48000.0 : f32
     %v36 = arith.mulf %v37, %c44 : f32
     %c50 = arith.constant 0.0 : f32
-    %st52 = tapir.line_load %iz29 group = "tap.tap_conductor.k.n75" slot = 0 lines = 1 : index -> f32
+    %st52 = tapir.line_load %iz28 group = "tap.tap_conductor.k.n75" slot = 0 lines = 1 : index -> f32
     %v55 = arith.muli %p2, %p3 : i32
     %c57 = arith.constant 1 : i32
     %v54 = arith.subi %v55, %c57 : i32
@@ -2539,7 +2539,7 @@ module {
     %c228 = arith.constant 0.0 : f32
     %v223 = arith.cmpf oeq, %v224, %c228 : f32
     %v222 = arith.select %v223, %v197, %v201 : f32
-    %st229 = tapir.line_load %iz29 group = "tap.tap_conductor.k.n867" slot = 0 lines = 1 : index -> f32
+    %st229 = tapir.line_load %iz28 group = "tap.tap_conductor.k.n867" slot = 0 lines = 1 : index -> f32
     %v221 = arith.select %v23, %v222, %st229 : f32
     %v213 = arith.select %v22, %v214, %v221 : f32
     %v205 = arith.select %v21, %v206, %v213 : f32
@@ -2559,7 +2559,7 @@ module {
     %v257 = arith.sitofp %v256 : i32 to f32
     %c259 = arith.constant 1.0e+09 : f32
     %v252 = arith.select %v23, %v257, %c259 : f32
-    %st273 = tapir.line_load %iz29 group = "tap.tap_conductor.k.n857" slot = 0 lines = 1 : index -> f32
+    %st273 = tapir.line_load %iz28 group = "tap.tap_conductor.k.n857" slot = 0 lines = 1 : index -> f32
     %c275 = arith.constant 1.0 : f32
     %v272 = arith.addf %st273, %c275 : f32
     %v271 = arith.select %v23, %v272, %st273 : f32
@@ -2639,10 +2639,10 @@ module {
     %c353 = arith.constant 2000.0 : f32
     %c355 = arith.constant 1000.0 : f32
     %v348 = arith.select %v349, %c353, %c355 : f32
-    %st358 = tapir.line_load %iz29 group = "tap.tap_conductor.k.n860" slot = 0 lines = 1 : index -> f32
+    %st358 = tapir.line_load %iz28 group = "tap.tap_conductor.k.n860" slot = 0 lines = 1 : index -> f32
     %c360 = arith.constant 0.5 : f32
     %v357 = arith.cmpf ogt, %st358, %c360 : f32
-    %st361 = tapir.line_load %iz29 group = "tap.tap_conductor.k.n859" slot = 0 lines = 1 : index -> f32
+    %st361 = tapir.line_load %iz28 group = "tap.tap_conductor.k.n859" slot = 0 lines = 1 : index -> f32
     %c363 = arith.constant 1000.0 : f32
     %v356 = arith.select %v357, %st361, %c363 : f32
     %v347 = arith.select %v23, %v348, %v356 : f32
@@ -2677,7 +2677,7 @@ module {
       tapir.per_sample_yield %v9 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
     %c388 = arith.constant 0.0 : f32
-    %st389 = tapir.line_load %iz29 group = "tap.tap_conductor.k.n274" slot = 0 lines = 1 : index -> f32
+    %st389 = tapir.line_load %iz28 group = "tap.tap_conductor.k.n274" slot = 0 lines = 1 : index -> f32
     %v386 = arith.select %e7, %c388, %st389 : f32
     %c396 = arith.constant 1 : i32
     %c398 = arith.constant 0 : i32
@@ -2736,7 +2736,7 @@ module {
     %v467 = arith.cmpf ogt, %v385, %c469 : f32
     %v463 = arith.andi %v464, %v467 : i1
     %c478 = arith.constant 0.0 : f32
-    %st479 = tapir.line_load %iz29 group = "tap.tap_conductor.k.n252" slot = 0 lines = 1 : index -> f32
+    %st479 = tapir.line_load %iz28 group = "tap.tap_conductor.k.n252" slot = 0 lines = 1 : index -> f32
     %v476 = arith.select %e7, %c478, %st479 : f32
     %c484 = arith.constant 0.0 : f32
     %v482 = arith.cmpf oeq, %v90, %c484 : f32
@@ -3213,15 +3213,15 @@ module {
     %c1109 = arith.constant 0.0 : f32
     %v1104 = arith.select %p4, %bs1107, %c1109 : f32
     %v1072 = arith.subf %v1073, %v1104 : f32
-    tapir.line_store %iz29, %v1072 group = "tap.tap_conductor.k.n212" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz29, %v419 group = "tap.tap_conductor.k.n75" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz29, %v177 group = "tap.tap_conductor.k.n867" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz29, %v265 group = "tap.tap_conductor.k.n857" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz28, %v1072 group = "tap.tap_conductor.k.n212" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz28, %v419 group = "tap.tap_conductor.k.n75" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz28, %v177 group = "tap.tap_conductor.k.n867" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz28, %v265 group = "tap.tap_conductor.k.n857" slot = 0 lines = 1 : index, f32
     %c1111 = arith.constant 1.0 : f32
-    tapir.line_store %iz29, %c1111 group = "tap.tap_conductor.k.n860" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz29, %v320 group = "tap.tap_conductor.k.n859" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz29, %v385 group = "tap.tap_conductor.k.n274" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz29, %v471 group = "tap.tap_conductor.k.n252" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz28, %c1111 group = "tap.tap_conductor.k.n860" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz28, %v320 group = "tap.tap_conductor.k.n859" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz28, %v385 group = "tap.tap_conductor.k.n274" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz28, %v471 group = "tap.tap_conductor.k.n252" slot = 0 lines = 1 : index, f32
     tapir.output %ps382 : !tapir.audio<f32, 0, 1>
   }
 }

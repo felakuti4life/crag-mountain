@@ -2665,52 +2665,31 @@ module {
       tapir.per_sample_yield %v2, %v3 : f32, f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>)
     %c114 = arith.constant 0.36 : f32
-    %c117 = arith.constant 2064.0 : f32
-    %c135 = arith.constant 0.5 : f32
-    %c144 = arith.constant 0.324768093 : f32
-    %c146 = arith.constant 0.55 : f32
-    %ps153 = tapir.per_sample (%ps112, %ps111) states () {
+    %c119 = arith.constant 0.5 : f32
+    %c129 = arith.constant 0.324768093 : f32
+    %c131 = arith.constant 0.55 : f32
+    %ps132 = tapir.per_sample (%ps112, %ps111) states () {
     ^bb0(%x0_0: f32, %x0_1: f32):
-      %iz118 = arith.constant 0 : index
-      %st119 = tapir.line_load %iz118 group = "tap.tap_stages.r0.n129.p" slot = 0 lines = 1 : index -> f32
-      %p120 = arith.fptosi %st119 : f32 to i32
-      %st139 = tapir.line_load %iz118 group = "tap.tap_stages.r0.n119" slot = 0 lines = 1 : index -> f32
-      %st142 = tapir.line_load %iz118 group = "tap.tap_stages.r0.n120" slot = 0 lines = 1 : index -> f32
+      %iz123 = arith.constant 0 : index
+      %st124 = tapir.line_load %iz123 group = "tap.tap_stages.r0.n119" slot = 0 lines = 1 : index -> f32
+      %st127 = tapir.line_load %iz123 group = "tap.tap_stages.r0.n120" slot = 0 lines = 1 : index -> f32
       %v1 = arith.mulf %x0_0, %c114 : f32
-      %c121 = arith.constant 1.0 : f32
-      %c122 = arith.constant 2400.0 : f32
-      %c123 = arith.constant 2402 : i32
-      %d124 = arith.maximumf %c117, %c121 : f32
-      %d125 = arith.minimumf %d124, %c122 : f32
-      %c126 = arith.constant 0.5 : f32
-      %d127 = arith.addf %d125, %c126 : f32
-      %d128 = arith.fptosi %d127 : f32 to i32
-      %r129 = arith.subi %p120, %d128 : i32
-      %r130 = arith.addi %r129, %c123 : i32
-      %r131 = arith.remsi %r130, %c123 : i32
-      %r132 = arith.index_cast %r131 : i32 to index
-      %dl133 = tapir.line_load %r132 group = "tap.tap_stages.r0.n129" slot = 0 lines = 2402 : index -> f32
-      %v115 = arith.mulf %dl133, %c135 : f32
+      %c116 = arith.constant 2064 : i32
+      %dl117 = tapir.ring_read %c116 ring = "tap.tap_stages.r0.n127" max = 2400 : f32
+      %v115 = arith.mulf %dl117, %c119 : f32
       %v0 = arith.addf %v1, %v115 : f32
-      %v141 = arith.subf %dl133, %st142 : f32
-      %v140 = arith.mulf %v141, %c144 : f32
-      %v138 = arith.addf %st139, %v140 : f32
-      %v137 = arith.mulf %v138, %c146 : f32
-      %v136 = arith.addf %x0_1, %v137 : f32
-      %c148 = arith.constant 1 : i32
-      %c149 = arith.constant 2402 : i32
-      %w147 = arith.index_cast %p120 : i32 to index
-      tapir.line_store %w147, %v136 group = "tap.tap_stages.r0.n129" slot = 0 lines = 2402 : index, f32
-      %w150 = arith.addi %p120, %c148 : i32
-      %w151 = arith.remsi %w150, %c149 : i32
-      %w152 = arith.sitofp %w151 : i32 to f32
-      tapir.line_store %iz118, %w152 group = "tap.tap_stages.r0.n129.p" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz118, %v138 group = "tap.tap_stages.r0.n119" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz118, %v138 group = "tap.tap_stages.r0.n120" slot = 0 lines = 1 : index, f32
+      %v126 = arith.subf %dl117, %st127 : f32
+      %v125 = arith.mulf %v126, %c129 : f32
+      %v122 = arith.addf %st124, %v125 : f32
+      %v121 = arith.mulf %v122, %c131 : f32
+      %v120 = arith.addf %x0_1, %v121 : f32
+      tapir.ring_write %v120 ring = "tap.tap_stages.r0.n127" max = 2400 : f32
+      tapir.line_store %iz123, %v122 group = "tap.tap_stages.r0.n119" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz123, %v122 group = "tap.tap_stages.r0.n120" slot = 0 lines = 1 : index, f32
       tapir.per_sample_yield %v0 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %bus154 = tapir.channel_join %ps85, %ps87, %ps111, %ps153 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 4>
-    tapir.visualizer_ref "stages"(%bus154) : (!tapir.audio<f32, 0, 4>)
-    tapir.output %ps153 : !tapir.audio<f32, 0, 1>
+    %bus133 = tapir.channel_join %ps85, %ps87, %ps111, %ps132 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 4>
+    tapir.visualizer_ref "stages"(%bus133) : (!tapir.audio<f32, 0, 4>)
+    tapir.output %ps132 : !tapir.audio<f32, 0, 1>
   }
 }

@@ -4,9 +4,7 @@ module {
 
     %ratio = tapir.param "ratio" min = 0.01 max = 1.0 default = 0.91875 : f32
 
-    %half  = arith.constant 0.5 : f32
-    %cutoff_aa = arith.mulf %ratio, %half : f32
-    %fb_aa, %ff_aa = tapir.get_filter_coeffs %cutoff_aa order = 2 type = "lowpass"
+    %fb_aa, %ff_aa = tapir.get_filter_coeffs %ratio order = 2 type = "lowpass"
                          : f32, !tapir.coeff_vec, !tapir.coeff_vec
     %x = tapir.filter %input, %fb_aa, %ff_aa
              : (!tapir.audio<f32, 0, 0>, !tapir.coeff_vec, !tapir.coeff_vec)

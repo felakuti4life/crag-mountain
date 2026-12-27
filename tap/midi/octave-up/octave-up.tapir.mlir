@@ -1420,11 +1420,11 @@ module {
       tapir.line_store %iz75, %v104 group = "tap.tap_octave_up.r1.n75" slot = 0 lines = 1 : index, f32
       tapir.per_sample_yield %v82, %v89, %v96, %v103 : f32, f32, f32, f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>)
-    %iz125 = arith.constant 0 : index
-    %st124 = tapir.line_load %iz125 group = "tap.tap_octave_up.k.n14" slot = 0 lines = 1 : index -> f32
+    %iz124 = arith.constant 0 : index
+    %st125 = tapir.line_load %iz124 group = "tap.tap_octave_up.k.n14" slot = 0 lines = 1 : index -> f32
     %c127 = arith.constant 0.5 : f32
-    %v123 = arith.cmpf ogt, %st124, %c127 : f32
-    %st128 = tapir.line_load %iz125 group = "tap.tap_octave_up.k.n13" slot = 0 lines = 1 : index -> f32
+    %v123 = arith.cmpf ogt, %st125, %c127 : f32
+    %st128 = tapir.line_load %iz124 group = "tap.tap_octave_up.k.n13" slot = 0 lines = 1 : index -> f32
     %c130 = arith.constant 60.0 : f32
     %v122 = arith.select %v123, %st128, %c130 : f32
     %v121 = arith.select %q9, %q12, %v122 : f32
@@ -1453,7 +1453,7 @@ module {
       %v141 = arith.addf %x2_0, %v143 : f32
       tapir.per_sample_yield %v141 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %st156 = tapir.line_load %iz125 group = "tap.tap_octave_up.k.n21" slot = 0 lines = 1 : index -> f32
+    %st156 = tapir.line_load %iz124 group = "tap.tap_octave_up.k.n21" slot = 0 lines = 1 : index -> f32
     %c158 = arith.constant 1.0 : f32
     %v155 = arith.addf %st156, %c158 : f32
     %v154 = arith.select %q9, %v155, %st156 : f32
@@ -1485,9 +1485,9 @@ module {
     %bus175 = tapir.channel_join %in0, %ps140, %ps144, %ps174 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 4>
     tapir.visualizer_ref "ladder"(%bus175) : (!tapir.audio<f32, 0, 4>)
     %c177 = arith.constant 1.0 : f32
-    tapir.line_store %iz125, %c177 group = "tap.tap_octave_up.k.n14" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz125, %v118 group = "tap.tap_octave_up.k.n13" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz125, %v148 group = "tap.tap_octave_up.k.n21" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz124, %c177 group = "tap.tap_octave_up.k.n14" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz124, %v118 group = "tap.tap_octave_up.k.n13" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz124, %v148 group = "tap.tap_octave_up.k.n21" slot = 0 lines = 1 : index, f32
     tapir.output %in0 : !tapir.audio<f32, 0, 1>
   }
 }

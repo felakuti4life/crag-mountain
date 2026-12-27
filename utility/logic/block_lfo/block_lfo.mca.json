@@ -8,10 +8,10 @@
       "march": "x86-64",
       "mcpu": "haswell",
       "arch": "x86-64",
-      "ipc": 1.2876,
+      "ipc": 1.2824,
       "block_rthroughput": 95.75,
       "cycles_per_sample": 0.187,
-      "insns_per_block": 250,
+      "insns_per_block": 249,
       "uops_per_block": 383
     },
     {
@@ -20,10 +20,10 @@
       "march": "x86-64",
       "mcpu": "skylake-avx512",
       "arch": "x86-64",
-      "ipc": 1.5475,
+      "ipc": 1.5508,
       "block_rthroughput": 64.17,
       "cycles_per_sample": 0.1253,
-      "insns_per_block": 254,
+      "insns_per_block": 253,
       "uops_per_block": 385
     },
     {
@@ -32,11 +32,11 @@
       "march": "x86-64",
       "mcpu": "znver3",
       "arch": "x86-64",
-      "ipc": 2.521,
-      "block_rthroughput": 48.0,
-      "cycles_per_sample": 0.0938,
-      "insns_per_block": 249,
-      "uops_per_block": 252
+      "ipc": 2.5214,
+      "block_rthroughput": 48.33,
+      "cycles_per_sample": 0.0944,
+      "insns_per_block": 248,
+      "uops_per_block": 251
     }
   ]
 }

@@ -2380,172 +2380,169 @@ module {
     %c6 = arith.constant 110.0 : f32
     %c8 = arith.constant 0.0 : f32
     %osc9 = tapir.sine %c6, %c8 : f32, f32 -> !tapir.audio<f32, 0, 1>
-    %c24 = arith.constant 0.0 : f32
-    %c30 = arith.constant 1.0 : f32
-    %c38 = arith.constant 8.0 : f32
-    %c40 = arith.constant 48000.0 : f32
-    %dz42 = tapir.impulse : !tapir.audio<f32, 0, 1>
-    %ps43, %ps44 = tapir.per_sample (%dz42) states () {
+    %c24 = arith.constant 0 : i32
+    %c33 = arith.constant 1.0 : f32
+    %c37 = arith.constant 715828 : i32
+    %dz38 = tapir.impulse : !tapir.audio<f32, 0, 1>
+    %ps39, %ps40 = tapir.per_sample (%dz38) states () {
     ^bb0(%x2_0: f32):
       %iz21 = arith.constant 0 : index
-      %st22 = tapir.line_load %iz21 group = "tap.tap_score.r2.n19" slot = 0 lines = 1 : index -> f32
-      %st26 = tapir.line_load %iz21 group = "tap.tap_score.r2.n34" slot = 0 lines = 1 : index -> f32
-      %st28 = tapir.line_load %iz21 group = "tap.tap_score.r2.n37" slot = 0 lines = 1 : index -> f32
-      %st31 = tapir.line_load %iz21 group = "tap.tap_score.r2.n41" slot = 0 lines = 1 : index -> f32
-      %st34 = tapir.line_load %iz21 group = "tap.tap_score.r2.n11" slot = 0 lines = 1 : index -> f32
-      %v20 = arith.addf %st22, %c24 : f32
-      %v25 = math.floor %v20 : f32
-      %v19 = arith.subf %v20, %v25 : f32
-      %v18 = arith.cmpf olt, %v19, %st26 : f32
-      %v27 = arith.addf %st28, %c30 : f32
-      %v17 = arith.select %v18, %v27, %st31 : f32
-      %v35 = arith.divf %c38, %c40 : f32
-      %v33 = arith.addf %st34, %v35 : f32
-      %v41 = math.floor %v33 : f32
-      %v32 = arith.subf %v33, %v41 : f32
-      tapir.line_store %iz21, %v32 group = "tap.tap_score.r2.n19" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz21, %v19 group = "tap.tap_score.r2.n34" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz21, %v17 group = "tap.tap_score.r2.n37" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz21, %v17 group = "tap.tap_score.r2.n41" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz21, %v32 group = "tap.tap_score.r2.n11" slot = 0 lines = 1 : index, f32
+      %st22 = tapir.line_load %iz21 group = "tap.tap_score.r2.n1" slot = 0 lines = 1 : index -> i32
+      %st29 = tapir.line_load %iz21 group = "tap.tap_score.r2.n16" slot = 0 lines = 1 : index -> f32
+      %st31 = tapir.line_load %iz21 group = "tap.tap_score.r2.n19" slot = 0 lines = 1 : index -> f32
+      %st34 = tapir.line_load %iz21 group = "tap.tap_score.r2.n23" slot = 0 lines = 1 : index -> f32
+      %v20 = arith.addi %st22, %c24 : i32
+      %c25 = arith.constant 8 : i32
+      %v26 = arith.shrui %v20, %c25 : i32
+      %v27 = arith.sitofp %v26 : i32 to f32
+      %c28 = arith.constant 5.96046448e-08 : f32
+      %v19 = arith.mulf %v27, %c28 : f32
+      %v18 = arith.cmpf olt, %v19, %st29 : f32
+      %v30 = arith.addf %st31, %c33 : f32
+      %v17 = arith.select %v18, %v30, %st34 : f32
+      %v35 = arith.addi %st22, %c37 : i32
+      tapir.line_store %iz21, %v35 group = "tap.tap_score.r2.n1" slot = 0 lines = 1 : index, i32
+      tapir.line_store %iz21, %v19 group = "tap.tap_score.r2.n16" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz21, %v17 group = "tap.tap_score.r2.n19" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz21, %v17 group = "tap.tap_score.r2.n23" slot = 0 lines = 1 : index, f32
       tapir.per_sample_yield %v17, %v19 : f32, f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>)
-    %c46 = arith.constant 0.0 : f32
+    %c42 = arith.constant 0.0 : f32
+    %c44 = arith.constant 4.0 : f32
+    %c46 = arith.constant -12.0 : f32
     %c48 = arith.constant 4.0 : f32
-    %c50 = arith.constant -12.0 : f32
-    %c52 = arith.constant 4.0 : f32
-    %c57 = arith.constant 0.0 : f32
-    %c59 = arith.constant 1 : i32
-    %c61 = arith.constant 0 : i32
-    %ps63 = tapir.per_sample (%ps43, %ps44) states () {
+    %c53 = arith.constant 0.0 : f32
+    %c55 = arith.constant 1 : i32
+    %c57 = arith.constant 0 : i32
+    %ps59 = tapir.per_sample (%ps39, %ps40) states () {
     ^bb0(%x1_0: f32, %x1_1: f32):
-      %v16 = arith.subf %x1_0, %c46 : f32
-      %v15 = arith.remf %v16, %c48 : f32
+      %v16 = arith.subf %x1_0, %c42 : f32
+      %v15 = arith.remf %v16, %c44 : f32
       %v14 = arith.addf %v15, %x1_1 : f32
-      %v13 = arith.mulf %v14, %c50 : f32
-      %v12 = arith.divf %v13, %c52 : f32
+      %v13 = arith.mulf %v14, %c46 : f32
+      %v12 = arith.divf %v13, %c48 : f32
       %v11 = math.exp %v12 : f32
-      %v55 = arith.cmpf oge, %x1_0, %c57 : f32
-      %v54 = arith.select %v55, %c59, %c61 : i32
-      %v62 = arith.sitofp %v54 : i32 to f32
-      %v10 = arith.mulf %v11, %v62 : f32
+      %v51 = arith.cmpf oge, %x1_0, %c53 : f32
+      %v50 = arith.select %v51, %c55, %c57 : i32
+      %v58 = arith.sitofp %v50 : i32 to f32
+      %v10 = arith.mulf %v11, %v58 : f32
       tapir.per_sample_yield %v10 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %nz66 = tapir.white_noise seed = 1 : !tapir.audio<f32, 0, 1>
-    %c68 = arith.constant 0.3 : f32
-    %c77 = arith.constant 4.0 : f32
+    %nz62 = tapir.white_noise seed = 1 : !tapir.audio<f32, 0, 1>
+    %c64 = arith.constant 0.3 : f32
+    %c73 = arith.constant 4.0 : f32
+    %c75 = arith.constant 8.0 : f32
+    %c77 = arith.constant -12.0 : f32
     %c79 = arith.constant 8.0 : f32
-    %c81 = arith.constant -12.0 : f32
-    %c83 = arith.constant 8.0 : f32
-    %c88 = arith.constant 4.0 : f32
-    %c90 = arith.constant 1 : i32
-    %c92 = arith.constant 0 : i32
-    %ps94 = tapir.per_sample (%ps43, %ps44) states () {
+    %c84 = arith.constant 4.0 : f32
+    %c86 = arith.constant 1 : i32
+    %c88 = arith.constant 0 : i32
+    %ps90 = tapir.per_sample (%ps39, %ps40) states () {
     ^bb0(%x3_0: f32, %x3_1: f32):
-      %v75 = arith.subf %x3_0, %c77 : f32
-      %v74 = arith.remf %v75, %c79 : f32
-      %v73 = arith.addf %v74, %x3_1 : f32
-      %v72 = arith.mulf %v73, %c81 : f32
-      %v71 = arith.divf %v72, %c83 : f32
-      %v70 = math.exp %v71 : f32
-      %v86 = arith.cmpf oge, %x3_0, %c88 : f32
-      %v85 = arith.select %v86, %c90, %c92 : i32
-      %v93 = arith.sitofp %v85 : i32 to f32
-      %v69 = arith.mulf %v70, %v93 : f32
-      tapir.per_sample_yield %v69 : f32
+      %v71 = arith.subf %x3_0, %c73 : f32
+      %v70 = arith.remf %v71, %c75 : f32
+      %v69 = arith.addf %v70, %x3_1 : f32
+      %v68 = arith.mulf %v69, %c77 : f32
+      %v67 = arith.divf %v68, %c79 : f32
+      %v66 = math.exp %v67 : f32
+      %v82 = arith.cmpf oge, %x3_0, %c84 : f32
+      %v81 = arith.select %v82, %c86, %c88 : i32
+      %v89 = arith.sitofp %v81 : i32 to f32
+      %v65 = arith.mulf %v66, %v89 : f32
+      tapir.per_sample_yield %v65 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %c98 = arith.constant 880.0 : f32
-    %c100 = arith.constant 0.0 : f32
-    %osc101 = tapir.sine %c98, %c100 : f32, f32 -> !tapir.audio<f32, 0, 1>
-    %c103 = arith.constant 0.4 : f32
-    %c112 = arith.constant 0.0 : f32
+    %c94 = arith.constant 880.0 : f32
+    %c96 = arith.constant 0.0 : f32
+    %osc97 = tapir.sine %c94, %c96 : f32, f32 -> !tapir.audio<f32, 0, 1>
+    %c99 = arith.constant 0.4 : f32
+    %c108 = arith.constant 0.0 : f32
+    %c110 = arith.constant 3.0 : f32
+    %c112 = arith.constant -12.0 : f32
     %c114 = arith.constant 3.0 : f32
-    %c116 = arith.constant -12.0 : f32
-    %c118 = arith.constant 3.0 : f32
-    %c123 = arith.constant 0.0 : f32
-    %c125 = arith.constant 1 : i32
-    %c127 = arith.constant 0 : i32
-    %ps129 = tapir.per_sample (%ps43, %ps44) states () {
+    %c119 = arith.constant 0.0 : f32
+    %c121 = arith.constant 1 : i32
+    %c123 = arith.constant 0 : i32
+    %ps125 = tapir.per_sample (%ps39, %ps40) states () {
     ^bb0(%x4_0: f32, %x4_1: f32):
-      %v110 = arith.subf %x4_0, %c112 : f32
-      %v109 = arith.remf %v110, %c114 : f32
-      %v108 = arith.addf %v109, %x4_1 : f32
-      %v107 = arith.mulf %v108, %c116 : f32
-      %v106 = arith.divf %v107, %c118 : f32
-      %v105 = math.exp %v106 : f32
-      %v121 = arith.cmpf oge, %x4_0, %c123 : f32
-      %v120 = arith.select %v121, %c125, %c127 : i32
-      %v128 = arith.sitofp %v120 : i32 to f32
-      %v104 = arith.mulf %v105, %v128 : f32
-      tapir.per_sample_yield %v104 : f32
+      %v106 = arith.subf %x4_0, %c108 : f32
+      %v105 = arith.remf %v106, %c110 : f32
+      %v104 = arith.addf %v105, %x4_1 : f32
+      %v103 = arith.mulf %v104, %c112 : f32
+      %v102 = arith.divf %v103, %c114 : f32
+      %v101 = math.exp %v102 : f32
+      %v117 = arith.cmpf oge, %x4_0, %c119 : f32
+      %v116 = arith.select %v117, %c121, %c123 : i32
+      %v124 = arith.sitofp %v116 : i32 to f32
+      %v100 = arith.mulf %v101, %v124 : f32
+      tapir.per_sample_yield %v100 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %c133 = arith.constant 330.0 : f32
-    %c135 = arith.constant 0.0 : f32
-    %osc136 = tapir.sine %c133, %c135 : f32, f32 -> !tapir.audio<f32, 0, 1>
-    %c138 = arith.constant 0.5 : f32
-    %c147 = arith.constant 2.0 : f32
+    %c129 = arith.constant 330.0 : f32
+    %c131 = arith.constant 0.0 : f32
+    %osc132 = tapir.sine %c129, %c131 : f32, f32 -> !tapir.audio<f32, 0, 1>
+    %c134 = arith.constant 0.5 : f32
+    %c143 = arith.constant 2.0 : f32
+    %c145 = arith.constant 16.0 : f32
+    %c147 = arith.constant -12.0 : f32
     %c149 = arith.constant 16.0 : f32
-    %c151 = arith.constant -12.0 : f32
-    %c153 = arith.constant 16.0 : f32
-    %c158 = arith.constant 2.0 : f32
-    %c160 = arith.constant 1 : i32
-    %c162 = arith.constant 0 : i32
-    %ps164 = tapir.per_sample (%ps43, %ps44) states () {
+    %c154 = arith.constant 2.0 : f32
+    %c156 = arith.constant 1 : i32
+    %c158 = arith.constant 0 : i32
+    %ps160 = tapir.per_sample (%ps39, %ps40) states () {
     ^bb0(%x5_0: f32, %x5_1: f32):
-      %v145 = arith.subf %x5_0, %c147 : f32
-      %v144 = arith.remf %v145, %c149 : f32
-      %v143 = arith.addf %v144, %x5_1 : f32
-      %v142 = arith.mulf %v143, %c151 : f32
-      %v141 = arith.divf %v142, %c153 : f32
-      %v140 = math.exp %v141 : f32
-      %v156 = arith.cmpf oge, %x5_0, %c158 : f32
-      %v155 = arith.select %v156, %c160, %c162 : i32
-      %v163 = arith.sitofp %v155 : i32 to f32
-      %v139 = arith.mulf %v140, %v163 : f32
-      tapir.per_sample_yield %v139 : f32
+      %v141 = arith.subf %x5_0, %c143 : f32
+      %v140 = arith.remf %v141, %c145 : f32
+      %v139 = arith.addf %v140, %x5_1 : f32
+      %v138 = arith.mulf %v139, %c147 : f32
+      %v137 = arith.divf %v138, %c149 : f32
+      %v136 = math.exp %v137 : f32
+      %v152 = arith.cmpf oge, %x5_0, %c154 : f32
+      %v151 = arith.select %v152, %c156, %c158 : i32
+      %v159 = arith.sitofp %v151 : i32 to f32
+      %v135 = arith.mulf %v136, %v159 : f32
+      tapir.per_sample_yield %v135 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %c166 = arith.constant 0.4 : f32
-    %ps167 = tapir.per_sample (%osc9, %ps63, %nz66, %ps94, %osc101, %ps129, %osc136, %ps164) states () {
+    %c162 = arith.constant 0.4 : f32
+    %ps163 = tapir.per_sample (%osc9, %ps59, %nz62, %ps90, %osc97, %ps125, %osc132, %ps160) states () {
     ^bb0(%x0_0: f32, %x0_1: f32, %x0_2: f32, %x0_3: f32, %x0_4: f32, %x0_5: f32, %x0_6: f32, %x0_7: f32):
       %v4 = arith.mulf %x0_0, %x0_1 : f32
-      %v65 = arith.mulf %x0_2, %c68 : f32
-      %v64 = arith.mulf %v65, %x0_3 : f32
-      %v3 = arith.addf %v4, %v64 : f32
-      %v96 = arith.mulf %x0_4, %c103 : f32
-      %v95 = arith.mulf %v96, %x0_5 : f32
-      %v2 = arith.addf %v3, %v95 : f32
-      %v131 = arith.mulf %x0_6, %c138 : f32
-      %v130 = arith.mulf %v131, %x0_7 : f32
-      %v1 = arith.addf %v2, %v130 : f32
-      %v0 = arith.mulf %v1, %c166 : f32
+      %v61 = arith.mulf %x0_2, %c64 : f32
+      %v60 = arith.mulf %v61, %x0_3 : f32
+      %v3 = arith.addf %v4, %v60 : f32
+      %v92 = arith.mulf %x0_4, %c99 : f32
+      %v91 = arith.mulf %v92, %x0_5 : f32
+      %v2 = arith.addf %v3, %v91 : f32
+      %v127 = arith.mulf %x0_6, %c134 : f32
+      %v126 = arith.mulf %v127, %x0_7 : f32
+      %v1 = arith.addf %v2, %v126 : f32
+      %v0 = arith.mulf %v1, %c162 : f32
       tapir.per_sample_yield %v0 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %bus168 = tapir.channel_join %ps167, %ps167 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>
-    %c171 = arith.constant 16.0 : f32
-    %ps172 = tapir.per_sample (%ps43) states () {
+    %bus164 = tapir.channel_join %ps163, %ps163 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>
+    %c167 = arith.constant 16.0 : f32
+    %ps168 = tapir.per_sample (%ps39) states () {
     ^bb0(%x6_0: f32):
-      %v169 = arith.remf %x6_0, %c171 : f32
+      %v165 = arith.remf %x6_0, %c167 : f32
+      tapir.per_sample_yield %v165 : f32
+    } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
+    %c172 = arith.constant 16.0 : f32
+    %ps173 = tapir.per_sample (%ps39) states () {
+    ^bb0(%x7_0: f32):
+      %v170 = arith.divf %x7_0, %c172 : f32
+      %v169 = math.floor %v170 : f32
       tapir.per_sample_yield %v169 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %c176 = arith.constant 16.0 : f32
-    %ps177 = tapir.per_sample (%ps43) states () {
-    ^bb0(%x7_0: f32):
-      %v174 = arith.divf %x7_0, %c176 : f32
-      %v173 = math.floor %v174 : f32
-      tapir.per_sample_yield %v173 : f32
-    } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %c179 = arith.constant 16.0 : f32
-    %ps180 = tapir.per_sample (%dz42) states () {
+    %c175 = arith.constant 16.0 : f32
+    %ps176 = tapir.per_sample (%dz38) states () {
     ^bb0(%x8_0: f32):
-      tapir.per_sample_yield %c179 : f32
+      tapir.per_sample_yield %c175 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %c182 = arith.constant 4.0 : f32
-    %ps183 = tapir.per_sample (%dz42) states () {
+    %c178 = arith.constant 4.0 : f32
+    %ps179 = tapir.per_sample (%dz38) states () {
     ^bb0(%x9_0: f32):
-      tapir.per_sample_yield %c182 : f32
+      tapir.per_sample_yield %c178 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %bus184 = tapir.channel_join %ps167, %ps167, %ps172, %ps177, %ps180, %ps183, %ps63, %ps94, %ps129, %ps164 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 10>
-    tapir.visualizer_ref "score"(%bus184) : (!tapir.audio<f32, 0, 10>)
-    tapir.output %bus168 : !tapir.audio<f32, 0, 2>
+    %bus180 = tapir.channel_join %ps163, %ps163, %ps168, %ps173, %ps176, %ps179, %ps59, %ps90, %ps125, %ps160 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 10>
+    tapir.visualizer_ref "score"(%bus180) : (!tapir.audio<f32, 0, 10>)
+    tapir.output %bus164 : !tapir.audio<f32, 0, 2>
   }
 }

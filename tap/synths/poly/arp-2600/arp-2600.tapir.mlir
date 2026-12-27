@@ -1501,14 +1501,14 @@ module {
     %v82 = arith.cmpf ogt, %q81, %c84 : f32
     %v76 = arith.andi %q77, %v82 : i1
     %c93 = arith.constant 1.0 : f32
-    %iz96 = arith.constant 0 : index
-    %st95 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n170" slot = 0 lines = 1 : index -> f32
+    %iz95 = arith.constant 0 : index
+    %st96 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n170" slot = 0 lines = 1 : index -> f32
     %c98 = arith.constant 0.0 : f32
-    %v94 = arith.select %v72, %st95, %c98 : f32
+    %v94 = arith.select %v72, %st96, %c98 : f32
     %v91 = arith.subf %c93, %v94 : f32
     %c100 = arith.constant 100000.0 : f32
     %v90 = arith.mulf %v91, %c100 : f32
-    %st101 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n172" slot = 0 lines = 1 : index -> f32
+    %st101 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n172" slot = 0 lines = 1 : index -> f32
     %v89 = arith.addf %v90, %st101 : f32
     %c103 = arith.constant 200000.0 : f32
     %v88 = arith.select %v72, %v89, %c103 : f32
@@ -1519,13 +1519,13 @@ module {
     %c116 = arith.constant 0.5 : f32
     %v114 = arith.cmpf ogt, %vr52, %c116 : f32
     %c121 = arith.constant 1.0 : f32
-    %st123 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n189" slot = 0 lines = 1 : index -> f32
+    %st123 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n189" slot = 0 lines = 1 : index -> f32
     %c125 = arith.constant 0.0 : f32
     %v122 = arith.select %v114, %st123, %c125 : f32
     %v119 = arith.subf %c121, %v122 : f32
     %c127 = arith.constant 100000.0 : f32
     %v118 = arith.mulf %v119, %c127 : f32
-    %st128 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n191" slot = 0 lines = 1 : index -> f32
+    %st128 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n191" slot = 0 lines = 1 : index -> f32
     %v117 = arith.addf %v118, %st128 : f32
     %c130 = arith.constant 200000.0 : f32
     %v113 = arith.select %v114, %v117, %c130 : f32
@@ -1537,13 +1537,13 @@ module {
     %c140 = arith.constant 0.5 : f32
     %v138 = arith.cmpf ogt, %vr54, %c140 : f32
     %c145 = arith.constant 1.0 : f32
-    %st147 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n208" slot = 0 lines = 1 : index -> f32
+    %st147 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n208" slot = 0 lines = 1 : index -> f32
     %c149 = arith.constant 0.0 : f32
     %v146 = arith.select %v138, %st147, %c149 : f32
     %v143 = arith.subf %c145, %v146 : f32
     %c151 = arith.constant 100000.0 : f32
     %v142 = arith.mulf %v143, %c151 : f32
-    %st152 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n210" slot = 0 lines = 1 : index -> f32
+    %st152 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n210" slot = 0 lines = 1 : index -> f32
     %v141 = arith.addf %v142, %st152 : f32
     %c154 = arith.constant 200000.0 : f32
     %v137 = arith.select %v138, %v141, %c154 : f32
@@ -1555,13 +1555,13 @@ module {
     %c164 = arith.constant 0.5 : f32
     %v162 = arith.cmpf ogt, %vr56, %c164 : f32
     %c169 = arith.constant 1.0 : f32
-    %st171 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n227" slot = 0 lines = 1 : index -> f32
+    %st171 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n227" slot = 0 lines = 1 : index -> f32
     %c173 = arith.constant 0.0 : f32
     %v170 = arith.select %v162, %st171, %c173 : f32
     %v167 = arith.subf %c169, %v170 : f32
     %c175 = arith.constant 100000.0 : f32
     %v166 = arith.mulf %v167, %c175 : f32
-    %st176 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n229" slot = 0 lines = 1 : index -> f32
+    %st176 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n229" slot = 0 lines = 1 : index -> f32
     %v165 = arith.addf %v166, %st176 : f32
     %c178 = arith.constant 200000.0 : f32
     %v161 = arith.select %v162, %v165, %c178 : f32
@@ -2154,7 +2154,7 @@ module {
     %c994 = arith.constant 0.0 : f32
     %v992 = arith.cmpf ole, %q855, %c994 : f32
     %v991 = arith.andi %q851, %v992 : i1
-    %st1006 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n176" slot = 0 lines = 1 : index -> f32
+    %st1006 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n176" slot = 0 lines = 1 : index -> f32
     %v1005 = arith.select %v75, %q80, %st1006 : f32
     %v1004 = arith.select %v183, %q188, %v1005 : f32
     %v1003 = arith.select %v294, %q299, %v1004 : f32
@@ -2437,7 +2437,7 @@ module {
     %v1038 = arith.select %v1039, %c1058, %v1059 : f32
     %v988 = arith.select %v989, %c1037, %v1038 : f32
     tapir.line_store %ci59, %v988 group = "tap.tap_arp_2600.voice.poly" slot = 1 lines = 4 : index, f32
-    %st1378 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n195" slot = 0 lines = 1 : index -> f32
+    %st1378 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n195" slot = 0 lines = 1 : index -> f32
     %v1377 = arith.select %v223, %q80, %st1378 : f32
     %v1376 = arith.select %v334, %q188, %v1377 : f32
     %v1375 = arith.select %v445, %q299, %v1376 : f32
@@ -2691,7 +2691,7 @@ module {
     %v1410 = arith.select %v1411, %c1426, %v1427 : f32
     %v1364 = arith.select %v1365, %c1409, %v1410 : f32
     tapir.line_store %ci60, %v1364 group = "tap.tap_arp_2600.voice.poly" slot = 1 lines = 4 : index, f32
-    %st1682 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n214" slot = 0 lines = 1 : index -> f32
+    %st1682 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n214" slot = 0 lines = 1 : index -> f32
     %v1681 = arith.select %v248, %q80, %st1682 : f32
     %v1680 = arith.select %v359, %q188, %v1681 : f32
     %v1679 = arith.select %v470, %q299, %v1680 : f32
@@ -2945,7 +2945,7 @@ module {
     %v1714 = arith.select %v1715, %c1730, %v1731 : f32
     %v1668 = arith.select %v1669, %c1713, %v1714 : f32
     tapir.line_store %ci61, %v1668 group = "tap.tap_arp_2600.voice.poly" slot = 1 lines = 4 : index, f32
-    %st1986 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n233" slot = 0 lines = 1 : index -> f32
+    %st1986 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n233" slot = 0 lines = 1 : index -> f32
     %v1985 = arith.select %v273, %q80, %st1986 : f32
     %v1984 = arith.select %v384, %q188, %v1985 : f32
     %v1983 = arith.select %v495, %q299, %v1984 : f32
@@ -3259,7 +3259,7 @@ module {
     %v2333 = arith.select %v982, %q852, %v2334 : i32
     %v2343 = arith.sitofp %v2333 : i32 to f32
     tapir.line_store %ci62, %v2343 group = "tap.tap_arp_2600.voice.poly" slot = 3 lines = 4 : index, f32
-    %st2360 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n174" slot = 0 lines = 1 : index -> f32
+    %st2360 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n174" slot = 0 lines = 1 : index -> f32
     %c2362 = arith.constant 1.0 : f32
     %v2359 = arith.addf %st2360, %c2362 : f32
     %v2358 = arith.select %v75, %v2359, %st2360 : f32
@@ -3285,7 +3285,7 @@ module {
     %v2345 = arith.addf %v2346, %c2376 : f32
     %v2344 = arith.select %v849, %v2345, %v2346 : f32
     tapir.line_store %ci59, %v2344 group = "tap.tap_arp_2600.voice.poly" slot = 4 lines = 4 : index, f32
-    %st2393 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n193" slot = 0 lines = 1 : index -> f32
+    %st2393 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n193" slot = 0 lines = 1 : index -> f32
     %c2395 = arith.constant 1.0 : f32
     %v2392 = arith.addf %st2393, %c2395 : f32
     %v2391 = arith.select %v223, %v2392, %st2393 : f32
@@ -3311,7 +3311,7 @@ module {
     %v2378 = arith.addf %v2379, %c2409 : f32
     %v2377 = arith.select %v966, %v2378, %v2379 : f32
     tapir.line_store %ci60, %v2377 group = "tap.tap_arp_2600.voice.poly" slot = 4 lines = 4 : index, f32
-    %st2426 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n212" slot = 0 lines = 1 : index -> f32
+    %st2426 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n212" slot = 0 lines = 1 : index -> f32
     %c2428 = arith.constant 1.0 : f32
     %v2425 = arith.addf %st2426, %c2428 : f32
     %v2424 = arith.select %v248, %v2425, %st2426 : f32
@@ -3337,7 +3337,7 @@ module {
     %v2411 = arith.addf %v2412, %c2442 : f32
     %v2410 = arith.select %v974, %v2411, %v2412 : f32
     tapir.line_store %ci61, %v2410 group = "tap.tap_arp_2600.voice.poly" slot = 4 lines = 4 : index, f32
-    %st2459 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n231" slot = 0 lines = 1 : index -> f32
+    %st2459 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n231" slot = 0 lines = 1 : index -> f32
     %c2461 = arith.constant 1.0 : f32
     %v2458 = arith.addf %st2459, %c2461 : f32
     %v2457 = arith.select %v273, %v2458, %st2459 : f32
@@ -3460,7 +3460,7 @@ module {
     tapir.line_store %ci60, %v1370 group = "tap.tap_arp_2600.voice.poly" slot = 9 lines = 4 : index, f32
     tapir.line_store %ci61, %v1674 group = "tap.tap_arp_2600.voice.poly" slot = 9 lines = 4 : index, f32
     tapir.line_store %ci62, %v1978 group = "tap.tap_arp_2600.voice.poly" slot = 9 lines = 4 : index, f32
-    %st2613 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n178" slot = 0 lines = 1 : index -> f32
+    %st2613 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n178" slot = 0 lines = 1 : index -> f32
     %v2612 = arith.select %v75, %q81, %st2613 : f32
     %v2611 = arith.select %v183, %q189, %v2612 : f32
     %v2610 = arith.select %v294, %q300, %v2611 : f32
@@ -3470,7 +3470,7 @@ module {
     %v2606 = arith.select %v738, %q744, %v2607 : f32
     %v2605 = arith.select %v849, %q855, %v2606 : f32
     tapir.line_store %ci59, %v2605 group = "tap.tap_arp_2600.voice.poly" slot = 10 lines = 4 : index, f32
-    %st2622 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n197" slot = 0 lines = 1 : index -> f32
+    %st2622 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n197" slot = 0 lines = 1 : index -> f32
     %v2621 = arith.select %v223, %q81, %st2622 : f32
     %v2620 = arith.select %v334, %q189, %v2621 : f32
     %v2619 = arith.select %v445, %q300, %v2620 : f32
@@ -3480,7 +3480,7 @@ module {
     %v2615 = arith.select %v889, %q744, %v2616 : f32
     %v2614 = arith.select %v966, %q855, %v2615 : f32
     tapir.line_store %ci60, %v2614 group = "tap.tap_arp_2600.voice.poly" slot = 10 lines = 4 : index, f32
-    %st2631 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n216" slot = 0 lines = 1 : index -> f32
+    %st2631 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n216" slot = 0 lines = 1 : index -> f32
     %v2630 = arith.select %v248, %q81, %st2631 : f32
     %v2629 = arith.select %v359, %q189, %v2630 : f32
     %v2628 = arith.select %v470, %q300, %v2629 : f32
@@ -3490,7 +3490,7 @@ module {
     %v2624 = arith.select %v914, %q744, %v2625 : f32
     %v2623 = arith.select %v974, %q855, %v2624 : f32
     tapir.line_store %ci61, %v2623 group = "tap.tap_arp_2600.voice.poly" slot = 10 lines = 4 : index, f32
-    %st2640 = tapir.line_load %iz96 group = "tap.tap_arp_2600.k.n235" slot = 0 lines = 1 : index -> f32
+    %st2640 = tapir.line_load %iz95 group = "tap.tap_arp_2600.k.n235" slot = 0 lines = 1 : index -> f32
     %v2639 = arith.select %v273, %q81, %st2640 : f32
     %v2638 = arith.select %v384, %q189, %v2639 : f32
     %v2637 = arith.select %v495, %q300, %v2638 : f32
@@ -4307,586 +4307,202 @@ module {
     tapir.line_meter "poly.velocity" group = "tap.tap_arp_2600.voice.poly" slot = 10 lines = 4 min = 0.0 max = 1.0 type = "float"
     tapir.line_meter "poly.level" group = "tap.tap_arp_2600.voice.poly" slot = 11 lines = 4 min = 0.0 max = 1.0 type = "float" label = "Level"
     tapir.line_meter "poly.bright" group = "tap.tap_arp_2600.voice.poly" slot = 12 lines = 4 min = 0.0 max = 1.0 type = "float" label = "Filter"
-    %c3565 = arith.constant 23.0 : f32
-    %c3586 = arith.constant 13.0 : f32
-    %c3606 = arith.constant 7.0 : f32
-    %c3626 = arith.constant 3.0 : f32
-    %c3644 = arith.constant 1583.0 : f32
-    %c3661 = arith.constant 0.62 : f32
-    %c3664 = arith.constant 3.0 : f32
-    %c3681 = arith.constant 0.62 : f32
-    %c3683 = arith.constant 0.62 : f32
-    %c3686 = arith.constant 7.0 : f32
-    %c3703 = arith.constant 0.62 : f32
-    %c3705 = arith.constant 0.62 : f32
-    %c3708 = arith.constant 13.0 : f32
-    %c3725 = arith.constant 0.62 : f32
-    %c3727 = arith.constant 0.62 : f32
-    %c3730 = arith.constant 23.0 : f32
-    %c3747 = arith.constant 0.62 : f32
-    %c3752 = arith.constant 0.995 : f32
-    %c3758 = arith.constant 23.0 : f32
-    %c3778 = arith.constant 13.0 : f32
-    %c3798 = arith.constant 7.0 : f32
-    %c3818 = arith.constant 3.0 : f32
-    %c3836 = arith.constant 1973.0 : f32
-    %c3853 = arith.constant 0.58 : f32
-    %c3856 = arith.constant 3.0 : f32
-    %c3873 = arith.constant 0.58 : f32
-    %c3875 = arith.constant 0.58 : f32
-    %c3878 = arith.constant 7.0 : f32
-    %c3895 = arith.constant 0.58 : f32
-    %c3897 = arith.constant 0.58 : f32
-    %c3900 = arith.constant 13.0 : f32
-    %c3917 = arith.constant 0.58 : f32
-    %c3919 = arith.constant 0.58 : f32
-    %c3922 = arith.constant 23.0 : f32
-    %c3939 = arith.constant 0.58 : f32
-    %c3944 = arith.constant 0.995 : f32
-    %c3973 = arith.constant 0.25 : f32
-    %c3980 = arith.constant 1.0 : f32
-    %c3984 = arith.constant -20106.193 : f32
-    %v3982 = arith.divf %c3984, %sr2511 : f32
-    %v3981 = math.exp %v3982 : f32
-    %v3978 = arith.subf %c3980, %v3981 : f32
-    %c3988 = arith.constant 0.82 : f32
-    %c4050 = arith.constant 1.0 : f32
-    %c4054 = arith.constant -20106.193 : f32
-    %v4052 = arith.divf %c4054, %sr2511 : f32
-    %v4051 = math.exp %v4052 : f32
-    %v4048 = arith.subf %c4050, %v4051 : f32
-    %c4058 = arith.constant 0.82 : f32
-    %ps4089, %ps4090 = tapir.per_sample (%ch3556, %ch3557) states () {
+    %c3585 = arith.constant 0.62 : f32
+    %c3590 = arith.constant 0.62 : f32
+    %c3592 = arith.constant 0.62 : f32
+    %c3597 = arith.constant 0.62 : f32
+    %c3599 = arith.constant 0.62 : f32
+    %c3604 = arith.constant 0.62 : f32
+    %c3606 = arith.constant 0.62 : f32
+    %c3611 = arith.constant 0.62 : f32
+    %c3617 = arith.constant 0.995 : f32
+    %c3643 = arith.constant 0.58 : f32
+    %c3648 = arith.constant 0.58 : f32
+    %c3650 = arith.constant 0.58 : f32
+    %c3655 = arith.constant 0.58 : f32
+    %c3657 = arith.constant 0.58 : f32
+    %c3662 = arith.constant 0.58 : f32
+    %c3664 = arith.constant 0.58 : f32
+    %c3669 = arith.constant 0.58 : f32
+    %c3674 = arith.constant 0.995 : f32
+    %c3679 = arith.constant 0.25 : f32
+    %c3686 = arith.constant 1.0 : f32
+    %c3690 = arith.constant -20106.193 : f32
+    %v3688 = arith.divf %c3690, %sr2511 : f32
+    %v3687 = math.exp %v3688 : f32
+    %v3684 = arith.subf %c3686, %v3687 : f32
+    %c3694 = arith.constant 0.82 : f32
+    %c3702 = arith.constant 1.0 : f32
+    %c3706 = arith.constant -20106.193 : f32
+    %v3704 = arith.divf %c3706, %sr2511 : f32
+    %v3703 = math.exp %v3704 : f32
+    %v3700 = arith.subf %c3702, %v3703 : f32
+    %c3710 = arith.constant 0.82 : f32
+    %ps3711, %ps3712 = tapir.per_sample (%ch3556, %ch3557) states () {
     ^bb0(%x9_0: f32, %x9_1: f32):
-      %iz3566 = arith.constant 0 : index
-      %st3567 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4753.p" slot = 0 lines = 1 : index -> f32
-      %p3568 = arith.fptosi %st3567 : f32 to i32
-      %st3587 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4727.p" slot = 0 lines = 1 : index -> f32
-      %p3588 = arith.fptosi %st3587 : f32 to i32
-      %st3607 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4701.p" slot = 0 lines = 1 : index -> f32
-      %p3608 = arith.fptosi %st3607 : f32 to i32
-      %st3627 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4675.p" slot = 0 lines = 1 : index -> f32
-      %p3628 = arith.fptosi %st3627 : f32 to i32
-      %st3645 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4659.p" slot = 0 lines = 1 : index -> f32
-      %p3646 = arith.fptosi %st3645 : f32 to i32
-      %st3665 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4682.p" slot = 0 lines = 1 : index -> f32
-      %p3666 = arith.fptosi %st3665 : f32 to i32
-      %st3687 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4708.p" slot = 0 lines = 1 : index -> f32
-      %p3688 = arith.fptosi %st3687 : f32 to i32
-      %st3709 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4734.p" slot = 0 lines = 1 : index -> f32
-      %p3710 = arith.fptosi %st3709 : f32 to i32
-      %st3731 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4760.p" slot = 0 lines = 1 : index -> f32
-      %p3732 = arith.fptosi %st3731 : f32 to i32
-      %st3748 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4771" slot = 0 lines = 1 : index -> f32
-      %st3750 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4774" slot = 0 lines = 1 : index -> f32
-      %st3759 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n5028.p" slot = 0 lines = 1 : index -> f32
-      %p3760 = arith.fptosi %st3759 : f32 to i32
-      %st3779 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n5002.p" slot = 0 lines = 1 : index -> f32
-      %p3780 = arith.fptosi %st3779 : f32 to i32
-      %st3799 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4976.p" slot = 0 lines = 1 : index -> f32
-      %p3800 = arith.fptosi %st3799 : f32 to i32
-      %st3819 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4950.p" slot = 0 lines = 1 : index -> f32
-      %p3820 = arith.fptosi %st3819 : f32 to i32
-      %st3837 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4934.p" slot = 0 lines = 1 : index -> f32
-      %p3838 = arith.fptosi %st3837 : f32 to i32
-      %st3857 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4957.p" slot = 0 lines = 1 : index -> f32
-      %p3858 = arith.fptosi %st3857 : f32 to i32
-      %st3879 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4983.p" slot = 0 lines = 1 : index -> f32
-      %p3880 = arith.fptosi %st3879 : f32 to i32
-      %st3901 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n5009.p" slot = 0 lines = 1 : index -> f32
-      %p3902 = arith.fptosi %st3901 : f32 to i32
-      %st3923 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n5035.p" slot = 0 lines = 1 : index -> f32
-      %p3924 = arith.fptosi %st3923 : f32 to i32
-      %st3940 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n5046" slot = 0 lines = 1 : index -> f32
-      %st3942 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n5049" slot = 0 lines = 1 : index -> f32
-      %st3976 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4642" slot = 0 lines = 1 : index -> f32
-      %st3986 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4650" slot = 0 lines = 1 : index -> f32
-      %st4046 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4917" slot = 0 lines = 1 : index -> f32
-      %st4056 = tapir.line_load %iz3566 group = "tap.tap_arp_2600.r9.n4925" slot = 0 lines = 1 : index -> f32
-      %c3569 = arith.constant 1.0 : f32
-      %c3570 = arith.constant 23.0 : f32
-      %c3571 = arith.constant 25 : i32
-      %d3572 = arith.maximumf %c3565, %c3569 : f32
-      %d3573 = arith.minimumf %d3572, %c3570 : f32
-      %c3574 = arith.constant 0.5 : f32
-      %d3575 = arith.addf %d3573, %c3574 : f32
-      %d3576 = arith.fptosi %d3575 : f32 to i32
-      %r3577 = arith.subi %p3568, %d3576 : i32
-      %r3578 = arith.addi %r3577, %c3571 : i32
-      %r3579 = arith.remsi %r3578, %c3571 : i32
-      %r3580 = arith.index_cast %r3579 : i32 to index
-      %dl3581 = tapir.line_load %r3580 group = "tap.tap_arp_2600.r9.n4753" slot = 0 lines = 25 : index -> f32
-      %c3589 = arith.constant 1.0 : f32
-      %c3590 = arith.constant 13.0 : f32
-      %c3591 = arith.constant 15 : i32
-      %d3592 = arith.maximumf %c3586, %c3589 : f32
-      %d3593 = arith.minimumf %d3592, %c3590 : f32
-      %c3594 = arith.constant 0.5 : f32
-      %d3595 = arith.addf %d3593, %c3594 : f32
-      %d3596 = arith.fptosi %d3595 : f32 to i32
-      %r3597 = arith.subi %p3588, %d3596 : i32
-      %r3598 = arith.addi %r3597, %c3591 : i32
-      %r3599 = arith.remsi %r3598, %c3591 : i32
-      %r3600 = arith.index_cast %r3599 : i32 to index
-      %dl3601 = tapir.line_load %r3600 group = "tap.tap_arp_2600.r9.n4727" slot = 0 lines = 15 : index -> f32
-      %c3609 = arith.constant 1.0 : f32
-      %c3610 = arith.constant 7.0 : f32
-      %c3611 = arith.constant 9 : i32
-      %d3612 = arith.maximumf %c3606, %c3609 : f32
-      %d3613 = arith.minimumf %d3612, %c3610 : f32
-      %c3614 = arith.constant 0.5 : f32
-      %d3615 = arith.addf %d3613, %c3614 : f32
-      %d3616 = arith.fptosi %d3615 : f32 to i32
-      %r3617 = arith.subi %p3608, %d3616 : i32
-      %r3618 = arith.addi %r3617, %c3611 : i32
-      %r3619 = arith.remsi %r3618, %c3611 : i32
-      %r3620 = arith.index_cast %r3619 : i32 to index
-      %dl3621 = tapir.line_load %r3620 group = "tap.tap_arp_2600.r9.n4701" slot = 0 lines = 9 : index -> f32
-      %c3629 = arith.constant 1.0 : f32
-      %c3630 = arith.constant 3.0 : f32
-      %c3631 = arith.constant 5 : i32
-      %d3632 = arith.maximumf %c3626, %c3629 : f32
-      %d3633 = arith.minimumf %d3632, %c3630 : f32
-      %c3634 = arith.constant 0.5 : f32
-      %d3635 = arith.addf %d3633, %c3634 : f32
-      %d3636 = arith.fptosi %d3635 : f32 to i32
-      %r3637 = arith.subi %p3628, %d3636 : i32
-      %r3638 = arith.addi %r3637, %c3631 : i32
-      %r3639 = arith.remsi %r3638, %c3631 : i32
-      %r3640 = arith.index_cast %r3639 : i32 to index
-      %dl3641 = tapir.line_load %r3640 group = "tap.tap_arp_2600.r9.n4675" slot = 0 lines = 5 : index -> f32
-      %c3647 = arith.constant 1.0 : f32
-      %c3648 = arith.constant 1583.0 : f32
-      %c3649 = arith.constant 1585 : i32
-      %d3650 = arith.maximumf %c3644, %c3647 : f32
-      %d3651 = arith.minimumf %d3650, %c3648 : f32
-      %c3652 = arith.constant 0.5 : f32
-      %d3653 = arith.addf %d3651, %c3652 : f32
-      %d3654 = arith.fptosi %d3653 : f32 to i32
-      %r3655 = arith.subi %p3646, %d3654 : i32
-      %r3656 = arith.addi %r3655, %c3649 : i32
-      %r3657 = arith.remsi %r3656, %c3649 : i32
-      %r3658 = arith.index_cast %r3657 : i32 to index
-      %dl3659 = tapir.line_load %r3658 group = "tap.tap_arp_2600.r9.n4659" slot = 0 lines = 1585 : index -> f32
-      %v3642 = arith.mulf %dl3659, %c3661 : f32
-      %v3624 = arith.subf %dl3641, %v3642 : f32
-      %c3667 = arith.constant 1.0 : f32
-      %c3668 = arith.constant 3.0 : f32
-      %c3669 = arith.constant 5 : i32
-      %d3670 = arith.maximumf %c3664, %c3667 : f32
-      %d3671 = arith.minimumf %d3670, %c3668 : f32
-      %c3672 = arith.constant 0.5 : f32
-      %d3673 = arith.addf %d3671, %c3672 : f32
-      %d3674 = arith.fptosi %d3673 : f32 to i32
-      %r3675 = arith.subi %p3666, %d3674 : i32
-      %r3676 = arith.addi %r3675, %c3669 : i32
-      %r3677 = arith.remsi %r3676, %c3669 : i32
-      %r3678 = arith.index_cast %r3677 : i32 to index
-      %dl3679 = tapir.line_load %r3678 group = "tap.tap_arp_2600.r9.n4682" slot = 0 lines = 5 : index -> f32
-      %v3662 = arith.mulf %dl3679, %c3681 : f32
-      %v3623 = arith.addf %v3624, %v3662 : f32
-      %v3622 = arith.mulf %v3623, %c3683 : f32
-      %v3604 = arith.subf %dl3621, %v3622 : f32
-      %c3689 = arith.constant 1.0 : f32
-      %c3690 = arith.constant 7.0 : f32
-      %c3691 = arith.constant 9 : i32
-      %d3692 = arith.maximumf %c3686, %c3689 : f32
-      %d3693 = arith.minimumf %d3692, %c3690 : f32
-      %c3694 = arith.constant 0.5 : f32
-      %d3695 = arith.addf %d3693, %c3694 : f32
-      %d3696 = arith.fptosi %d3695 : f32 to i32
-      %r3697 = arith.subi %p3688, %d3696 : i32
-      %r3698 = arith.addi %r3697, %c3691 : i32
-      %r3699 = arith.remsi %r3698, %c3691 : i32
-      %r3700 = arith.index_cast %r3699 : i32 to index
-      %dl3701 = tapir.line_load %r3700 group = "tap.tap_arp_2600.r9.n4708" slot = 0 lines = 9 : index -> f32
-      %v3684 = arith.mulf %dl3701, %c3703 : f32
-      %v3603 = arith.addf %v3604, %v3684 : f32
-      %v3602 = arith.mulf %v3603, %c3705 : f32
-      %v3584 = arith.subf %dl3601, %v3602 : f32
-      %c3711 = arith.constant 1.0 : f32
-      %c3712 = arith.constant 13.0 : f32
-      %c3713 = arith.constant 15 : i32
-      %d3714 = arith.maximumf %c3708, %c3711 : f32
-      %d3715 = arith.minimumf %d3714, %c3712 : f32
-      %c3716 = arith.constant 0.5 : f32
-      %d3717 = arith.addf %d3715, %c3716 : f32
-      %d3718 = arith.fptosi %d3717 : f32 to i32
-      %r3719 = arith.subi %p3710, %d3718 : i32
-      %r3720 = arith.addi %r3719, %c3713 : i32
-      %r3721 = arith.remsi %r3720, %c3713 : i32
-      %r3722 = arith.index_cast %r3721 : i32 to index
-      %dl3723 = tapir.line_load %r3722 group = "tap.tap_arp_2600.r9.n4734" slot = 0 lines = 15 : index -> f32
-      %v3706 = arith.mulf %dl3723, %c3725 : f32
-      %v3583 = arith.addf %v3584, %v3706 : f32
-      %v3582 = arith.mulf %v3583, %c3727 : f32
-      %v3563 = arith.subf %dl3581, %v3582 : f32
-      %c3733 = arith.constant 1.0 : f32
-      %c3734 = arith.constant 23.0 : f32
-      %c3735 = arith.constant 25 : i32
-      %d3736 = arith.maximumf %c3730, %c3733 : f32
-      %d3737 = arith.minimumf %d3736, %c3734 : f32
-      %c3738 = arith.constant 0.5 : f32
-      %d3739 = arith.addf %d3737, %c3738 : f32
-      %d3740 = arith.fptosi %d3739 : f32 to i32
-      %r3741 = arith.subi %p3732, %d3740 : i32
-      %r3742 = arith.addi %r3741, %c3735 : i32
-      %r3743 = arith.remsi %r3742, %c3735 : i32
-      %r3744 = arith.index_cast %r3743 : i32 to index
-      %dl3745 = tapir.line_load %r3744 group = "tap.tap_arp_2600.r9.n4760" slot = 0 lines = 25 : index -> f32
-      %v3728 = arith.mulf %dl3745, %c3747 : f32
-      %v3562 = arith.addf %v3563, %v3728 : f32
-      %v3561 = arith.subf %v3562, %st3748 : f32
-      %v3749 = arith.mulf %st3750, %c3752 : f32
-      %v3560 = arith.addf %v3561, %v3749 : f32
-      %c3761 = arith.constant 1.0 : f32
-      %c3762 = arith.constant 23.0 : f32
-      %c3763 = arith.constant 25 : i32
-      %d3764 = arith.maximumf %c3758, %c3761 : f32
-      %d3765 = arith.minimumf %d3764, %c3762 : f32
-      %c3766 = arith.constant 0.5 : f32
-      %d3767 = arith.addf %d3765, %c3766 : f32
-      %d3768 = arith.fptosi %d3767 : f32 to i32
-      %r3769 = arith.subi %p3760, %d3768 : i32
-      %r3770 = arith.addi %r3769, %c3763 : i32
-      %r3771 = arith.remsi %r3770, %c3763 : i32
-      %r3772 = arith.index_cast %r3771 : i32 to index
-      %dl3773 = tapir.line_load %r3772 group = "tap.tap_arp_2600.r9.n5028" slot = 0 lines = 25 : index -> f32
-      %c3781 = arith.constant 1.0 : f32
-      %c3782 = arith.constant 13.0 : f32
-      %c3783 = arith.constant 15 : i32
-      %d3784 = arith.maximumf %c3778, %c3781 : f32
-      %d3785 = arith.minimumf %d3784, %c3782 : f32
-      %c3786 = arith.constant 0.5 : f32
-      %d3787 = arith.addf %d3785, %c3786 : f32
-      %d3788 = arith.fptosi %d3787 : f32 to i32
-      %r3789 = arith.subi %p3780, %d3788 : i32
-      %r3790 = arith.addi %r3789, %c3783 : i32
-      %r3791 = arith.remsi %r3790, %c3783 : i32
-      %r3792 = arith.index_cast %r3791 : i32 to index
-      %dl3793 = tapir.line_load %r3792 group = "tap.tap_arp_2600.r9.n5002" slot = 0 lines = 15 : index -> f32
-      %c3801 = arith.constant 1.0 : f32
-      %c3802 = arith.constant 7.0 : f32
-      %c3803 = arith.constant 9 : i32
-      %d3804 = arith.maximumf %c3798, %c3801 : f32
-      %d3805 = arith.minimumf %d3804, %c3802 : f32
-      %c3806 = arith.constant 0.5 : f32
-      %d3807 = arith.addf %d3805, %c3806 : f32
-      %d3808 = arith.fptosi %d3807 : f32 to i32
-      %r3809 = arith.subi %p3800, %d3808 : i32
-      %r3810 = arith.addi %r3809, %c3803 : i32
-      %r3811 = arith.remsi %r3810, %c3803 : i32
-      %r3812 = arith.index_cast %r3811 : i32 to index
-      %dl3813 = tapir.line_load %r3812 group = "tap.tap_arp_2600.r9.n4976" slot = 0 lines = 9 : index -> f32
-      %c3821 = arith.constant 1.0 : f32
-      %c3822 = arith.constant 3.0 : f32
-      %c3823 = arith.constant 5 : i32
-      %d3824 = arith.maximumf %c3818, %c3821 : f32
-      %d3825 = arith.minimumf %d3824, %c3822 : f32
-      %c3826 = arith.constant 0.5 : f32
-      %d3827 = arith.addf %d3825, %c3826 : f32
-      %d3828 = arith.fptosi %d3827 : f32 to i32
-      %r3829 = arith.subi %p3820, %d3828 : i32
-      %r3830 = arith.addi %r3829, %c3823 : i32
-      %r3831 = arith.remsi %r3830, %c3823 : i32
-      %r3832 = arith.index_cast %r3831 : i32 to index
-      %dl3833 = tapir.line_load %r3832 group = "tap.tap_arp_2600.r9.n4950" slot = 0 lines = 5 : index -> f32
-      %c3839 = arith.constant 1.0 : f32
-      %c3840 = arith.constant 1973.0 : f32
-      %c3841 = arith.constant 1975 : i32
-      %d3842 = arith.maximumf %c3836, %c3839 : f32
-      %d3843 = arith.minimumf %d3842, %c3840 : f32
-      %c3844 = arith.constant 0.5 : f32
-      %d3845 = arith.addf %d3843, %c3844 : f32
-      %d3846 = arith.fptosi %d3845 : f32 to i32
-      %r3847 = arith.subi %p3838, %d3846 : i32
-      %r3848 = arith.addi %r3847, %c3841 : i32
-      %r3849 = arith.remsi %r3848, %c3841 : i32
-      %r3850 = arith.index_cast %r3849 : i32 to index
-      %dl3851 = tapir.line_load %r3850 group = "tap.tap_arp_2600.r9.n4934" slot = 0 lines = 1975 : index -> f32
-      %v3834 = arith.mulf %dl3851, %c3853 : f32
-      %v3816 = arith.subf %dl3833, %v3834 : f32
-      %c3859 = arith.constant 1.0 : f32
-      %c3860 = arith.constant 3.0 : f32
-      %c3861 = arith.constant 5 : i32
-      %d3862 = arith.maximumf %c3856, %c3859 : f32
-      %d3863 = arith.minimumf %d3862, %c3860 : f32
-      %c3864 = arith.constant 0.5 : f32
-      %d3865 = arith.addf %d3863, %c3864 : f32
-      %d3866 = arith.fptosi %d3865 : f32 to i32
-      %r3867 = arith.subi %p3858, %d3866 : i32
-      %r3868 = arith.addi %r3867, %c3861 : i32
-      %r3869 = arith.remsi %r3868, %c3861 : i32
-      %r3870 = arith.index_cast %r3869 : i32 to index
-      %dl3871 = tapir.line_load %r3870 group = "tap.tap_arp_2600.r9.n4957" slot = 0 lines = 5 : index -> f32
-      %v3854 = arith.mulf %dl3871, %c3873 : f32
-      %v3815 = arith.addf %v3816, %v3854 : f32
-      %v3814 = arith.mulf %v3815, %c3875 : f32
-      %v3796 = arith.subf %dl3813, %v3814 : f32
-      %c3881 = arith.constant 1.0 : f32
-      %c3882 = arith.constant 7.0 : f32
-      %c3883 = arith.constant 9 : i32
-      %d3884 = arith.maximumf %c3878, %c3881 : f32
-      %d3885 = arith.minimumf %d3884, %c3882 : f32
-      %c3886 = arith.constant 0.5 : f32
-      %d3887 = arith.addf %d3885, %c3886 : f32
-      %d3888 = arith.fptosi %d3887 : f32 to i32
-      %r3889 = arith.subi %p3880, %d3888 : i32
-      %r3890 = arith.addi %r3889, %c3883 : i32
-      %r3891 = arith.remsi %r3890, %c3883 : i32
-      %r3892 = arith.index_cast %r3891 : i32 to index
-      %dl3893 = tapir.line_load %r3892 group = "tap.tap_arp_2600.r9.n4983" slot = 0 lines = 9 : index -> f32
-      %v3876 = arith.mulf %dl3893, %c3895 : f32
-      %v3795 = arith.addf %v3796, %v3876 : f32
-      %v3794 = arith.mulf %v3795, %c3897 : f32
-      %v3776 = arith.subf %dl3793, %v3794 : f32
-      %c3903 = arith.constant 1.0 : f32
-      %c3904 = arith.constant 13.0 : f32
-      %c3905 = arith.constant 15 : i32
-      %d3906 = arith.maximumf %c3900, %c3903 : f32
-      %d3907 = arith.minimumf %d3906, %c3904 : f32
-      %c3908 = arith.constant 0.5 : f32
-      %d3909 = arith.addf %d3907, %c3908 : f32
-      %d3910 = arith.fptosi %d3909 : f32 to i32
-      %r3911 = arith.subi %p3902, %d3910 : i32
-      %r3912 = arith.addi %r3911, %c3905 : i32
-      %r3913 = arith.remsi %r3912, %c3905 : i32
-      %r3914 = arith.index_cast %r3913 : i32 to index
-      %dl3915 = tapir.line_load %r3914 group = "tap.tap_arp_2600.r9.n5009" slot = 0 lines = 15 : index -> f32
-      %v3898 = arith.mulf %dl3915, %c3917 : f32
-      %v3775 = arith.addf %v3776, %v3898 : f32
-      %v3774 = arith.mulf %v3775, %c3919 : f32
-      %v3756 = arith.subf %dl3773, %v3774 : f32
-      %c3925 = arith.constant 1.0 : f32
-      %c3926 = arith.constant 23.0 : f32
-      %c3927 = arith.constant 25 : i32
-      %d3928 = arith.maximumf %c3922, %c3925 : f32
-      %d3929 = arith.minimumf %d3928, %c3926 : f32
-      %c3930 = arith.constant 0.5 : f32
-      %d3931 = arith.addf %d3929, %c3930 : f32
-      %d3932 = arith.fptosi %d3931 : f32 to i32
-      %r3933 = arith.subi %p3924, %d3932 : i32
-      %r3934 = arith.addi %r3933, %c3927 : i32
-      %r3935 = arith.remsi %r3934, %c3927 : i32
-      %r3936 = arith.index_cast %r3935 : i32 to index
-      %dl3937 = tapir.line_load %r3936 group = "tap.tap_arp_2600.r9.n5035" slot = 0 lines = 25 : index -> f32
-      %v3920 = arith.mulf %dl3937, %c3939 : f32
-      %v3755 = arith.addf %v3756, %v3920 : f32
-      %v3754 = arith.subf %v3755, %st3940 : f32
-      %v3941 = arith.mulf %st3942, %c3944 : f32
-      %v3753 = arith.addf %v3754, %v3941 : f32
-      %v3971 = arith.addf %x9_0, %x9_1 : f32
-      %v3970 = arith.mulf %v3971, %c3973 : f32
-      %v3985 = arith.subf %v3562, %st3986 : f32
-      %v3977 = arith.mulf %v3978, %v3985 : f32
-      %v3975 = arith.addf %st3976, %v3977 : f32
-      %v3974 = arith.mulf %v3975, %c3988 : f32
-      %v3969 = arith.addf %v3970, %v3974 : f32
-      %v4055 = arith.subf %v3755, %st4056 : f32
-      %v4047 = arith.mulf %v4048, %v4055 : f32
-      %v4045 = arith.addf %st4046, %v4047 : f32
-      %v4044 = arith.mulf %v4045, %c4058 : f32
-      %v4043 = arith.addf %v3970, %v4044 : f32
-      %c3946 = arith.constant 1 : i32
-      %c3947 = arith.constant 25 : i32
-      %w3945 = arith.index_cast %p3568 : i32 to index
-      tapir.line_store %w3945, %v3583 group = "tap.tap_arp_2600.r9.n4753" slot = 0 lines = 25 : index, f32
-      %w3948 = arith.addi %p3568, %c3946 : i32
-      %w3949 = arith.remsi %w3948, %c3947 : i32
-      %w3950 = arith.sitofp %w3949 : i32 to f32
-      tapir.line_store %iz3566, %w3950 group = "tap.tap_arp_2600.r9.n4753.p" slot = 0 lines = 1 : index, f32
-      %c3952 = arith.constant 1 : i32
-      %c3953 = arith.constant 15 : i32
-      %w3951 = arith.index_cast %p3588 : i32 to index
-      tapir.line_store %w3951, %v3603 group = "tap.tap_arp_2600.r9.n4727" slot = 0 lines = 15 : index, f32
-      %w3954 = arith.addi %p3588, %c3952 : i32
-      %w3955 = arith.remsi %w3954, %c3953 : i32
-      %w3956 = arith.sitofp %w3955 : i32 to f32
-      tapir.line_store %iz3566, %w3956 group = "tap.tap_arp_2600.r9.n4727.p" slot = 0 lines = 1 : index, f32
-      %c3958 = arith.constant 1 : i32
-      %c3959 = arith.constant 9 : i32
-      %w3957 = arith.index_cast %p3608 : i32 to index
-      tapir.line_store %w3957, %v3623 group = "tap.tap_arp_2600.r9.n4701" slot = 0 lines = 9 : index, f32
-      %w3960 = arith.addi %p3608, %c3958 : i32
-      %w3961 = arith.remsi %w3960, %c3959 : i32
-      %w3962 = arith.sitofp %w3961 : i32 to f32
-      tapir.line_store %iz3566, %w3962 group = "tap.tap_arp_2600.r9.n4701.p" slot = 0 lines = 1 : index, f32
-      %c3964 = arith.constant 1 : i32
-      %c3965 = arith.constant 5 : i32
-      %w3963 = arith.index_cast %p3628 : i32 to index
-      tapir.line_store %w3963, %dl3659 group = "tap.tap_arp_2600.r9.n4675" slot = 0 lines = 5 : index, f32
-      %w3966 = arith.addi %p3628, %c3964 : i32
-      %w3967 = arith.remsi %w3966, %c3965 : i32
-      %w3968 = arith.sitofp %w3967 : i32 to f32
-      tapir.line_store %iz3566, %w3968 group = "tap.tap_arp_2600.r9.n4675.p" slot = 0 lines = 1 : index, f32
-      %c3990 = arith.constant 1 : i32
-      %c3991 = arith.constant 1585 : i32
-      %w3989 = arith.index_cast %p3646 : i32 to index
-      tapir.line_store %w3989, %v3969 group = "tap.tap_arp_2600.r9.n4659" slot = 0 lines = 1585 : index, f32
-      %w3992 = arith.addi %p3646, %c3990 : i32
-      %w3993 = arith.remsi %w3992, %c3991 : i32
-      %w3994 = arith.sitofp %w3993 : i32 to f32
-      tapir.line_store %iz3566, %w3994 group = "tap.tap_arp_2600.r9.n4659.p" slot = 0 lines = 1 : index, f32
-      %c3996 = arith.constant 1 : i32
-      %c3997 = arith.constant 5 : i32
-      %w3995 = arith.index_cast %p3666 : i32 to index
-      tapir.line_store %w3995, %v3623 group = "tap.tap_arp_2600.r9.n4682" slot = 0 lines = 5 : index, f32
-      %w3998 = arith.addi %p3666, %c3996 : i32
-      %w3999 = arith.remsi %w3998, %c3997 : i32
-      %w4000 = arith.sitofp %w3999 : i32 to f32
-      tapir.line_store %iz3566, %w4000 group = "tap.tap_arp_2600.r9.n4682.p" slot = 0 lines = 1 : index, f32
-      %c4002 = arith.constant 1 : i32
-      %c4003 = arith.constant 9 : i32
-      %w4001 = arith.index_cast %p3688 : i32 to index
-      tapir.line_store %w4001, %v3603 group = "tap.tap_arp_2600.r9.n4708" slot = 0 lines = 9 : index, f32
-      %w4004 = arith.addi %p3688, %c4002 : i32
-      %w4005 = arith.remsi %w4004, %c4003 : i32
-      %w4006 = arith.sitofp %w4005 : i32 to f32
-      tapir.line_store %iz3566, %w4006 group = "tap.tap_arp_2600.r9.n4708.p" slot = 0 lines = 1 : index, f32
-      %c4008 = arith.constant 1 : i32
-      %c4009 = arith.constant 15 : i32
-      %w4007 = arith.index_cast %p3710 : i32 to index
-      tapir.line_store %w4007, %v3583 group = "tap.tap_arp_2600.r9.n4734" slot = 0 lines = 15 : index, f32
-      %w4010 = arith.addi %p3710, %c4008 : i32
-      %w4011 = arith.remsi %w4010, %c4009 : i32
-      %w4012 = arith.sitofp %w4011 : i32 to f32
-      tapir.line_store %iz3566, %w4012 group = "tap.tap_arp_2600.r9.n4734.p" slot = 0 lines = 1 : index, f32
-      %c4014 = arith.constant 1 : i32
-      %c4015 = arith.constant 25 : i32
-      %w4013 = arith.index_cast %p3732 : i32 to index
-      tapir.line_store %w4013, %v3562 group = "tap.tap_arp_2600.r9.n4760" slot = 0 lines = 25 : index, f32
-      %w4016 = arith.addi %p3732, %c4014 : i32
-      %w4017 = arith.remsi %w4016, %c4015 : i32
-      %w4018 = arith.sitofp %w4017 : i32 to f32
-      tapir.line_store %iz3566, %w4018 group = "tap.tap_arp_2600.r9.n4760.p" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3566, %v3562 group = "tap.tap_arp_2600.r9.n4771" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3566, %v3560 group = "tap.tap_arp_2600.r9.n4774" slot = 0 lines = 1 : index, f32
-      %c4020 = arith.constant 1 : i32
-      %c4021 = arith.constant 25 : i32
-      %w4019 = arith.index_cast %p3760 : i32 to index
-      tapir.line_store %w4019, %v3775 group = "tap.tap_arp_2600.r9.n5028" slot = 0 lines = 25 : index, f32
-      %w4022 = arith.addi %p3760, %c4020 : i32
-      %w4023 = arith.remsi %w4022, %c4021 : i32
-      %w4024 = arith.sitofp %w4023 : i32 to f32
-      tapir.line_store %iz3566, %w4024 group = "tap.tap_arp_2600.r9.n5028.p" slot = 0 lines = 1 : index, f32
-      %c4026 = arith.constant 1 : i32
-      %c4027 = arith.constant 15 : i32
-      %w4025 = arith.index_cast %p3780 : i32 to index
-      tapir.line_store %w4025, %v3795 group = "tap.tap_arp_2600.r9.n5002" slot = 0 lines = 15 : index, f32
-      %w4028 = arith.addi %p3780, %c4026 : i32
-      %w4029 = arith.remsi %w4028, %c4027 : i32
-      %w4030 = arith.sitofp %w4029 : i32 to f32
-      tapir.line_store %iz3566, %w4030 group = "tap.tap_arp_2600.r9.n5002.p" slot = 0 lines = 1 : index, f32
-      %c4032 = arith.constant 1 : i32
-      %c4033 = arith.constant 9 : i32
-      %w4031 = arith.index_cast %p3800 : i32 to index
-      tapir.line_store %w4031, %v3815 group = "tap.tap_arp_2600.r9.n4976" slot = 0 lines = 9 : index, f32
-      %w4034 = arith.addi %p3800, %c4032 : i32
-      %w4035 = arith.remsi %w4034, %c4033 : i32
-      %w4036 = arith.sitofp %w4035 : i32 to f32
-      tapir.line_store %iz3566, %w4036 group = "tap.tap_arp_2600.r9.n4976.p" slot = 0 lines = 1 : index, f32
-      %c4038 = arith.constant 1 : i32
-      %c4039 = arith.constant 5 : i32
-      %w4037 = arith.index_cast %p3820 : i32 to index
-      tapir.line_store %w4037, %dl3851 group = "tap.tap_arp_2600.r9.n4950" slot = 0 lines = 5 : index, f32
-      %w4040 = arith.addi %p3820, %c4038 : i32
-      %w4041 = arith.remsi %w4040, %c4039 : i32
-      %w4042 = arith.sitofp %w4041 : i32 to f32
-      tapir.line_store %iz3566, %w4042 group = "tap.tap_arp_2600.r9.n4950.p" slot = 0 lines = 1 : index, f32
-      %c4060 = arith.constant 1 : i32
-      %c4061 = arith.constant 1975 : i32
-      %w4059 = arith.index_cast %p3838 : i32 to index
-      tapir.line_store %w4059, %v4043 group = "tap.tap_arp_2600.r9.n4934" slot = 0 lines = 1975 : index, f32
-      %w4062 = arith.addi %p3838, %c4060 : i32
-      %w4063 = arith.remsi %w4062, %c4061 : i32
-      %w4064 = arith.sitofp %w4063 : i32 to f32
-      tapir.line_store %iz3566, %w4064 group = "tap.tap_arp_2600.r9.n4934.p" slot = 0 lines = 1 : index, f32
-      %c4066 = arith.constant 1 : i32
-      %c4067 = arith.constant 5 : i32
-      %w4065 = arith.index_cast %p3858 : i32 to index
-      tapir.line_store %w4065, %v3815 group = "tap.tap_arp_2600.r9.n4957" slot = 0 lines = 5 : index, f32
-      %w4068 = arith.addi %p3858, %c4066 : i32
-      %w4069 = arith.remsi %w4068, %c4067 : i32
-      %w4070 = arith.sitofp %w4069 : i32 to f32
-      tapir.line_store %iz3566, %w4070 group = "tap.tap_arp_2600.r9.n4957.p" slot = 0 lines = 1 : index, f32
-      %c4072 = arith.constant 1 : i32
-      %c4073 = arith.constant 9 : i32
-      %w4071 = arith.index_cast %p3880 : i32 to index
-      tapir.line_store %w4071, %v3795 group = "tap.tap_arp_2600.r9.n4983" slot = 0 lines = 9 : index, f32
-      %w4074 = arith.addi %p3880, %c4072 : i32
-      %w4075 = arith.remsi %w4074, %c4073 : i32
-      %w4076 = arith.sitofp %w4075 : i32 to f32
-      tapir.line_store %iz3566, %w4076 group = "tap.tap_arp_2600.r9.n4983.p" slot = 0 lines = 1 : index, f32
-      %c4078 = arith.constant 1 : i32
-      %c4079 = arith.constant 15 : i32
-      %w4077 = arith.index_cast %p3902 : i32 to index
-      tapir.line_store %w4077, %v3775 group = "tap.tap_arp_2600.r9.n5009" slot = 0 lines = 15 : index, f32
-      %w4080 = arith.addi %p3902, %c4078 : i32
-      %w4081 = arith.remsi %w4080, %c4079 : i32
-      %w4082 = arith.sitofp %w4081 : i32 to f32
-      tapir.line_store %iz3566, %w4082 group = "tap.tap_arp_2600.r9.n5009.p" slot = 0 lines = 1 : index, f32
-      %c4084 = arith.constant 1 : i32
-      %c4085 = arith.constant 25 : i32
-      %w4083 = arith.index_cast %p3924 : i32 to index
-      tapir.line_store %w4083, %v3755 group = "tap.tap_arp_2600.r9.n5035" slot = 0 lines = 25 : index, f32
-      %w4086 = arith.addi %p3924, %c4084 : i32
-      %w4087 = arith.remsi %w4086, %c4085 : i32
-      %w4088 = arith.sitofp %w4087 : i32 to f32
-      tapir.line_store %iz3566, %w4088 group = "tap.tap_arp_2600.r9.n5035.p" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3566, %v3755 group = "tap.tap_arp_2600.r9.n5046" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3566, %v3753 group = "tap.tap_arp_2600.r9.n5049" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3566, %v3975 group = "tap.tap_arp_2600.r9.n4642" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3566, %v3975 group = "tap.tap_arp_2600.r9.n4650" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3566, %v4045 group = "tap.tap_arp_2600.r9.n4917" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3566, %v4045 group = "tap.tap_arp_2600.r9.n4925" slot = 0 lines = 1 : index, f32
-      tapir.per_sample_yield %v3560, %v3753 : f32, f32
+      %iz3612 = arith.constant 0 : index
+      %st3613 = tapir.line_load %iz3612 group = "tap.tap_arp_2600.r9.n4771" slot = 0 lines = 1 : index -> f32
+      %st3615 = tapir.line_load %iz3612 group = "tap.tap_arp_2600.r9.n4774" slot = 0 lines = 1 : index -> f32
+      %st3670 = tapir.line_load %iz3612 group = "tap.tap_arp_2600.r9.n5046" slot = 0 lines = 1 : index -> f32
+      %st3672 = tapir.line_load %iz3612 group = "tap.tap_arp_2600.r9.n5049" slot = 0 lines = 1 : index -> f32
+      %st3682 = tapir.line_load %iz3612 group = "tap.tap_arp_2600.r9.n4642" slot = 0 lines = 1 : index -> f32
+      %st3692 = tapir.line_load %iz3612 group = "tap.tap_arp_2600.r9.n4650" slot = 0 lines = 1 : index -> f32
+      %st3698 = tapir.line_load %iz3612 group = "tap.tap_arp_2600.r9.n4917" slot = 0 lines = 1 : index -> f32
+      %st3708 = tapir.line_load %iz3612 group = "tap.tap_arp_2600.r9.n4925" slot = 0 lines = 1 : index -> f32
+      %c3564 = arith.constant 23 : i32
+      %dl3565 = tapir.ring_read %c3564 ring = "tap.tap_arp_2600.r9.n4737" max = 23 : f32
+      %c3569 = arith.constant 13 : i32
+      %dl3570 = tapir.ring_read %c3569 ring = "tap.tap_arp_2600.r9.n4711" max = 13 : f32
+      %c3574 = arith.constant 7 : i32
+      %dl3575 = tapir.ring_read %c3574 ring = "tap.tap_arp_2600.r9.n4685" max = 7 : f32
+      %c3579 = arith.constant 3 : i32
+      %dl3580 = tapir.ring_read %c3579 ring = "tap.tap_arp_2600.r9.n4659" max = 3 : f32
+      %c3582 = arith.constant 1583 : i32
+      %dl3583 = tapir.ring_read %c3582 ring = "tap.tap_arp_2600.r9.n4656" max = 1583 : f32
+      %v3581 = arith.mulf %dl3583, %c3585 : f32
+      %v3578 = arith.subf %dl3580, %v3581 : f32
+      %c3587 = arith.constant 3 : i32
+      %dl3588 = tapir.ring_read %c3587 ring = "tap.tap_arp_2600.r9.n4685" max = 7 : f32
+      %v3586 = arith.mulf %dl3588, %c3590 : f32
+      %v3577 = arith.addf %v3578, %v3586 : f32
+      %v3576 = arith.mulf %v3577, %c3592 : f32
+      %v3573 = arith.subf %dl3575, %v3576 : f32
+      %c3594 = arith.constant 7 : i32
+      %dl3595 = tapir.ring_read %c3594 ring = "tap.tap_arp_2600.r9.n4711" max = 13 : f32
+      %v3593 = arith.mulf %dl3595, %c3597 : f32
+      %v3572 = arith.addf %v3573, %v3593 : f32
+      %v3571 = arith.mulf %v3572, %c3599 : f32
+      %v3568 = arith.subf %dl3570, %v3571 : f32
+      %c3601 = arith.constant 13 : i32
+      %dl3602 = tapir.ring_read %c3601 ring = "tap.tap_arp_2600.r9.n4737" max = 23 : f32
+      %v3600 = arith.mulf %dl3602, %c3604 : f32
+      %v3567 = arith.addf %v3568, %v3600 : f32
+      %v3566 = arith.mulf %v3567, %c3606 : f32
+      %v3563 = arith.subf %dl3565, %v3566 : f32
+      %c3608 = arith.constant 23 : i32
+      %dl3609 = tapir.ring_read %c3608 ring = "tap.tap_arp_2600.r9.n4763" max = 23 : f32
+      %v3607 = arith.mulf %dl3609, %c3611 : f32
+      %v3562 = arith.addf %v3563, %v3607 : f32
+      %v3561 = arith.subf %v3562, %st3613 : f32
+      %v3614 = arith.mulf %st3615, %c3617 : f32
+      %v3560 = arith.addf %v3561, %v3614 : f32
+      %c3622 = arith.constant 23 : i32
+      %dl3623 = tapir.ring_read %c3622 ring = "tap.tap_arp_2600.r9.n5012" max = 23 : f32
+      %c3627 = arith.constant 13 : i32
+      %dl3628 = tapir.ring_read %c3627 ring = "tap.tap_arp_2600.r9.n4986" max = 13 : f32
+      %c3632 = arith.constant 7 : i32
+      %dl3633 = tapir.ring_read %c3632 ring = "tap.tap_arp_2600.r9.n4960" max = 7 : f32
+      %c3637 = arith.constant 3 : i32
+      %dl3638 = tapir.ring_read %c3637 ring = "tap.tap_arp_2600.r9.n4934" max = 3 : f32
+      %c3640 = arith.constant 1973 : i32
+      %dl3641 = tapir.ring_read %c3640 ring = "tap.tap_arp_2600.r9.n4931" max = 1973 : f32
+      %v3639 = arith.mulf %dl3641, %c3643 : f32
+      %v3636 = arith.subf %dl3638, %v3639 : f32
+      %c3645 = arith.constant 3 : i32
+      %dl3646 = tapir.ring_read %c3645 ring = "tap.tap_arp_2600.r9.n4960" max = 7 : f32
+      %v3644 = arith.mulf %dl3646, %c3648 : f32
+      %v3635 = arith.addf %v3636, %v3644 : f32
+      %v3634 = arith.mulf %v3635, %c3650 : f32
+      %v3631 = arith.subf %dl3633, %v3634 : f32
+      %c3652 = arith.constant 7 : i32
+      %dl3653 = tapir.ring_read %c3652 ring = "tap.tap_arp_2600.r9.n4986" max = 13 : f32
+      %v3651 = arith.mulf %dl3653, %c3655 : f32
+      %v3630 = arith.addf %v3631, %v3651 : f32
+      %v3629 = arith.mulf %v3630, %c3657 : f32
+      %v3626 = arith.subf %dl3628, %v3629 : f32
+      %c3659 = arith.constant 13 : i32
+      %dl3660 = tapir.ring_read %c3659 ring = "tap.tap_arp_2600.r9.n5012" max = 23 : f32
+      %v3658 = arith.mulf %dl3660, %c3662 : f32
+      %v3625 = arith.addf %v3626, %v3658 : f32
+      %v3624 = arith.mulf %v3625, %c3664 : f32
+      %v3621 = arith.subf %dl3623, %v3624 : f32
+      %c3666 = arith.constant 23 : i32
+      %dl3667 = tapir.ring_read %c3666 ring = "tap.tap_arp_2600.r9.n5038" max = 23 : f32
+      %v3665 = arith.mulf %dl3667, %c3669 : f32
+      %v3620 = arith.addf %v3621, %v3665 : f32
+      %v3619 = arith.subf %v3620, %st3670 : f32
+      %v3671 = arith.mulf %st3672, %c3674 : f32
+      %v3618 = arith.addf %v3619, %v3671 : f32
+      %v3677 = arith.addf %x9_0, %x9_1 : f32
+      %v3676 = arith.mulf %v3677, %c3679 : f32
+      %v3691 = arith.subf %v3562, %st3692 : f32
+      %v3683 = arith.mulf %v3684, %v3691 : f32
+      %v3681 = arith.addf %st3682, %v3683 : f32
+      %v3680 = arith.mulf %v3681, %c3694 : f32
+      %v3675 = arith.addf %v3676, %v3680 : f32
+      %v3707 = arith.subf %v3620, %st3708 : f32
+      %v3699 = arith.mulf %v3700, %v3707 : f32
+      %v3697 = arith.addf %st3698, %v3699 : f32
+      %v3696 = arith.mulf %v3697, %c3710 : f32
+      %v3695 = arith.addf %v3676, %v3696 : f32
+      tapir.ring_write %v3567 ring = "tap.tap_arp_2600.r9.n4737" max = 23 : f32
+      tapir.ring_write %v3572 ring = "tap.tap_arp_2600.r9.n4711" max = 13 : f32
+      tapir.ring_write %v3577 ring = "tap.tap_arp_2600.r9.n4685" max = 7 : f32
+      tapir.ring_write %dl3583 ring = "tap.tap_arp_2600.r9.n4659" max = 3 : f32
+      tapir.ring_write %v3675 ring = "tap.tap_arp_2600.r9.n4656" max = 1583 : f32
+      tapir.ring_write %v3562 ring = "tap.tap_arp_2600.r9.n4763" max = 23 : f32
+      tapir.line_store %iz3612, %v3562 group = "tap.tap_arp_2600.r9.n4771" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3612, %v3560 group = "tap.tap_arp_2600.r9.n4774" slot = 0 lines = 1 : index, f32
+      tapir.ring_write %v3625 ring = "tap.tap_arp_2600.r9.n5012" max = 23 : f32
+      tapir.ring_write %v3630 ring = "tap.tap_arp_2600.r9.n4986" max = 13 : f32
+      tapir.ring_write %v3635 ring = "tap.tap_arp_2600.r9.n4960" max = 7 : f32
+      tapir.ring_write %dl3641 ring = "tap.tap_arp_2600.r9.n4934" max = 3 : f32
+      tapir.ring_write %v3695 ring = "tap.tap_arp_2600.r9.n4931" max = 1973 : f32
+      tapir.ring_write %v3620 ring = "tap.tap_arp_2600.r9.n5038" max = 23 : f32
+      tapir.line_store %iz3612, %v3620 group = "tap.tap_arp_2600.r9.n5046" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3612, %v3618 group = "tap.tap_arp_2600.r9.n5049" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3612, %v3681 group = "tap.tap_arp_2600.r9.n4642" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3612, %v3681 group = "tap.tap_arp_2600.r9.n4650" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3612, %v3697 group = "tap.tap_arp_2600.r9.n4917" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3612, %v3697 group = "tap.tap_arp_2600.r9.n4925" slot = 0 lines = 1 : index, f32
+      tapir.per_sample_yield %v3560, %v3618 : f32, f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>)
-    %c4093 = arith.constant 0.4 : f32
-    %c4097 = arith.constant 0.115129255 : f32
-    %v4095 = arith.mulf %p40, %c4097 : f32
-    %v4094 = math.exp %v4095 : f32
-    %ps4098 = tapir.per_sample (%ch3556, %ps4089, %ps4090) states () {
+    %c3715 = arith.constant 0.4 : f32
+    %c3719 = arith.constant 0.115129255 : f32
+    %v3717 = arith.mulf %p40, %c3719 : f32
+    %v3716 = math.exp %v3717 : f32
+    %ps3720 = tapir.per_sample (%ch3556, %ps3711, %ps3712) states () {
     ^bb0(%x0_0: f32, %x0_1: f32, %x0_2: f32):
-      %v4091 = arith.mulf %x0_2, %c4093 : f32
-      %v3559 = arith.addf %x0_1, %v4091 : f32
+      %v3713 = arith.mulf %x0_2, %c3715 : f32
+      %v3559 = arith.addf %x0_1, %v3713 : f32
       %v3558 = arith.mulf %p39, %v3559 : f32
       %v58 = arith.addf %x0_0, %v3558 : f32
-      %v57 = arith.mulf %v58, %v4094 : f32
+      %v57 = arith.mulf %v58, %v3716 : f32
       tapir.per_sample_yield %v57 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %c4105 = arith.constant 0.4 : f32
-    %ps4106 = tapir.per_sample (%ch3557, %ps4090, %ps4089) states () {
+    %c3727 = arith.constant 0.4 : f32
+    %ps3728 = tapir.per_sample (%ch3557, %ps3712, %ps3711) states () {
     ^bb0(%x10_0: f32, %x10_1: f32, %x10_2: f32):
-      %v4103 = arith.mulf %x10_2, %c4105 : f32
-      %v4102 = arith.addf %x10_1, %v4103 : f32
-      %v4101 = arith.mulf %p39, %v4102 : f32
-      %v4100 = arith.addf %x10_0, %v4101 : f32
-      %v4099 = arith.mulf %v4100, %v4094 : f32
-      tapir.per_sample_yield %v4099 : f32
+      %v3725 = arith.mulf %x10_2, %c3727 : f32
+      %v3724 = arith.addf %x10_1, %v3725 : f32
+      %v3723 = arith.mulf %p39, %v3724 : f32
+      %v3722 = arith.addf %x10_0, %v3723 : f32
+      %v3721 = arith.mulf %v3722, %v3716 : f32
+      tapir.per_sample_yield %v3721 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %bus4107 = tapir.channel_join %ps4098, %ps4106 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>
-    %bus4108 = tapir.channel_join %ps4098, %ps4106 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>
-    tapir.visualizer_ref "harp"(%bus4108) : (!tapir.audio<f32, 0, 2>)
-    tapir.line_store %iz96, %v988 group = "tap.tap_arp_2600.k.n170" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v2477 group = "tap.tap_arp_2600.k.n172" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v1364 group = "tap.tap_arp_2600.k.n189" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v2513 group = "tap.tap_arp_2600.k.n191" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v1668 group = "tap.tap_arp_2600.k.n208" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v2544 group = "tap.tap_arp_2600.k.n210" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v1972 group = "tap.tap_arp_2600.k.n227" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v2575 group = "tap.tap_arp_2600.k.n229" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v998 group = "tap.tap_arp_2600.k.n176" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v1370 group = "tap.tap_arp_2600.k.n195" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v1674 group = "tap.tap_arp_2600.k.n214" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v1978 group = "tap.tap_arp_2600.k.n233" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v2344 group = "tap.tap_arp_2600.k.n174" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v2377 group = "tap.tap_arp_2600.k.n193" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v2410 group = "tap.tap_arp_2600.k.n212" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v2443 group = "tap.tap_arp_2600.k.n231" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v2605 group = "tap.tap_arp_2600.k.n178" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v2614 group = "tap.tap_arp_2600.k.n197" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v2623 group = "tap.tap_arp_2600.k.n216" slot = 0 lines = 1 : index, f32
-    tapir.line_store %iz96, %v2632 group = "tap.tap_arp_2600.k.n235" slot = 0 lines = 1 : index, f32
-    tapir.output %bus4107 : !tapir.audio<f32, 0, 2>
+    %bus3729 = tapir.channel_join %ps3720, %ps3728 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>
+    %bus3730 = tapir.channel_join %ps3720, %ps3728 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>
+    tapir.visualizer_ref "harp"(%bus3730) : (!tapir.audio<f32, 0, 2>)
+    tapir.line_store %iz95, %v988 group = "tap.tap_arp_2600.k.n170" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v2477 group = "tap.tap_arp_2600.k.n172" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v1364 group = "tap.tap_arp_2600.k.n189" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v2513 group = "tap.tap_arp_2600.k.n191" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v1668 group = "tap.tap_arp_2600.k.n208" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v2544 group = "tap.tap_arp_2600.k.n210" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v1972 group = "tap.tap_arp_2600.k.n227" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v2575 group = "tap.tap_arp_2600.k.n229" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v998 group = "tap.tap_arp_2600.k.n176" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v1370 group = "tap.tap_arp_2600.k.n195" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v1674 group = "tap.tap_arp_2600.k.n214" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v1978 group = "tap.tap_arp_2600.k.n233" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v2344 group = "tap.tap_arp_2600.k.n174" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v2377 group = "tap.tap_arp_2600.k.n193" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v2410 group = "tap.tap_arp_2600.k.n212" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v2443 group = "tap.tap_arp_2600.k.n231" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v2605 group = "tap.tap_arp_2600.k.n178" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v2614 group = "tap.tap_arp_2600.k.n197" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v2623 group = "tap.tap_arp_2600.k.n216" slot = 0 lines = 1 : index, f32
+    tapir.line_store %iz95, %v2632 group = "tap.tap_arp_2600.k.n235" slot = 0 lines = 1 : index, f32
+    tapir.output %bus3729 : !tapir.audio<f32, 0, 2>
   }
 }

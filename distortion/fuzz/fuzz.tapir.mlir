@@ -16,8 +16,8 @@ module {
     %clipped   = tapir.hard_clip %saturated, %clip_ceil
                      : !tapir.audio<f32, 0, 0>, f32 -> !tapir.audio<f32, 0, 0>
 
-    %t_lo  = arith.constant 0.06 : f32
-    %t_rng = arith.constant 0.42 : f32
+    %t_lo  = arith.constant 0.12 : f32
+    %t_rng = arith.constant 0.84 : f32
     %t_sc  = arith.mulf %tone, %t_rng : f32
     %cutoff = arith.addf %t_lo, %t_sc : f32
 

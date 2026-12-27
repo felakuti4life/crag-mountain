@@ -444,7 +444,7 @@ module {
     %two     = arith.constant 2.0 : f32
     %nyq     = arith.divf %sr, %two : f32
     %cmin    = arith.constant 0.001 : f32
-    %cmax    = arith.constant 0.499 : f32
+    %cmax    = arith.constant 0.98 : f32
 
     %hpn_raw = arith.divf %hp_cut, %nyq : f32
     %hpn_lo  = arith.maximumf %hpn_raw, %cmin : f32

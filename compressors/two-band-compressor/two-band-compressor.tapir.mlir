@@ -2,7 +2,7 @@ module {
   tapir.graph name = "two_band_compressor"
              sample_rate = 48000 channels = 1 default_visualizer = "compressor-viz" {
   ^bb0(%input: !tapir.audio<f32, 0, 0>):
-    %crossover_norm = tapir.param "crossover_norm" min = 0.01 max = 0.45 default = 0.08 : f32
+    %crossover_norm = tapir.param "crossover_norm" min = 0.02 max = 0.9 default = 0.16 : f32
 
     %low_thr_db     = tapir.param "low_threshold_db" min = -60.0 max = 0.0 default = -22.0 unit = "dB" : f32
     %low_ratio      = tapir.param "low_ratio"        min = 1.0   max = 20.0 default = 3.0 : f32
