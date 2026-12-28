@@ -1,0 +1,308 @@
+meta { rate = 48000; channels = 2; visualizer = "slide"; }
+
+use "utility/music_note";
+use TROMBONE, player, blown, pushed, note_hz, travels, ready, slid, next_up, slack, dying, softest, dimmed, faded, swaying, muted, plunged, longer, beamed, bright, evened from "buzz";
+use gilt, plated, finish, warm, heat, in_lips from "buzz";
+use heard, swayed, loudness from "../woodwinds/breath";
+use ears from "../wind/wind";
+use sat, turns, sign_of, ramp, bell, speck, add, along, past from "../wind/wind";
+
+const LOW = 34;
+
+def slide_at(n) =
+  if n < 35 then 34 - n else if n < 47 then 46 - n else if n < 54 then 53 - n else if n < 59 then 58 - n else if n < 63 then 62 - n
+  else if n < 66 then 65 - n else if n < 71 then 70 - n else if n < 73 then 72 - n else if n < 75 then 74 - n else max(77 - n, 0);
+
+graph trombone(breath, note, slide, loud, tongue, bend, tight, early) {
+  param look     = 0      [0..360]       "Heard From";
+  param distance = 1      [0.3..30]      "Distance m";
+  param reach    = 90     [10..2000]     "Slide ms";
+  param legato   = 0.5    [0..1]         "Legato Tongue";
+  param plunger  = 0      [0..1]         "Plunger";
+  param mute     = 0      [0..3]         "Mute" : int;
+  param glide    = 0      [0..1]         "Glissando";
+  param weight   = 1      [0.8..1.35]    "Lip Weight";
+  param brass    = 1      [0..2]         "Brassiness";
+  param air      = 0.06   [0..0.5]       "Air";
+  param trim     = 0      [-100..100]    "Trim";
+  param ear      = 1      [0..1]         "Ear";
+
+  shut  = clamp(1.5 * audio(tongue), 0, 1);
+  arm   = slid(slide, max(ready(breath, lerp(reach / 1000, 0.012, shut)), 0.005));
+  soft  = clamp(audio(tongue) + 0.85 * legato * (1 - glide) * arm.moving, 0, 1);
+  part  = travels(audio(note) + slide - LOW, ready(breath, lerp(0.004, 0.002, shut)));
+  at    = part - arm.at;
+  kick  = audio(early) * (1 - glide * clamp(8 * abs(slide - arm.at), 0, 1));
+  tube  = longer(arm.at, trim + travels(bend, 0.003) + evened(travels(at, 0.004), travels(loud, 0.02), TROMBONE), TROMBONE);
+  h     = blown(breath, at, loud, soft, tight + (trim + bend) / 100, kick, (if ear > 0.5 then 2 ^ (-audio(tight) / 12) else 0), tube, tube, 1, 1, 0, weight, brass, air, TROMBONE);
+  out   = heard(plunged(muted(beamed(h.out, 4630hz, 720hz * bright(loud, TROMBONE, 5)), mute, 0.6), plunger, 500hz, 8khz), look, 0.11, distance) * 0.8;
+
+  out param sounding = loudness(h.cup).peak [0..20];
+  out param opening  = h.open.peak [0..7];
+  out param lips_at  = h.own.peak [0..2000];
+  out param heard_at = h.rate.peak [0..2000];
+  out param arm_at   = arm.at.peak [0..12];
+}
+
+event note_on:  music_note midi note_on;
+event note_off: music_note midi note_off;
+
+param play "Player" {
+  blow    = off               "Blow";
+  note    = 58   [34..75]     "Note" : int;
+  dynamic = 0.5  [0..1]       "Dynamic";
+  swell   = 0.5  [0..1]       "Swell" midi cc 11;
+  tongue  = 0.5  [0..1]       "Tongue";
+  lips    = 0    [-7..7]      "Lips Off";
+  vibrato = 0.35 [0..1]       "Vibrato" midi cc 1;
+  rate    = 5    [3..8]       "Vibrato Hz";
+  delay   = 0.3  [0..2]       "Vibrato After";
+  bend    = 0    [-1..1]      "Bend" midi bend;
+  shake   = 0    [0..1]       "Shake";
+  scoop   = 0    [0..1]       "Scoop";
+  ending  = 0    [-1..1]      "Fall Or Doit";
+  mute    = open | straight | cup | harmon;
+  plunger = 0    [0..1]       "Plunger" midi cc 4;
+  armed   = off               "Slide Vibrato";
+  gliss   = off               "Glissando";
+  slide   = 90   [20..2000]   "Slide ms";
+  flutter = 0    [0..1]       "Flutter";
+  growl   = 0    [0..1]       "Growl";
+  life    = 0.5  [0..1]       "Unsteadiness";
+  breaths = 0.5  [0..1]       "Breaths";
+}
+param listen "Listening" {
+  from     = 30  [0..360]     "Heard From";
+  distance = 1   [0.3..30]    "Distance m";
+  place    = 0   [-90..90]    "Stands At";
+}
+param volume = 0db [-60db..12db] "Volume" : gain;
+
+state pitch  = 58;
+state level  = 0.5;
+state gate   = 0;
+state played = 0;
+state strike = 1;
+state under  = -1;
+state open_  = 58;
+
+on note_on n {
+  if n.velocity > 0 {
+    reach  = open_ - n.pitch;
+    open_  = if play.gliss && gate > 0 && reach >= 0 && reach <= 6 then open_ else n.pitch + slide_at(n.pitch);
+    strike = if n.pitch == pitch then 3 - strike else strike;
+    under  = if gate > 0 && n.pitch != pitch then pitch else -1;
+    pitch  = n.pitch;
+    level  = n.velocity;
+    gate   = strike;
+    played = 1;
+  } else if n.pitch == under {
+    under = -1;
+  } else if n.pitch == pitch {
+    if under < 0 { gate = 0; } else { pitch = under; open_ = under + slide_at(under); under = -1; }
+  }
+}
+on note_off n {
+  if n.pitch == under {
+    under = -1;
+  } else if n.pitch == pitch {
+    if under < 0 { gate = 0; } else { pitch = under; open_ = under + slide_at(under); under = -1; }
+  }
+}
+
+held = if played > 0 then gate else (if play.blow then 1 else 0);
+key  = if played > 0 then pitch else play.note;
+wish = (if played > 0 then level else play.dynamic) * (0.5 + play.swell) - dying(play.swell);
+loud = clamp(wish, softest(key - LOW), 1);
+b    = player(held, key, loud, play.tongue, play.vibrato, play.rate, play.delay, 0.5 * play.flutter, play.growl, play.shake, play.scoop, play.ending, play.life, TROMBONE);
+own  = loud + 0.05 * (b.swell + b.stir);
+kept = max(own, min(loud, 0.1));
+dyn  = faded(kept, b.wane);
+ease = clamp((key - LOW - 34) / 4, 0, 1) * min(dyn - 0.4, 0);
+tilt = 0.15 * b.bend + b.miss * 2 + 1.5 * ease;
+kpa  = pushed(dyn, note_hz(audio(key)), TROMBONE) * b.blow * (1 + 1.8 * b.air + (if play.armed then 0 else 0.16) * b.sway);
+arm  = if played > 0 then open_ - pitch else slide_at(key);
+high = key + play.lips + b.astray + b.aim * next_up(key + arm, 34);
+c    = trombone(kpa, high, arm, dyn, b.seal, (if play.armed then 26 else 6) * b.sway + slack(b.bend) + 100 * play.bend * (if play.bend < 0 then 1 else 0.5) + 1.2 * b.tight - 60 * ease, tilt + (if play.armed then 0 else swaying(key - LOW, TROMBONE)) * b.sway + 0.045 * b.tight, b.early,
+        look = listen.from, distance = listen.distance, ear = if play.lips == 0 then 1 else 0, reach = play.slide, plunger = play.plunger,
+        mute = match play.mute { open => 0, straight => 1, cup => 2, harmon => 3 }, glide = if play.gliss then 1 else 0);
+gasp = b.gasp * play.breaths / max(listen.distance, 0.3);
+out  = ears(swayed(c * dimmed(wish - loud + 0.6 * (own - kept)) + 0.004 * gasp, play.life, 71) * volume, listen.place);
+tap c * volume, c.opening, c.lips_at, key, c.arm_at, kpa, b.seal, c.heard_at -> slide;
+
+meter breath   = kpa.peak [0..30]    as "Breath kPa";
+meter sounding = c.sounding [0..20]  as "In The Cup";
+meter lips     = c.opening [0..7]    as "Lips mm";
+meter arm      = c.arm_at [0..6]     as "Slide";
+
+const SJ = 40;
+
+viz slide 512x256 (heard, open, own, note, semis, press, seal, rate) {
+  state begun = 0;
+  state cx[SJ] = 0;
+  state cy[SJ] = 0;
+  state cr[SJ] = 0;
+  state way[W * H] = 0;
+  state off_[W * H] = 0;
+  state lean[W * H] = 0;
+  state best = 0;
+  state who  = 0;
+  state beat = 0;
+  state run  = 0;
+  state most = 0;
+  state peak_ = 0;
+  state turned_ = 0;
+  state at_  = 0;
+  state kept[109] = 0;
+
+  xs(t) = if t < 0.16 then lerp(206, 122, t / 0.16) else if t < 0.4 then 122 - 50 * sin(pi * (t - 0.16) / 0.24) else 122 + 232 * (t - 0.4) / 0.6;
+  ys(t) = if t < 0.16 then 154 else if t < 0.4 then 104 + 50 * cos(pi * (t - 0.16) / 0.24) else 54;
+  rs(t) = if t < 0.16 then 4.2 else 4.4 + 5 * (t - 0.16);
+  horn_(x) = 48 / (1 + (354 - min(x, 354)) / 9) ^ 0.62;
+
+  if begun < 1 {
+    for j in 0..SJ {
+      cx[j] = xs(j / (SJ - 1));
+      cy[j] = ys(j / (SJ - 1));
+      cr[j] = rs(j / (SJ - 1));
+    }
+    for y in 0..184 {
+      for x in 0..W {
+        best = 9999;
+        who  = 0;
+        for j in 0..SJ - 1 {
+          t = along(x, y, cx[j], cy[j], cx[j + 1], cy[j + 1]);
+          e = past(x, y, cx[j], cy[j], cx[j + 1], cy[j + 1], t) - lerp(cr[j], cr[j + 1], t);
+          if e < best {
+            best = e;
+            who  = j + t;
+          }
+        }
+        j = min(floor(who), SJ - 2);
+        t = who - j;
+        ax = cx[j + 1] - cx[j];
+        ay = cy[j + 1] - cy[j];
+        al = sqrt(ax * ax + ay * ay) + 0.001;
+        dx = x - lerp(cx[j], cx[j + 1], t);
+        dy = y - lerp(cy[j], cy[j + 1], t);
+        side = (dy * abs(ax) + dx * abs(ay) * 0.7) / al;
+        flare_ = if x > 122 then max(abs(y - 54) - horn_(x), x - 354) else 999;
+        flares = if flare_ < max(best, 0.01) then 1 else 0;
+        way[y * W + x]  = if flares > 0 then 0.4 + 0.6 * sat((x - 122) / 232) else who / (SJ - 1);
+        off_[y * W + x] = if flares > 0 then flare_ else best;
+        lean[y * W + x] = if flares > 0 then (y - 54) / horn_(x) else side / lerp(cr[j], cr[j + 1], t);
+      }
+    }
+  }
+  begun = 1;
+
+  loud  = smooth(sat((db(max(max(i < n) abs(heard[i]), 0.00001)) + 54) / 46), 15ms, 140ms);
+  puff_ = smooth(sat(press[n - 1] / 9), 20ms, 80ms);
+  beat  = beat + 1hz / fps;
+  run   = run + (0.05 + puff_) / fps;
+  swing = cos(tau * beat);
+  k     = semis[n - 1];
+  sung  = if rate[n - 1] > 0 && loud > 0.08 then rate[n - 1] else 440 * 2 ^ ((note[n - 1] - 69) / 12);
+  mode  = max(floor(sung / 58.27 * 2 ^ (k / 12) + 0.5), 1);
+  bow   = if k < 6 then 304 + 164 * k / 6 * (1 + 0.012 * k) / 1.072 else 468 + 24 * (1 - exp((6 - k) / 3));
+  whole = 2 * (bow - 150) + 40 + 640;
+  fixed_ = 640 / whole;
+
+  for y in 0..184 {
+    for x in 0..W {
+      c    = y * W + x;
+      e    = off_[c];
+      s    = 1 - fixed_ + fixed_ * way[c];
+      l    = lean[c];
+      hall = add(mix(#0d0b16, #1c1210, y / 184), #4a2c20 * (0.4 * bell((x - 250) / 190) * bell((y - 70) / 90)));
+      bx   = x - 354;
+      by   = y - 54;
+      d    = sqrt(bx * bx + by * by);
+      wave = #ffb860 * (loud * (if e > 0 && x > 290 then 1 else 0) * sat((bx + 60) / 90) * (0.5 + 0.5 * sin(d * 0.17 - 2 * tau * beat)) ^ (1 + 6 * loud) * exp(-d / 90));
+      halo = #ff9a30 * (0.28 * loud * exp(-max(e, 0) / 10));
+      p    = cos(pi * (mode - 0.5) * s) * (1 - 0.6 * s);
+      front = bell((s - turns(1.6 * beat)) / (0.05 - 0.035 * loud * s)) * loud * (0.3 + 0.8 * loud);
+      brass = add(mix(finish(l, 1), warm(p, swing), 0.75 * loud * heat(p, swing) * bell(1.1 * l)), #fff4d0 * (0.7 * front * bell(1.5 * l)));
+      lens  = sqrt(((x - 354) / 9) ^ 2 + ((y - 54) / 48) ^ 2);
+      deep  = add(mix(finish(-0.9 + 0.3 * lens, 1), #1a0c04, 0.5 + 0.45 * (1 - lens)), #ffb048 * (0.8 * loud * (1 - 0.6 * lens) * (0.6 + 0.4 * swing)));
+      px(x, y, if lens < 1 then (if lens > 0.94 then finish(-0.4, 1) else deep) else if e < 0 then brass * (1 - 0.35 * sat(1 + e)) else add(add(hall, halo), wave));
+    }
+  }
+
+  for y in 112..166 {
+    for x in 134..W {
+      m     = 139;
+      tall  = 15;
+      ends_ = sqrt(max(x - bow, 0) ^ 2 + (y - m) ^ 2);
+      outer = if x < 206 then 0 else if x < 214 + bow - 304 then 0 else 1;
+      thick = if outer > 0 then 4.8 else 3.5;
+      nx    = max(x - bow, 0) / max(ends_, 0.001);
+      ny    = (y - m) / max(ends_, 0.001);
+      l     = (ends_ - tall) / thick * (ny * abs(ny) + 0.7 * nx * abs(nx));
+      s     = if y < m then (x - 150) / whole else (2 * (bow - 150) + 40 - (x - 150)) / whole;
+      p     = cos(pi * (mode - 0.5) * s) * (1 - 0.6 * s);
+      cup_  = if x < 150 && y < m then abs(y - 124) - (10 - 0.35 * (x - 134)) else 99;
+      body  = if x < 150 && y < m then 99 else abs(ends_ - tall) - thick;
+      t     = if cup_ < 0 then (y - 124) / 10 else l;
+      if min(body, cup_) < 0 { px(x, y, mix(finish(t, outer), warm(p, swing), 0.75 * loud * heat(p, swing) * bell(1.1 * t))); }
+    }
+  }
+  for g in 0..3 { rect(196 + 3 * g .. 198 + 3 * g, 119 .. 159, finish(0.3 * g - 0.3, 1)); }
+  hold = 214 + bow - 304;
+  rect(hold .. hold + 5, 124 .. 154, #d8a040);
+  rect(hold .. hold + 2, 124 .. 154, #fff0b0);
+  for q in 0..7 {
+    x = 304 + 164 * q / 6 * (1 + 0.012 * q) / 1.072 + 19;
+    near_ = bell((k - q) / 0.3) * loud;
+    rect(x - 1 .. x + 1, 162 .. 166 + 3 * near_, mix(#6a6470, #ffd890, near_));
+  }
+
+  gape = smooth(1.2 * (1 - exp(-max(max(i < n) open[i], 0) / 1.8)), 15ms, 70ms);
+  now_ = gape * (if loud > 0.03 then sat(0.5 + 0.75 * swing) else sat(1.2 * gape));
+  for y in 0..72 {
+    for x in 0..72 {
+      dx = x - 36;
+      dy = y - 36;
+      d  = sqrt(dx * dx + dy * dy);
+      u  = dx / 25;
+      g  = in_lips(u, dy + 1, 15 * now_);
+      lip = in_lips(dx / 34, dy, 30);
+      pink = mix(#f0a09a, #8c3a46, sat(abs(dy) / 22 + 0.12 * sin(dx * 0.9 + 0.3 * abs(dy))));
+      crease = if abs(dy + 1) < 1.2 then 0.35 else 0;
+      mouth = add(#16060a, #ffd0a0 * (0.5 * puff_ * turns(d * 0.05 - run * 3 + speck(x, 2)) ^ 3));
+      tongue = #e07078 * seal[n - 1];
+      face = if g > 0 then add(mouth, tongue) else if lip > 0 then pink * (1 - crease) else #5a3a34;
+      if d < 31 { px(1 + x, 95 + y, face * (1 - 0.4 * (d / 31) ^ 4)); }
+      if d >= 31 && d < 35 { px(1 + x, 95 + y, finish((dy + 0.6 * dx) / 36, 1)); }
+    }
+  }
+
+  rect(0 .. W, 184 .. H, #0a0a10);
+  for j in 0..12 {
+    x  = 40 + 9.4 * (12 * log2(j + 1) - semis[n - 1]);
+    on_ = if j + 1 == mode then 1 else 0;
+    if x > 2 {
+      if on_ > 0 { for g in 0..13 { vline(x - 6 + g, 224 .. 236, add(#0a0a10, #ff9a30 * (0.5 * loud * bell((g - 6) / 4)))); } }
+      rect(x - 1 .. x + 2, 204 - 6 * on_ * loud .. 236, if on_ > 0 then mix(#8a6a3a, #ffd890, loud) else #3c3a48);
+    }
+  }
+  lx = 40 + 9.4 * (12 * log2(max(own[n - 1], 20) / 58.27));
+  lx = clamp(lx, 8, 504);
+  for g in 0..7 { rect(lx - g .. lx + g + 1, 238 + g .. 239 + g, #e88890); }
+  text(6, 190, "THE TUBE'S PARTIALS");
+  text(352, 190, "THE LIPS' OWN PITCH");
+
+  most = max(max(max(i < n) abs(heard[i]), 0.0005), most * exp(-1 / (0.3 * fps)));
+  up_   = max(i < n) heard[i];
+  down_ = max(i < n) -heard[i];
+  turned_ = if down_ > 1.25 * up_ then 1 else if up_ > 1.25 * down_ then 0 else turned_;
+  peak_ = 0;
+  for j in floor(0.12 * n)..floor(0.63 * n) { if heard[j] * (1 - 2 * turned_) > peak_ { peak_ = heard[j] * (1 - 2 * turned_); at_ = j; } }
+  if peak_ > 0.7 * most { for x in 0..109 { kept[x] = heard[at_ + floor((x / 108 * 0.48 - 0.12) * n)] / most; } }
+  for x in 0..108 {
+    b0 = 76 - 20 * kept[x] * sat(loud * 4);
+    b1 = 76 - 20 * kept[x + 1] * sat(loud * 4);
+    vline(396 + x, min(b0, b1) .. max(b0, b1) + 1, #ffd890 * (0.4 + 0.6 * loud));
+  }
+  text(396, 102, "AT THE BELL");
+}

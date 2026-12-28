@@ -7285,6 +7285,181 @@
     }
    }
   },
+  "tap/brass/buzz": {
+   "flow": {
+    "deps": {
+     "tap/brass/buzz.tapir.mlir": "b4110e84e29e5fab2f4ba4e11bb61d2e"
+    },
+    "key": "8bc9f156d7a965191d43de022ab2e2ec",
+    "outputs": {
+     "compiler_flow.json.gz": "9fca381befec84e9f23b290995035a41"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/brass/buzz.tapir.mlir": "b4110e84e29e5fab2f4ba4e11bb61d2e"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "buzz.mca.json": "ac65248f430b1e7d8fc8a1d4dd6a04ae"
+    }
+   },
+   "source": {
+    "digest": "8d958289c22836e54c05ea6e2898718b",
+    "updated": "2026-12-28T04:54:29.980826+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/brass/buzz.tapir.mlir": "b4110e84e29e5fab2f4ba4e11bb61d2e"
+    },
+    "key": "018a0433f8d9d7d356cbfec2359c4a55",
+    "outputs": {
+     "buzz.wasm": "8dc6d3891e3b5b6e36428da0c6541eae",
+     "buzz.wasm.tapirdebug.json": "cd335acc19472688c9f894fcbbaf20c7",
+     "buzz.wasm.tapirmeta": "3f0dc23c161ac6b382a9c25ed9161cc4"
+    }
+   }
+  },
+  "tap/brass/french-horn": {
+   "flow": {
+    "deps": {
+     "tap/brass/french-horn.tapir.mlir": "120f7e6572104c453987927c3001d86b"
+    },
+    "key": "031a1a0dc0bc2f840927144004fce580",
+    "outputs": {
+     "compiler_flow.json.gz": "852591cfc62ca85540657dde36be1382"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/brass/french-horn.tapir.mlir": "120f7e6572104c453987927c3001d86b"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "french-horn.mca.json": "e2f07e0ee9b5db56d1c3a1bf48ba2fe9"
+    }
+   },
+   "source": {
+    "digest": "d3041228fca1766549e006159bcd65d6",
+    "updated": "2026-12-28T04:54:29.980826+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/brass/french-horn.tapir.mlir": "120f7e6572104c453987927c3001d86b"
+    },
+    "key": "d38b444dc2bda16113f49af88b8f07aa",
+    "outputs": {
+     "french-horn.wasm": "fcb284954984bc48dec1c1182d757cd6",
+     "french-horn.wasm.tapirdebug.json": "7fd91e116c61a389de709e30cec70937",
+     "french-horn.wasm.tapirmeta": "27c9a189b40aea49996b2406f09cc2d8"
+    }
+   }
+  },
+  "tap/brass/trombone": {
+   "flow": {
+    "deps": {
+     "tap/brass/trombone.tapir.mlir": "faac3d8600891c76ada7155947bba448"
+    },
+    "key": "2b29d900b8e575c98d0262df5049a713",
+    "outputs": {
+     "compiler_flow.json.gz": "ad42ae3024a10ea3620edaa23173bb56"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/brass/trombone.tapir.mlir": "faac3d8600891c76ada7155947bba448"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "trombone.mca.json": "6266540e3424ed9db1f58406d9de4782"
+    }
+   },
+   "source": {
+    "digest": "40c26e4dab1896d665a2e91adc2c46b4",
+    "updated": "2026-12-28T04:54:29.980826+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/brass/trombone.tapir.mlir": "faac3d8600891c76ada7155947bba448"
+    },
+    "key": "a42a9e4ac8b0d07a152661d3ccf0115d",
+    "outputs": {
+     "trombone.wasm": "cc0ac62b0c0ea33fab2e413d14caa325",
+     "trombone.wasm.tapirdebug.json": "8555c576e7737f819025988c0d9f16ed",
+     "trombone.wasm.tapirmeta": "849e1fa11980730c474b4ff2901cdb53"
+    }
+   }
+  },
+  "tap/brass/trumpet-b-flat": {
+   "flow": {
+    "deps": {
+     "tap/brass/trumpet-b-flat.tapir.mlir": "1ac4da070f909abfc2550b9690a24453"
+    },
+    "key": "8844a67878d1ddbc3c8cb93b13ce5f91",
+    "outputs": {
+     "compiler_flow.json.gz": "2fc52bbde4b8130ec418da83cecf841c"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/brass/trumpet-b-flat.tapir.mlir": "1ac4da070f909abfc2550b9690a24453"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "trumpet-b-flat.mca.json": "d78ea686a83624e164c2ca4d50d11d4b"
+    }
+   },
+   "source": {
+    "digest": "203650e9d1a18eb81b6aa5209a83e8ae",
+    "updated": "2026-12-28T04:54:29.980826+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/brass/trumpet-b-flat.tapir.mlir": "1ac4da070f909abfc2550b9690a24453"
+    },
+    "key": "16ccf13cf0849b9a70a52dd6591f41df",
+    "outputs": {
+     "trumpet-b-flat.wasm": "e5a559596466f4499148434054b97d7a",
+     "trumpet-b-flat.wasm.tapirdebug.json": "7930331841d91244cc446f4923e36dfe",
+     "trumpet-b-flat.wasm.tapirmeta": "444b57a0c5f6ab663d9811603a993076"
+    }
+   }
+  },
+  "tap/brass/trumpet-c": {
+   "flow": {
+    "deps": {
+     "tap/brass/trumpet-c.tapir.mlir": "e0a93592e837b830a0d586bb9e874aeb"
+    },
+    "key": "0ee1874f8da3e0d78c2e0ab8f0086d82",
+    "outputs": {
+     "compiler_flow.json.gz": "6d3d73c1cb65137c2844c96c74a74088"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/brass/trumpet-c.tapir.mlir": "e0a93592e837b830a0d586bb9e874aeb"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "trumpet-c.mca.json": "860bca07ee5f1c311bef4f5879cf52a1"
+    }
+   },
+   "source": {
+    "digest": "a086f67cab470db1f8356bf0773e81fd",
+    "updated": "2026-12-28T04:54:29.980826+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/brass/trumpet-c.tapir.mlir": "e0a93592e837b830a0d586bb9e874aeb"
+    },
+    "key": "fefd2e48d2190522836d18695e9d0eb7",
+    "outputs": {
+     "trumpet-c.wasm": "ce26f33c60032cf83baad78780a25a8a",
+     "trumpet-c.wasm.tapirdebug.json": "57fe243c923f6d010803c5e4ee7c3d70",
+     "trumpet-c.wasm.tapirmeta": "36c7bcc18c68cf681ca94c40c6fb65ef"
+    }
+   }
+  },
   "tap/compressors/feed-forward-compressor": {
    "flow": {
     "deps": {

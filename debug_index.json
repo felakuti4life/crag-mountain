@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "gen_datetime": "2026-12-27 00:31 UTC",
-  "git_commit": "b063a6a",
+  "gen_datetime": "2026-12-28 04:55 UTC",
+  "git_commit": "a103d57",
   "targets": [
     {
       "stem": "big_muff_full",
@@ -2365,6 +2365,61 @@
       "meta": "tap/analyzers/tuner/tuner.wasm.tapirmeta",
       "debug": "tap/analyzers/tuner/tuner.wasm.tapirdebug.json",
       "source": "tap/analyzers/tuner/tuner.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "buzz",
+      "subdir": "tap/brass",
+      "name": "buzz",
+      "wasm": "tap/brass/buzz/buzz.wasm",
+      "meta": "tap/brass/buzz/buzz.wasm.tapirmeta",
+      "debug": "tap/brass/buzz/buzz.wasm.tapirdebug.json",
+      "source": "tap/brass/buzz/buzz.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "french-horn",
+      "subdir": "tap/brass",
+      "name": "french-horn",
+      "wasm": "tap/brass/french-horn/french-horn.wasm",
+      "meta": "tap/brass/french-horn/french-horn.wasm.tapirmeta",
+      "debug": "tap/brass/french-horn/french-horn.wasm.tapirdebug.json",
+      "source": "tap/brass/french-horn/french-horn.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "trombone",
+      "subdir": "tap/brass",
+      "name": "trombone",
+      "wasm": "tap/brass/trombone/trombone.wasm",
+      "meta": "tap/brass/trombone/trombone.wasm.tapirmeta",
+      "debug": "tap/brass/trombone/trombone.wasm.tapirdebug.json",
+      "source": "tap/brass/trombone/trombone.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "trumpet-b-flat",
+      "subdir": "tap/brass",
+      "name": "trumpet-b-flat",
+      "wasm": "tap/brass/trumpet-b-flat/trumpet-b-flat.wasm",
+      "meta": "tap/brass/trumpet-b-flat/trumpet-b-flat.wasm.tapirmeta",
+      "debug": "tap/brass/trumpet-b-flat/trumpet-b-flat.wasm.tapirdebug.json",
+      "source": "tap/brass/trumpet-b-flat/trumpet-b-flat.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "trumpet-c",
+      "subdir": "tap/brass",
+      "name": "trumpet-c",
+      "wasm": "tap/brass/trumpet-c/trumpet-c.wasm",
+      "meta": "tap/brass/trumpet-c/trumpet-c.wasm.tapirmeta",
+      "debug": "tap/brass/trumpet-c/trumpet-c.wasm.tapirdebug.json",
+      "source": "tap/brass/trumpet-c/trumpet-c.tapir.mlir",
       "sources": null,
       "short_desc": ""
     },

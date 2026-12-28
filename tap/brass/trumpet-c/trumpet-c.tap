@@ -1,0 +1,120 @@
+meta { rate = 48000; channels = 2; visualizer = "valves"; }
+
+use "utility/music_note";
+use IN_C, player, trumpet_blown, pushed, note_hz, trumpet_valves, next_up, slack, dying, softest, dimmed, faded, eased_lips, swaying, muted, plunged from "buzz";
+use valves from "buzz";
+use heard, swayed, loudness from "../woodwinds/breath";
+use ears from "../wind/wind";
+
+const LOW = 54;
+
+graph trumpet(breath, lips, note, loud, tongue, bend, tight, early) {
+  param look     = 0      [0..360]       "Heard From";
+  param distance = 1      [0.3..30]      "Distance m";
+  param half     = 0      [0..1]         "Half Valve";
+  param plunger  = 0      [0..1]         "Plunger";
+  param mute     = 0      [0..3]         "Mute" : int;
+  param slur     = 4      [2..60]        "Slur ms";
+  param valve    = 16     [4..80]        "Valve ms";
+  param weight   = 1      [0.8..1.35]    "Lip Weight";
+  param brass    = 1      [0..2]         "Brassiness";
+  param air      = 0.045  [0..0.5]       "Air";
+  param keys     = 0.4    [0..1]         "Valve Noise";
+  param trim     = 0      [-100..100]    "Trim";
+  param ear      = 1      [0..1]         "Ear";
+
+  h   = trumpet_blown(breath, audio(lips) - LOW, audio(note) - LOW, loud, tongue, bend, tight, early, ear, lerp(slur / 1000, 0.002, clamp(1.5 * audio(tongue), 0, 1)), valve / 1000, half, weight, brass, air, trim, IN_C);
+  clack = 0.012 * keys * h.knock * (onepole(noise(32), 5khz) - onepole(noise(32), 1500hz));
+  bell_ = plunged(muted(h.out, mute, 1), plunger, 1100hz, 12khz);
+  out = heard(bell_ + clack, look, 0.061, distance) * 0.47;
+
+  out param sounding = loudness(h.cup).peak [0..20];
+  out param opening  = h.open.peak [0..7];
+  out param lips_at  = h.own.peak [0..2000];
+  out param heard_at = h.rate.peak [0..2000];
+}
+
+event note_on:  music_note midi note_on;
+event note_off: music_note midi note_off;
+
+param play "Player" {
+  blow    = off               "Blow";
+  note    = 67   [54..86]     "Note" : int;
+  dynamic = 0.5  [0..1]       "Dynamic";
+  swell   = 0.5  [0..1]       "Swell" midi cc 11;
+  tongue  = 0.5  [0..1]       "Tongue";
+  lips    = 0    [-7..7]      "Lips Off";
+  vibrato = 0.35 [0..1]       "Vibrato" midi cc 1;
+  rate    = 5    [3..8]       "Vibrato Hz";
+  delay   = 0.3  [0..2]       "Vibrato After";
+  bend    = 0    [-1..1]      "Bend" midi bend;
+  shake   = 0    [0..1]       "Shake";
+  scoop   = 0    [0..1]       "Scoop";
+  ending  = 0    [-1..1]      "Fall Or Doit";
+  half    = 0    [0..1]       "Half Valve";
+  mute    = open | straight | cup | harmon;
+  plunger = 0    [0..1]       "Plunger" midi cc 4;
+  flutter = 0    [0..1]       "Flutter";
+  growl   = 0    [0..1]       "Growl";
+  life    = 0.5  [0..1]       "Unsteadiness";
+  breaths = 0.5  [0..1]       "Breaths";
+}
+param listen "Listening" {
+  from     = 30  [0..360]     "Heard From";
+  distance = 1   [0.3..30]    "Distance m";
+  place    = 0   [-90..90]    "Stands At";
+}
+param volume = 0db [-60db..12db] "Volume" : gain;
+
+state pitch  = 67;
+state level  = 0.5;
+state gate   = 0;
+state played = 0;
+state strike = 1;
+state under  = -1;
+
+on note_on n {
+  if n.velocity > 0 {
+    strike = if n.pitch == pitch then 3 - strike else strike;
+    under  = if gate > 0 && n.pitch != pitch then pitch else -1;
+    pitch  = n.pitch;
+    level  = n.velocity;
+    gate   = strike;
+    played = 1;
+  } else if n.pitch == under {
+    under = -1;
+  } else if n.pitch == pitch {
+    if under < 0 { gate = 0; } else { pitch = under; under = -1; }
+  }
+}
+on note_off n {
+  if n.pitch == under {
+    under = -1;
+  } else if n.pitch == pitch {
+    if under < 0 { gate = 0; } else { pitch = under; under = -1; }
+  }
+}
+
+held = if played > 0 then gate else (if play.blow then 1 else 0);
+key  = if played > 0 then pitch else play.note;
+wish = (if played > 0 then level else play.dynamic) * (0.5 + play.swell) - dying(play.swell);
+loud = clamp(wish, softest(key - LOW), 1);
+b    = player(held, key, loud, play.tongue, play.vibrato, play.rate, play.delay, play.flutter, play.growl, play.shake, play.scoop, play.ending, play.life, IN_C);
+own  = loud + 0.05 * (b.swell + b.stir);
+kept = max(own, min(loud, 0.1));
+dyn  = faded(kept, b.wane);
+lent = eased_lips(key - LOW, dyn);
+wave = swaying(key - LOW, IN_C) * b.sway;
+tilt = 0.15 * b.bend + b.miss * 2;
+high = key + play.lips + b.astray + b.aim * next_up(key + trumpet_valves(key - LOW), 48);
+kpa  = pushed(dyn, note_hz(audio(key)), IN_C) * b.blow * (1 + 1.5 * b.air);
+c    = trumpet(kpa, high, key, dyn, b.seal, slack(b.bend) + 100 * play.bend * (if play.bend < 0 then 1 else 0.5) + 0.8 * b.tight + 17 * lent * wave, tilt + (1 - lent) * (wave + 0.05 * b.tight), b.early,
+        look = listen.from, distance = listen.distance, ear = if play.lips == 0 then 1 else 0, half = play.half, plunger = play.plunger,
+        mute = match play.mute { open => 0, straight => 1, cup => 2, harmon => 3 });
+gasp = b.gasp * play.breaths / max(listen.distance, 0.3);
+out  = ears(swayed(c * dimmed(wish - loud + 0.6 * (own - kept)) + 0.004 * gasp, play.life, 71) * volume, listen.place);
+tap c * volume, c.opening, c.lips_at, key, trumpet_valves(key - LOW), kpa, b.seal, 0, play.half, c.heard_at -> valves;
+
+meter breath   = kpa.peak [0..30]    as "Breath kPa";
+meter sounding = c.sounding [0..20]  as "In The Cup";
+meter lips     = c.opening [0..7]    as "Lips mm";
