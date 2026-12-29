@@ -1,0 +1,75 @@
+meta { rate = 48000; channels = 2; visualizer = "heads"; }
+
+use "utility/music_note";
+use head, pulls, lifted, beater, spot, crown, drum, bare, hands, luck, stroke, heads from "skin";
+
+event note_on:  music_note queue 8 midi note_on;
+event note_off: music_note queue 8 midi note_off;
+
+param play "Player" {
+  strike  = off            "Strike";
+  note    = 36  [24..48]   "Note" : int;
+  dynamic = 0.6 [0.02..1]  "Dynamic";
+  roll    = 0   [0..16]    "Roll" midi cc 1;
+  grace   = 0   [0..3]     "Grace Notes" : int;
+  swell   = 0   [0..1]     "Swell" midi pressure;
+  life    = 0.4 [0..1]     "Unsteady";
+  hold    = 0   [0..1]     "Hand On It";
+}
+param make "Bass Drum" {
+  mallet = 1     [0.1..10]  "Mallet" log;
+  spot   = 0.62  [0..0.95]  "Strikes At";
+  tune   = 0     [-7..7]    "Tune";
+  back   = 0     [-7..7]    "Far Head";
+  ring   = 1     [0.1..4]   "Ring";
+  give   = 1     [0..4]     "Tension";
+}
+param listen "Listening" {
+  width    = 0.6 [0..1]     "Width";
+  distance = 1   [0.3..30]  "Distance m";
+}
+param volume = 0db [-60db..12db] "Volume" : gain;
+
+const LEVEL = 0.085;
+
+const KIT = [
+  360,   590,   310,   1530,  4010,
+  0.5,   0.5,   0.5,   0.5,   0.5,
+  -12,   -4,    -2,    -1,    -3,
+  0,     0,     0,     0,     0,
+  0,     -2,    0,     -2,    0];
+
+def body_of(k) = 36;
+def way_of(k)  = 0;
+
+hand   = stroke { pitch = body_of(play.note), velocity = play.dynamic, how = way_of(play.note) };
+down   = if play.strike then 1 else 0;
+key(i) = event(note_on[i].fired, note_on[i].at, stroke { pitch = body_of(note_on[i].pitch), velocity = note_on[i].velocity, how = way_of(note_on[i].pitch) });
+up(i)  = event(note_off[i].fired, note_off[i].at, stroke { pitch = body_of(note_off[i].pitch), velocity = note_off[i].velocity, how = way_of(note_off[i].pitch) });
+
+drums = voices(1, on  = [key(0), key(1), key(2), key(3), key(4), key(5), key(6), event(down > down', 0, hand)],
+                  off = [up(0), up(1), up(2), up(3), up(4), up(5), up(6), event(down < down', 0, hand)], again = same, reset = always) v {
+  one  = hands(v.id, v.at, v.gate, lerp(v.velocity, 1, play.swell), 0.35, 2.4, play.roll, play.grace, play.life);
+  held = onepole(audio(if v.gate > 0.5 then 0 else play.hold), 9hz);
+  at   = clamp(make.spot + 0.08 * play.life * (luck(many + 7 * v.id, 5) - 0.5), 0.01, 0.95);
+  near = head { a = 0.457, skin = 0.3, hz = 32 * 2 ^ (make.tune / 12), loss = 4.5 / make.ring + 70 * held, fall = 120, corner = 860, shout = 0.17 / make.ring, clings = 1 };
+  far  = head { a = 0.457, skin = 0.3, hz = 52 * 2 ^ ((make.tune + make.back) / 12), loss = 3 / make.ring + 30 * held, fall = 120, corner = 860, shout = 0.17 / make.ring, clings = 1 };
+  ball = beater { mass = 0.1, stiff = 10 ^ 7.3 * make.mallet, curve = 2.8, lossy = 0.5, core = 0.0012, wide = 0.04 / make.mallet ^ 0.3, at = at, press = 0, drag = 0 };
+  d    = drum(64, 28, 0, 360, 0, KIT, pulls { which = 0, uneven = 4 ^ (make.tune / 12), az = 0.75 * play.life * (luck(many + 7 * v.id, 9) - 0.5), dry = 1 / make.ring }, make.give, near, far, ball, lifted(), spot { round = 0.6 * listen.width, near = 0.07, far = 1, low = 1.6, snap = 16000 }, bare(),
+              crown { more = 0.14, cut = 420, grain = 5.2, fuzz = 170, loss = 25 + 70 * held, rise = 230, knee = 1250, grows = 1, first = 0 }, one.go, one.blow / (if one.nth > play.grace + 0.5 then sqrt(1 + (play.roll / 8) ^ 2) else 1), 0.55, 0, 0.00014, 2.4, 20);
+  out  = stereo { l = d.l, r = d.r } * LEVEL;
+  many  = if v.trig then 0 else one.nth.peak;
+  loud  = LEVEL * max(abs(d.l), abs(d.r)).peak;
+  alive = v.age < 50ms || v.gate > 0.5 && play.roll > 0.5 || loud > 0.00003;
+  hits  = if one.go > 0 then 0.2 + 0.8 * v.velocity else hits' * exp(-1 / (0.012 * sr));
+  meter level = ((loud + 0.00001).db + 62) / 56 [0..1];
+  meter hit   = hits.peak [0..1];
+  meter place = at [0..1];
+  meter push  = d.push.peak [0..1000];
+}
+
+said = drums * (volume / max(listen.distance, 0.3));
+out  = said;
+tap said.l, said.r, audio(2), audio(play.hold) -> heads;
+
+meter force = drums[0].push [0..1000] as "On The Skin N";

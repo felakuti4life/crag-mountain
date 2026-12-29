@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "sample_rate": 48000,
+  "channels": 2,
+  "parameters": [
+    {
+      "name": "every",
+      "type": "float",
+      "min": 2.000000e-01,
+      "max": 4.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 0,
+      "label": "Every s"
+    },
+    {
+      "name": "note",
+      "type": "float",
+      "min": 4.100000e+01,
+      "max": 9.600000e+01,
+      "default": 4.800000e+01,
+      "float_index": 1,
+      "label": "Note"
+    },
+    {
+      "name": "ms",
+      "type": "float",
+      "min": 5.000000e-02,
+      "max": 5.000000e+00,
+      "default": 6.000000e-01,
+      "float_index": 2,
+      "label": "Contact ms",
+      "taper": "log"
+    },
+    {
+      "name": "hits",
+      "type": "float",
+      "min": 5.000000e-02,
+      "max": 5.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 3,
+      "label": "Mallet m/s",
+      "taper": "log"
+    },
+    {
+      "name": "at",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 1.500000e-01,
+      "float_index": 4,
+      "label": "Strikes At"
+    },
+    {
+      "name": "tube",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 2.000000e+00,
+      "default": 1.300000e-01,
+      "float_index": 5,
+      "label": "Tube"
+    },
+    {
+      "name": "volume",
+      "type": "float",
+      "min": -6.000000e+01,
+      "max": 1.200000e+01,
+      "default": 0.000000e+00,
+      "unit": "dB",
+      "float_index": 6,
+      "label": "Volume",
+      "subtype": "gain"
+    }
+  ],
+  "samplers": [],
+  "inlined_samplers": [],
+  "texture_samplers": ["font"],
+  "events": [
+  ],
+  "meters": [
+    {
+      "name": "force",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 5.000000e+02,
+      "float_index": 0,
+      "label": "Mallet N"
+    },
+    {
+      "name": "Output left",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 1
+    },
+    {
+      "name": "Output right",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 2
+    }
+  ],
+  "visualizers": [
+    {"name": "tap_bars_bending", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 3584}
+  ],
+  "has_visualizer": true,
+  "has_audio_output": true,
+  "viz_width": 512,
+  "viz_height": 256,
+  "compiled_with": "2a456e1"
+}

@@ -7943,6 +7943,461 @@
     }
    }
   },
+  "tap/percussion/bars": {
+   "flow": {
+    "deps": {
+     "tap/percussion/bars.tapir.mlir": "937e2dece863354da417d919a0da6cf9"
+    },
+    "key": "71ad08576de9597c4f2e4fb7d53308b0",
+    "outputs": {
+     "compiler_flow.json.gz": "b42403111ed912bc824a0930ca2545e6"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/percussion/bars.tapir.mlir": "937e2dece863354da417d919a0da6cf9"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "bars.mca.json": "3e4f6b844eefe18007dfc64995947f6e"
+    }
+   },
+   "source": {
+    "digest": "2331f23c2784db5edc8044906a17a4f9",
+    "updated": "2026-12-29T18:42:41.137363+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/percussion/bars.tapir.mlir": "937e2dece863354da417d919a0da6cf9"
+    },
+    "key": "171e8256f64c5b048cdd9f737ce9f210",
+    "outputs": {
+     "bars.wasm": "3001679ec13b5ec18673a2a62294a815",
+     "bars.wasm.tapirdebug.json": "05df6d057925107431d1de8cc02ecfc5",
+     "bars.wasm.tapirmeta": "360332cdfbb6c134c55198f3f8531232"
+    }
+   }
+  },
+  "tap/percussion/bass-drum": {
+   "flow": {
+    "deps": {
+     "tap/percussion/bass-drum.tapir.mlir": "3ea1ed7aa8d6a77e38201f02d5725270"
+    },
+    "key": "5fc94cf871db445385d062d206e7ddf2",
+    "outputs": {
+     "compiler_flow.json.gz": "06a2fd33993c0736b91507f648417bd9"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/percussion/bass-drum.tapir.mlir": "3ea1ed7aa8d6a77e38201f02d5725270"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "bass-drum.mca.json": "067771b4f619256ed9fa56bb7dbf10e1"
+    }
+   },
+   "source": {
+    "digest": "673875aaab10e8534cf54c16f30ed2cd",
+    "updated": "2026-12-29T18:42:41.137363+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/percussion/bass-drum.tapir.mlir": "3ea1ed7aa8d6a77e38201f02d5725270"
+    },
+    "key": "745959accaab936d13cc4aa93f57f0cc",
+    "outputs": {
+     "bass-drum.wasm": "614927f1ee4a8ab4a52f8c1ee84f500a",
+     "bass-drum.wasm.tapirdebug.json": "a0974f5cdc0026f0ce3e21fa08ad90c9",
+     "bass-drum.wasm.tapirmeta": "2669587c18dbfcb7e394c9a61ae2d4db"
+    }
+   }
+  },
+  "tap/percussion/congas": {
+   "flow": {
+    "deps": {
+     "tap/percussion/congas.tapir.mlir": "c94dc5db630e03f7162684d04d2c0534"
+    },
+    "key": "911764476baead6db6b755ea51da0e5e",
+    "outputs": {
+     "compiler_flow.json.gz": "858578e8f2b7edf5802a8a14d142254d"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/percussion/congas.tapir.mlir": "c94dc5db630e03f7162684d04d2c0534"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "congas.mca.json": "ecf965be820a3dbde3fab68a97f714e4"
+    }
+   },
+   "source": {
+    "digest": "32fcac24be694630b7df7583fc688c3d",
+    "updated": "2026-12-29T18:42:41.137363+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/percussion/congas.tapir.mlir": "c94dc5db630e03f7162684d04d2c0534"
+    },
+    "key": "0db1b356ea6629d4feb774e9b43c28d7",
+    "outputs": {
+     "congas.wasm": "fc5c46d1fa1f204f95ef07bf24312122",
+     "congas.wasm.tapirdebug.json": "ff48ab87c3e0d9f95c02f401fb276a4a",
+     "congas.wasm.tapirmeta": "6a1f61b0e9475d74e2c2612720f6c76b"
+    }
+   }
+  },
+  "tap/percussion/glockenspiel": {
+   "flow": {
+    "deps": {
+     "tap/percussion/glockenspiel.tapir.mlir": "dbacb9a0cba9c77d19e8d471e7e2e6fc"
+    },
+    "key": "1a87bdecdf79ceaa5bd07314ba7c5871",
+    "outputs": {
+     "compiler_flow.json.gz": "f427f0942851bc021c1f55ced784f2ee"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/percussion/glockenspiel.tapir.mlir": "dbacb9a0cba9c77d19e8d471e7e2e6fc"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "glockenspiel.mca.json": "3e25d593db8c07d5c80cb20be1a20faf"
+    }
+   },
+   "source": {
+    "digest": "fce88b57f34c9aad22183ffc6de5fec3",
+    "updated": "2026-12-29T18:42:41.137363+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/percussion/glockenspiel.tapir.mlir": "dbacb9a0cba9c77d19e8d471e7e2e6fc"
+    },
+    "key": "c5f0ca8b956142e013efc20ab9a2d7c6",
+    "outputs": {
+     "glockenspiel.wasm": "3a24c096eb7026af2f4116a7c7acce59",
+     "glockenspiel.wasm.tapirdebug.json": "142a191fc38e2561232bfbfee3fa5842",
+     "glockenspiel.wasm.tapirmeta": "71668e317d283b025c7c77190a225292"
+    }
+   }
+  },
+  "tap/percussion/kick-drum": {
+   "flow": {
+    "deps": {
+     "tap/percussion/kick-drum.tapir.mlir": "63144142eefc27886ce9ab7cad5dbe65"
+    },
+    "key": "fbc7bdcae8c3fff367a8435798e7213b",
+    "outputs": {
+     "compiler_flow.json.gz": "357688f58aec72005effd9eb16d0c988"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/percussion/kick-drum.tapir.mlir": "63144142eefc27886ce9ab7cad5dbe65"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "kick-drum.mca.json": "3e93667750f13200869bfe4d441f50c0"
+    }
+   },
+   "source": {
+    "digest": "c2b2092f450a6a5b682c5bf1c16e11f3",
+    "updated": "2026-12-29T18:42:41.137363+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/percussion/kick-drum.tapir.mlir": "63144142eefc27886ce9ab7cad5dbe65"
+    },
+    "key": "04ed406d988c896d70fbef28a35177a3",
+    "outputs": {
+     "kick-drum.wasm": "a91ad8556817819002e925cd181be33c",
+     "kick-drum.wasm.tapirdebug.json": "33ee08a43b183253fc7d06e334d0aa20",
+     "kick-drum.wasm.tapirmeta": "13cde6066e2704ad626a799bd629772e"
+    }
+   }
+  },
+  "tap/percussion/marimba": {
+   "flow": {
+    "deps": {
+     "tap/percussion/marimba.tapir.mlir": "6320887f03c9120f8f0afe3d1ab2acf5"
+    },
+    "key": "6fd8b5d84d6b8bc283cfe9e91a36bb12",
+    "outputs": {
+     "compiler_flow.json.gz": "9d5f205e3c8f6391ce0f7fb5cfc4a4e1"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/percussion/marimba.tapir.mlir": "6320887f03c9120f8f0afe3d1ab2acf5"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "marimba.mca.json": "c9684a8bc1ff97163b7bc0df2e02246f"
+    }
+   },
+   "source": {
+    "digest": "bbabab473d2a778d65db6e9c1847cf93",
+    "updated": "2026-12-29T18:42:41.137363+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/percussion/marimba.tapir.mlir": "6320887f03c9120f8f0afe3d1ab2acf5"
+    },
+    "key": "10c4a60905b1f7ef64407ab02ea1a0ee",
+    "outputs": {
+     "marimba.wasm": "3c313e39109652f184843e4999440dd5",
+     "marimba.wasm.tapirdebug.json": "7f532b1236540f59ac762c1acc48bfa1",
+     "marimba.wasm.tapirmeta": "99f0c54ff71e6a635e24b5a9bcba914f"
+    }
+   }
+  },
+  "tap/percussion/skin": {
+   "flow": {
+    "deps": {
+     "tap/percussion/skin.tapir.mlir": "6a4979bf37f2204b214f7468daee0dde"
+    },
+    "key": "2ef73c487536f44df082e9549398e7d7",
+    "outputs": {
+     "compiler_flow.json.gz": "dc9478784e53af6d23868f63e8050f58"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/percussion/skin.tapir.mlir": "6a4979bf37f2204b214f7468daee0dde"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "skin.mca.json": "c46e8a41fe1d66f95bcab22eaf0fdccc"
+    }
+   },
+   "source": {
+    "digest": "7de07061527c678f56a4014cad4c5cfc",
+    "updated": "2026-12-29T18:42:41.138020+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/percussion/skin.tapir.mlir": "6a4979bf37f2204b214f7468daee0dde"
+    },
+    "key": "17706df5bac3c103e7942cd3ec1e8e28",
+    "outputs": {
+     "skin.wasm": "807ac4ba72e3418eae6040fd03686e25",
+     "skin.wasm.tapirdebug.json": "59ca9a52ac710c03fffddc669fcf6daf",
+     "skin.wasm.tapirmeta": "81b3e17b31a1ad6ec2abeeed6b80d2f8"
+    }
+   }
+  },
+  "tap/percussion/snare-drum": {
+   "flow": {
+    "deps": {
+     "tap/percussion/snare-drum.tapir.mlir": "f596f87800f6ec6a568e77f3e6535cab"
+    },
+    "key": "b80f74bb443c47122c5f9b6e102513b7",
+    "outputs": {
+     "compiler_flow.json.gz": "238e7e9eba5d2bd15ac43ae8f516b0bc"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/percussion/snare-drum.tapir.mlir": "f596f87800f6ec6a568e77f3e6535cab"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "snare-drum.mca.json": "24c48f4733ffd60940ccf2263bb3a073"
+    }
+   },
+   "source": {
+    "digest": "6c5cb7d3c0405ce8f76e36a634c088c9",
+    "updated": "2026-12-29T18:42:41.138020+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/percussion/snare-drum.tapir.mlir": "f596f87800f6ec6a568e77f3e6535cab"
+    },
+    "key": "fff5e7cd3546092c61c9e300e7f1609c",
+    "outputs": {
+     "snare-drum.wasm": "b6e9e96a7c3b0ab29181747a3753e055",
+     "snare-drum.wasm.tapirdebug.json": "c328e0029c343cf172cd6a751bddffd2",
+     "snare-drum.wasm.tapirmeta": "32607bc027985c5348ff109af31b6200"
+    }
+   }
+  },
+  "tap/percussion/timpani": {
+   "flow": {
+    "deps": {
+     "tap/percussion/timpani.tapir.mlir": "b7701f1732fc50c84a0a3bb9a419f47b"
+    },
+    "key": "6640a00cc917432b29423f68fbaf87c5",
+    "outputs": {
+     "compiler_flow.json.gz": "d333af2985b14436b852cf3b44fe2ec4"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/percussion/timpani.tapir.mlir": "b7701f1732fc50c84a0a3bb9a419f47b"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "timpani.mca.json": "f0aeb99e5500231d359bf6c4dcb93422"
+    }
+   },
+   "source": {
+    "digest": "8bdbe61b6c284e5c9be7cedc43ebbf3a",
+    "updated": "2026-12-29T18:42:41.138020+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/percussion/timpani.tapir.mlir": "b7701f1732fc50c84a0a3bb9a419f47b"
+    },
+    "key": "70d4d2c70575c1a7ae16362a1907c436",
+    "outputs": {
+     "timpani.wasm": "9f627d70cd0bbb1f0b4b3925e2da0b7b",
+     "timpani.wasm.tapirdebug.json": "75d83607d0bba7a3ab885e6d482752a9",
+     "timpani.wasm.tapirmeta": "e1cd949c3301f3be8ef09f1b4edcf1b1"
+    }
+   }
+  },
+  "tap/percussion/toms": {
+   "flow": {
+    "deps": {
+     "tap/percussion/toms.tapir.mlir": "70588b498df79b1e65db3a00e40e61a2"
+    },
+    "key": "bb22e550e9c20895e5ce5b215e112a77",
+    "outputs": {
+     "compiler_flow.json.gz": "74f2d262e5f574a12fdb337522e1b3fc"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/percussion/toms.tapir.mlir": "70588b498df79b1e65db3a00e40e61a2"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "toms.mca.json": "00a7121cd0d0022781d7959a3ce5a514"
+    }
+   },
+   "source": {
+    "digest": "6b593350b6dd5d70a922523be015a80d",
+    "updated": "2026-12-29T18:42:41.138020+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/percussion/toms.tapir.mlir": "70588b498df79b1e65db3a00e40e61a2"
+    },
+    "key": "a5c570f1465399b6fadb69e3e849aedd",
+    "outputs": {
+     "toms.wasm": "4dc27d265f87b847df86642cc4e3d986",
+     "toms.wasm.tapirdebug.json": "b9f9c4a11ca1640ddaa5304939632e20",
+     "toms.wasm.tapirmeta": "1f78f2f5c75e5bd51d60e1d325914dcc"
+    }
+   }
+  },
+  "tap/percussion/tubular-bells": {
+   "flow": {
+    "deps": {
+     "tap/percussion/tubular-bells.tapir.mlir": "1d6e0b001e950445439a6fa73f99c1b2"
+    },
+    "key": "ea869260286caf40406dd878504defe6",
+    "outputs": {
+     "compiler_flow.json.gz": "f02e5eae0d982f80149beb67862c8c74"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/percussion/tubular-bells.tapir.mlir": "1d6e0b001e950445439a6fa73f99c1b2"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "tubular-bells.mca.json": "ade7591cd4b832f46b2e7b87e6a316ee"
+    }
+   },
+   "source": {
+    "digest": "a458209b91a8d5fdb357a9ece72b6995",
+    "updated": "2026-12-29T18:42:41.138020+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/percussion/tubular-bells.tapir.mlir": "1d6e0b001e950445439a6fa73f99c1b2"
+    },
+    "key": "820faec2fd3260d755f672e76ffc68fb",
+    "outputs": {
+     "tubular-bells.wasm": "d26e51cfdf11ea3a562791d6c9744e29",
+     "tubular-bells.wasm.tapirdebug.json": "adaf988833379220df6b127cab18bf61",
+     "tubular-bells.wasm.tapirmeta": "455e850b41c9b5b807f55b0470983013"
+    }
+   }
+  },
+  "tap/percussion/vibraphone": {
+   "flow": {
+    "deps": {
+     "tap/percussion/vibraphone.tapir.mlir": "8c829b4110fb5b50f6cac82d359864e2"
+    },
+    "key": "d1522af670a43348f945be9f78e78bad",
+    "outputs": {
+     "compiler_flow.json.gz": "d141b065fde552c1b93b1704c209e1c4"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/percussion/vibraphone.tapir.mlir": "8c829b4110fb5b50f6cac82d359864e2"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "vibraphone.mca.json": "44c8f1cc81bf55e3413c24c2a2e3584d"
+    }
+   },
+   "source": {
+    "digest": "c928239d41cba8ad1f9b4353048a4cf5",
+    "updated": "2026-12-29T18:42:41.138341+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/percussion/vibraphone.tapir.mlir": "8c829b4110fb5b50f6cac82d359864e2"
+    },
+    "key": "d2d892c83b7104a5a6fbb4966ff5051c",
+    "outputs": {
+     "vibraphone.wasm": "e00ef697ea0a87aa3fa296bc47dad66d",
+     "vibraphone.wasm.tapirdebug.json": "7cc36e861e083fa425d04ea439308a25",
+     "vibraphone.wasm.tapirmeta": "2a154c7e46937bc43e2c34d043186e70"
+    }
+   }
+  },
+  "tap/percussion/xylophone": {
+   "flow": {
+    "deps": {
+     "tap/percussion/xylophone.tapir.mlir": "82e31af23455e4aa6fe4dcf4571446ac"
+    },
+    "key": "9be1f83c797e0429bc3347ad1ec0ad34",
+    "outputs": {
+     "compiler_flow.json.gz": "a3d70de2c3ff1eeb26776bd2f2a5d3ad"
+    }
+   },
+   "mca": {
+    "deps": {
+     "tap/percussion/xylophone.tapir.mlir": "82e31af23455e4aa6fe4dcf4571446ac"
+    },
+    "key": "094f6c4b6a811a16a480397dc5d9415e",
+    "outputs": {
+     "xylophone.mca.json": "451df75386bfa4599d65ef3e84cdc0ac"
+    }
+   },
+   "source": {
+    "digest": "df6ee74887df7f945694227f1309addd",
+    "updated": "2026-12-29T18:42:41.138341+00:00"
+   },
+   "wasm": {
+    "deps": {
+     "tap/percussion/xylophone.tapir.mlir": "82e31af23455e4aa6fe4dcf4571446ac"
+    },
+    "key": "9a7c182ef5b5c4850e98912b7591058a",
+    "outputs": {
+     "xylophone.wasm": "739359d28e8026d8987b0fd5c8c7026c",
+     "xylophone.wasm.tapirdebug.json": "2e98f50f40df79b3327b57aff887c328",
+     "xylophone.wasm.tapirmeta": "5ff4e400c1d2885319ba41331936028a"
+    }
+   }
+  },
   "tap/sequencing/arp": {
    "flow": {
     "deps": {

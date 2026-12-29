@@ -1,0 +1,94 @@
+meta { rate = 48000; channels = 2; visualizer = "heads"; }
+
+use "utility/music_note";
+use RHO, room, head, ALIKE, single, fingers, beater, spot, crown, drum, bare, hands, luck, stroke, pick, heads from "skin";
+
+event note_on:  music_note queue 8 midi note_on;
+event note_off: music_note queue 8 midi note_off;
+
+param play "Player" {
+  strike  = off            "Strike";
+  note    = 63  [60..67]   "Note" : int;
+  dynamic = 0.6 [0.02..1]  "Dynamic";
+  roll    = 0   [0..24]    "Roll" midi cc 1;
+  grace   = 0   [0..3]     "Grace Notes" : int;
+  swell   = 0   [0..1]     "Swell" midi pressure;
+  life    = 0.4 [0..1]     "Unsteady";
+}
+param make "Congas" {
+  palm  = 1 [0.1..10]  "Hand" log;
+  tune  = 0 [-7..7]    "Tune";
+  shell = 1 [0.2..3]   "Shell";
+  ring  = 1 [0.1..4]   "Ring";
+  give  = 1 [0..4]     "Tension";
+}
+param listen "Listening" {
+  width    = 0.6 [0..1]     "Width";
+  distance = 1   [0.3..30]  "Distance m";
+}
+param volume = 0db [-60db..12db] "Volume" : gain;
+
+const LEVEL = 0.05;
+
+const WIDE  = [0.155, 0.143, 0.134];
+const TUNED = [128.5, 157.1, 210.6];
+const SNAP  = [0.87, 1, 1.15];
+
+const MASS  = [0.03, 0.25, 0.0075];
+const FIRM  = [6.55, 6.85, 7.3];
+const BROAD = [0.013, 0.013, 0.027];
+const PLACE = [0.6, 0.06, 0.8];
+const STRAY = [0.05, 0.05, 0.3];
+const SPEED = [1, 0.6, 5.3];
+const WHIP  = [1, 1, 0.75];
+const MUTE  = [0, 100, 150];
+const HIDE  = [1300, 1300, 900];
+const CRACK = [0.018, 0.018, 0.1];
+const RUB   = [0.5, 0.6, 0.065];
+const FUZZ  = [3000, 3000, 4500];
+const FADE  = [500, 500, 84];
+const RISE  = [350, 350, 380];
+const CUT   = [1150, 1150, 685];
+
+def drum_of(k) = if k < 60.5 || abs(k - 64) < 0.5 || k > 66.5 then 0 else (if k < 63.5 then 1 else 2);
+def way_of(k)  = if k < 61.5 then 1 else (if abs(k - 62) < 0.5 || k > 65.5 then 2 else 0);
+def body_of(k) = 60 + drum_of(k);
+
+hand   = stroke { pitch = body_of(play.note), velocity = play.dynamic, how = way_of(play.note) };
+down   = if play.strike then 1 else 0;
+key(i) = event(note_on[i].fired, note_on[i].at, stroke { pitch = body_of(note_on[i].pitch), velocity = note_on[i].velocity, how = way_of(note_on[i].pitch) });
+up(i)  = event(note_off[i].fired, note_off[i].at, stroke { pitch = body_of(note_off[i].pitch), velocity = note_off[i].velocity, how = way_of(note_off[i].pitch) });
+
+drums = voices(3, on  = [key(0), key(1), key(2), key(3), key(4), key(5), key(6), event(down > down', 0, hand)],
+                  off = [up(0), up(1), up(2), up(3), up(4), up(5), up(6), event(down < down', 0, hand)], again = same, reset = always) v {
+  one   = hands(v.id, v.at, v.gate, lerp(v.velocity, 1, play.swell), 0.5, 4, play.roll, play.grace, play.life);
+  way   = audio(v.how);
+  go    = if one.go > 0 then 1 else (if abs(way - way') > 0.5 then -1 else 0);
+  snap  = if v.how > 1.5 then pick(i, SNAP) else 1;
+  i     = clamp(floor(v.pitch - 59.5), 0, 2);
+  a     = pick(i, WIDE);
+  at    = clamp(pick(v.how, PLACE) + pick(v.how, STRAY) * play.life * (luck(many + 7 * v.id, 5) - 0.5), 0.01, 0.95);
+  hz    = pick(i, TUNED) * 2 ^ (make.tune / 12);
+  hide  = head { a = a, skin = 1.89, hz = hz, loss = 55 / make.ring + pick(v.how, MUTE), fall = pick(v.how, HIDE), corner = 1600, shout = 0.6, clings = 2.1 };
+  palm  = beater { mass = pick(v.how, MASS), stiff = make.palm * 10 ^ pick(v.how, FIRM), curve = 1.4, lossy = 0.6, core = 1, wide = pick(v.how, BROAD), at = at, press = 0, drag = 0 };
+  slap  = if v.how > 1.5 then 1 else 0;
+  tips  = fingers { flat = slap, bent = 0.2 * slap, turn = many + 7 * v.id, stir = play.life };
+  tube  = 83 / sqrt(make.shell);
+  d     = drum(36, 0, 0, 220, 0, ALIKE, single(), make.give, hide, hide, palm, tips, spot { round = 0.5 * listen.width, near = 0, far = 1, low = 0, snap = 1500 }, bare(),
+               crown { more = pick(v.how, CRACK), cut = pick(v.how, CUT), grain = pick(v.how, RUB), fuzz = pick(v.how, FUZZ), loss = pick(v.how, FADE), rise = pick(v.how, RISE), knee = 1750, grows = 0, first = 0 }, go, snap * pick(v.how, SPEED) * one.blow ^ pick(v.how, WHIP), 0.7, tube, 0, 0, 20);
+  mouth = min(24 / (17.5 + 6.5 / make.shell ^ 2), 1) * RHO / tau * (tau * tube) ^ 2 * d.air / room(a, 0.7);
+  side  = listen.width * (i - 1) * 0.35;
+  out   = stereo { l = (d.l - mouth) * (1 - side), r = (d.r - mouth) * (1 + side) } * LEVEL;
+  many  = if v.trig then 0 else one.nth.peak;
+  loud  = LEVEL * max(abs(d.l - mouth), abs(d.r - mouth)).peak;
+  alive = v.age < 50ms || v.gate > 0.5 && play.roll > 0.5 || loud > 0.00003;
+  hits  = if one.go > 0 then 0.2 + 0.8 * v.velocity else hits' * exp(-1 / (0.012 * sr));
+  meter level = ((loud + 0.00001).db + 62) / 56 [0..1];
+  meter hit   = hits.peak [0..1];
+  meter place = at [0..1];
+  meter push  = d.push.peak [0..1000];
+}
+
+said = drums * (volume / max(listen.distance, 0.3));
+out  = said;
+tap said.l, said.r, audio(5), audio(0) -> heads;

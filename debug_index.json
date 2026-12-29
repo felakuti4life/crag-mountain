@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "gen_datetime": "2026-12-28 04:55 UTC",
-  "git_commit": "a103d57",
+  "gen_datetime": "2026-12-29 18:44 UTC",
+  "git_commit": "887b4f9",
   "targets": [
     {
       "stem": "big_muff_full",
@@ -2497,6 +2497,149 @@
       "meta": "tap/midi/octave-up/octave-up.wasm.tapirmeta",
       "debug": "tap/midi/octave-up/octave-up.wasm.tapirdebug.json",
       "source": "tap/midi/octave-up/octave-up.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "bars",
+      "subdir": "tap/percussion",
+      "name": "bars",
+      "wasm": "tap/percussion/bars/bars.wasm",
+      "meta": "tap/percussion/bars/bars.wasm.tapirmeta",
+      "debug": "tap/percussion/bars/bars.wasm.tapirdebug.json",
+      "source": "tap/percussion/bars/bars.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "bass-drum",
+      "subdir": "tap/percussion",
+      "name": "bass-drum",
+      "wasm": "tap/percussion/bass-drum/bass-drum.wasm",
+      "meta": "tap/percussion/bass-drum/bass-drum.wasm.tapirmeta",
+      "debug": "tap/percussion/bass-drum/bass-drum.wasm.tapirdebug.json",
+      "source": "tap/percussion/bass-drum/bass-drum.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "congas",
+      "subdir": "tap/percussion",
+      "name": "congas",
+      "wasm": "tap/percussion/congas/congas.wasm",
+      "meta": "tap/percussion/congas/congas.wasm.tapirmeta",
+      "debug": "tap/percussion/congas/congas.wasm.tapirdebug.json",
+      "source": "tap/percussion/congas/congas.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "glockenspiel",
+      "subdir": "tap/percussion",
+      "name": "glockenspiel",
+      "wasm": "tap/percussion/glockenspiel/glockenspiel.wasm",
+      "meta": "tap/percussion/glockenspiel/glockenspiel.wasm.tapirmeta",
+      "debug": "tap/percussion/glockenspiel/glockenspiel.wasm.tapirdebug.json",
+      "source": "tap/percussion/glockenspiel/glockenspiel.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "kick-drum",
+      "subdir": "tap/percussion",
+      "name": "kick-drum",
+      "wasm": "tap/percussion/kick-drum/kick-drum.wasm",
+      "meta": "tap/percussion/kick-drum/kick-drum.wasm.tapirmeta",
+      "debug": "tap/percussion/kick-drum/kick-drum.wasm.tapirdebug.json",
+      "source": "tap/percussion/kick-drum/kick-drum.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "marimba",
+      "subdir": "tap/percussion",
+      "name": "marimba",
+      "wasm": "tap/percussion/marimba/marimba.wasm",
+      "meta": "tap/percussion/marimba/marimba.wasm.tapirmeta",
+      "debug": "tap/percussion/marimba/marimba.wasm.tapirdebug.json",
+      "source": "tap/percussion/marimba/marimba.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "skin",
+      "subdir": "tap/percussion",
+      "name": "skin",
+      "wasm": "tap/percussion/skin/skin.wasm",
+      "meta": "tap/percussion/skin/skin.wasm.tapirmeta",
+      "debug": "tap/percussion/skin/skin.wasm.tapirdebug.json",
+      "source": "tap/percussion/skin/skin.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "snare-drum",
+      "subdir": "tap/percussion",
+      "name": "snare-drum",
+      "wasm": "tap/percussion/snare-drum/snare-drum.wasm",
+      "meta": "tap/percussion/snare-drum/snare-drum.wasm.tapirmeta",
+      "debug": "tap/percussion/snare-drum/snare-drum.wasm.tapirdebug.json",
+      "source": "tap/percussion/snare-drum/snare-drum.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "timpani",
+      "subdir": "tap/percussion",
+      "name": "timpani",
+      "wasm": "tap/percussion/timpani/timpani.wasm",
+      "meta": "tap/percussion/timpani/timpani.wasm.tapirmeta",
+      "debug": "tap/percussion/timpani/timpani.wasm.tapirdebug.json",
+      "source": "tap/percussion/timpani/timpani.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "toms",
+      "subdir": "tap/percussion",
+      "name": "toms",
+      "wasm": "tap/percussion/toms/toms.wasm",
+      "meta": "tap/percussion/toms/toms.wasm.tapirmeta",
+      "debug": "tap/percussion/toms/toms.wasm.tapirdebug.json",
+      "source": "tap/percussion/toms/toms.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "tubular-bells",
+      "subdir": "tap/percussion",
+      "name": "tubular-bells",
+      "wasm": "tap/percussion/tubular-bells/tubular-bells.wasm",
+      "meta": "tap/percussion/tubular-bells/tubular-bells.wasm.tapirmeta",
+      "debug": "tap/percussion/tubular-bells/tubular-bells.wasm.tapirdebug.json",
+      "source": "tap/percussion/tubular-bells/tubular-bells.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "vibraphone",
+      "subdir": "tap/percussion",
+      "name": "vibraphone",
+      "wasm": "tap/percussion/vibraphone/vibraphone.wasm",
+      "meta": "tap/percussion/vibraphone/vibraphone.wasm.tapirmeta",
+      "debug": "tap/percussion/vibraphone/vibraphone.wasm.tapirdebug.json",
+      "source": "tap/percussion/vibraphone/vibraphone.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "xylophone",
+      "subdir": "tap/percussion",
+      "name": "xylophone",
+      "wasm": "tap/percussion/xylophone/xylophone.wasm",
+      "meta": "tap/percussion/xylophone/xylophone.wasm.tapirmeta",
+      "debug": "tap/percussion/xylophone/xylophone.wasm.tapirdebug.json",
+      "source": "tap/percussion/xylophone/xylophone.tapir.mlir",
       "sources": null,
       "short_desc": ""
     },

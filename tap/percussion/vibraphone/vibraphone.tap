@@ -1,0 +1,68 @@
+meta { rate = 48000; channels = 2; visualizer = "laid_out"; }
+
+use "utility/music_note";
+use VIBES, bar, mallet, voicing, struck_bar, evened, tc_stiff, laid_out from "bars";
+use hands, within from "skin";
+use begins from "../strings/struck";
+use note_hz from "../strings/bow";
+
+event note_on:  music_note queue 8 midi note_on;
+event note_off: music_note queue 8 midi note_off;
+
+param play "Player" {
+  strike  = off            "Strike";
+  note    = 65  [53..89]   "Note" : int;
+  dynamic = 0.6 [0.02..1]  "Dynamic";
+  roll    = 0   [0..16]    "Roll" midi cc 1;
+  grace   = 0   [0..3]     "Grace Notes" : int;
+  swell   = 0   [0..1]     "Swell" midi pressure;
+  life    = 0.4 [0..1]     "Unsteady";
+  pedal   = 0   [0..1]     "Pedal" midi cc 64;
+}
+param make "Vibraphone" {
+  mallet = 1    [0.1..10]  "Mallet" log;
+  spot   = 0.18 [0..1]     "Strikes At";
+  tubes  = 1    [0..4]     "Tubes";
+  ring   = 1    [0.1..4]   "Ring";
+  knock  = 1    [0..4]     "Knock";
+}
+param motor "Motor" {
+  speed = 5 [0..12]  "Speed Hz";
+  depth = 0 [0..1]   "Fans";
+}
+param listen "Listening" {
+  width    = 0.6 [0..1]     "Width";
+  distance = 1   [0.3..30]  "Distance m";
+}
+param volume = 0db [-60db..12db] "Volume" : gain;
+
+hand   = music_note { pitch = play.note, velocity = play.dynamic };
+down   = if play.strike then 1 else 0;
+key(i) = event(note_on[i].fired, note_on[i].at, music_note { pitch = within(note_on[i].pitch, 53, 89), velocity = note_on[i].velocity });
+up(i)  = event(note_off[i].fired, note_off[i].at, music_note { pitch = within(note_off[i].pitch, 53, 89), velocity = note_off[i].velocity });
+
+fans = lerp(1, abs(cos(pi * phasor(max(motor.speed, 0.01)))), onepole(audio(motor.depth), 6hz));
+poly = voices(12, on  = [key(0), key(1), key(2), key(3), key(4), key(5), key(6), event(down > down', 0, hand)],
+                  off = [up(0), up(1), up(2), up(3), up(4), up(5), up(6), event(down < down', 0, hand)], steal = quietest, again = same, reset = always) v {
+  k     = v.pitch;
+  one   = hands(v.id, v.at, v.gate, lerp(v.velocity, 1, play.swell), 0.15, 2.8, play.roll, play.grace, play.life);
+  felt_ = onepole(audio(if v.gate > 0.5 then 0 else 1 - play.pedal), 14hz).peak;
+  wood  = bar { key = k, hz = note_hz(k), mass = 0.241, ring = 1.01 * make.ring, damp = 85 * felt_, tube = 0.125 * make.tubes, off = 0 };
+  ball  = mallet { mass = 0.012, stiff = tc_stiff(0.15 / make.mallet, 2.07, 0.012), curve = 2.07, lossy = 0.2, core = 0.05, wide = 0, at = make.spot };
+  sings = voicing { bore = 1.84, knock = 0.443 * make.knock, thud = 0.0265, bare = 1, long = 18 };
+  d     = struck_bar(VIBES, wood, ball, sings, fans, one.go, one.blow, 30);
+  even  = evened(VIBES, k, -88, -68, -82);
+  side  = listen.width * clamp((k - 71) / 18, -1, 1);
+  out   = stereo { l = d.l * (1 - 0.5 * side), r = d.r * (1 + 0.5 * side) } * even;
+  loud  = even * max(abs(d.l), abs(d.r)).peak;
+  alive = v.age < 50ms || v.gate > 0.5 && play.roll > 0.5 || loud > 0.00003;
+  meter level = ((loud + 0.00001).db + 62) / 56 [0..1];
+  hits  = if one.go > 0 then 0.2 + 0.8 * v.velocity else hits' * exp(-1 / (0.012 * sr));
+  meter hit   = hits.peak [0..1];
+}
+
+said = poly * (volume / max(listen.distance, 0.3));
+out  = said;
+tap said.l, said.r, audio(VIBES), fans -> laid_out;
+
+meter playing = poly.active [0..12] as "Bars Ringing";

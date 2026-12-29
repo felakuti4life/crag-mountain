@@ -1,0 +1,65 @@
+meta { rate = 48000; channels = 2; visualizer = "laid_out"; }
+
+use "utility/music_note";
+use MARIMBA, bar, mallet, voicing, struck_bar, evened, tc_stiff, laid_out from "bars";
+use hands, within from "skin";
+use begins from "../strings/struck";
+use note_hz from "../strings/bow";
+
+event note_on:  music_note queue 8 midi note_on;
+event note_off: music_note queue 8 midi note_off;
+
+param play "Player" {
+  strike  = off            "Strike";
+  note    = 60  [36..96]   "Note" : int;
+  dynamic = 0.6 [0.02..1]  "Dynamic";
+  roll    = 0   [0..16]    "Roll" midi cc 1;
+  grace   = 0   [0..3]     "Grace Notes" : int;
+  swell   = 0   [0..1]     "Swell" midi pressure;
+  life    = 0.4 [0..1]     "Unsteady";
+  hold    = 0   [0..1]     "Dead Strokes";
+}
+param make "Marimba" {
+  mallet = 1 [0.1..10]  "Mallet" log;
+  spot   = 0.153 [0..1]  "Strikes At";
+  tubes  = 1 [0..4]     "Tubes";
+  ring   = 1 [0.1..4]   "Ring";
+  knock  = 1 [0..4]     "Knock";
+}
+param listen "Listening" {
+  width    = 0.6 [0..1]     "Width";
+  distance = 1   [0.3..30]  "Distance m";
+}
+param volume = 0db [-60db..12db] "Volume" : gain;
+
+hand   = music_note { pitch = play.note, velocity = play.dynamic };
+down   = if play.strike then 1 else 0;
+key(i) = event(note_on[i].fired, note_on[i].at, music_note { pitch = within(note_on[i].pitch, 36, 96), velocity = note_on[i].velocity });
+up(i)  = event(note_off[i].fired, note_off[i].at, music_note { pitch = within(note_off[i].pitch, 36, 96), velocity = note_off[i].velocity });
+
+poly = voices(12, on  = [key(0), key(1), key(2), key(3), key(4), key(5), key(6), event(down > down', 0, hand)],
+                  off = [up(0), up(1), up(2), up(3), up(4), up(5), up(6), event(down < down', 0, hand)], steal = quietest, again = same, reset = always) v {
+  k     = v.pitch;
+  one   = hands(v.id, v.at, v.gate, lerp(v.velocity, 1, play.swell), 0.12, 3.2, play.roll, play.grace, play.life);
+  dead  = if v.gate > 0.5 then 0 else play.hold;
+  yarn  = 0.899 * exp(-0.0216 * (k - 62));
+  held  = 1 / (1 / 90 + 0.0252 * (note_hz(k) / 1000) ^ 2);
+  wood  = bar { key = k, hz = note_hz(k), mass = 0.6, ring = 0.923 * make.ring, damp = 260 * dead, tube = 0.133 * make.tubes, off = -0.02 };
+  ball  = mallet { mass = 0.0126, stiff = tc_stiff(yarn / make.mallet, 1.6, 0.0126), curve = 1.6, lossy = 0.3, core = 0.00046, wide = 0.0114, at = make.spot };
+  sings = voicing { bore = 376 / held, knock = 0.119 * exp(0.061 * (k - 62)) * make.knock, thud = 0.525, bare = -0.1, long = held };
+  d     = struck_bar(MARIMBA, wood, ball, sings, 1, one.go, one.blow, 30);
+  even  = evened(MARIMBA, k, -42.5, -59, -67.7) * 10 ^ (-0.025 * max(k - 84, 0));
+  side  = listen.width * clamp((k - 66) / 30, -1, 1);
+  out   = stereo { l = d.l * (1 - 0.5 * side), r = d.r * (1 + 0.5 * side) } * even;
+  loud  = even * max(abs(d.l), abs(d.r)).peak;
+  alive = v.age < 50ms || v.gate > 0.5 && play.roll > 0.5 || loud > 0.00003;
+  meter level = ((loud + 0.00001).db + 62) / 56 [0..1];
+  hits  = if one.go > 0 then 0.2 + 0.8 * v.velocity else hits' * exp(-1 / (0.012 * sr));
+  meter hit   = hits.peak [0..1];
+}
+
+said = poly * (volume / max(listen.distance, 0.3));
+out  = said;
+tap said.l, said.r, audio(MARIMBA), audio(1) -> laid_out;
+
+meter playing = poly.active [0..12] as "Bars Ringing";
