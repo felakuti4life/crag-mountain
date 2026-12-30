@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "gen_datetime": "2026-12-29 18:44 UTC",
-  "git_commit": "887b4f9",
+  "gen_datetime": "2026-12-30 18:23 UTC",
+  "git_commit": "19d3167",
   "targets": [
     {
       "stem": "big_muff_full",
@@ -155,7 +155,7 @@
       "debug": "amps/power-amp/6l6_push_pull/6l6_push_pull.wasm.tapirdebug.json",
       "source": "amps/power-amp/6l6_push_pull/6l6_push_pull.tapir.mlir",
       "sources": "amps/power-amp/6l6_push_pull/6l6_push_pull.wasm.tapirsrc.json",
-      "short_desc": ""
+      "short_desc": "Two 6L6GC beam tetrodes in push-pull, as in a Fender Bassman 5F6-A."
     },
     {
       "stem": "el34_push_pull",
@@ -166,7 +166,7 @@
       "debug": "amps/power-amp/el34_push_pull/el34_push_pull.wasm.tapirdebug.json",
       "source": "amps/power-amp/el34_push_pull/el34_push_pull.tapir.mlir",
       "sources": "amps/power-amp/el34_push_pull/el34_push_pull.wasm.tapirsrc.json",
-      "short_desc": ""
+      "short_desc": "Two EL34 pentodes in push-pull, as in a Marshall 2204."
     },
     {
       "stem": "baxandall_tone_control",
@@ -177,7 +177,7 @@
       "debug": "amps/tone-stacks/baxandall_tone_control/baxandall_tone_control.wasm.tapirdebug.json",
       "source": "amps/tone-stacks/baxandall_tone_control/baxandall_tone_control.tapir.mlir",
       "sources": "amps/tone-stacks/baxandall_tone_control/baxandall_tone_control.wasm.tapirsrc.json",
-      "short_desc": ""
+      "short_desc": "A three-band tone control of the kind that P. J. Baxandall described in 1952"
     },
     {
       "stem": "fender_bassman_tone_stack",
@@ -188,7 +188,7 @@
       "debug": "amps/tone-stacks/fender_bassman_tone_stack/fender_bassman_tone_stack.wasm.tapirdebug.json",
       "source": "amps/tone-stacks/fender_bassman_tone_stack/fender_bassman_tone_stack.tapir.mlir",
       "sources": "amps/tone-stacks/fender_bassman_tone_stack/fender_bassman_tone_stack.wasm.tapirsrc.json",
-      "short_desc": ""
+      "short_desc": "The tone stack of the Fender Bassman 5F6-A (1959)."
     },
     {
       "stem": "marshall_jtm45_jcm800_tone_stack",
@@ -199,7 +199,7 @@
       "debug": "amps/tone-stacks/marshall_jtm45_jcm800_tone_stack/marshall_jtm45_jcm800_tone_stack.wasm.tapirdebug.json",
       "source": "amps/tone-stacks/marshall_jtm45_jcm800_tone_stack/marshall_jtm45_jcm800_tone_stack.tapir.mlir",
       "sources": "amps/tone-stacks/marshall_jtm45_jcm800_tone_stack/marshall_jtm45_jcm800_tone_stack.wasm.tapirsrc.json",
-      "short_desc": ""
+      "short_desc": "The tone stack of the Marshall JCM800 (2203 and 2204)."
     },
     {
       "stem": "mesa_boogie_5band_graphic_eq",
@@ -210,7 +210,7 @@
       "debug": "amps/tone-stacks/mesa_boogie_5band_graphic_eq/mesa_boogie_5band_graphic_eq.wasm.tapirdebug.json",
       "source": "amps/tone-stacks/mesa_boogie_5band_graphic_eq/mesa_boogie_5band_graphic_eq.tapir.mlir",
       "sources": "amps/tone-stacks/mesa_boogie_5band_graphic_eq/mesa_boogie_5band_graphic_eq.wasm.tapirsrc.json",
-      "short_desc": ""
+      "short_desc": "The five-band graphic equaliser of a Mesa/Boogie Mark series amplifier."
     },
     {
       "stem": "vox_ac30_topboost_tone_stack",
@@ -221,7 +221,7 @@
       "debug": "amps/tone-stacks/vox_ac30_topboost_tone_stack/vox_ac30_topboost_tone_stack.wasm.tapirdebug.json",
       "source": "amps/tone-stacks/vox_ac30_topboost_tone_stack/vox_ac30_topboost_tone_stack.tapir.mlir",
       "sources": "amps/tone-stacks/vox_ac30_topboost_tone_stack/vox_ac30_topboost_tone_stack.wasm.tapirsrc.json",
-      "short_desc": ""
+      "short_desc": "The tone stack of the Vox AC30 Top Boost (JMI, 1961 to 1965)."
     },
     {
       "stem": "boss_sd1_transistor_buffer",
@@ -2486,6 +2486,72 @@
       "meta": "tap/graphs/vocal-chain/vocal-chain.wasm.tapirmeta",
       "debug": "tap/graphs/vocal-chain/vocal-chain.wasm.tapirdebug.json",
       "source": "tap/graphs/vocal-chain/vocal-chain.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "acoustic-guitar",
+      "subdir": "tap/guitars",
+      "name": "acoustic-guitar",
+      "wasm": "tap/guitars/acoustic-guitar/acoustic-guitar.wasm",
+      "meta": "tap/guitars/acoustic-guitar/acoustic-guitar.wasm.tapirmeta",
+      "debug": "tap/guitars/acoustic-guitar/acoustic-guitar.wasm.tapirdebug.json",
+      "source": "tap/guitars/acoustic-guitar/acoustic-guitar.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "amp",
+      "subdir": "tap/guitars",
+      "name": "amp",
+      "wasm": "tap/guitars/amp/amp.wasm",
+      "meta": "tap/guitars/amp/amp.wasm.tapirmeta",
+      "debug": "tap/guitars/amp/amp.wasm.tapirdebug.json",
+      "source": "tap/guitars/amp/amp.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "electric-guitar",
+      "subdir": "tap/guitars",
+      "name": "electric-guitar",
+      "wasm": "tap/guitars/electric-guitar/electric-guitar.wasm",
+      "meta": "tap/guitars/electric-guitar/electric-guitar.wasm.tapirmeta",
+      "debug": "tap/guitars/electric-guitar/electric-guitar.wasm.tapirdebug.json",
+      "source": "tap/guitars/electric-guitar/electric-guitar.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "electric-rig",
+      "subdir": "tap/guitars",
+      "name": "electric-rig",
+      "wasm": "tap/guitars/electric-rig/electric-rig.wasm",
+      "meta": "tap/guitars/electric-rig/electric-rig.wasm.tapirmeta",
+      "debug": "tap/guitars/electric-rig/electric-rig.wasm.tapirdebug.json",
+      "source": "tap/guitars/electric-rig/electric-rig.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "nylon-guitar",
+      "subdir": "tap/guitars",
+      "name": "nylon-guitar",
+      "wasm": "tap/guitars/nylon-guitar/nylon-guitar.wasm",
+      "meta": "tap/guitars/nylon-guitar/nylon-guitar.wasm.tapirmeta",
+      "debug": "tap/guitars/nylon-guitar/nylon-guitar.wasm.tapirdebug.json",
+      "source": "tap/guitars/nylon-guitar/nylon-guitar.tapir.mlir",
+      "sources": null,
+      "short_desc": ""
+    },
+    {
+      "stem": "plucked",
+      "subdir": "tap/guitars",
+      "name": "plucked",
+      "wasm": "tap/guitars/plucked/plucked.wasm",
+      "meta": "tap/guitars/plucked/plucked.wasm.tapirmeta",
+      "debug": "tap/guitars/plucked/plucked.wasm.tapirdebug.json",
+      "source": "tap/guitars/plucked/plucked.tapir.mlir",
       "sources": null,
       "short_desc": ""
     },

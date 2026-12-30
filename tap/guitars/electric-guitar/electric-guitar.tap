@@ -1,0 +1,161 @@
+meta { rate = 48000; channels = 1; visualizer = "frets"; }
+
+use fretted, pressed, seated, let_go, reach, six_strings, tip_of, stroke, left, pair, tuned, shown, giving, frets from "plucked";
+use note_hz from "../strings/bow";
+
+const Z       = [0.728, 0.61, 0.43, 0.29, 0.214, 0.169];
+const B       = [0.000155, 0.000095, 0.000065, 0.000109, 0.00004, 0.0000133];
+const LOST    = [0.006, 0.0037, 0.0027, 0.0025, 0.0022, 0.0022];
+const HISS    = [0.65, 0.4, 0.3, 0.045, 0.03, 0.019];
+const CURLS   = [12, 10, 8, 6, 4, 2];
+const STRETCH = [0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004];
+const SLANT   = [6, 4, 2, -1, -3, -6];
+const PULLS   = [1.3, 1.1, 0.83, 0.74, 0.6, 0.53];
+const OFF     = [0.3, -0.4, 0.2, 0.5, -0.3, 0.4];
+const BLUR    = [0.27, 0.154, 0.087, 0.048, 0.03, 0.017];
+
+event note_on:  fretted queue 8 midi note_on;
+event note_off: fretted queue 8 midi note_off;
+
+param play "Player" {
+  pluck   = off                "Pluck";
+  note    = 52   [38..84]      "Note" : int;
+  dynamic = 0.6  [0..1]        "Dynamic";
+  legato  = pick_all | hammer | glide "Legato";
+  spread  = 9    [0..80]       "Strum ms";
+  strokes = down | up | alternate "Strokes";
+  bend    = 0    [-1..1]       "Bend" midi bend;
+  range   = 2    [0..12]       "Bend Range";
+  arm     = 0    [-1..1]       "Arm";
+  vibrato = 0    [0..1]        "Vibrato" midi cc 1;
+  rate    = 5.3  [3..8]        "Vibrato Hz";
+  delay   = 0.15 [0..2]        "Vibrato After";
+  ring    = 0    [0..1]        "Let Ring" midi cc 64;
+  place   = 5    [0..14]       "Position";
+  string  = any | high_e | b | g | d | a | low_e | by_channel "String";
+  slide   = 16   [2..100]      "Slide ms A Fret";
+  life    = 0.5  [0..1]        "Unsteadiness";
+}
+param hand "Right Hand" {
+  with     = pick | thin_pick | nail | flesh | thumb "With";
+  at       = 0.088 [0.01..0.35] "At m";
+  force    = 5    [0.5..14]    "Force N";
+  hard     = 1    [0.2..5]     "Hardness";
+  sharp    = 1    [0.2..4]     "Edge";
+  angle    = 36   [0..90]      "Angle";
+  mute     = 8   [0..80]      "Mutes ms";
+  hold     = 7    [1..40]      "Pulls ms";
+  palm     = 0    [0..1]       "Palm";
+  dead     = 0    [0..1]       "Dead";
+  harmonic = none | twelfth | seventh | fifth | fourth | pinch "Harmonic";
+  noise    = 0.5  [0..2]       "Pick Noise";
+}
+param make "Guitar" {
+  tuning  = standard | drop_d | dadgad | open_g | open_d | half_down "Tuning";
+  capo    = 0    [0..9]        "Capo" : int;
+  old     = 0    [0..1]        "Old Strings";
+  action  = 1.8  [0.3..6]      "Action mm";
+  open    = 0.2  [0..1]        "Open Strings";
+  land    = 1    [0..4]        "Hammers";
+  squeak  = 0.15 [0..1]        "Squeak";
+}
+param coil "Pickups" {
+  select  = bridge | bridge_middle | middle | middle_neck | neck "Selector";
+  kind    = single | humbucker "Kind";
+  height  = 0.5  [0..1]        "Height";
+  hum     = 0    [0..1]        "Hum";
+  tone    = 1    [0..1]        "Tone";
+  volume  = 1    [0..1]        "Volume";
+  cable   = 3.6  [0.3..15]     "Cable m";
+}
+param level = 0db [-60db..24db] "Level" : gain;
+
+def coil_at(mm, k: c, hz0, near, a, back, home, up) {
+  far  = floor(mm / 648 * sr / hz0 + 0.5);
+  late = 80 + floor((near - far) / 2);
+  gap  = max(far - near, 0);
+  return if far < near then delay(a, late, max = 1024) + delay(back, late + far, max = 1024) else delay(home, late, max = 1024) + delay(up, late + gap, max = 1024);
+}
+def flux(vv, vh, close, w: c, k: c) {
+  y = y' * 0.9993 + vv * 1000 / sr;
+  z = z' * 0.9993 + vh * 1000 / sr;
+  r = 1 / (1 + max(close * y / 3, -0.4));
+  e = r * r * r * (vv - 0.18 * (z + OFF[k]) * vh);
+  return (1 - 2 * w) * delay(e, 2) + w * (e + delay(e, 4));
+}
+struct wiring { henry: float; ohm: float; pico: float; tone: float; volume: float; cable: float; }
+def loaded(vs, w: struct) {
+  dt  = 1 / sr;
+  g   = 0.5 * dt / w.henry;
+  kp  = 0.5 * dt / (w.pico * 0.000000000001);
+  kt  = 0.5 * dt / 0.000000022;
+  kc  = 0.5 * dt / (w.cable * 0.000000000001);
+  rt  = 500 + 250000 * w.tone ^ 2.5;
+  tap_ = clamp(w.volume, 0, 1) ^ 2.5;
+  ra  = 200 + 250000 * (1 - tap_);
+  rb  = 1 / (1 / (20 + 250000 * tap_) + 1 / 1000000);
+  gw  = 1 / ra + 1 / rb + 1 / kc;
+  gl  = 1 / (1 + g * w.ohm);
+  sum_ = g * gl + 1 / kp + 1 / (rt + kt) + 1 / ra - 1 / (ra * ra * gw);
+  v   = ((is_' + g * vs) * gl + ps' / kp + us' / (rt + kt) + ws' / (kc * ra * gw)) / sum_;
+  i   = (is_' + g * (vs - v)) * gl;
+  it  = (v - us') / (rt + kt);
+  vw  = (v / ra + ws' / kc) / gw;
+  is_ = i + g * (vs - w.ohm * i - v);
+  ps  = 2 * v - ps';
+  us  = us' + 2 * kt * it;
+  ws  = 2 * vw - ws';
+  return vw;
+}
+tuning_(k: c) = match make.tuning { standard => tuned(k, 0), drop_d => tuned(k, 1), dadgad => tuned(k, 2), open_g => tuned(k, 3), open_d => tuned(k, 4), half_down => tuned(k, 5) };
+nut_at(k: c)  = tuning_(k) + make.capo;
+ons(i: c)     = pressed(note_on[i], i == 7 && play.pluck, play.note, play.dynamic, seat');
+struck        = if play.pluck && !play.pluck' then play.note else struck';
+offs(i: c)    = pressed(note_off[i], i == 7 && !play.pluck, struck, 0, seat');
+joins_   = match play.legato { pick_all => 0, hammer => 1, glide => 2 };
+way_     = match play.strokes { down => 0, up => 1, alternate => 2 };
+string_  = match play.string { any => 0, high_e => 1, b => 2, g => 3, d => 4, a => 5, low_e => 6, by_channel => 7 };
+with_    = match hand.with { pick => 0, thin_pick => 1, nail => 2, flesh => 3, thumb => 4 };
+node_    = match hand.harmonic { none => 0, twelfth => 2, seventh => 3, fifth => 4, fourth => 5, pinch => 9 };
+
+arm_ = reach { home = play.place, string = string_, joins = joins_, bare = clamp(1.5 + 0.5 * play.place, 2.5, 4), pedal = play.ring };
+seat = let_go(0, offs, arm_, seated(0, ons, offs, nut_at, arm_, 21 - make.capo, seat'));
+t = tip_of(with_, hand.hard, hand.sharp, 2 * hand.noise);
+p = stroke { at = hand.at, force = hand.force, angle = hand.angle, hold = hand.hold / 1000, rest = hand.mute / 1000, quick = 1.8, spread = play.spread / 1000, way = way_, palm = hand.palm, dead = hand.dead, node = node_, heavy = 0 };
+h = left { capo = make.capo, bend = 100 * play.bend * play.range, arm = 200 * play.arm, vibrato = 80 * play.vibrato, rate = play.rate, late = play.delay, slide = play.slide / 1000, land = make.land,
+           squeak = 0.1 * make.squeak, pedal = play.ring, open = make.open, life = play.life };
+
+gives(fv, fh) = pair { v = giving(fv, 200, 10, 2) + giving(fv, 1300, 0.9, 0.0085), h = giving(fh, 150, 10, 4) + giving(fh, 1300, 0.9, 0.0085) };
+hiss(k: c)    = min(HISS[k] * (1 + 3 * make.old), 0.95);
+lost(k: c)    = LOST[k] * (1 + make.old);
+corner(k: c)  = 5000;
+
+which  = match coil.select { bridge => 0, bridge_middle => 1, middle => 2, middle_neck => 3, neck => 4 };
+fat    = match coil.kind { single => 0, humbucker => 1 };
+both   = if which % 2 == 1 then 1 else 0;
+first  = if which < 1.5 then 44 else (if which < 3.5 then 103 else 152);
+second = if which < 2 then 103 else 152;
+close_ = 0.3 * 2 ^ (1.4 * (coil.height - 0.5));
+def heard_at(n: c, k: c, near, av, ah, bv, bh, hv, hh, uv, uh) {
+  mm  = (if n < 2 then first + (if first < 50 then SLANT[k] else 0) else second) + (if fat > 0 then (if n % 2 == 0 then -9 else 9) else 0);
+  hz0 = note_hz(tuning_(k));
+  return PULLS[k] * flux(coil_at(mm, k, hz0, near, av, bv, hv, uv), coil_at(mm, k, hz0, near, ah, bh, hh, uh), close_, BLUR[k], k);
+}
+s = six_strings(seat, t, p, h, 0.648, tuning_, Z, B, lost, hiss, 0.2806, make.action / 1000, corner, CURLS, STRETCH, 0, gives, heard_at);
+
+near_  = 2 ^ (2.4 * (coil.height - 0.5));
+one    = if fat > 0 then s.one + s.two else s.one;
+two    = if fat > 0 then s.three + s.four else s.three;
+buzz   = if fat > 0 then 0 else 0.012 * coil.hum * (sine(60hz) + 0.5 * sine(180hz) + 0.3 * sine(300hz) + 0.15 * sine(420hz)) * (1 - both);
+w      = wiring { henry = (if fat > 0 then 4.5 else 2.33) * (1 - 0.5 * both), ohm = (if fat > 0 then 16000 else 12500) * (1 - 0.5 * both), pico = (if fat > 0 then 80 else 120) * (1 + both),
+                  tone = coil.tone, volume = coil.volume, cable = 100 * coil.cable };
+wire   = loaded((if both > 0 then 0.5 * (one + two) else one) * near_ * 0.1 + buzz, w);
+out    = wire * level;
+wires  = s.strings;
+tap wire * 3, shown(seat, nut_at(0) - make.capo, wires.a.peak / 0.6, 0), shown(seat, nut_at(1) - make.capo, wires.b.peak / 0.6, 1), shown(seat, nut_at(2) - make.capo, wires.c.peak / 0.6, 2),
+    shown(seat, nut_at(3) - make.capo, wires.d.peak / 0.6, 3), shown(seat, nut_at(4) - make.capo, wires.e.peak / 0.6, 4), shown(seat, nut_at(5) - make.capo, wires.f.peak / 0.6, 5),
+    hand.at, with_, way_, 1, first, if both > 0 then second else first, fat, make.capo, node_, h.bend + h.arm, play.vibrato -> frets;
+
+meter force = abs(s.push).peak [0..10] as "Pick N";
+meter volts = abs(wire).peak [0..1]    as "Volts";
+meter fret  = seat[66] [0..20]         as "Hand At";

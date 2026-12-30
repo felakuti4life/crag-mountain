@@ -20,7 +20,7 @@
       "float_index": 1
     },
     {
-      "name": "mid",
+      "name": "low_mid",
       "type": "float",
       "min": 0.000000e+00,
       "max": 1.000000e+00,
@@ -28,12 +28,28 @@
       "float_index": 2
     },
     {
-      "name": "treble",
+      "name": "mid",
       "type": "float",
       "min": 0.000000e+00,
       "max": 1.000000e+00,
       "default": 5.000000e-01,
       "float_index": 3
+    },
+    {
+      "name": "high_mid",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.000000e-01,
+      "float_index": 4
+    },
+    {
+      "name": "treble",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.000000e-01,
+      "float_index": 5
     }
   ],
   "samplers": ["audio"],
@@ -71,5 +87,5 @@
   "has_audio_output": true,
   "viz_width": 1024,
   "viz_height": 512,
-  "compiled_with": "2a456e1"
+  "compiled_with": "19d3167"
 }

@@ -1,0 +1,169 @@
+meta { rate = 48000; channels = 1; visualizer = "cabinet"; }
+
+use "amps/tube/fender_bassman_5f6a_input_12ay7" as first_tube;
+use "amps/tube/marshall_jcm800_v1_12ax7" as hot_tube;
+use "amps/clippers/proco_rat_clip" as diodes;
+use "distortion/soft-clipper" as output_tubes;
+use sat, turns, ramp, add from "../wind/wind";
+
+struct stack_of { bass: float; mid: float; treble: float; }
+
+def tone_stack(x, k: struct) {
+  R1 = 0.25; R2 = 1; R3 = 0.025; R4 = 0.056;
+  C1 = 0.00025; C2 = 0.02; C3 = 0.02;
+  c_ = 2 * sr;
+  t  = k.treble;
+  m  = k.mid;
+  l  = exp(3.4 * (k.bass - 1));
+  P  = C1 * C2 * C3;
+  b1 = (t * C1 * R1 + m * C3 * R3 + l * (C1 * R2 + C2 * R2) + (C1 * R3 + C2 * R3)) * c_;
+  b2 = (t * (C1 * C2 * R1 * R4 + C1 * C3 * R1 * R4) - m * m * (C1 * C3 * R3 * R3 + C2 * C3 * R3 * R3) + m * (C1 * C3 * R1 * R3 + C1 * C3 * R3 * R3 + C2 * C3 * R3 * R3)
+        + l * (C1 * C2 * R1 * R2 + C1 * C2 * R2 * R4 + C1 * C3 * R2 * R4) + l * m * (C1 * C3 * R2 * R3 + C2 * C3 * R2 * R3) + (C1 * C2 * R1 * R3 + C1 * C2 * R3 * R4 + C1 * C3 * R3 * R4)) * c_ * c_;
+  b3 = (l * m * P * (R1 * R2 * R3 + R2 * R3 * R4) - m * m * P * (R1 * R3 * R3 + R3 * R3 * R4) + m * P * (R1 * R3 * R3 + R3 * R3 * R4) + t * P * R1 * R3 * R4 - t * m * P * R1 * R3 * R4
+        + t * l * P * R1 * R2 * R4) * c_ * c_ * c_;
+  a1 = ((C1 * R1 + C1 * R3 + C2 * R3 + C2 * R4 + C3 * R4) + m * C3 * R3 + l * (C1 * R2 + C2 * R2)) * c_;
+  a2 = (m * (C1 * C3 * R1 * R3 - C2 * C3 * R3 * R4 + C1 * C3 * R3 * R3 + C2 * C3 * R3 * R3) + l * m * (C1 * C3 * R2 * R3 + C2 * C3 * R2 * R3) - m * m * (C1 * C3 * R3 * R3 + C2 * C3 * R3 * R3)
+        + l * (C1 * C2 * R2 * R4 + C1 * C2 * R1 * R2 + C1 * C3 * R2 * R4 + C2 * C3 * R2 * R4) + (C1 * C2 * R1 * R4 + C1 * C3 * R1 * R4 + C1 * C2 * R3 * R4 + C1 * C2 * R1 * R3 + C1 * C3 * R3 * R4 + C2 * C3 * R3 * R4)) * c_ * c_;
+  a3 = (l * m * P * (R1 * R2 * R3 + R2 * R3 * R4) - m * m * P * (R1 * R3 * R3 + R3 * R3 * R4) + m * P * (R3 * R3 * R4 + R1 * R3 * R3 - R1 * R3 * R4) + l * P * R1 * R2 * R4 + P * R1 * R3 * R4) * c_ * c_ * c_;
+  z2 = w2' + w3';
+  z1 = w1' + w2';
+  z0 = w0' + w1';
+  w3 = (x - a2 * z2 - a1 * (z2 + z1) - (z2 + z1 + z0)) / (1 + a1 + a2 + a3);
+  w2 = w3 + z2;
+  w1 = w2 + z1;
+  w0 = w1 + z0;
+  return b1 * w1 + b2 * w2 + b3 * w3;
+}
+
+def speaker(x, mic) = svf(svf(svf(x, 90hz, 1.25).high, 3300hz, 0.7 * 3 ^ mic).low, 4800hz, 0.9).low;
+
+const HALF = [-0.000164, 0.000781, -0.002142, 0.004695, -0.009026, 0.015905, -0.026410, 0.042274, -0.066923, 0.109065, -0.200783, 0.632728];
+def between_(x, k: c) = HALF[min(k, 23 - k)] * x + (if k < 23 then between_(x', k + 1) else 0);
+def twice(F, x) = 0.5 * delay(F(delay(x, 12, max = 16)), 11, max = 16) + 0.5 * between_(F(between_(x, 0)), 0);
+def eased(x) {
+  up = min(up' + 1, 2);
+  y  = if up' < 1 then audio(x) else y' + (1 - exp(-tau * 20 / sr)) * (x - y');
+  return y;
+}
+
+graph amp(x) {
+  param channel = clean | edge | drive "Channel";
+  param gain    = 0db  [-24db..24db]  "Gain" : gain;
+  param bass    = 0.5  [0..1]         "Bass";
+  param mid     = 0.6  [0..1]         "Middle";
+  param treble  = 0.6  [0..1]         "Treble";
+  param diode   = 0    [0..1]         "Diodes";
+  param mic     = 0.7  [0..1]         "Mic On Cone";
+  param cab     = on                  "Speaker";
+  param master  = -6db [-60db..12db]  "Master" : gain;
+
+  which = match channel { clean => 0, edge => 1, drive => 2 };
+  one   = eased(if which < 0.5 then 1 else 0);
+  two   = eased(if which > 0.5 && which < 1.5 then 1 else 0);
+  three = eased(if which > 1.5 then 1 else 0);
+  boxed = eased(if cab then 1 else 0);
+  drv   = hpf(x, if which < 0.5 then 25hz else if which < 1.5 then 60hz else 160hz) * eased(gain);
+  fed   = lerp(drv, diodes(4 * drv, distortion = 0.5, filter = 0.3), eased(diode));
+
+  def front(x) {
+    hot = hot_tube(x, drive = 0.5);
+    return 3.75 * one * first_tube(x, drive = 0.5) + 6.4 * two * hot + 3 * three * output_tubes(hot, drive = 9, wet_level = 1, dry_level = 0);
+  }
+  def back(x) = output_tubes(x, drive = 1, wet_level = 1, dry_level = 0);
+
+  toned = tone_stack(twice(front, fed), stack_of { bass = eased(bass), mid = eased(mid), treble = eased(treble) });
+  amped = twice(back, toned) * (1.05 * one + 0.49 * two + 0.315 * three);
+  sent  = lerp(hpf(0.5 * amped, 20hz), speaker(amped, mic), boxed) * eased(master);
+  out   = sent;
+  meter heat = abs(fed).peak [0..2] as "Heat";
+  tap sent, abs(fed).peak, which, gain.db, bass, mid, treble, mic, diode, if cab then 1 else 0 -> cabinet;
+}
+
+a = amp(in);
+out = a;
+
+viz cabinet 512x256 (heard, heat, which, gain, bass, mid, treble, mic, diode, cab) {
+  state glow  = 0;
+  state clock = 0;
+  state lap   = 0;
+  clock = clock + 1 / fps;
+  loud  = smooth(sat((db(max(max(i < n) abs(heard[i]), 0.00001)) + 48) / 48), 8ms, 160ms);
+  glow  = smooth(sat(heat[0] * 1.6), 60ms, 400ms);
+  lap   = turns(lap + 2.5hz / fps);
+  push  = 3.2 * loud * cab[0] * sin(tau * lap);
+  k     = which[0];
+  lamp  = if k > 1.5 then #ff5030 else if k > 0.5 then #ff9838 else #ffc870;
+  hide  = if k > 1.5 then #2a2422 else if k > 0.5 then #6a4a28 else #a88a5a;
+  cloth = if k > 1.5 then #3a3430 else if k > 0.5 then #7a5a34 else #6a5238;
+
+  for y in 0..H { for x in 0..W {
+    out_ = max(max(26 - x, x - 344), max(14 - y, y - 240));
+    room = add(mix(#141018, #050406, y / H), lamp * (0.22 * loud * exp(-max(out_, 0) / 60)));
+    weave = 0.8 + 0.2 * ((x + y) % 3) / 2 + 0.12 * ((x - y + 600) % 4) / 3;
+    dx = x - 185;
+    dy = (y - 152) * 1.02;
+    r  = sqrt(dx * dx + dy * dy);
+    pulse = r + push * sat(1 - r / 74) * 6;
+    cone = if r < 78 then (if r > 71 then mix(#241c18, #6a5a4a, 0.5 + 0.5 * sin(r * 1.8 - push)) else if pulse < 23 then mix(#8a7a68, #3a2e26, sat(pulse / 23 + 0.1 * dx / 23)) else mix(#4a3c30, #1c1512, sat(pulse / 74 + 0.18 * dy / 74)) * (0.92 + 0.08 * sin(pulse * 0.9))) else cloth * 0.42;
+    seen = add(mix(cone, cloth * weave, 0.34), lamp * (0.28 * cab[0] * loud * exp(-r / 60)));
+    chrome = mix(#d8d0c0, #7a7268, sat((y - 24) / 34));
+    px(x, y, if out_ > 0 then room else if out_ > -7 then hide * (0.75 + 0.25 * hash(x + 512 * y)) else if y < 62 then chrome else if y < 74 then #14100e else seen * (0.45 + 0.55 * cab[0]));
+  } }
+
+  for m in 0..5 {
+    v  = if m == 0 then sat((gain[0] + 24) / 48) else if m == 1 then bass[0] else if m == 2 then mid[0] else if m == 3 then treble[0] else diode[0];
+    cx = 60 + 54 * m;
+    a  = (-0.75 + 1.5 * v) * pi;
+    for y0 in 0..25 { for x0 in 0..25 {
+      x = x0 - 12;
+      y = y0 - 12;
+      r = sqrt(x * x + y * y);
+      on_ = abs(x * cos(a) + y * sin(a)) < 1.3 && x * sin(a) - y * cos(a) > 2;
+      if r < 12 { px(cx + x, 41 + y, if on_ then #fff8e8 else mix(#343034, #0c0a0c, sat((r + 0.6 * y) / 13))); }
+    } }
+  }
+  text(45, 64, "GAIN"); text(99, 64, "BASS"); text(157, 64, "MID"); text(199, 64, "TREBLE"); text(253, 64, "DIODES");
+  for y0 in 0..13 { for x0 in 0..13 {
+    r = sqrt((x0 - 6) ^ 2 + (y0 - 6) ^ 2);
+    if r < 6 { px(318 + x0, 35 + y0, mix(#ffffff, lamp, sat(r / 4)) * (0.75 + 0.25 * loud)); }
+  } }
+
+  tubes = if k > 1.5 then 4 else 3;
+  for m in 0..tubes {
+    cx = 384 + 34 * m;
+    big = if m > 0 then 1 else 0;
+    for y in 0..70 + 24 * big { for x0 in 0..27 {
+      x  = x0 - 13;
+      wd = (if big > 0 then 12 else 9) * (if y < 12 then sqrt(sat(1 - ((12 - y) / 12) ^ 2)) else 1);
+      yy = 150 - 70 - 24 * big + y;
+      if abs(x) < wd {
+        fil = exp(-(x * x) / 7) * ramp(14, 26, y) * (1 - ramp(60 + 24 * big, 68 + 24 * big, y));
+        plate = if abs(x) < 6 && y > 20 && y < 56 + 20 * big then 0.6 else 0;
+        glass = mix(#2a3038, #90a0b0, sat(abs(x) / wd) ^ 6);
+        px(cx + x, yy, add(add(mix(glass, #3a3c40, plate), #ff7020 * (fil * (0.45 + 0.75 * glow))), if abs(x - 5) < 1 && y > 10 then #405060 else #000000));
+      }
+    } }
+    rect(cx - 13 .. cx + 13, 150 .. 158, #181418);
+    rect(cx - 13 .. cx + 13, 150 .. 151, #585058);
+  }
+  rect(366 .. 506, 158 .. 162, #a09890);
+
+  X0 = 370;
+  Y0 = 214;
+  rect(X0 - 4 .. X0 + 134, Y0 - 38 .. Y0 + 36, #0a0a0c);
+  rect(X0 .. X0 + 130, Y0 .. Y0 + 1, #26282c);
+  half = floor(n / 2);
+  rises = min(i < half) (if i > 0 && heard[max(i - 1, 0)] <= 0 && heard[i] > 0 then i else half);
+  from  = if rises < half then rises else 0;
+  for x in 0..130 {
+    a = clamp(heard[from + floor(x / 130 * half)] * 34, -34, 32);
+    b = clamp(heard[min(from + floor((x + 1) / 130 * half), n - 1)] * 34, -34, 32);
+    vline(X0 + x, Y0 - max(a, b) - 1 .. Y0 - min(a, b) + 1, lamp);
+  }
+  mx = 185 + 62 * (1 - mic[0]);
+  if cab[0] > 0.5 { for y in 0..H - 170 { for x0 in 0..19 {
+    x = x0 - 9;
+    w_ = if y < 30 then 9 * sqrt(sat(1 - ((y - 14) / 16) ^ 4)) else 6;
+    if abs(x) < w_ { px(mx + x, 172 + y, if y < 28 then mix(#c8ccd4, #4c5058, sat(abs(x + 2) / 9 + 0.35 * ((x0 + y) % 3) / 2)) else mix(#3c3e44, #101114, abs(x) / 6)); }
+  } } }
+}

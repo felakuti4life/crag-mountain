@@ -1,0 +1,9 @@
+meta { rate = 48000; channels = 1; }
+use fretted from "plucked";
+use "electric-guitar" as guitar;
+use amp from "amp";
+event note_on:  fretted queue 8 midi note_on;
+event note_off: fretted queue 8 midi note_off;
+g   = guitar(note_on = note_on, note_off = note_off);
+a   = amp(g);
+out = a;

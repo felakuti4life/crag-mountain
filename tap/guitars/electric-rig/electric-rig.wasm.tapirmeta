@@ -1,0 +1,809 @@
+{
+  "schema_version": 1,
+  "sample_rate": 48000,
+  "channels": 1,
+  "parameters": [
+    {
+      "name": "g.play.pluck",
+      "type": "bool",
+      "default": 0,
+      "int_index": 0,
+      "label": "Pluck"
+    },
+    {
+      "name": "g.play.note",
+      "type": "float",
+      "min": 3.800000e+01,
+      "max": 8.400000e+01,
+      "default": 5.200000e+01,
+      "float_index": 0,
+      "label": "Note",
+      "subtype": "int"
+    },
+    {
+      "name": "g.play.dynamic",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 6.000000e-01,
+      "float_index": 1,
+      "label": "Dynamic"
+    },
+    {
+      "name": "g.play.legato",
+      "type": "enum",
+      "values": ["pick_all", "hammer", "glide"],
+      "default": 0,
+      "int_index": 1,
+      "label": "Legato"
+    },
+    {
+      "name": "g.play.spread",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 8.000000e+01,
+      "default": 9.000000e+00,
+      "float_index": 2,
+      "label": "Strum ms"
+    },
+    {
+      "name": "g.play.strokes",
+      "type": "enum",
+      "values": ["down", "up", "alternate"],
+      "default": 0,
+      "int_index": 2,
+      "label": "Strokes"
+    },
+    {
+      "name": "g.play.bend",
+      "type": "float",
+      "min": -1.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 3,
+      "midi": {"type": "bend", "channel": 0},
+      "label": "Bend"
+    },
+    {
+      "name": "g.play.range",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.200000e+01,
+      "default": 2.000000e+00,
+      "float_index": 4,
+      "label": "Bend Range"
+    },
+    {
+      "name": "g.play.arm",
+      "type": "float",
+      "min": -1.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 5,
+      "label": "Arm"
+    },
+    {
+      "name": "g.play.vibrato",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 6,
+      "midi": {"type": "cc", "number": 1, "channel": 0},
+      "label": "Vibrato"
+    },
+    {
+      "name": "g.play.rate",
+      "type": "float",
+      "min": 3.000000e+00,
+      "max": 8.000000e+00,
+      "default": 5.300000e+00,
+      "float_index": 7,
+      "label": "Vibrato Hz"
+    },
+    {
+      "name": "g.play.delay",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 2.000000e+00,
+      "default": 1.500000e-01,
+      "float_index": 8,
+      "label": "Vibrato After"
+    },
+    {
+      "name": "g.play.ring",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 9,
+      "midi": {"type": "cc", "number": 64, "channel": 0},
+      "label": "Let Ring"
+    },
+    {
+      "name": "g.play.place",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.400000e+01,
+      "default": 5.000000e+00,
+      "float_index": 10,
+      "label": "Position"
+    },
+    {
+      "name": "g.play.string",
+      "type": "enum",
+      "values": ["any", "high_e", "b", "g", "d", "a", "low_e", "by_channel"],
+      "default": 0,
+      "int_index": 3,
+      "label": "String"
+    },
+    {
+      "name": "g.play.slide",
+      "type": "float",
+      "min": 2.000000e+00,
+      "max": 1.000000e+02,
+      "default": 1.600000e+01,
+      "float_index": 11,
+      "label": "Slide ms A Fret"
+    },
+    {
+      "name": "g.play.life",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.000000e-01,
+      "float_index": 12,
+      "label": "Unsteadiness"
+    },
+    {
+      "name": "g.hand.with",
+      "type": "enum",
+      "values": ["pick", "thin_pick", "nail", "flesh", "thumb"],
+      "default": 0,
+      "int_index": 4,
+      "label": "With"
+    },
+    {
+      "name": "g.hand.at",
+      "type": "float",
+      "min": 1.000000e-02,
+      "max": 3.500000e-01,
+      "default": 8.800000e-02,
+      "float_index": 13,
+      "label": "At m"
+    },
+    {
+      "name": "g.hand.force",
+      "type": "float",
+      "min": 5.000000e-01,
+      "max": 1.400000e+01,
+      "default": 5.000000e+00,
+      "float_index": 14,
+      "label": "Force N"
+    },
+    {
+      "name": "g.hand.hard",
+      "type": "float",
+      "min": 2.000000e-01,
+      "max": 5.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 15,
+      "label": "Hardness"
+    },
+    {
+      "name": "g.hand.sharp",
+      "type": "float",
+      "min": 2.000000e-01,
+      "max": 4.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 16,
+      "label": "Edge"
+    },
+    {
+      "name": "g.hand.angle",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 9.000000e+01,
+      "default": 3.600000e+01,
+      "float_index": 17,
+      "label": "Angle"
+    },
+    {
+      "name": "g.hand.mute",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 8.000000e+01,
+      "default": 8.000000e+00,
+      "float_index": 18,
+      "label": "Mutes ms"
+    },
+    {
+      "name": "g.hand.hold",
+      "type": "float",
+      "min": 1.000000e+00,
+      "max": 4.000000e+01,
+      "default": 7.000000e+00,
+      "float_index": 19,
+      "label": "Pulls ms"
+    },
+    {
+      "name": "g.hand.palm",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 20,
+      "label": "Palm"
+    },
+    {
+      "name": "g.hand.dead",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 21,
+      "label": "Dead"
+    },
+    {
+      "name": "g.hand.harmonic",
+      "type": "enum",
+      "values": ["none", "twelfth", "seventh", "fifth", "fourth", "pinch"],
+      "default": 0,
+      "int_index": 5,
+      "label": "Harmonic"
+    },
+    {
+      "name": "g.hand.noise",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 2.000000e+00,
+      "default": 5.000000e-01,
+      "float_index": 22,
+      "label": "Pick Noise"
+    },
+    {
+      "name": "g.make.tuning",
+      "type": "enum",
+      "values": ["standard", "drop_d", "dadgad", "open_g", "open_d", "half_down"],
+      "default": 0,
+      "int_index": 6,
+      "label": "Tuning"
+    },
+    {
+      "name": "g.make.capo",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 9.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 23,
+      "label": "Capo",
+      "subtype": "int"
+    },
+    {
+      "name": "g.make.old",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 24,
+      "label": "Old Strings"
+    },
+    {
+      "name": "g.make.action",
+      "type": "float",
+      "min": 3.000000e-01,
+      "max": 6.000000e+00,
+      "default": 1.800000e+00,
+      "float_index": 25,
+      "label": "Action mm"
+    },
+    {
+      "name": "g.make.open",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 2.000000e-01,
+      "float_index": 26,
+      "label": "Open Strings"
+    },
+    {
+      "name": "g.make.land",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 4.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 27,
+      "label": "Hammers"
+    },
+    {
+      "name": "g.make.squeak",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 1.500000e-01,
+      "float_index": 28,
+      "label": "Squeak"
+    },
+    {
+      "name": "g.coil.select",
+      "type": "enum",
+      "values": ["bridge", "bridge_middle", "middle", "middle_neck", "neck"],
+      "default": 0,
+      "int_index": 7,
+      "label": "Selector"
+    },
+    {
+      "name": "g.coil.kind",
+      "type": "enum",
+      "values": ["single", "humbucker"],
+      "default": 0,
+      "int_index": 8,
+      "label": "Kind"
+    },
+    {
+      "name": "g.coil.height",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.000000e-01,
+      "float_index": 29,
+      "label": "Height"
+    },
+    {
+      "name": "g.coil.hum",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 30,
+      "label": "Hum"
+    },
+    {
+      "name": "g.coil.tone",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 31,
+      "label": "Tone"
+    },
+    {
+      "name": "g.coil.volume",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 32,
+      "label": "Volume"
+    },
+    {
+      "name": "g.coil.cable",
+      "type": "float",
+      "min": 3.000000e-01,
+      "max": 1.500000e+01,
+      "default": 3.600000e+00,
+      "float_index": 33,
+      "label": "Cable m"
+    },
+    {
+      "name": "g.level",
+      "type": "float",
+      "min": -6.000000e+01,
+      "max": 2.400000e+01,
+      "default": 0.000000e+00,
+      "unit": "dB",
+      "float_index": 34,
+      "label": "Level",
+      "subtype": "gain"
+    },
+    {
+      "name": "a.channel",
+      "type": "enum",
+      "values": ["clean", "edge", "drive"],
+      "default": 0,
+      "int_index": 9,
+      "label": "Channel"
+    },
+    {
+      "name": "a.gain",
+      "type": "float",
+      "min": -2.400000e+01,
+      "max": 2.400000e+01,
+      "default": 0.000000e+00,
+      "unit": "dB",
+      "float_index": 35,
+      "label": "Gain",
+      "subtype": "gain"
+    },
+    {
+      "name": "a.bass",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.000000e-01,
+      "float_index": 36,
+      "label": "Bass"
+    },
+    {
+      "name": "a.mid",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 6.000000e-01,
+      "float_index": 37,
+      "label": "Middle"
+    },
+    {
+      "name": "a.treble",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 6.000000e-01,
+      "float_index": 38,
+      "label": "Treble"
+    },
+    {
+      "name": "a.diode",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 39,
+      "label": "Diodes"
+    },
+    {
+      "name": "a.mic",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 7.000000e-01,
+      "float_index": 40,
+      "label": "Mic On Cone"
+    },
+    {
+      "name": "a.cab",
+      "type": "bool",
+      "default": 1,
+      "int_index": 10,
+      "label": "Speaker"
+    },
+    {
+      "name": "a.master",
+      "type": "float",
+      "min": -6.000000e+01,
+      "max": 1.200000e+01,
+      "default": -6.000000e+00,
+      "unit": "dB",
+      "float_index": 41,
+      "label": "Master",
+      "subtype": "gain"
+    },
+    {
+      "name": "a.diodes.distortion",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 7.000000e-01,
+      "float_index": 42
+    },
+    {
+      "name": "a.diodes.filter",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.000000e-01,
+      "float_index": 43
+    },
+    {
+      "name": "a.first_tube_2.drive",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.500000e-01,
+      "float_index": 44
+    },
+    {
+      "name": "a.hot_2.drive",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 6.500000e-01,
+      "float_index": 45
+    },
+    {
+      "name": "a.output_tubes_2.drive",
+      "type": "float",
+      "min": 5.000000e-01,
+      "max": 2.000000e+01,
+      "default": 3.000000e+00,
+      "float_index": 46
+    },
+    {
+      "name": "a.output_tubes_2.wet_level",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 47
+    },
+    {
+      "name": "a.output_tubes_2.dry_level",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 48
+    },
+    {
+      "name": "a.first_tube.drive",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 5.500000e-01,
+      "float_index": 49
+    },
+    {
+      "name": "a.hot.drive",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 6.500000e-01,
+      "float_index": 50
+    },
+    {
+      "name": "a.output_tubes.drive",
+      "type": "float",
+      "min": 5.000000e-01,
+      "max": 2.000000e+01,
+      "default": 3.000000e+00,
+      "float_index": 51
+    },
+    {
+      "name": "a.output_tubes.wet_level",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 52
+    },
+    {
+      "name": "a.output_tubes.dry_level",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 53
+    },
+    {
+      "name": "a.output_tubes_4.drive",
+      "type": "float",
+      "min": 5.000000e-01,
+      "max": 2.000000e+01,
+      "default": 3.000000e+00,
+      "float_index": 54
+    },
+    {
+      "name": "a.output_tubes_4.wet_level",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 55
+    },
+    {
+      "name": "a.output_tubes_4.dry_level",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 56
+    },
+    {
+      "name": "a.output_tubes_3.drive",
+      "type": "float",
+      "min": 5.000000e-01,
+      "max": 2.000000e+01,
+      "default": 3.000000e+00,
+      "float_index": 57
+    },
+    {
+      "name": "a.output_tubes_3.wet_level",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 1.000000e+00,
+      "float_index": 58
+    },
+    {
+      "name": "a.output_tubes_3.dry_level",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "default": 0.000000e+00,
+      "float_index": 59
+    }
+  ],
+  "samplers": [],
+  "inlined_samplers": [],
+  "texture_samplers": ["font"],
+  "events": [
+    {
+      "name": "note_on",
+      "type": "struct",
+      "subtype": "fretted",
+      "int_index": 0,
+      "struct_type": "fretted",
+      "struct_payload_bytes": 12,
+      "struct_fields": [
+        {"name": "pitch", "type": "f32", "offset": 0},
+        {"name": "velocity", "type": "f32", "offset": 4},
+        {"name": "channel", "type": "f32", "offset": 8}
+      ],
+      "queue": 8,
+      "midi": {"type": "note_on", "channel": 0}
+    },
+    {
+      "name": "note_off",
+      "type": "struct",
+      "subtype": "fretted",
+      "int_index": 1,
+      "struct_type": "fretted",
+      "struct_payload_bytes": 12,
+      "struct_fields": [
+        {"name": "pitch", "type": "f32", "offset": 0},
+        {"name": "velocity", "type": "f32", "offset": 4},
+        {"name": "channel", "type": "f32", "offset": 8}
+      ],
+      "queue": 8,
+      "midi": {"type": "note_off", "channel": 0}
+    }
+  ],
+  "meters": [
+    {
+      "name": "g.force",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+01,
+      "float_index": 0,
+      "label": "Pick N"
+    },
+    {
+      "name": "g.volts",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 1,
+      "label": "Volts"
+    },
+    {
+      "name": "g.fret",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 2.000000e+01,
+      "float_index": 2,
+      "label": "Hand At"
+    },
+    {
+      "name": "a.heat",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 2.000000e+00,
+      "float_index": 3,
+      "label": "Heat"
+    },
+    {
+      "name": "Output",
+      "type": "float",
+      "min": 0.000000e+00,
+      "max": 1.000000e+00,
+      "float_index": 4
+    }
+  ],
+  "param_outputs": [
+    {
+      "name": "__tap.arg.a.output_tubes_4.drive",
+      "type": "float",
+      "out_index": 0
+    },
+    {
+      "name": "__tap.arg.a.output_tubes_4.wet_level",
+      "type": "float",
+      "out_index": 1
+    },
+    {
+      "name": "__tap.arg.a.output_tubes_4.dry_level",
+      "type": "float",
+      "out_index": 2
+    },
+    {
+      "name": "__tap.arg.a.first_tube_2.drive",
+      "type": "float",
+      "out_index": 3
+    },
+    {
+      "name": "__tap.arg.a.diodes.distortion",
+      "type": "float",
+      "out_index": 4
+    },
+    {
+      "name": "__tap.arg.a.diodes.filter",
+      "type": "float",
+      "out_index": 5
+    },
+    {
+      "name": "__tap.arg.a.hot_2.drive",
+      "type": "float",
+      "out_index": 6
+    },
+    {
+      "name": "__tap.arg.a.output_tubes_2.drive",
+      "type": "float",
+      "out_index": 7
+    },
+    {
+      "name": "__tap.arg.a.output_tubes_2.wet_level",
+      "type": "float",
+      "out_index": 8
+    },
+    {
+      "name": "__tap.arg.a.output_tubes_2.dry_level",
+      "type": "float",
+      "out_index": 9
+    },
+    {
+      "name": "__tap.arg.a.first_tube.drive",
+      "type": "float",
+      "out_index": 10
+    },
+    {
+      "name": "__tap.arg.a.hot.drive",
+      "type": "float",
+      "out_index": 11
+    },
+    {
+      "name": "__tap.arg.a.output_tubes.drive",
+      "type": "float",
+      "out_index": 12
+    },
+    {
+      "name": "__tap.arg.a.output_tubes.wet_level",
+      "type": "float",
+      "out_index": 13
+    },
+    {
+      "name": "__tap.arg.a.output_tubes.dry_level",
+      "type": "float",
+      "out_index": 14
+    },
+    {
+      "name": "__tap.arg.a.output_tubes_3.drive",
+      "type": "float",
+      "out_index": 15
+    },
+    {
+      "name": "__tap.arg.a.output_tubes_3.wet_level",
+      "type": "float",
+      "out_index": 16
+    },
+    {
+      "name": "__tap.arg.a.output_tubes_3.dry_level",
+      "type": "float",
+      "out_index": 17
+    }
+  ],
+  "groups": [
+    {"name": "g.play", "label": "Player"},
+    {"name": "g.hand", "label": "Right Hand"},
+    {"name": "g.make", "label": "Guitar"},
+    {"name": "g.coil", "label": "Pickups"}
+  ],
+  "visualizers": [
+    {"name": "tap_electric_rig_cabinet", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 5120},
+    {"name": "tap_electric_rig_frets", "width": 512, "height": 256, "audio_capture": "multi_pcm", "audio_buf_elems": 9216}
+  ],
+  "has_visualizer": true,
+  "has_audio_output": true,
+  "viz_width": 1024,
+  "viz_height": 512,
+  "compiled_with": "19d3167"
+}

@@ -3,7 +3,7 @@
   "block_size": 512,
   "sample_rate": 48000,
   "channels":    1,
-  "compiled_with": "2a456e1",
+  "compiled_with": "19d3167",
   "adaa": {
     "mode": "first-order",
     "tanh_count": 0,
@@ -313,7 +313,7 @@
       "id": 23,
       "op": "tapir.channel_join",
       "name": "",
-      "file": "/tmp/tmpn19b199s/work/71-to-mono-equal-power.wrapper.mlir",
+      "file": "/tmp/tmpqrveeo5x/work/71-to-mono-equal-power.wrapper.mlir",
       "line": 8,
       "col": 14,
       "graph_stack": [],

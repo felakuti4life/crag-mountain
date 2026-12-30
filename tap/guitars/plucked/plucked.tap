@@ -1,0 +1,680 @@
+meta { rate = 48000; channels = 2; visualizer = "frets"; }
+
+use begins, allpass from "../strings/struck";
+use note_hz from "../strings/bow";
+use ears, sat, ramp, turns, speck, add from "../wind/wind";
+
+struct fretted { pitch: float; velocity: float; channel: float; }
+struct touch   { fired: bool; pitch: float; velocity: float; channel: float; order: float; at: float; }
+
+layout six: [6] { a, b, c, d, e, f };
+def each(F) = six { a = F(0), b = F(1), c = F(2), d = F(3), e = F(4), f = F(5) };
+def all(x) = x.a + x.b + x.c + x.d + x.e + x.f;
+def least(x) = min(min(min(x.a, x.b), min(x.c, x.d)), min(x.e, x.f));
+def most(x)  = max(max(max(x.a, x.b), max(x.c, x.d)), max(x.e, x.f));
+
+layout seats: [68] { c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21, c22, c23,
+                     c24, c25, c26, c27, c28, c29, c30, c31, c32, c33, c34, c35, c36, c37, c38, c39, c40, c41, c42, c43, c44, c45, c46, c47,
+                     c48, c49, c50, c51, c52, c53, c54, c55, c56, c57, c58, c59, c60, c61, c62, c63, c64, c65, c66, c67 };
+def filled(F) = seats {
+  c0 = F(0, 0), c1 = F(0, 1), c2 = F(0, 2), c3 = F(0, 3), c4 = F(0, 4), c5 = F(0, 5), c6 = F(1, 0), c7 = F(1, 1), c8 = F(1, 2), c9 = F(1, 3), c10 = F(1, 4), c11 = F(1, 5),
+  c12 = F(2, 0), c13 = F(2, 1), c14 = F(2, 2), c15 = F(2, 3), c16 = F(2, 4), c17 = F(2, 5), c18 = F(3, 0), c19 = F(3, 1), c20 = F(3, 2), c21 = F(3, 3), c22 = F(3, 4), c23 = F(3, 5),
+  c24 = F(4, 0), c25 = F(4, 1), c26 = F(4, 2), c27 = F(4, 3), c28 = F(4, 4), c29 = F(4, 5), c30 = F(5, 0), c31 = F(5, 1), c32 = F(5, 2), c33 = F(5, 3), c34 = F(5, 4), c35 = F(5, 5),
+  c36 = F(6, 0), c37 = F(6, 1), c38 = F(6, 2), c39 = F(6, 3), c40 = F(6, 4), c41 = F(6, 5), c42 = F(7, 0), c43 = F(7, 1), c44 = F(7, 2), c45 = F(7, 3), c46 = F(7, 4), c47 = F(7, 5),
+  c48 = F(8, 0), c49 = F(8, 1), c50 = F(8, 2), c51 = F(8, 3), c52 = F(8, 4), c53 = F(8, 5), c54 = F(9, 0), c55 = F(9, 1), c56 = F(9, 2), c57 = F(9, 3), c58 = F(9, 4), c59 = F(9, 5),
+  c60 = F(10, 0), c61 = F(10, 1), c62 = F(10, 2), c63 = F(10, 3), c64 = F(10, 4), c65 = F(10, 5), c66 = F(11, 0), c67 = F(11, 1) };
+
+const KEY   = 0;
+const HELD  = 1;
+const ORDER = 2;
+const AT    = 3;
+const VEL   = 4;
+const PLUCK = 5;
+const LAND  = 6;
+const UNDER = 7;
+const LEFT  = 8;
+const HOW   = 9;
+const DEEP  = 10;
+const PLACE = 66;
+const USED  = 67;
+
+def pressed(e, down, note, loud, was) {
+  edge = begun(down);
+  last = max(max(max(was[12], was[13]), max(was[14], was[15])), max(was[16], was[17]));
+  hers = !e.fired && edge > 0;
+  return touch { fired = e.fired || hers, pitch = if hers then note else e.pitch, velocity = if hers then loud else e.velocity, channel = if hers then -1 else e.channel,
+                 order = if hers then last + (if was[USED] > 0.5 then 0.5 else 0) else e.order, at = if hers then 0 else e.at };
+}
+def begun(down) {
+  y = if down then 1 else 0;
+  return if y > y' then 1 else 0;
+}
+
+struct reach { home: float; string: float; joins: float; bare: float; pedal: float; }
+
+def lone(n, r: struct, was) {
+  own(q) = if abs(5 - n.channel - q) < 0.5 && abs(n.pitch - was[6 * KEY + q]) < 0.01 && was[6 * HELD + q] > 0.5 then 1 else 0;
+  return if r.string > 6.5 && most(each(own)) > 0 then n.channel else 99;
+}
+def theirs(lone_, k: c) = lone_ > 50 || abs(5 - lone_ - k) < 0.5;
+
+def seated(i: c, ON, OFF, OPEN, r: struct, last, was) {
+  n       = ON(i);
+  real    = n.fired && n.velocity > 0;
+  want    = if r.string > 6.5 then n.channel + 1 else r.string;
+  is(f, k) = was[6 * f + k];
+  stopped(k: c) = max(j < 8) (if OFF(j).fired && abs(OFF(j).pitch - is(KEY, k)) < 0.01 && OFF(j).order > is(ORDER, k) && OFF(j).order < n.order && (r.string < 6.5 || abs(5 - OFF(j).channel - k) < 0.5) then 1 else 0);
+  still(k: c) = if stopped(k) > 0 then (if r.pedal > 0.5 then min(is(HELD, k), 0.3) else 0) else is(HELD, k);
+  down    = each(still);
+  crowd(k) = if down[k] < 0.2 then 0 else if down[k] < 0.5 then 60 else if down[k] > (if r.joins > 0.5 then 1.03 else 1.05) && abs(n.pitch - is(KEY, k)) < 2.5 then (if r.joins > 0.5 then 4 else 10) else 400;
+  over    = sum(j < 8) (if ON(j).fired && ON(j).velocity > 0 && ON(j).pitch > n.pitch + 0.01 then 1 else 0);
+  below   = sum(j < 8) (if ON(j).fired && ON(j).velocity > 0 && ON(j).pitch < n.pitch - 0.01 then 1 else 0);
+  when(k) = if down[k] > 0.5 then is(ORDER, k) else 0;
+  fresh   = most(each(when));
+  place   = if was[USED] > 0.5 then was[PLACE] else max(r.home - 1, 1);
+  def cost(k: c) {
+    fret  = n.pitch - OPEN(k);
+    way   = abs(n.pitch - is(KEY, k));
+    joint = r.joins > 0.5 && down[k] > 1.03 && (is(ORDER, k) >= fresh || want > 0.5) && way > 0.5 && way < (if r.joins > 1.5 then 24 else 7.5);
+    away  = max(place - fret, 0) + max(fret - place - 3, 0);
+    hand  = if fret < 0.5 then r.bare else 1.5 * away + 0.3 * abs(fret - place - 1.5) + 0.3 * max(fret - 12, 0) + 0.2 * abs(fret - r.home);
+    return (if fret < -0.3 || fret > last + 0.3 then 10000 else 0) + (if k > 5 - over || k < below then 300 else 0)
+           + hand + (if was[USED] > 0.5 then 0.5 * max(abs(was[USED] - 1 - k) - 1, 0) else 0)
+           + (if way < 0.01 && down[k] > 0.2 then -300 else (if joint then -150 else crowd(k)))
+           + (if want > 0.5 && abs(6 - want - k) > 0.5 then 1000 else 0) - 0.0137 * k;
+  }
+  costs   = each(cost);
+  best    = least(costs);
+  joined  = r.joins > 0.5 && best < -90 && best > -200;
+  picked(k: c) = if costs[k] <= best then k else 0;
+  chosen  = most(each(picked));
+  opened(k: c) = if costs[k] <= best then n.pitch - OPEN(k) else 0;
+  landed  = most(each(opened));
+  moved   = if landed > 0.5 then clamp(place + 0.1 * (landed - 1.5 - place), max(landed - 3, 1), max(landed, 1)) else place;
+
+  new(k: c)   = down[k] > 0.5 && down[k] < 1.1;
+  fits(k: c, j: c) = is(KEY, j) - OPEN(k) > -0.3 && is(KEY, j) - OPEN(k) < last + 0.3;
+  def takes(k: c, way: c) = if k < 0 || k > 5 || k - way < 0 || k - way > 5 then 0 else (if fits(k, k - way) && (down[k] < 0.5 || (new(k) && takes(k + way, way) > 0)) then 1 else 0);
+  higher(k: c) = takes(k, 1);
+  lower(k: c)  = takes(k, -1);
+  climbs  = each(higher);
+  sinks   = each(lower);
+  def pushed(k: c, way: c, ROOM) = if k + way < 0 || k + way > 5 then false else costs[k] <= best && !joined && new(k) && abs(n.pitch - is(KEY, k)) > 0.01 && (is(KEY, k) - n.pitch) * way > 0 && ROOM[clamp(k + way, 0, 5)] > 0;
+  def shoved(k: c, way: c, ROOM) = if k - way < 0 || k - way > 5 then 0 else (if pushed(k - way, way, ROOM) || (down[k - way] > 0.5 && shoved(k - way, way, ROOM) > 0) then 1 else 0);
+  rises(k: c) = shoved(k, 1, climbs);
+  falls(k: c) = shoved(k, -1, sinks);
+  up_     = each(rises);
+  down_   = each(falls);
+  def next(f: c, k: c) {
+    ours  = real && best < 9000;
+    mine  = ours && costs[k] <= best;
+    fresh_ = if f == KEY then n.pitch else if f == HELD then 1 else if f == ORDER then n.order else if f == AT then n.at else if f == VEL then n.velocity
+             else if f == PLUCK then is(PLUCK, k) + (if joined then 0 else 1) else if f == LAND then is(LAND, k) + (if joined then 1 else 0)
+             else if f == UNDER then (if joined then is(KEY, k) else 0) else if f == DEEP then (if joined then is(UNDER, k) else 0) else if f == HOW then (if joined then r.joins else 0) else is(f, k);
+    def slid(j: c) = if f == PLUCK then is(PLUCK, k) + 1 else if f == HELD then down[j] else if f == LAND || f == LEFT then is(f, k) else if f == AT then n.at else if f == UNDER || f == DEEP || f == HOW then 0 else is(f, j);
+    stays = if f == HELD then down[k] else is(f, k);
+    lasts = if mine then fresh_ else if ours && up_[k] > 0 then slid(max(k - 1, 0)) else if ours && down_[k] > 0 then slid(min(k + 1, 5)) else stays;
+    return if f < 11 then lasts else (if real && best < 9000 then (if k < 1 then moved else chosen + 1) else was[66 + k]);
+  }
+  then_   = filled(next);
+  return if i < 7 then seated(i + 1, ON, OFF, OPEN, r, last, then_) else then_;
+}
+
+def let_go(i: c, OFF, r: struct, was) {
+  n = OFF(i);
+  is(f, k) = was[6 * f + k];
+  one = lone(n, r, was);
+  same(k: c) = n.fired && theirs(one, k);
+  ends(k: c) = if same(k) && abs(n.pitch - is(KEY, k)) < 0.01 && n.order > is(ORDER, k) && is(HELD, k) > 0.5 then (if is(UNDER, k) > 0.5 then 2 else 1) else 0;
+  end_  = each(ends);
+  lost(k: c) = if same(k) && end_[k] < 0.5 then (if abs(n.pitch - is(UNDER, k)) < 0.01 then 2 else if abs(n.pitch - is(DEEP, k)) < 0.01 then 1 else 0) else 0;
+  lost_ = each(lost);
+  hold  = if r.pedal > 0.5 then 0.3 else 0;
+  def next(f: c, k: c) {
+    back  = end_[k] > 1.5;
+    stops = end_[k] > 0.5 && end_[k] < 1.5;
+    lifts = r.pedal < 0.5 && is(HELD, k) > 0.2 && is(HELD, k) < 0.5;
+    return if f == 11 then was[66 + k] else if f == KEY then (if back then is(UNDER, k) else is(KEY, k))
+           else if f == HELD then (if stops then hold else if is(HELD, k) < 0.5 then min(is(HELD, k), hold) else if i == 7 then min(is(HELD, k) + bs / sr, 60) else is(HELD, k))
+           else if f == ORDER then (if back then n.order else is(ORDER, k))
+           else if f == AT then (if back then n.at else is(AT, k))
+           else if f == LAND then is(LAND, k) + (if back then 1 else 0)
+           else if f == UNDER then (if back || lost_[k] > 1.5 then is(DEEP, k) else is(UNDER, k))
+           else if f == DEEP then (if back || lost_[k] > 0.5 then 0 else is(DEEP, k))
+           else if f == LEFT then (if stops then n.at else if lifts then 0 else is(LEFT, k))
+           else is(f, k);
+  }
+  then_ = filled(next);
+  return if i < 7 then let_go(i + 1, OFF, r, then_) else then_;
+}
+
+def curls(x, a, n: c) = if n < 1 then x else curls(allpass(x, a), a, n - 1);
+def curl_turn(f, a, n: c) {
+  w = tau * f / sr;
+  return n * (1 - 2 * atan2(a * sin(w), 1 + a * cos(w)) / w);
+}
+def curl_of(b, lap, n: c) {
+  d  = max(b * lap ^ 3 / (79 * max(n, 1)), 0.000001);
+  u0 = max((1.5 * d) ^ (1 / 3), 0.5) + 0.05;
+  u1 = u0 - (u0 ^ 3 / 1.5 - u0 / 6 - d) / (2 * u0 * u0 - 1 / 6);
+  u2 = u1 - (u1 ^ 3 / 1.5 - u1 / 6 - d) / (2 * u1 * u1 - 1 / 6);
+  u3 = u2 - (u2 ^ 3 / 1.5 - u2 / 6 - d) / (2 * u2 * u2 - 1 / 6);
+  q  = max(u3 - 0.5, 0);
+  return -q / (1 + q);
+}
+
+def end_soft(x, keep, dull, corner) = keep * lerp(x, onepole(x, corner), dull);
+def soft_turn(f, dull, corner) {
+  b = exp(-tau * corner / sr);
+  w = tau * f / sr;
+  d = 1 - 2 * b * cos(w) + b * b;
+  return atan2(dull * (1 - b) * b * sin(w) / d, 1 - dull + dull * (1 - b) * (1 - b * cos(w)) / d) / w;
+}
+
+def between(x, n) {
+  i = floor(n);
+  f = n - i;
+  return -f * (f - 1) * (f - 2) / 6 * delay(x, i - 1, max = 2048) + (f + 1) * (f - 1) * (f - 2) / 2 * delay(x, i, max = 2048)
+         - (f + 1) * f * (f - 2) / 2 * delay(x, i + 1, max = 2048) + (f + 1) * f * (f - 1) / 6 * delay(x, i + 2, max = 2048);
+}
+
+struct tip    { stiff: float; rub: float; soft: float; slips: float; rough: float; mutes: float; lands: float; wide: float; tick: float; scrape: float; }
+struct stroke { at: float; force: float; angle: float; hold: float; rest: float; quick: float; spread: float; way: float; palm: float; dead: float; node: float; heavy: float; }
+struct left   { capo: float; bend: float; arm: float; vibrato: float; rate: float; late: float; slide: float; land: float; squeak: float; pedal: float; open: float; life: float; }
+
+const PINCH = 9;
+const PRESS = 0.15;
+const ARM   = [0.8, 1, 0.9, 1.5, 1, 0.5];
+
+layout strung: [8] { v, h, one, two, three, four, push, scuff };
+
+def far_side(up, frets_, lap, was, share, near, near0, touch, m, keep, dull, curl, curls_: c, corner) {
+  far  = lerp(delay(up, max(was - near0, 1), max = 2048, interp = linear), between(up, max(lap - near, 1)), share);
+  held = far - 0.25 * touch * (2 * far - delay(up, max(floor(lap - near - m + 0.5), 0), max = 2048) - delay(up, max(floor(lap - near + m + 0.5), 0), max = 2048));
+  return -end_soft(curls(held + frets_, curl, curls_), keep, dull, corner);
+}
+
+def kept(x, when) {
+  up = min(up' + 1, 2);
+  y  = if when > 0 || up' < 1 then audio(x) else y';
+  return y;
+}
+def changed(x) {
+  up = min(up' + 1, 2);
+  return if up' > 0 && abs(x - x') > 0.001 then 1 else 0;
+}
+def luck(n, k: c) = 2 * frac(sin(n * 12.9898 + k * 78.233) * 43758.5453) - 1;
+
+def one_string(k: c, bridge, seat, wait, room, much, few, t: struct, p: struct, h: struct, scale: c, OPEN, Z, B, LOST, HISS, last: c, action, corner, curls_: c, stretch: c, wears: c, LISTEN) {
+  is(f: c) = seat[6 * f + k];
+  open  = OPEN(k) + h.capo;
+  key   = is(KEY);
+  count = is(PLUCK);
+  held  = if is(HELD) > 0.5 then 1 else 0;
+  kept_ = if is(HELD) > 0.2 then 1 else 0;
+  at_   = is(AT);
+  lead  = if changed(is(LAND)) > 0 then min(p.rest + p.hold, 0.8 * max(lands' + lead' + (at_ - at_') / sr, 0)) else lead';
+  lag   = if changed(is(LAND)) > 0 then max(lead - p.hold, 0) else if changed(count) > 0 then wait / sr + max(room - p.hold, 0) else lag';
+  loose = if kept_ > 0 || changed(count) > 0 then -lag else min(loose' + bs / sr, 9);
+  from  = if changed(key) > 0 then (if slid' > 0 then stop' else key') else from';
+  lands = if changed(is(LAND)) > 0 then -lead else min(lands' + bs / sr, 9);
+  shift_s = max(h.slide * abs(key - from), 0.001);
+  slid  = if is(HOW) > 1.5 && lands < shift_s then 1 else 0;
+  stop  = if key < 1 || loose > 0.15 then open else (if slid > 0 then from + floor((key - from) * max(lands, 0) / shift_s + 0.5) else key);
+  steps = steps' + (if changed(stop) > 0 && changed(count) < 1 && changed(is(LAND)) < 1 then 1 else 0);
+
+  go    = begins(count, is(AT) + wait);
+  land  = begins(is(LAND), is(AT) + lead * sr);
+  shift = begins(steps, 0);
+  drops = drops' + (if kept_ < kept_' || (kept_ < 1 && changed(count) > 0) then 1 else 0);
+  ends  = begins(drops, is(LEFT) + lag * sr);
+  slack = if kept_ > 0 then 0 else if ends > 0 || count < 0.5 then audio(1) else if begins(count, 0) > 0 then 0 else slack';
+  turn_ = max(max(go, land), shift);
+
+  hz    = note_hz(stop);
+  hz0   = note_hz(OPEN(k));
+  worn  = (hz0 / hz) ^ wears;
+  top   = corner / sqrt(worn);
+  open_ = sr / hz0;
+  whole = sr / hz;
+  bare  = if abs(stop - open) < 0.3 then 1 else 0;
+  a     = curl_of(B[k] * (hz / hz0) ^ 2, whole, curls_);
+  curl  = kept(a, turn_);
+  lap1  = kept(whole - soft_turn(hz, HISS(k), top) - (if curls_ > 0 then curl_turn(hz, a, curls_) else 0), turn_);
+  turned = kept(whole, turn_);
+  up_   = min(up_' + 1, 2);
+  lap0  = if up_' < 1 then lap1 else (if turn_ > 0 then loop' else lap0');
+  near0 = if up_' < 1 then near else (if turn_ > 0 then near' else near0');
+  age   = if turn_ > 0 then 0 else min(age' + 1 / sr, 30);
+  apart = if up_' < 1 then audio(30) else since';
+  since = if go > 0 then 0 else min(apart + 1 / sr, 30);
+  share = min(age / 0.003, 1);
+
+  j(n: c) = luck(count + 0.37 * k, n) * h.life;
+  aged  = if changed(count) > 0 || changed(is(LAND)) > 0 then 0 else min(aged' + bs / sr, 30);
+  sway  = if aged < h.late * (1 + 0.5 * j(8)) then 0 else sway' + h.rate * (1 + 0.15 * h.life * luck(floor(sway') + count, 7)) * bs / sr;
+  deep  = clamp((aged - h.late) / 0.3, 0, 1);
+  cents = h.arm * ARM[k] + (if key > 0 && loose < 0.15 then h.bend else 0) + (if bare > 0 || held < 0.5 then 0 else few * h.vibrato * deep * (0.5 - 0.5 * cos(tau * sway))) + 3 * j(9);
+  bent  = 1 - onepole(audio(1 - 2 ^ (-cents / 1200)), 30hz);
+
+  press = 12 * p.palm * p.palm + 90 * p.dead;
+  rests = if loose < 0.15 && count > 0.5 then 90 else (if h.pedal > 0.5 then 0 else 40 * (1 - h.open));
+  damp  = (1 - onepole(lerp(audio(1 - exp(-press / hz)), 1 - exp(-(press + rests) / hz), slack), 60hz)) * (1 - onepole((if mutes' > 0 then audio(1 - exp(-t.wide / hz)) else 0), 80hz));
+  node  = if p.node > 1.5 && since < room + (if p.node > 8.5 then 0.022 else 0.062) then 1 else 0;
+  touch = onepole(max(audio(max(0.9 * min(1.5 * p.palm, 1), max(0.8 * p.dead, if loose < 0.15 && count > 0.5 then 0.5 * slack else 0))), node), 80hz);
+  m     = if p.node > 8.5 then floor(1.1 * near + 1.5) else (if p.node > 1.5 then floor(turned / max(p.node, 1) + 0.5) else floor(6.5 * (0.5 + 0.5 * p.palm) * sqrt(82 / hz0) + 0.5));
+
+  most_ = floor(0.8 * whole);
+  near  = if go > 0 || up_' < 1 then audio(clamp(floor(p.at * exp(0.3 * j(1)) / scale * open_ + 0.5), 3, most_)) else if turn_ > 0 then min(near', most_) else near';
+  part  = clamp(p.at / scale * open_ / whole, 0.02, 0.8);
+  firm  = 2 * Z[k] * hz / (part * (1 - part));
+  hard  = much * (Z[k] / Z[3]) ^ p.heavy * p.force * is(VEL) ^ 1.2 * exp(0.3 * j(2));
+  aside = hard / firm;
+  pull  = kept(hard / t.stiff + (if aside > 0.005 then 0.005 + 0.003 * tanh((aside - 0.005) / 0.003) else aside), go);
+  ang   = kept((p.angle + 15 * j(3)) * pi / 180, go);
+  whole_ = kept(max(min(room + 0.25 * p.hold * j(4), 0.8 * apart), 0.002), go);
+  stays = kept(clamp(0.25 * apart, 0.002, whole_ * (1 - 0.3 * abs(j(6)))), go);
+  hold  = min(p.hold, 0.6 * stays + 0.4 * max(stays - p.rest, 0));
+  rest  = max(stays - hold, 0);
+  slips = kept(t.slips * clamp(0.6 / max(is(VEL), 0.05), 0.3, 3) ^ p.quick * exp(0.5 * j(5)), go);
+  left_ = if go > 0 then whole_ + slips else max(left_' - 1 / sr, 0);
+  into  = max(stays + slips - left_, 0);
+  leans = clamp((into - rest) / hold, 0, 1);
+  on_   = if left_ > 0 && left_ <= stays + slips then 1 else 0;
+  first = min(into / t.lands, 1);
+  lays  = PRESS * min(rest / 0.004, 1) * first * first * (3 - 2 * first);
+  mutes = if left_ > 0 && rest > 0.0002 then 2 * Z[k] * t.mutes * exp(0.8 * j(10)) * first * (1 - leans) else 0;
+  lit   = if on_ > on_' then audio(1) else lit' * exp(-1 / (0.0015 * sr));
+  flick = if on_ < on_' then audio(1) else flick' * exp(-1 / (0.007 * sr));
+  drag  = clamp(1 - left_ / 0.012, 0, 1) ^ 1.4 * min(0.01 / (stays + slips), 1) ^ 2;
+  scuff = hard * (t.tick * ((if t.lands < 0.001 then 0.02 else 0.09) * exp(0.6 * j(12)) * lit + 0.75 * flick) + (if k < 3 then t.scrape else 0) * on_ * drag);
+  clings = clamp(left_ / slips, 0, 1);
+  grip  = clings * (2 - clings);
+
+  pat   = if land > 0 then audio(1) else (if pat' > 0 && pat' < 72 then pat' + 1 else 0);
+  thud  = if pat > 0 then (0.5 - 0.5 * cos(tau * pat / 72)) else 0;
+  falls = if key < from then 0 else 1;
+  size  = h.land * (0.25 + is(VEL)) * (if is(HOW) > 1.5 then 0 else 1);
+  lift  = if loose > 0 && loose < 0.05 && bare < 1 then slack * max(luck(count + 0.37 * k, 11), 0) * 0.35 else 0;
+  hiss  = onepole((max(if lands < 0 then 0 else slid, lift) * h.squeak * (if k < 3 then 1 else 0.2)), 60hz) * onepole(noise(70 + k), 3khz);
+
+  give  = 0.5 / Z[k];
+  loop  = lap1 - turned * (1 - bent * (1 - stretch * warm'));
+  over_ = max(floor(0.5 * (last * open_ - near)), 1);
+  back_ = between(bounce, max(loop - near - 2 * over_, 3));
+  comev = far_side(upv, back_, loop, lap0, share, near, near0, touch, m, (1 - LOST(k) * worn) * damp, HISS(k), curl, curls_, top) + falls * size * thud + hiss;
+  dips  = comev + delay(upv, 2 * over_, max = 1024);
+  sunk  = 0.9995 * sunk' + (dips + bounce) / sr;
+  under = 0.9995 * sunk' + dips / sr + action;
+  bounce = if near + 2 * over_ < min(lap1, loop) - 6 && under < 0 && dips < 0 then -0.85 * dips * min(-under / 0.00005, 1) else 0;
+  homev = comev + bounce;
+  homeh = far_side(uph, 0, 1.0004 * loop, 1.0004 * lap0, share, near, near0, touch, m, (1 - LOST(k) * worn) * damp, HISS(k), curl, curls_, top) + (0.4 + 0.4 * (1 - falls)) * size * thud;
+  backv = lerp(delay(bridge.v - av, near0, max = 1024), delay(bridge.v - av, near, max = 1024), share);
+  backh = lerp(delay(bridge.h - ah, near0, max = 1024), delay(bridge.h - ah, near, max = 1024), share);
+
+  cv    = cos(ang);
+  ch    = sin(ang);
+  free  = cv * (backv + homev) + ch * (backh + homeh);
+  skew  = cv * (backh + homeh) - ch * (backv + homev);
+  y     = 0.9999 * y' + went' / sr;
+  firms = if rest > 0.0002 then leans else 1;
+  stiff = t.stiff * (0.25 + 0.75 * firms);
+  drags = t.rub * firms;
+  asks  = stiff * (pull * (lays + (1 - lays) * leans) - y - free / sr) - drags * free;
+  hit   = if mutes > 0 then max((asks - mutes * free) / (1 + (stiff / sr + drags + mutes) * give), -mutes * free / (1 + mutes * give)) else grip * max(asks, 0) / (1 + (stiff / sr + drags) * give);
+  rubs  = onepole(hit * (1 + t.rough * noise(90 + k) * (if leans >= 1 then 1 else 0.2)), t.soft);
+  side  = -(grip * drags + mutes) * skew / (1 + (drags + mutes) * give);
+  went  = free + rubs * give;
+  fv    = (cv * rubs - ch * side) * give;
+  fh    = (ch * rubs + cv * side) * give;
+  av    = homev + fv;
+  ah    = homeh + fh;
+  upv   = backv + fv;
+  uph   = backh + fh;
+  warm  = warm' + (1 - exp(-tau * 20 / sr)) * (av * av + ah * ah - warm');
+  def coil(n: c) = LISTEN(n, k, near, av, ah, bridge.v - av, bridge.h - ah, homev, homeh, upv, uph);
+  return strung { v = 2 * Z[k] * av, h = 2 * Z[k] * ah, one = coil(0), two = coil(1), three = coil(2), four = coil(3), push = rubs, scuff = scuff };
+}
+
+struct sound { v: float; h: float; one: float; two: float; three: float; four: float; push: float; scuff: float; strings: float; }
+
+layout pair: [2] { v, h };
+
+def six_strings(seat, t: struct, p: struct, h: struct, scale: c, OPEN, Z, B, LOST, HISS, last: c, action, CORNER, CURLS, STRETCH, wears: c, GIVES, LISTEN) {
+  fresh(k) = changed(seat[6 * PLUCK + k]);
+  downs(k) = if seat[6 * HELD + k] > 0.5 then 1 else 0;
+  few    = 1 / (1 + 0.5 * max(all(each(downs)) - 1, 0));
+  any    = most(each(fresh));
+  calm   = if any > 0 then 0 else min(calm' + bs / sr, 9);
+  opens  = if any > 0 && (calm' > 0.035 || strums' < 1) then 1 else 0;
+  sooner(k) = if fresh(k) > 0 then -seat[6 * AT + k] else -100000;
+  since  = if opens > 0 then most(each(sooner)) / sr else since' + bs / sr;
+  strums = strums' + opens;
+  grouped(k: c) = if fresh(k) > 0 then 1 else (if opens > 0 then 0 else mine[k]');
+  mine   = each(grouped);
+  upward = if p.way > 1.5 then (if frac(strums / 2) < 0.25 then 1 else 0) else p.way;
+  rank(k: c) = sum(j < 6) mine[j] * (if upward > 0.5 then (if j > k then 1 else 0) else (if j < k then 1 else 0));
+  many   = all(mine);
+  due(k: c)  = rank(k) * (1.2 - 0.07 * rank(k)) * p.spread;
+  full       = p.rest + p.hold;
+  def room(k: c) {
+    now_ = if many < 3.5 || p.spread < 0.002 then full else min(full, if rank(k) < 0.5 then (if upward > 0.5 then 0.013 else 0.008) else max(p.spread * (if upward > 0.5 then 1 else 1.35), 0.003));
+    y    = if fresh(k) > 0 then now_ else y';
+    return y;
+  }
+  def wait(k: c) {
+    ahead = (max(due(k) * (1 + 0.3 * h.life * luck(strums + k, 9)) - since - seat[6 * AT + k] / sr, 0) + full - room(k)) * sr;
+    w   = if fresh(k) > 0 then ahead else w';
+    return w;
+  }
+  def much(k: c) = if many < 3.5 then 1 else (if upward > 0.5 then 0.82 * (if rank(k) > 2.5 then 0.5 else 1) else 1) * (if rank(k) < 0.5 || rank(k) > many - 1.5 then 0.8 else 1);
+  bridge = GIVES((force')[0], (force')[1]);
+  one(k: c) = one_string(k, bridge, seat, wait(k), room(k), much(k), few, t, p, h, scale, OPEN, Z, B, LOST, HISS, last, action, CORNER(k), CURLS[k], STRETCH[k], wears, LISTEN);
+  a = one(0); b = one(1); c_ = one(2); d = one(3); e = one(4); f = one(5);
+  heavy  = sum(k < 6) Z[k];
+  force  = pair { v = a.v + b.v + c_.v + d.v + e.v + f.v - heavy * bridge.v, h = a.h + b.h + c_.h + d.h + e.h + f.h - heavy * bridge.h };
+  return sound { v = force.v, h = force.h, one = a.one + b.one + c_.one + d.one + e.one + f.one, two = a.two + b.two + c_.two + d.two + e.two + f.two,
+                 three = a.three + b.three + c_.three + d.three + e.three + f.three, four = a.four + b.four + c_.four + d.four + e.four + f.four, push = a.push + b.push + c_.push + d.push + e.push + f.push, scuff = a.scuff + b.scuff + c_.scuff + d.scuff + e.scuff + f.scuff,
+                 strings = six { a = a.v, b = b.v, c = c_.v, d = d.v, e = e.v, f = f.v } };
+}
+
+def giving(force, hz, q: c, m: c) {
+  r = exp(-pi * hz / (q * sr));
+  v = 2 * r * cos(tau * hz / sr) * v' - r * r * (v')' + (force - force') / (m * sr);
+  return v;
+}
+
+const CROWD = 150;
+def chance(k: c, n: c) = frac(sin(k * 12.9898 + n * 78.233) * 43758.5453);
+def crowd_hz(k: c)     = 760 * (11500 / 760) ^ ((k + 0.8 * chance(k, 5)) / CROWD);
+def tall(TAB, hz: c) {
+  x = clamp(2 * log2(hz / 707), 0, 7.99);
+  return 10 ^ (0.05 * lerp(TAB[floor(x)], TAB[floor(x) + 1], frac(x)));
+}
+def rings(x, hz, q, much, lean) {
+  r = exp(-pi * hz / (q * sr));
+  y = 2 * r * cos(tau * hz / sr) * y' - r * r * (y')' + (1 - r) * (x - (x')');
+  return stereo { l = y * much * (1 + lean), r = y * much * (1 - lean) };
+}
+def box(x, HZ, Q, SINGS, AIRS, NEAR, size, wood, width) {
+  low(k: c)   = rings(x, HZ[k] / size, Q[k] * wood, SINGS[k] * NEAR[min(k, 3)], width * (if k < 3 then 0 else 0.6 * (2 * chance(k, 3) - 1)));
+  crowd(k: c) = rings(x, crowd_hz(k) / size, 55 * wood, tall(AIRS, crowd_hz(k)) * (if chance(k, 11) < 0.5 then 1 else -1), width * (2 * chance(k, 13) - 1));
+  return wood ^ 0.7 * ((sum(k < HZ.len) low(k)) + (sum(k < CROWD) crowd(k)));
+}
+
+def one_of(n, a, b, c_, d, e) = if n < 0.5 then a else if n < 1.5 then b else if n < 2.5 then c_ else if n < 3.5 then d else e;
+def tip_of(n, hard, sharp, rough) = tip {
+  stiff = hard * one_of(n, 1900, 650, 3000, 1100, 800),
+  rub   = one_of(n, 0.4, 0.3, 0.7, 2.5, 4),
+  soft  = min(one_of(n, 7400, 7400, 6200, 3600, 2200) * sharp, 20000),
+  slips = one_of(n, 0.00034, 0.00034, 0.0004, 0.0008, 0.0012) / sharp,
+  rough = rough * one_of(n, 0.03, 0.05, 0.04, 0.02, 0.02),
+  mutes = one_of(n, 1, 0.8, 0.5, 0.55, 0.6),
+  lands = one_of(n, 0.0005, 0.0005, 0.007, 0.01, 0.01),
+  wide  = one_of(n, 25, 20, 60, 60, 60),
+  tick  = rough * one_of(n, 1, 1.2, 0.3, 0.08, 0.06),
+  scrape = rough * one_of(n, 0.4, 0.4, 0.2, 0.05, 0.05)
+};
+def tuned(k: c, n: c) = [40, 38, 38, 38, 38, 39][n] * (if k == 0 then 1 else 0) + [45, 45, 45, 43, 45, 44][n] * (if k == 1 then 1 else 0) + [50, 50, 50, 50, 50, 49][n] * (if k == 2 then 1 else 0)
+                       + [55, 55, 55, 55, 54, 54][n] * (if k == 3 then 1 else 0) + [59, 59, 57, 59, 57, 58][n] * (if k == 4 then 1 else 0) + [64, 64, 62, 62, 62, 63][n] * (if k == 5 then 1 else 0);
+def shown(seat, nut, level, k: c) = 32 * (seat[6 * PLUCK + k] % 64) + (if seat[6 * HELD + k] > 0.2 then clamp(round(seat[k] - nut), 0, 31) else 0) + 0.96 * sat(level);
+
+param every = 0.5  [0.1..3]       "Every s";
+param climb = 5    [0..12]        "Climbs";
+param from  = 45   [40..64]       "From" : int;
+param at    = 0.09 [0.01..0.35]   "Plucked At m";
+param force = 5    [0.5..14]      "Force N";
+param with  = 0    [0..4]         "Pick To Thumb" : int;
+param palm  = 0    [0..1]         "Palm";
+param volume = 0db [-60db..12db]  "Volume" : gain;
+
+const Z_    = [0.728, 0.61, 0.43, 0.29, 0.214, 0.169];
+const B_    = [0.000155, 0.00013, 0.000075, 0.0001, 0.000031, 0.000014];
+const LOST_ = [0.006, 0.0037, 0.0027, 0.0025, 0.0022, 0.0022];
+const HISS_ = [0.65, 0.4, 0.3, 0.045, 0.03, 0.019];
+const CURL_ = [12, 10, 8, 6, 4, 2];
+const TENS_ = [0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004];
+
+clock  = if clock' >= every then 0 else clock' + bs / sr;
+begun_ = min(begun_' + 1, 2);
+strike = if begun_' < 1 || clock < clock' then 1 else 0;
+count_ = count_' + strike;
+key_   = from + climb * (count_ % 6);
+open_(k: c)  = tuned(k, 0);
+ons_(i: c)   = touch { fired = i == 0 && strike > 0, pitch = key_, velocity = 0.7, channel = 0, order = count_, at = 0 };
+offs_(i: c)  = touch { fired = i == 0 && strike > 0, pitch = key_', velocity = 0, channel = 0, order = count_, at = 0 };
+hand_  = reach { home = 5, string = 0, joins = 0, bare = 4, pedal = 0 };
+seat_  = let_go(0, offs_, hand_, seated(0, ons_, offs_, open_, hand_, 20, seat_'));
+gives_(fv, fh) = pair { v = giving(fv, 200, 10, 2), h = giving(fh, 150, 10, 4) };
+hiss_(k: c)  = HISS_[k];
+lost_(k: c)  = LOST_[k];
+corner_(k: c) = 5000;
+none_(n: c, k: c, near, av, ah, bv, bh, hv, hh, uv, uh) = 0;
+bare_ = six_strings(seat_, tip_of(with, 1, 1, 1),
+                    stroke { at = at, force = force, angle = 40, hold = 0.006, rest = 0.014, quick = 1.8, spread = 0.009, way = 0, palm = palm, dead = 0, node = 0, heavy = 0 },
+                    left { capo = 0, bend = 0, arm = 0, vibrato = 0, rate = 5, late = 0.2, slide = 0.016, land = 1, squeak = 0, pedal = 0, open = 0.3, life = 0.5 },
+                    0.648, open_, Z_, B_, lost_, hiss_, 0.2806, 0.002, corner_, CURL_, TENS_, 0, gives_, none_);
+heard_ = 0.05 * hpf(bare_.v, 30hz) * volume;
+out    = ears(heard_, 0);
+wires_ = bare_.strings;
+tap heard_, shown(seat_, 40, wires_.a.peak / 0.6, 0), shown(seat_, 45, wires_.b.peak / 0.6, 1), shown(seat_, 50, wires_.c.peak / 0.6, 2), shown(seat_, 55, wires_.d.peak / 0.6, 3),
+    shown(seat_, 59, wires_.e.peak / 0.6, 4), shown(seat_, 64, wires_.f.peak / 0.6, 5), at, with, 0, 3, 0, 0, 0, 0, 0, 0, 0 -> frets;
+
+meter pull = abs(bare_.v).peak [0..20] as "On The Bridge N";
+
+viz frets 512x256 (heard, a, b, c, d, e, f, at, how, stroke, kind, one, two, coils, capo, node, bend, shake) {
+  state lap     = 0;
+  state clock   = 0;
+  state seen[6] = 0;
+  state went[6] = 0;
+  state owed[6] = 0;
+  state due[6]  = 0;
+  state stop[6] = 0;
+  state loud[6] = 0;
+  state lit[6]  = 0;
+  state last    = 0;
+  state since   = 0;
+  state any_    = 0;
+  state up      = 0;
+
+  clock = clock + 1 / fps;
+  lap   = turns(lap + 1.3hz / fps);
+  since = if any_ > 0 then min(since + 1 / fps, 9) else 9;
+  k     = kind[0];
+  dim   = exp(-1 / (240ms * fps));
+  for q in 0..6 {
+    raw_ = if q == 0 then a[n - 1] else if q == 1 then b[n - 1] else if q == 2 then c[n - 1] else if q == 3 then d[n - 1] else if q == 4 then e[n - 1] else f[n - 1];
+    hit_ = floor(raw_ / 32);
+    raw  = raw_ - 32 * hit_;
+    v    = (raw - floor(raw)) / 0.96;
+    due[q] = due[q] + 1 / fps;
+    if hit_ != went[q] { due[q] = 0; owed[q] = 1; went[q] = hit_; }
+    if owed[q] > 0 && (v > seen[q] + 0.04 || due[q] > 0.12) { last = q; since = 0; any_ = 1; owed[q] = 0; lit[q] = 1; up = stroke[n - 1]; }
+    seen[q] = v;
+    stop[q] = max(floor(raw), capo[0]);
+    loud[q] = max(v, loud[q] * dim);
+    lit[q]  = lit[q] * dim;
+  }
+  all_ = smooth(sat((db(max(max(i < n) abs(heard[i]), 0.00001)) + 50) / 46), 12ms, 180ms);
+
+  XB = 86;
+  XN = 484;
+  CY = 122;
+  LS = XN - XB;
+  solid = if k > 0.5 then 1 else 0;
+  gut   = if k < -0.5 then 1 else 0;
+  hot   = if k > 1.5 then 1 else 0;
+  bare_ = if k > 2.5 then 1 else 0;
+  EDGE  = if solid > 0 then XB + LS * 0.2806 else if gut > 0 then XB + LS * 0.3337 else XB + LS * 0.315;
+  HX    = XB + LS * (if gut > 0 then 0.262 else 0.27);
+  room0 = if bare_ > 0 then #0c1218 else if hot > 0 then #221008 else if solid > 0 then #0c1c2a else if gut > 0 then #1a0c08 else #1c1208;
+  lamp0 = if bare_ > 0 then #5a90b0 else if hot > 0 then #ff7a30 else if solid > 0 then #50b0d8 else if gut > 0 then #f08848 else #f0a850;
+  face0 = if hot > 0 then #d8482c else if solid > 0 then #7cc8c0 else if gut > 0 then #c8783c else #e0a860;
+  edge0 = if hot > 0 then #2a0806 else if solid > 0 then #1c5058 else if gut > 0 then #44180c else #6a3410;
+
+  for y in 0..H {
+    for x in 0..W {
+      dy  = y - CY;
+      ay  = abs(dy);
+      far = sqrt((x - HX) ^ 2 + dy ^ 2);
+      ring_ = (0.5 + 0.5 * sin(far * 0.09 - clock * 8)) ^ 4 * exp(-far / 210) * all_;
+      room  = add(mix(room0, #050507, sat(0.2 + 0.8 * y / H)), lamp0 * (0.35 * ring_ + 0.09 * exp(-far / 170)));
+      u    = (x + 40) / (if solid > 0 then 268 else if gut > 0 then 325 else 292);
+      e_   = abs(2 * u - 1);
+      w0   = sqrt(max(1 - e_ ^ (if solid > 0 then 3.2 else 4), 0)) * lerp(1, if solid > 0 then 0.8 else 0.78, sat(u));
+      c_   = (u - 0.6) / 0.2;
+      half = (if solid > 0 then 104 else if gut > 0 then 114 else 118) * w0 * (1 - 0.26 * exp(-c_ * c_ * 1.6));
+      cut  = if solid > 0 && x > EDGE + 20 && ay < 34 + (x - EDGE - 20) * 0.1 then 1 else 0;
+      ins  = if bare_ > 0 || cut > 0 then -9 else half - ay;
+      grain = 0.5 + 0.5 * sin(dy * 1.3 + 0.9 * sin(x * 0.017) + 0.35 * sin(x * 0.11));
+      nodal = 0.5 + 0.5 * cos(far * 0.075 - 1.2);
+      top_  = mix(edge0, face0, ramp(-3, if solid > 0 then 64 else 40, ins)) * (if solid > 0 then 1.05 - 0.002 * dy else (0.88 + 0.12 * grain) * (1.08 - 0.0022 * dy));
+      live_ = add(top_, lamp0 * ((if solid > 0 then 0.1 else 0.42) * all_ * nodal * exp(-far / 120)));
+      rose  = if solid > 0 then 0 else (if far < 28 then 1 else if far < (if gut > 0 then 46 else 41) && far > 31 then 2 else 0);
+      guard = if solid > 0 && x > XB + 12 && x < EDGE + 18 && dy > -30 && dy < 62 - 0.18 * (x - XB) then 1 else 0;
+      hump  = if gut > 0 then (if x > XB - 16 && x < XB + 5 && ay < 66 then (if ay < 34 then 1 else 2) else 0) else if solid < 1 && abs(x - XB) < 9 && ay < 48 - 0.35 * (x - XB) ^ 2 * 0.3 then 1 else 0;
+      wood_ = if ins < 1.6 then #f0e0b8 * (if solid > 0 then 0.35 else 0.9)
+              else if rose == 1 then mix(#060304, add(#1c0e06, lamp0 * (0.5 * all_)), sat(1 - far / 30))
+              else if rose == 2 then (if gut > 0 then (if far < 33 || far > 44 then #180a06 else if far < 35 || far > 42 then #e8d8a8 else if (floor(abs(x - HX) * 0.5) + floor(ay * 0.5)) % 3 == 0 then #3a7058 else if (floor(abs(x - HX) * 0.5) - floor(ay * 0.5) + 90) % 3 == 0 then #a03828 else #e0c890)
+                                 else if floor(far) % 3 == 0 then #2a1408 else if (floor(abs(x - HX) * 0.33) + floor(ay * 0.33)) % 2 == 0 then #d8c090 else #7a4a20)
+              else if hump > 1.5 then mix(#4a2010, #2a1008, (x - XB + 16) / 21) else if hump > 0 then (if gut > 0 && x < XB - 5 && x > XB - 15 then (if floor(dy + 40) % 10 < 2 then #f0e4c8 else mix(#6a3418, #3a180c, ay / 40)) else mix(#3a2014, #1a0c08, ay / 48))
+              else if guard > 0 then (if hot > 0 then #181414 else #cfc6b0) * (0.9 + 0.1 * grain)
+              else live_;
+          hw    = lerp(28, 20, (x - XB) / LS) + 3 * gut;
+      neck  = if x > EDGE && x < XN + 3 && ay < hw then 1 else 0;
+      under = if x > EDGE && x < XN + 26 && dy > 0 && ay < hw + 5 then 1 else 0;
+      head  = if x >= XN + 3 && ay < hw + 3 then 1 else 0;
+      board = mix(if gut > 0 then #2c2020 else #4a3024, if gut > 0 then #100a0a else #22130e, sat(ay / 28)) * (0.9 + 0.1 * sin(x * 0.7 + dy * 0.4));
+      px(x, y, if neck > 0 then board else if head > 0 then (if gut > 0 && x > XN + 10 && ay > 5 && ay < 14 then #080404 else mix(face0, edge0, 0.65)) else if under > 0 then #2a180e else if ins > 0 then wood_
+               else room * (if bare_ < 1 && half - (ay - 8) > 0 && dy > 0 then 0.55 else 1));
+    }
+  }
+
+  for m in 1..23 {
+    x = XN - LS * (1 - 2 ^ (-m / 12));
+    if x > EDGE + 1 {
+      hw = lerp(28, 20, (x - XB) / LS) + 3 * gut;
+      rect(x - 1 .. x + 1, CY - hw .. CY + hw, #b8b0a0);
+      rect(x - 1 .. x, CY - hw .. CY + hw, #f4ecd8);
+      back = XN - LS * (1 - 2 ^ (-(m - 1) / 12));
+      mid  = (x + back) / 2;
+      dots = if gut > 0 then 0 else if m == 3 || m == 5 || m == 7 || m == 9 || m == 15 || m == 17 || m == 19 then 1 else if m == 12 then 2 else 0;
+      if dots > 0 {
+        for y0_ in 0..7 { for x0_ in 0..7 {
+          y  = y0_ - 3;
+          x_ = x0_ - 3;
+          if x_ * x_ + y * y < 9 {
+            px(mid + x_, CY + y + (if dots > 1 then 10 else 0), #d8ccb4);
+            if dots > 1 { px(mid + x_, CY + y - 10, #d8ccb4); }
+          }
+        } }
+      }
+    }
+  }
+  text(XN - LS * 0.1332 - 3, CY + 32, "3");
+  text(XN - LS * 0.2286 - 3, CY + 32, "5");
+  text(XN - LS * 0.3130 - 3, CY + 32, "7");
+  text(XN - LS * 0.3872 - 3, CY + 32, "9");
+  text(XN - LS * 0.4851 - 6, CY + 34, "12");
+  rect(XN .. XN + 3, CY - 20 .. CY + 20, #f4ecd8);
+  if solid > 0 && bare_ < 1 {
+    for m in 0..3 {
+      mm = if m == 0 then 44 else if m == 1 then 103 else 152;
+      x  = XB + LS * mm / 648;
+      on_ = max(if abs(one[0] - mm) < 12 then 1 else 0, if abs(two[0] - mm) < 12 then 1 else 0);
+      tilt = if m == 0 then 7 else 0;
+      for y0_ in 0..59 {
+        y = y0_ - 29;
+        pale = if on_ > 0 then mix(#f8f4e8, lamp0, 0.35 + 0.5 * all_) else #a8a498;
+        if coils[0] > 0.5 {
+          rect(x - 14 .. x - 1, CY + y .. CY + y + 1, pale);
+          rect(x + 1 .. x + 14, CY + y .. CY + y + 1, pale);
+        } else { rect(x - 6 - tilt * y / 29 .. x + 6 - tilt * y / 29, CY + y .. CY + y + 1, pale); }
+      }
+      for q in 0..6 {
+        y = (q - 2.5) * 9.4;
+        for u0_ in 0..5 { for v0_ in 0..5 {
+          u_ = u0_ - 2;
+          v_ = v0_ - 2;
+          if u_ * u_ + v_ * v_ < 6 { px(x - (if coils[0] > 0.5 then 7 else tilt * y / 29) + u_, CY + y + v_, if on_ > 0 then add(#808890, lamp0 * loud[q]) else #585c60); }
+        } }
+      }
+    }
+    rect(XB - 9 .. XB + 3, CY - 31 .. CY + 31, #c8ccd4);
+    rect(XB - 9 .. XB - 7, CY - 31 .. CY + 31, #f4f8ff);
+  }
+  rect(XB - 1 .. XB + 2, CY - 27 .. CY + 28, #f8f0dc);
+
+  for q in 0..6 {
+    y0  = (q - 2.5) * (9.6 + 0.6 * gut);
+    y1  = (q - 2.5) * (6.4 + 0.6 * gut);
+    held_ = if stop[q] > capo[0] + 0.5 then 1 else 0;
+    sx  = XN - LS * (1 - 2 ^ (-(stop[q]) / 12));
+    p   = clamp(at[0] * LS / 0.648 / max(sx - XB, 1), 0.04, 0.6);
+    amp = (2.4 + 0.3 * (5 - q)) * loud[q] ^ 0.7;
+    way_ = turns(lap * (1 + 0.07 * q) + 0.17 * q);
+    fat = 2.1 - 0.24 * q + 0.5 * gut;
+    tone = if gut > 0 then (if q < 3 then #c8ccd0 else #f8f0dc) else if q < 3 then #d8a860 else #e8ecf0;
+    push = (if q < 3 then -1 else 1) * clamp((bend[0] + (if held_ > 0 then 40 * shake[0] * (0.5 + 0.5 * sin(clock * 24)) else 0)) / 200, -2, 2) * 5 * (if held_ > 0 then 1 else 0.3) * (if stop[q] > 0.5 then 1 else 0);
+    many = if node[0] > 1.5 && node[0] < 8.5 then node[0] else 1;
+    for x in XB - (if solid > 0 then 4 else 2) .. XN + 26 {
+      s  = (x - XB) / LS;
+      t  = (x - XB) / max(sx - XB, 1);
+      yy = CY + lerp(y0, y1, sat(s)) + push * (if t < 1 then t else sat((XN - x) / max(XN - sx, 1)));
+      y_ = if t > 0 && t < 1 then 1 else 0;
+      t_ = turns(t * many);
+      flip = if many > 1 && floor(t * many) % 2 > 0.5 then -1 else 1;
+      p_ = if many > 1 then 0.5 else p;
+      r1 = turns((t_ + 2 * way_) / 2) * 2;
+      r2 = turns((t_ - 2 * way_) / 2) * 2;
+      g1 = if r1 < 1 then (if r1 < p_ then r1 / p_ else (1 - r1) / (1 - p_)) else -(if 2 - r1 < p_ then (2 - r1) / p_ else (r1 - 1) / (1 - p_));
+      g2 = if r2 < 1 then (if r2 < p_ then r2 / p_ else (1 - r2) / (1 - p_)) else -(if 2 - r2 < p_ then (2 - r2) / p_ else (r2 - 1) / (1 - p_));
+      z  = y_ * amp * flip * (g1 + g2) * 0.5;
+      span = y_ * amp * 4 * t_ * (1 - t_) * 0.7;
+      if span > 0.8 && x % 2 == 0 { px(x, yy - span, mix(lamp0, #ffffff, 0.2) * 0.62); px(x, yy + span, mix(lamp0, #ffffff, 0.2) * 0.62); }
+      if span > 1.6 && x % 2 == 1 { px(x, yy - span * 0.5, mix(lamp0, #ffffff, 0.2) * 0.45); px(x, yy + span * 0.5, mix(lamp0, #ffffff, 0.2) * 0.45); }
+      px(x, yy + z + fat / 2 + 1, #1c100c);
+      vline(x, yy + z - fat / 2 .. yy + z + fat / 2 + 1, mix(tone * (if q < 3 && x % 3 == 0 then 0.72 else 0.9), #ffffff, 0.75 * lit[q]));
+    }
+    if held_ > 0 {
+      wire = XN - LS * (1 - 2 ^ (-stop[q] / 12));
+      back = XN - LS * (1 - 2 ^ (-(stop[q] - 1) / 12));
+      mx   = lerp(wire, back, 0.36);
+      my   = CY + lerp(y0, y1, (mx - XB) / LS) + push;
+      for y0_ in 0..13 { for x0_ in 0..13 {
+        y  = y0_ - 6;
+        x_ = x0_ - 6;
+        r_ = sqrt(x_ * x_ + y * y);
+        g_ = sqrt((x_ + 1.4) ^ 2 + (y + 1.6) ^ 2);
+        if r_ < 6 { px(mx + x_, my + y, if r_ > 5 then #1a0e0a else mix(mix(#e8b08c, #ffe0c8, 0.6 * loud[q]), #fff4e8, sat(1 - g_ / 3) * (0.5 + 0.5 * loud[q]))); }
+      } }
+    }
+  }
+  if capo[0] > 0.5 {
+    x = XN - LS * (1 - 2 ^ (-capo[0] / 12)) + 6;
+    rect(x - 4 .. x + 4, CY - 26 .. CY + 26, #101014);
+    rect(x - 4 .. x - 2, CY - 26 .. CY + 26, #606470);
+  }
+
+  px_ = XB + clamp(at[0] / 0.648 * LS, 6, 216);
+  py  = CY + (last - 2.5) * 9.5 + (if up > 0.5 then -1 else 1) * (4 + 20 * sat(since * 7));
+  if how[0] < 1.5 {
+    for y0_ in 0..25 { for x0_ in 0..19 {
+      y = y0_ - 12;
+      x = x0_ - 9;
+      h_ = (y + 12) / 24;
+      w_ = 8.5 * (if up > 0.5 then sqrt(sat(h_ * 1.02)) * (1 - 0.35 * h_ ^ 6) else sqrt(sat((1 - h_) * 1.02)) * (1 - 0.35 * (1 - h_) ^ 6));
+      if abs(x) < w_ { px(px_ + x, py + y + (if up > 0.5 then -8 else 8), mix(if hot > 0 then #20e0c0 else #f04830, #ffffff, 0.35 * sat(1 - abs(x + 3) / 4) + 0.25 * sat(1 - since * 6))); }
+    } }
+  } else if how[0] > 3.5 {
+    for y in 0..py + 8 { for x in 0..24 {
+      d_ = ((x - 12) / 11.5) ^ 2 + (if y < 13 then ((y - 13) / 12) ^ 2 else 0);
+      if d_ < 1 { px(px_ + x - 12 - 0.3 * y, py + 4 - y, mix(#f4bc98, #8a4c3c, sat(d_ * 0.8 + (12 - x) * 0.02))); }
+    } }
+  } else {
+    for y in 0..H - py + 6 { for x in 0..18 {
+      d_ = ((x - 9) / 8.5) ^ 2 + (if y < 10 then ((y - 10) / 9) ^ 2 else 0);
+      if d_ < 1 { px(px_ + x - 9 - 0.25 * y, py + y, if how[0] < 2.5 && y < 9 && abs(x - 9) < 6 then #fff0e4 else mix(#f4bc98, #8a4c3c, sat(d_ * 0.8 + (x - 9) * 0.03))); }
+    } }
+  }
+}
