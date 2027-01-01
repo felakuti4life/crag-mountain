@@ -180,8 +180,8 @@ out param note      = goal [0..127]      "Note";
 out param cents     = err [-1200..1200]  "Cents";
 out param in_tune   = (if isOn && abs(err) < 2 then 1 else 0) [0..1] "In Tune";
 out param voiced    = (if isOn then 1 else 0) [0..1] "Voiced";
-meter lamp_flat  = (if isOn && err < -2 then 1 else 0) [0..1]       "Flat";
-meter lamp_good  = (if isOn && abs(err) <= 2 then 1 else 0) [0..1]  "In Tune";
-meter lamp_sharp = (if isOn && err > 2 then 1 else 0) [0..1]        "Sharp";
+meter lamp_flat  = (if isOn && err < -2 then 1 else 0) [0..1]       as "Flat";
+meter lamp_good  = (if isOn && abs(err) <= 2 then 1 else 0) [0..1]  as "In Tune";
+meter lamp_sharp = (if isOn && err > 2 then 1 else 0) [0..1]        as "Sharp";
 
 tap in, hz, goal, err, if isOn then 1 else 0, which, plain(a4) -> tuner;

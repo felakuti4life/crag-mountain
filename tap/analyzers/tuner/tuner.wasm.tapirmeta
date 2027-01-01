@@ -69,21 +69,24 @@
       "type": "int",
       "min": 0,
       "max": 1,
-      "int_index": 0
+      "int_index": 0,
+      "label": "Flat"
     },
     {
       "name": "lamp_good",
       "type": "int",
       "min": 0,
       "max": 1,
-      "int_index": 1
+      "int_index": 1,
+      "label": "In Tune"
     },
     {
       "name": "lamp_sharp",
       "type": "int",
       "min": 0,
       "max": 1,
-      "int_index": 2
+      "int_index": 2,
+      "label": "Sharp"
     },
     {
       "name": "Output",
@@ -137,5 +140,5 @@
   "has_audio_output": true,
   "viz_width": 512,
   "viz_height": 256,
-  "compiled_with": "19d3167"
+  "compiled_with": "7cd1d26"
 }

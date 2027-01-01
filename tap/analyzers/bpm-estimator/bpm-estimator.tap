@@ -219,7 +219,7 @@ out param bpm        = tempo   [0..200] "BPM";
 out param confidence = certain [0..1]   "Sure";
 out param phase      = place   [0..1]   "Phase";
 out event beat = event(tempo > 0 && place < place' - 0.5, 0);
-meter lamp_beat = (if tempo > 0 && place < 0.2 then 1 else 0) [0..1] "Beat";
-meter lamp_sure = (if certain > 0.6 then 1 else 0) [0..1]            "Sure";
+meter lamp_beat = (if tempo > 0 && place < 0.2 then 1 else 0) [0..1] as "Beat";
+meter lamp_sure = (if certain > 0.6 then 1 else 0) [0..1]            as "Sure";
 
 tap peak, since, tempo, certain, place -> pulse;

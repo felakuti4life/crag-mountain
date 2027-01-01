@@ -246,7 +246,7 @@
   ],
   "has_visualizer": true,
   "has_audio_output": true,
-  "viz_width": 256,
-  "viz_height": 96,
-  "compiled_with": "19d3167"
+  "viz_width": 1024,
+  "viz_height": 512,
+  "compiled_with": "7cd1d26"
 }

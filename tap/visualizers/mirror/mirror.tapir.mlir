@@ -1594,16 +1594,16 @@ module {
     %ps256 = tapir.per_sample (%ps168, %osc199) states () {
     ^bb0(%x0_0: f32, %x0_1: f32):
       %iz217 = arith.constant 0 : index
-      %st218 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n265" slot = 0 lines = 1 : index -> f32
-      %st223 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n268" slot = 0 lines = 1 : index -> f32
-      %st229 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n141" slot = 0 lines = 1 : index -> f32
-      %st232 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n142" slot = 0 lines = 1 : index -> f32
-      %st241 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n275" slot = 0 lines = 1 : index -> f32
-      %st246 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n243" slot = 0 lines = 1 : index -> f32
-      %st249 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n277" slot = 0 lines = 1 : index -> f32
-      %st255 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n241" slot = 0 lines = 1 : index -> f32
+      %st218 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n274" slot = 0 lines = 1 : index -> f32
+      %st223 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n277" slot = 0 lines = 1 : index -> f32
+      %st229 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n150" slot = 0 lines = 1 : index -> f32
+      %st232 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n151" slot = 0 lines = 1 : index -> f32
+      %st241 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n284" slot = 0 lines = 1 : index -> f32
+      %st246 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n252" slot = 0 lines = 1 : index -> f32
+      %st249 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n286" slot = 0 lines = 1 : index -> f32
+      %st255 = tapir.line_load %iz217 group = "tap.tap_mirror.r0.n250" slot = 0 lines = 1 : index -> f32
       %c169 = arith.constant 15840 : i32
-      %dl170 = tapir.ring_read %c169 ring = "tap.tap_mirror.r0.n149" max = 19200 : f32
+      %dl170 = tapir.ring_read %c169 ring = "tap.tap_mirror.r0.n158" max = 19200 : f32
       %v1 = arith.addf %x0_0, %dl170 : f32
       %v194 = arith.mulf %x0_1, %c201 : f32
       %v191 = arith.addf %c193, %v194 : f32
@@ -1643,15 +1643,15 @@ module {
       %v244 = arith.addf %v245, %v250 : f32
       %v243 = arith.mulf %v244, %c254 : f32
       %v242 = arith.subf %v243, %st255 : f32
-      tapir.ring_write %v226 ring = "tap.tap_mirror.r0.n149" max = 19200 : f32
-      tapir.line_store %iz217, %v237 group = "tap.tap_mirror.r0.n265" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz217, %v242 group = "tap.tap_mirror.r0.n268" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz217, %v228 group = "tap.tap_mirror.r0.n141" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz217, %v228 group = "tap.tap_mirror.r0.n142" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz217, %v237 group = "tap.tap_mirror.r0.n275" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz217, %v242 group = "tap.tap_mirror.r0.n243" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz217, %v237 group = "tap.tap_mirror.r0.n277" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz217, %v242 group = "tap.tap_mirror.r0.n241" slot = 0 lines = 1 : index, f32
+      tapir.ring_write %v226 ring = "tap.tap_mirror.r0.n158" max = 19200 : f32
+      tapir.line_store %iz217, %v237 group = "tap.tap_mirror.r0.n274" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz217, %v242 group = "tap.tap_mirror.r0.n277" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz217, %v228 group = "tap.tap_mirror.r0.n150" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz217, %v228 group = "tap.tap_mirror.r0.n151" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz217, %v237 group = "tap.tap_mirror.r0.n284" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz217, %v242 group = "tap.tap_mirror.r0.n252" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz217, %v237 group = "tap.tap_mirror.r0.n286" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz217, %v242 group = "tap.tap_mirror.r0.n250" slot = 0 lines = 1 : index, f32
       tapir.per_sample_yield %v0 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
     %bus257 = tapir.channel_join %ps168, %ps256 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>

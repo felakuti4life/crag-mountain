@@ -235,8 +235,8 @@ out param integrated_lufs = integrated [-120..10] "Integrated";
 out param range_lu        = range      [0..60]    "Range";
 out param peak_dbtp       = max(loudest, 0.000001).db [-120..12] "True Peak";
 out param over_target     = (if integrated > -100 then integrated - target else 0) [-30..30] "Over Target";
-meter lamp_over = (if integrated > target + 0.5 then 1 else 0) [0..1] "Over";
-meter lamp_near = (if abs(integrated - target) <= 0.5 then 1 else 0) [0..1] "On Target";
-meter lamp_peak = (if loudest > 0.8913 then 1 else 0) [0..1] "Peak";      // over -1 dBTP
+meter lamp_over = (if integrated > target + 0.5 then 1 else 0) [0..1] as "Over";
+meter lamp_near = (if abs(integrated - target) <= 0.5 then 1 else 0) [0..1] as "On Target";
+meter lamp_peak = (if loudest > 0.8913 then 1 else 0) [0..1] as "Peak";      // over -1 dBTP
 
 tap in.l, in.r, momentary, short, integrated, range, loudest, target -> loudness;

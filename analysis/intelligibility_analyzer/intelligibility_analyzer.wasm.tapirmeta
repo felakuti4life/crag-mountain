@@ -95,11 +95,11 @@
     }
   ],
   "visualizers": [
-    {"name": "intelligibility_viz", "width": 1024, "height": 512, "audio_capture": "pcm", "audio_buf_elems": 512}
+    {"name": "intelligibility_analyzer_intelligibility_viz", "width": 1024, "height": 512, "audio_capture": "pcm", "audio_buf_elems": 512}
   ],
   "has_visualizer": true,
   "has_audio_output": true,
   "viz_width": 1024,
   "viz_height": 512,
-  "compiled_with": "19d3167"
+  "compiled_with": "7cd1d26"
 }

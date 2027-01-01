@@ -129,8 +129,8 @@ graph wind_harp(u, from) {
     un   = here * (1 + 0.04 * wander(0.6hz, 520 + 3 * k) + of(ROUGH) * wander(7hz, 540 + 3 * k));
     f1   = max(key * pitched(k) * (1 + 0.0006 * of(STRAY) * OFF[k]) * lerp(1, un / 8, of(TAUT)), 0.8);
     s    = string(un, d, f1, of(RINGS) * ring, stuff(LOSS) * of(DAMP), stuff(WEIGHT), hold, k);
-    on   = if count > k then 1 else 0;
-    return sung { ring = on * s.ring, air = on * s.air, moved = on * s.moved, nth = s.nth };
+    used = if count > k then 1 else 0;
+    return sung { ring = used * s.ring, air = used * s.air, moved = used * s.moved, nth = s.nth };
   }
   s0 = one(0);  s1 = one(1);  s2 = one(2);  s3 = one(3);  s4 = one(4);  s5 = one(5);
   rings = s0.ring + s1.ring + s2.ring + s3.ring + s4.ring + s5.ring;

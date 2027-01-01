@@ -71,7 +71,7 @@
       "name": "impulse_angle",
       "type": "float",
       "min": 0.000000e+00,
-      "max": 1.570796e+00,
+      "max": 1.5707963,
       "default": 0.000000e+00,
       "unit": "rad",
       "float_index": 8
@@ -126,5 +126,5 @@
   "has_audio_output": true,
   "viz_width": 1024,
   "viz_height": 512,
-  "compiled_with": "19d3167"
+  "compiled_with": "7cd1d26"
 }

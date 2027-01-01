@@ -13179,7 +13179,7 @@ module {
     %c8306 = arith.constant 1 : i32
     %c8308 = arith.constant 0 : i32
     %v5059 = arith.select %v5060, %c8306, %c8308 : i32
-    tapir.meter_int "lamp_over" %v5059 min = 0 max = 1 : i32
+    tapir.meter_int "lamp_over" %v5059 min = 0 max = 1 label = "Over" : i32
     %v8312 = arith.subf %v5061, %p0 : f32
     %v8311 = math.absf %v8312 : f32
     %c8314 = arith.constant 0.5 : f32
@@ -13187,7 +13187,7 @@ module {
     %c8316 = arith.constant 1 : i32
     %c8318 = arith.constant 0 : i32
     %v8309 = arith.select %v8310, %c8316, %c8318 : i32
-    tapir.meter_int "lamp_near" %v8309 min = 0 max = 1 : i32
+    tapir.meter_int "lamp_near" %v8309 min = 0 max = 1 label = "On Target" : i32
     %ps8328 = tapir.per_sample (%ch2883) states () {
     ^bb0(%x3_0: f32):
       %c8326 = arith.constant 5 : i32
@@ -13874,7 +13874,7 @@ module {
     %c9178 = arith.constant 1 : i32
     %c9180 = arith.constant 0 : i32
     %v8319 = arith.select %v8320, %c9178, %c9180 : i32
-    tapir.meter_int "lamp_peak" %v8319 min = 0 max = 1 : i32
+    tapir.meter_int "lamp_peak" %v8319 min = 0 max = 1 label = "Peak" : i32
     tapir.param_output "momentary_lufs" %v4704 min = -120.0 max = 10.0 : f32
     tapir.param_output "short_lufs" %v4906 min = -120.0 max = 10.0 : f32
     tapir.param_output "integrated_lufs" %v5061 min = -120.0 max = 10.0 : f32

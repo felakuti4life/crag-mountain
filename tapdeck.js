@@ -86,30 +86,88 @@
       return w;
     }
 
-    function addMathImports(env) {
+    // The C functions whose namesakes in Math, if any, answer differently:
+    // Math.round takes halves up, Math.min and Math.max pass on a NaN, and
+    // Math.pow(1, NaN) is NaN.
+    const awayFromZero = (whole, x) => whole + Math.sign(x);
+    const round = (x) => {
+      const whole = Math.trunc(x);
+      return Math.abs(x - whole) >= 0.5 ? awayFromZero(whole, x) : whole;
+    };
+    const roundEven = (x) => {
+      const whole = Math.trunc(x), rest = Math.abs(x - whole);
+      const up = rest > 0.5 || (rest === 0.5 && whole % 2 !== 0);
+      return up ? awayFromZero(whole, x) : whole;
+    };
+    // The same as %, which is several times slower.  The subtraction is exact
+    // because floats are computed with as doubles, which have 29 bits more.
+    const fmodf = (x, y) => {
+      const times = Math.trunc(x / y);
+      if (times === 0) return x;
+      if (!(Math.abs(times) < 2 ** 29)) return x % y;
+      return x - times * y || x * 0;
+    };
+    const isNegative = (x) => x < 0 || Object.is(x, -0);
+    const remainder = (x, y) => {
+      const step = Math.abs(y);
+      let rest = Math.abs(x % (2 * step));
+      if (2 * rest > step) {
+        rest -= step;
+        if (2 * rest >= step) rest -= step;
+      }
+      return isNegative(x) ? -rest : rest;
+    };
+    const pow = (x, y) =>
+      x === 1 || (x === -1 && Math.abs(y) === Infinity) ? 1 : Math.pow(x, y);
+
+    // The error function, which Math lacks: a series near 0 and a continued
+    // fraction for its small difference from 1 elsewhere.
+    const erf = (x) => {
+      if (Math.abs(x) >= 2) return x < 0 ? erfc(-x) - 1 : 1 - erfc(x);
+      let term = x, sum = x;
+      for (let n = 1; Math.abs(term) > 1e-17 * Math.abs(sum); ++n) {
+        term *= (2 * x * x) / (2 * n + 1);
+        sum += term;
+      }
+      return (2 / Math.sqrt(Math.PI)) * Math.exp(-x * x) * sum;
+    };
+    const erfc = (x) => {
+      if (x < 0) return 2 - erfc(-x);
+      if (!(x >= 2)) return 1 - erf(x);
+      let rest = 0;
+      for (let k = 60; k > 0; --k) rest = k / 2 / (x + rest);
+      return Math.exp(-x * x) / Math.sqrt(Math.PI) / (x + rest);
+    };
+
+    // Every function of the C library that compiled graphs import, under its
+    // own name and the one for floats.
+    function mathImports() {
       const sameNameInJs = [
         "sin", "cos", "tan", "asin", "acos", "atan", "atan2",
         "sinh", "cosh", "tanh", "asinh", "acosh", "atanh",
         "exp", "expm1", "log", "log2", "log10", "log1p",
-        "pow", "sqrt", "cbrt", "hypot", "floor", "ceil", "trunc", "round",
+        "sqrt", "cbrt", "hypot", "floor", "ceil", "trunc",
       ];
       const functions = {
-        exp2: Math.pow.bind(Math, 2),
-        fabs: Math.abs.bind(Math),
-        fmin: Math.min.bind(Math),
-        fmax: Math.max.bind(Math),
+        round, remainder, pow, erf, erfc,
+        roundeven: roundEven, rint: roundEven, nearbyint: roundEven,
+        exp2: (x) => Math.pow(2, x),
+        fabs: (x) => Math.abs(x),
+        fmin: (a, b) => (a !== a ? b : b !== b ? a : Math.min(a, b)),
+        fmax: (a, b) => (a !== a ? b : b !== b ? a : Math.max(a, b)),
         fma: (x, y, z) => x * y + z,
-        fmod: (a, b) => a - Math.trunc(a / b) * b,
-        remainder: (a, b) => a - Math.round(a / b) * b,
-        copysign: (mag, sgn) => Math.abs(mag) *
-          (sgn < 0 || (sgn === 0 && (1 / sgn) === -Infinity) ? -1 : 1),
+        fmod: (a, b) => a % b,
+        copysign: (mag, sgn) =>
+          isNegative(sgn) ? -Math.abs(mag) : Math.abs(mag),
       };
       for (const name of sameNameInJs) functions[name] = Math[name].bind(Math);
+      const imports = { tapir_rt_lambert_w: lambertW };
       for (const name of Object.keys(functions)) {
-        env[name]       = functions[name];
-        env[name + "f"] = functions[name];
+        imports[name]       = functions[name];
+        imports[name + "f"] = functions[name];
       }
-      env.tapir_rt_lambert_w = lambertW;
+      imports.fmodf = fmodf;
+      return imports;
     }
 
     function makeImports(heapState, memState, scopeLabel) {
@@ -120,6 +178,7 @@
         return dst;
       };
       const env = {
+        ...mathImports(),
         malloc(size) {
           const bytes = toNumber(size);
           if (!Number.isFinite(bytes) || bytes < 0) {
@@ -144,7 +203,6 @@
         memcpy:  copyWithinMemory,
         memmove: copyWithinMemory,
       };
-      addMathImports(env);
       return { env };
     }
 
@@ -179,7 +237,7 @@
     return {
       MAX_EVENT_STRUCT_BYTES,
       makeHeapState, heapFits, bumpHeap, arenaExhausted,
-      growMemoryTo, reserveArena, makeImports,
+      growMemoryTo, reserveArena, mathImports, makeImports,
       globalAddress, callCount, countVisualizers, findInstability,
     };
   }
@@ -246,7 +304,7 @@
     const {
       MAX_EVENT_STRUCT_BYTES,
       makeHeapState, heapFits, bumpHeap, arenaExhausted,
-      growMemoryTo, reserveArena, makeImports,
+      growMemoryTo, reserveArena, mathImports, makeImports,
       globalAddress, callCount, countVisualizers, findInstability,
     } = runtime;
     const RENDER_QUANTUM_FRAMES = 128;
@@ -630,6 +688,17 @@
   const WORKLET_START_TIMEOUT_MS     = 10000;
   const HEAP_START_WITHOUT_HEAP_BASE = 8 * 1024 * 1024;
 
+  // The metadata lists the samplers as the graph declares them, which need not
+  // be the order of the indices that the module binds them by.
+  function samplerNamesByIndex(exports, count) {
+    const memory = new Uint8Array(exports.memory.buffer);
+    return Array.from({ length: count }, (_, index) => {
+      const start = globalAddress(exports, `tapir_sampler_${index}_name`);
+      const end = memory.indexOf(0, start);
+      return new TextDecoder().decode(memory.subarray(start, end));
+    });
+  }
+
   async function fetchOrThrow(url) {
     const response = await fetch(url);
     if (!response.ok)
@@ -671,7 +740,7 @@
 
       this._numSamplers        = callCount(e, "tapir_num_audio");
       this._bindSamplerByIndex = e.tapir_bind_audio_by_index || null;
-      this._samplerNames       = (meta.samplers || []).slice();
+      this._samplerNames       = samplerNamesByIndex(e, this._numSamplers);
 
       this._isStablePtr           = globalAddress(e, "tapir_is_stable");
       this._unstableCheckIdxPtr   = globalAddress(e, "tapir_unstable_check_idx");
@@ -1123,6 +1192,12 @@
         memoryBytes: memBytes,
         lastError:   h.lastError || null,
       };
+    }
+
+    // What a module needs under "env" besides memory: for hosts with a loader of
+    // their own.
+    static mathImports() {
+      return runtime.mathImports();
     }
 
     static async create(wasmUrl, metaUrl, options) {

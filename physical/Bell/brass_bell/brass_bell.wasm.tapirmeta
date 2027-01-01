@@ -78,8 +78,8 @@
     {
       "name": "azimuth_rad",
       "type": "float",
-      "min": -3.141593e+00,
-      "max": 3.141593e+00,
+      "min": -3.14159274,
+      "max": 3.14159274,
       "default": 0.000000e+00,
       "unit": "rad",
       "float_index": 9
@@ -87,8 +87,8 @@
     {
       "name": "elevation_rad",
       "type": "float",
-      "min": -1.570796e+00,
-      "max": 1.570796e+00,
+      "min": -1.57079632,
+      "max": 1.57079632,
       "default": 0.000000e+00,
       "unit": "rad",
       "float_index": 10
@@ -113,8 +113,8 @@
     {
       "name": "object_yaw",
       "type": "float",
-      "min": -3.141593e+00,
-      "max": 3.141593e+00,
+      "min": -3.14159274,
+      "max": 3.14159274,
       "default": 0.000000e+00,
       "unit": "rad",
       "float_index": 13
@@ -122,8 +122,8 @@
     {
       "name": "object_pitch",
       "type": "float",
-      "min": -3.141593e+00,
-      "max": 3.141593e+00,
+      "min": -3.14159274,
+      "max": 3.14159274,
       "default": 0.000000e+00,
       "unit": "rad",
       "float_index": 14
@@ -131,8 +131,8 @@
     {
       "name": "object_roll",
       "type": "float",
-      "min": -3.141593e+00,
-      "max": 3.141593e+00,
+      "min": -3.14159274,
+      "max": 3.14159274,
       "default": 0.000000e+00,
       "unit": "rad",
       "float_index": 15
@@ -141,7 +141,7 @@
   "samplers": [],
   "inlined_samplers": ["hrir_cipic_pack_L", "hrir_cipic_pack_R"],
   "texture_samplers": [],
-  "expected_duration_secs": 6.666667e+00,
+  "expected_duration_secs": 6.66666667,
   "events": [
     {
       "name": "impulse_at",
@@ -153,7 +153,7 @@
         {"name": "x", "type": "f32", "offset": 0, "min": -1.000000e+00, "max": 1.000000e+00},
         {"name": "y", "type": "f32", "offset": 4, "min": -1.000000e+00, "max": 1.000000e+00},
         {"name": "z", "type": "f32", "offset": 8, "min": -1.000000e+00, "max": 1.000000e+00},
-        {"name": "angle", "type": "f32", "offset": 12, "min": 0.000000e+00, "max": 1.570796e+00},
+        {"name": "angle", "type": "f32", "offset": 12, "min": 0.000000e+00, "max": 1.5707963},
         {"name": "velocity", "type": "f32", "offset": 16, "min": 0.000000e+00, "max": 1.000000e+00}
       ]
     },
@@ -188,5 +188,5 @@
   "has_audio_output": true,
   "viz_width": 1024,
   "viz_height": 512,
-  "compiled_with": "19d3167"
+  "compiled_with": "7cd1d26"
 }

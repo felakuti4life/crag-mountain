@@ -23,7 +23,7 @@
       "name": "phase",
       "type": "float",
       "min": 0.000000e+00,
-      "max": 6.283185e+00,
+      "max": 6.28318531,
       "default": 0.000000e+00,
       "unit": "rad",
       "float_index": 1
@@ -50,5 +50,5 @@
   "has_audio_output": true,
   "viz_width": 512,
   "viz_height": 256,
-  "compiled_with": "19d3167"
+  "compiled_with": "7cd1d26"
 }

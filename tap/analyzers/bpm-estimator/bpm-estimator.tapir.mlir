@@ -10230,13 +10230,13 @@ module {
     %c10227 = arith.constant 1 : i32
     %c10229 = arith.constant 0 : i32
     %v3349 = arith.select %v3350, %c10227, %c10229 : i32
-    tapir.meter_int "lamp_beat" %v3349 min = 0 max = 1 : i32
+    tapir.meter_int "lamp_beat" %v3349 min = 0 max = 1 label = "Beat" : i32
     %c10233 = arith.constant 0.6 : f32
     %v10231 = arith.cmpf ogt, %v3354, %c10233 : f32
     %c10235 = arith.constant 1 : i32
     %c10237 = arith.constant 0 : i32
     %v10230 = arith.select %v10231, %c10235, %c10237 : i32
-    tapir.meter_int "lamp_sure" %v10230 min = 0 max = 1 : i32
+    tapir.meter_int "lamp_sure" %v10230 min = 0 max = 1 label = "Sure" : i32
     tapir.param_output "bpm" %v3352 min = 0.0 max = 200.0 : f32
     tapir.param_output "confidence" %v3354 min = 0.0 max = 1.0 : f32
     tapir.param_output "phase" %v8339 min = 0.0 max = 1.0 : f32

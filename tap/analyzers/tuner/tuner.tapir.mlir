@@ -19138,7 +19138,7 @@ module {
     %c16209 = arith.constant 1 : i32
     %c16211 = arith.constant 0 : i32
     %v3 = arith.select %v4, %c16209, %c16211 : i32
-    tapir.meter_int "lamp_flat" %v3 min = 0 max = 1 : i32
+    tapir.meter_int "lamp_flat" %v3 min = 0 max = 1 label = "Flat" : i32
     %v16215 = math.absf %v15677 : f32
     %c16217 = arith.constant 2.0 : f32
     %v16214 = arith.cmpf ole, %v16215, %c16217 : f32
@@ -19146,14 +19146,14 @@ module {
     %c16219 = arith.constant 1 : i32
     %c16221 = arith.constant 0 : i32
     %v16212 = arith.select %v16213, %c16219, %c16221 : i32
-    tapir.meter_int "lamp_good" %v16212 min = 0 max = 1 : i32
+    tapir.meter_int "lamp_good" %v16212 min = 0 max = 1 label = "In Tune" : i32
     %c16226 = arith.constant 2.0 : f32
     %v16224 = arith.cmpf ogt, %v15677, %c16226 : f32
     %v16223 = arith.andi %v5, %v16224 : i1
     %c16228 = arith.constant 1 : i32
     %c16230 = arith.constant 0 : i32
     %v16222 = arith.select %v16223, %c16228, %c16230 : i32
-    tapir.meter_int "lamp_sharp" %v16222 min = 0 max = 1 : i32
+    tapir.meter_int "lamp_sharp" %v16222 min = 0 max = 1 label = "Sharp" : i32
     tapir.param_output "frequency" %v15679 min = 0.0 max = 2400.0 : f32
     tapir.param_output "note" %v15953 min = 0.0 max = 127.0 : f32
     tapir.param_output "cents" %v15677 min = -1200.0 max = 1200.0 : f32

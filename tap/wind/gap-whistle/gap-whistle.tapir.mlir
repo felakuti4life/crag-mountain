@@ -2669,70 +2669,70 @@ module {
     %c2042 = arith.constant 0.08 : f32
     %c2044 = arith.constant 0.058 : f32
     %c2046 = arith.constant 48000.0 : f32
-    %c2062 = arith.constant 0.6 : f32
-    %c2064 = arith.constant 0.537 : f32
-    %c2080 = arith.constant 0.99886 : f32
-    %nz2082 = tapir.white_noise seed = 17089992 : !tapir.audio<f32, 0, 1>
-    %c2084 = arith.constant 0.0555179 : f32
-    %c2089 = arith.constant 0.99332 : f32
-    %c2092 = arith.constant 0.0750759 : f32
-    %c2097 = arith.constant 0.969 : f32
-    %c2100 = arith.constant 0.153852 : f32
-    %c2105 = arith.constant 0.8665 : f32
-    %c2108 = arith.constant 0.3104856 : f32
-    %c2113 = arith.constant 0.55 : f32
-    %c2116 = arith.constant 0.5329522 : f32
-    %c2121 = arith.constant -0.7616 : f32
-    %c2124 = arith.constant 0.016898 : f32
-    %c2128 = arith.constant 0.5362 : f32
-    %c2130 = arith.constant 1.65 : f32
-    %c2133 = arith.constant 1.0 : f32
-    %c2136 = arith.constant 2.0 : f32
-    %c2138 = arith.constant 0.12 : f32
-    %c2147 = arith.constant 1.0 : f32
-    %c2152 = arith.constant -3.14159265 : f32
-    %v2150 = arith.mulf %p8, %c2152 : f32
-    %c2154 = arith.constant 48000.0 : f32
-    %v2149 = arith.divf %v2150, %c2154 : f32
-    %v2148 = math.exp %v2149 : f32
-    %v2145 = arith.subf %c2147, %v2148 : f32
-    %c2158 = arith.constant 0.3 : f32
-    %c2168 = arith.constant 1.0 : f32
-    %c2173 = arith.constant -1.57079633 : f32
-    %v2171 = arith.mulf %p8, %c2173 : f32
-    %c2175 = arith.constant 48000.0 : f32
-    %v2170 = arith.divf %v2171, %c2175 : f32
-    %v2169 = math.exp %v2170 : f32
-    %v2166 = arith.subf %c2168, %v2169 : f32
-    %c2179 = arith.constant 0.45 : f32
-    %c2183 = arith.constant 2.0 : f32
-    %v2190 = arith.mulf %v66, %v59 : f32
-    %v2194 = arith.mulf %v66, %v66 : f32
-    %v2193 = arith.mulf %v2194, %v59 : f32
-    %c2197 = arith.constant 0.115926 : f32
-    %c2201 = arith.constant 2.0 : f32
-    %ps2203, %ps2204 = tapir.per_sample (%ps1986, %nz2031, %ps1988, %nz2082) states () {
+    %c2063 = arith.constant 0.6 : f32
+    %c2065 = arith.constant 0.537 : f32
+    %c2081 = arith.constant 0.99886 : f32
+    %nz2083 = tapir.white_noise seed = 17089992 : !tapir.audio<f32, 0, 1>
+    %c2085 = arith.constant 0.0555179 : f32
+    %c2090 = arith.constant 0.99332 : f32
+    %c2093 = arith.constant 0.0750759 : f32
+    %c2098 = arith.constant 0.969 : f32
+    %c2101 = arith.constant 0.153852 : f32
+    %c2106 = arith.constant 0.8665 : f32
+    %c2109 = arith.constant 0.3104856 : f32
+    %c2114 = arith.constant 0.55 : f32
+    %c2117 = arith.constant 0.5329522 : f32
+    %c2122 = arith.constant -0.7616 : f32
+    %c2125 = arith.constant 0.016898 : f32
+    %c2129 = arith.constant 0.5362 : f32
+    %c2131 = arith.constant 1.65 : f32
+    %c2134 = arith.constant 1.0 : f32
+    %c2137 = arith.constant 2.0 : f32
+    %c2139 = arith.constant 0.12 : f32
+    %c2148 = arith.constant 1.0 : f32
+    %c2153 = arith.constant -3.14159265 : f32
+    %v2151 = arith.mulf %p8, %c2153 : f32
+    %c2155 = arith.constant 48000.0 : f32
+    %v2150 = arith.divf %v2151, %c2155 : f32
+    %v2149 = math.exp %v2150 : f32
+    %v2146 = arith.subf %c2148, %v2149 : f32
+    %c2159 = arith.constant 0.3 : f32
+    %c2169 = arith.constant 1.0 : f32
+    %c2174 = arith.constant -1.57079633 : f32
+    %v2172 = arith.mulf %p8, %c2174 : f32
+    %c2176 = arith.constant 48000.0 : f32
+    %v2171 = arith.divf %v2172, %c2176 : f32
+    %v2170 = math.exp %v2171 : f32
+    %v2167 = arith.subf %c2169, %v2170 : f32
+    %c2180 = arith.constant 0.45 : f32
+    %c2184 = arith.constant 2.0 : f32
+    %v2191 = arith.mulf %v66, %v59 : f32
+    %v2195 = arith.mulf %v66, %v66 : f32
+    %v2194 = arith.mulf %v2195, %v59 : f32
+    %c2198 = arith.constant 0.115926 : f32
+    %c2202 = arith.constant 2.0 : f32
+    %ps2204, %ps2205 = tapir.per_sample (%ps1986, %nz2031, %ps1988, %nz2083) states () {
     ^bb0(%x2_0: f32, %x2_1: f32, %x2_2: f32, %x2_3: f32):
       %iz86 = arith.constant 0 : index
       %st87 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1503" slot = 0 lines = 1 : index -> f32
       %st2028 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1091" slot = 0 lines = 1 : index -> f32
       %st2032 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1092" slot = 0 lines = 1 : index -> f32
-      %st2078 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1143" slot = 0 lines = 1 : index -> f32
-      %st2087 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1157" slot = 0 lines = 1 : index -> f32
-      %st2095 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1172" slot = 0 lines = 1 : index -> f32
-      %st2103 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1187" slot = 0 lines = 1 : index -> f32
-      %st2111 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1202" slot = 0 lines = 1 : index -> f32
-      %st2119 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1217" slot = 0 lines = 1 : index -> f32
-      %st2125 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1226" slot = 0 lines = 1 : index -> f32
-      %st2139 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1506" slot = 0 lines = 1 : index -> f32
-      %st2143 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1547" slot = 0 lines = 1 : index -> f32
-      %st2156 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1557" slot = 0 lines = 1 : index -> f32
-      %st2164 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1586" slot = 0 lines = 1 : index -> f32
-      %st2177 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1596" slot = 0 lines = 1 : index -> f32
-      %st2184 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1513" slot = 0 lines = 1 : index -> f32
-      %st2188 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1477" slot = 0 lines = 1 : index -> f32
-      %st2191 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1515" slot = 0 lines = 1 : index -> f32
-      %st2202 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1475" slot = 0 lines = 1 : index -> f32
+      %st2079 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1143" slot = 0 lines = 1 : index -> f32
+      %st2088 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1157" slot = 0 lines = 1 : index -> f32
+      %st2096 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1172" slot = 0 lines = 1 : index -> f32
+      %st2104 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1187" slot = 0 lines = 1 : index -> f32
+      %st2112 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1202" slot = 0 lines = 1 : index -> f32
+      %st2120 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1217" slot = 0 lines = 1 : index -> f32
+      %st2126 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1226" slot = 0 lines = 1 : index -> f32
+      %st2140 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1506" slot = 0 lines = 1 : index -> f32
+      %st2144 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1547" slot = 0 lines = 1 : index -> f32
+      %st2157 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1557" slot = 0 lines = 1 : index -> f32
+      %st2165 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1586" slot = 0 lines = 1 : index -> f32
+      %st2178 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1596" slot = 0 lines = 1 : index -> f32
+      %st2185 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1513" slot = 0 lines = 1 : index -> f32
+      %st2189 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1477" slot = 0 lines = 1 : index -> f32
+      %st2192 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1515" slot = 0 lines = 1 : index -> f32
+      %st2203 = tapir.line_load %iz86 group = "tap.tap_gap_whistle.r2.n1475" slot = 0 lines = 1 : index -> f32
       %v58 = arith.mulf %v59, %st87 : f32
       %v94 = arith.divf %x2_0, %c1991 : f32
       %v1992 = arith.divf %x2_0, %c1994 : f32
@@ -2753,1211 +2753,1212 @@ module {
       %v2010 = arith.minimumf %v2011, %c2044 : f32
       %v2009 = arith.mulf %v2010, %c2046 : f32
       %c2047 = arith.constant 1.0 : f32
-      %d2048 = arith.maximumf %v2009, %c2047 : f32
-      %c2049 = arith.constant 2880.0 : f32
-      %d2050 = arith.minimumf %d2048, %c2049 : f32
-      %d2051 = math.floor %d2050 : f32
-      %d2052 = arith.subf %d2050, %d2051 : f32
-      %d2053 = arith.fptosi %d2051 : f32 to i32
-      %dl2054 = tapir.ring_read %d2053 ring = "tap.tap_gap_whistle.r2.n1527" max = 2881 : f32
-      %c2055 = arith.constant 1 : i32
-      %d2056 = arith.addi %d2053, %c2055 : i32
-      %dl2057 = tapir.ring_read %d2056 ring = "tap.tap_gap_whistle.r2.n1527" max = 2881 : f32
-      %d2058 = arith.subf %dl2057, %dl2054 : f32
-      %d2059 = arith.mulf %d2052, %d2058 : f32
-      %dl2060 = arith.addf %dl2054, %d2059 : f32
-      %v2002 = arith.mulf %v2003, %dl2060 : f32
+      %d2048 = arith.cmpf ogt, %v2009, %c2047 : f32
+      %d2049 = arith.select %d2048, %v2009, %c2047 : f32
+      %c2050 = arith.constant 2880.0 : f32
+      %d2051 = arith.minimumf %d2049, %c2050 : f32
+      %d2052 = math.floor %d2051 : f32
+      %d2053 = arith.subf %d2051, %d2052 : f32
+      %d2054 = arith.fptosi %d2052 : f32 to i32
+      %dl2055 = tapir.ring_read %d2054 ring = "tap.tap_gap_whistle.r2.n1527" max = 2881 : f32
+      %c2056 = arith.constant 1 : i32
+      %d2057 = arith.addi %d2054, %c2056 : i32
+      %dl2058 = tapir.ring_read %d2057 ring = "tap.tap_gap_whistle.r2.n1527" max = 2881 : f32
+      %d2059 = arith.subf %dl2058, %dl2055 : f32
+      %d2060 = arith.mulf %d2053, %d2059 : f32
+      %dl2061 = arith.addf %dl2055, %d2060 : f32
+      %v2002 = arith.mulf %v2003, %dl2061 : f32
       %v2001 = arith.divf %v2002, %v92 : f32
-      %v2000 = arith.addf %v2001, %c2062 : f32
+      %v2000 = arith.addf %v2001, %c2063 : f32
       %v1999 = math.tanh %v2000 : f32
-      %v1998 = arith.subf %v1999, %c2064 : f32
-      %v2077 = arith.mulf %st2078, %c2080 : f32
-      %v2081 = arith.mulf %x2_3, %c2084 : f32
-      %v2076 = arith.addf %v2077, %v2081 : f32
-      %v2086 = arith.mulf %st2087, %c2089 : f32
-      %v2090 = arith.mulf %x2_3, %c2092 : f32
-      %v2085 = arith.addf %v2086, %v2090 : f32
-      %v2075 = arith.addf %v2076, %v2085 : f32
-      %v2094 = arith.mulf %st2095, %c2097 : f32
-      %v2098 = arith.mulf %x2_3, %c2100 : f32
-      %v2093 = arith.addf %v2094, %v2098 : f32
-      %v2074 = arith.addf %v2075, %v2093 : f32
-      %v2102 = arith.mulf %st2103, %c2105 : f32
-      %v2106 = arith.mulf %x2_3, %c2108 : f32
-      %v2101 = arith.addf %v2102, %v2106 : f32
-      %v2073 = arith.addf %v2074, %v2101 : f32
-      %v2110 = arith.mulf %st2111, %c2113 : f32
-      %v2114 = arith.mulf %x2_3, %c2116 : f32
-      %v2109 = arith.addf %v2110, %v2114 : f32
-      %v2072 = arith.addf %v2073, %v2109 : f32
-      %v2118 = arith.mulf %st2119, %c2121 : f32
-      %v2122 = arith.mulf %x2_3, %c2124 : f32
-      %v2117 = arith.subf %v2118, %v2122 : f32
-      %v2071 = arith.addf %v2072, %v2117 : f32
-      %v2070 = arith.addf %v2071, %st2125 : f32
-      %v2126 = arith.mulf %x2_3, %c2128 : f32
-      %v2069 = arith.addf %v2070, %v2126 : f32
-      %v2068 = arith.mulf %v2069, %c2130 : f32
-      %v2067 = arith.mulf %v2068, %p11 : f32
-      %v2134 = arith.mulf %x2_2, %c2136 : f32
-      %v2131 = arith.addf %c2133, %v2134 : f32
-      %v2066 = arith.mulf %v2067, %v2131 : f32
-      %v2065 = arith.mulf %v2066, %c2138 : f32
-      %v1997 = arith.addf %v1998, %v2065 : f32
+      %v1998 = arith.subf %v1999, %c2065 : f32
+      %v2078 = arith.mulf %st2079, %c2081 : f32
+      %v2082 = arith.mulf %x2_3, %c2085 : f32
+      %v2077 = arith.addf %v2078, %v2082 : f32
+      %v2087 = arith.mulf %st2088, %c2090 : f32
+      %v2091 = arith.mulf %x2_3, %c2093 : f32
+      %v2086 = arith.addf %v2087, %v2091 : f32
+      %v2076 = arith.addf %v2077, %v2086 : f32
+      %v2095 = arith.mulf %st2096, %c2098 : f32
+      %v2099 = arith.mulf %x2_3, %c2101 : f32
+      %v2094 = arith.addf %v2095, %v2099 : f32
+      %v2075 = arith.addf %v2076, %v2094 : f32
+      %v2103 = arith.mulf %st2104, %c2106 : f32
+      %v2107 = arith.mulf %x2_3, %c2109 : f32
+      %v2102 = arith.addf %v2103, %v2107 : f32
+      %v2074 = arith.addf %v2075, %v2102 : f32
+      %v2111 = arith.mulf %st2112, %c2114 : f32
+      %v2115 = arith.mulf %x2_3, %c2117 : f32
+      %v2110 = arith.addf %v2111, %v2115 : f32
+      %v2073 = arith.addf %v2074, %v2110 : f32
+      %v2119 = arith.mulf %st2120, %c2122 : f32
+      %v2123 = arith.mulf %x2_3, %c2125 : f32
+      %v2118 = arith.subf %v2119, %v2123 : f32
+      %v2072 = arith.addf %v2073, %v2118 : f32
+      %v2071 = arith.addf %v2072, %st2126 : f32
+      %v2127 = arith.mulf %x2_3, %c2129 : f32
+      %v2070 = arith.addf %v2071, %v2127 : f32
+      %v2069 = arith.mulf %v2070, %c2131 : f32
+      %v2068 = arith.mulf %v2069, %p11 : f32
+      %v2135 = arith.mulf %x2_2, %c2137 : f32
+      %v2132 = arith.addf %c2134, %v2135 : f32
+      %v2067 = arith.mulf %v2068, %v2132 : f32
+      %v2066 = arith.mulf %v2067, %c2139 : f32
+      %v1997 = arith.addf %v1998, %v2066 : f32
       %v91 = arith.mulf %v92, %v1997 : f32
-      %v90 = arith.subf %v91, %st2139 : f32
+      %v90 = arith.subf %v91, %st2140 : f32
       %v88 = arith.mulf %v89, %v90 : f32
       %v57 = arith.addf %v58, %v88 : f32
       %v56 = arith.divf %v57, %p9 : f32
-      %v2155 = arith.subf %v91, %st2156 : f32
-      %v2144 = arith.mulf %v2145, %v2155 : f32
-      %v2142 = arith.addf %st2143, %v2144 : f32
-      %v2141 = arith.subf %v91, %v2142 : f32
-      %v2140 = arith.mulf %v2141, %c2158 : f32
-      %v55 = arith.addf %v56, %v2140 : f32
-      %v2162 = arith.mulf %v56, %v56 : f32
-      %v2161 = arith.divf %v2162, %v92 : f32
-      %v2176 = arith.subf %v2161, %st2177 : f32
-      %v2165 = arith.mulf %v2166, %v2176 : f32
-      %v2163 = arith.addf %st2164, %v2165 : f32
-      %v2160 = arith.subf %v2161, %v2163 : f32
-      %v2159 = arith.mulf %v2160, %c2179 : f32
-      %v54 = arith.addf %v55, %v2159 : f32
-      %v2181 = arith.mulf %v57, %c2183 : f32
-      %v2180 = arith.subf %v2181, %st2184 : f32
-      %v2189 = arith.mulf %v2190, %st2191 : f32
-      %v2187 = arith.addf %st2188, %v2189 : f32
-      %v2192 = arith.mulf %v2193, %v90 : f32
-      %v2186 = arith.addf %v2187, %v2192 : f32
-      %v2185 = arith.divf %v2186, %p9 : f32
-      %v2195 = arith.mulf %x2_3, %c2197 : f32
-      %v2199 = arith.mulf %v2186, %c2201 : f32
-      %v2198 = arith.subf %v2199, %st2202 : f32
-      tapir.line_store %iz86, %v2180 group = "tap.tap_gap_whistle.r2.n1503" slot = 0 lines = 1 : index, f32
+      %v2156 = arith.subf %v91, %st2157 : f32
+      %v2145 = arith.mulf %v2146, %v2156 : f32
+      %v2143 = arith.addf %st2144, %v2145 : f32
+      %v2142 = arith.subf %v91, %v2143 : f32
+      %v2141 = arith.mulf %v2142, %c2159 : f32
+      %v55 = arith.addf %v56, %v2141 : f32
+      %v2163 = arith.mulf %v56, %v56 : f32
+      %v2162 = arith.divf %v2163, %v92 : f32
+      %v2177 = arith.subf %v2162, %st2178 : f32
+      %v2166 = arith.mulf %v2167, %v2177 : f32
+      %v2164 = arith.addf %st2165, %v2166 : f32
+      %v2161 = arith.subf %v2162, %v2164 : f32
+      %v2160 = arith.mulf %v2161, %c2180 : f32
+      %v54 = arith.addf %v55, %v2160 : f32
+      %v2182 = arith.mulf %v57, %c2184 : f32
+      %v2181 = arith.subf %v2182, %st2185 : f32
+      %v2190 = arith.mulf %v2191, %st2192 : f32
+      %v2188 = arith.addf %st2189, %v2190 : f32
+      %v2193 = arith.mulf %v2194, %v90 : f32
+      %v2187 = arith.addf %v2188, %v2193 : f32
+      %v2186 = arith.divf %v2187, %p9 : f32
+      %v2196 = arith.mulf %x2_3, %c2198 : f32
+      %v2200 = arith.mulf %v2187, %c2202 : f32
+      %v2199 = arith.subf %v2200, %st2203 : f32
+      tapir.line_store %iz86, %v2181 group = "tap.tap_gap_whistle.r2.n1503" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz86, %v2027 group = "tap.tap_gap_whistle.r2.n1091" slot = 0 lines = 1 : index, f32
       tapir.line_store %iz86, %v2027 group = "tap.tap_gap_whistle.r2.n1092" slot = 0 lines = 1 : index, f32
-      tapir.ring_write %v2185 ring = "tap.tap_gap_whistle.r2.n1527" max = 2881 : f32
-      tapir.line_store %iz86, %v2076 group = "tap.tap_gap_whistle.r2.n1143" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz86, %v2085 group = "tap.tap_gap_whistle.r2.n1157" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz86, %v2093 group = "tap.tap_gap_whistle.r2.n1172" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz86, %v2101 group = "tap.tap_gap_whistle.r2.n1187" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz86, %v2109 group = "tap.tap_gap_whistle.r2.n1202" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz86, %v2117 group = "tap.tap_gap_whistle.r2.n1217" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz86, %v2195 group = "tap.tap_gap_whistle.r2.n1226" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz86, %v2198 group = "tap.tap_gap_whistle.r2.n1506" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz86, %v2142 group = "tap.tap_gap_whistle.r2.n1547" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz86, %v2142 group = "tap.tap_gap_whistle.r2.n1557" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz86, %v2163 group = "tap.tap_gap_whistle.r2.n1586" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz86, %v2163 group = "tap.tap_gap_whistle.r2.n1596" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz86, %v2180 group = "tap.tap_gap_whistle.r2.n1513" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz86, %v2198 group = "tap.tap_gap_whistle.r2.n1477" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz86, %v2180 group = "tap.tap_gap_whistle.r2.n1515" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz86, %v2198 group = "tap.tap_gap_whistle.r2.n1475" slot = 0 lines = 1 : index, f32
-      tapir.per_sample_yield %v54, %v2141 : f32, f32
+      tapir.ring_write %v2186 ring = "tap.tap_gap_whistle.r2.n1527" max = 2881 : f32
+      tapir.line_store %iz86, %v2077 group = "tap.tap_gap_whistle.r2.n1143" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz86, %v2086 group = "tap.tap_gap_whistle.r2.n1157" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz86, %v2094 group = "tap.tap_gap_whistle.r2.n1172" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz86, %v2102 group = "tap.tap_gap_whistle.r2.n1187" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz86, %v2110 group = "tap.tap_gap_whistle.r2.n1202" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz86, %v2118 group = "tap.tap_gap_whistle.r2.n1217" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz86, %v2196 group = "tap.tap_gap_whistle.r2.n1226" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz86, %v2199 group = "tap.tap_gap_whistle.r2.n1506" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz86, %v2143 group = "tap.tap_gap_whistle.r2.n1547" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz86, %v2143 group = "tap.tap_gap_whistle.r2.n1557" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz86, %v2164 group = "tap.tap_gap_whistle.r2.n1586" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz86, %v2164 group = "tap.tap_gap_whistle.r2.n1596" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz86, %v2181 group = "tap.tap_gap_whistle.r2.n1513" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz86, %v2199 group = "tap.tap_gap_whistle.r2.n1477" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz86, %v2181 group = "tap.tap_gap_whistle.r2.n1515" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz86, %v2199 group = "tap.tap_gap_whistle.r2.n1475" slot = 0 lines = 1 : index, f32
+      tapir.per_sample_yield %v54, %v2142 : f32, f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>)
-    %c2212 = arith.constant 3.14159265 : f32
-    %v2210 = arith.mulf %v34, %c2212 : f32
-    %c2214 = arith.constant 180.0 : f32
-    %v2209 = arith.divf %v2210, %c2214 : f32
-    %v2208 = math.sin %v2209 : f32
-    %c2220 = arith.constant 0.0 : f32
-    %c2222 = arith.constant 1 : i32
-    %c2224 = arith.constant -1 : i32
-    %c2227 = arith.constant 0.7 : f32
-    %c2236 = arith.constant 1.0 : f32
-    %c2242 = arith.constant 343.0 : f32
-    %c2246 = arith.constant 0.02 : f32
-    %v2244 = arith.maximumf %p12, %c2246 : f32
-    %c2248 = arith.constant 2.0 : f32
-    %v2243 = arith.mulf %v2244, %c2248 : f32
-    %v2240 = arith.divf %c2242, %v2243 : f32
-    %c2250 = arith.constant -6.28318531 : f32
-    %v2239 = arith.mulf %v2240, %c2250 : f32
-    %c2252 = arith.constant 48000.0 : f32
-    %v2238 = arith.divf %v2239, %c2252 : f32
-    %v2237 = math.exp %v2238 : f32
-    %v2234 = arith.subf %c2236, %v2237 : f32
-    %c2257 = arith.constant 0.9 : f32
-    %v2255 = arith.mulf %v25, %c2257 : f32
-    %c2265 = arith.constant 1.0 : f32
-    %c2271 = arith.constant 20000.0 : f32
-    %c2274 = arith.constant 400000.0 : f32
-    %c2277 = arith.constant 1.0 : f32
-    %v2275 = arith.maximumf %p5, %c2277 : f32
-    %v2272 = arith.divf %c2274, %v2275 : f32
-    %v2269 = arith.minimumf %c2271, %v2272 : f32
-    %c2279 = arith.constant -6.28318531 : f32
-    %v2268 = arith.mulf %v2269, %c2279 : f32
-    %c2281 = arith.constant 48000.0 : f32
-    %v2267 = arith.divf %v2268, %c2281 : f32
-    %v2266 = math.exp %v2267 : f32
-    %v2263 = arith.subf %c2265, %v2266 : f32
-    %c2285 = arith.constant 0.8 : f32
-    %c2294 = arith.constant 0.279095954 : f32
-    %c2304 = arith.constant 3.14159265 : f32
-    %c2306 = arith.constant 180.0 : f32
-    %c2308 = arith.constant 0.0 : f32
-    %c2310 = arith.constant 0.7 : f32
-    %c2315 = arith.constant 800.0 : f32
-    %c2318 = arith.constant 5.0 : f32
-    %v2316 = arith.divf %c2318, %v2275 : f32
-    %c2325 = arith.constant 5.0 : f32
-    %c2330 = arith.constant 0.03 : f32
-    %v2328 = arith.mulf %v2275, %c2330 : f32
-    %c2333 = arith.constant 0.5 : f32
-    %c2338 = arith.constant 0.0 : f32
-    %c2340 = arith.constant 10.0 : f32
-    %c2358 = arith.constant 0 : i32
-    %c2368 = arith.constant 1.0 : f32
-    %c2370 = arith.constant 16777216.0 : f32
-    %c2373 = arith.constant 903.0 : f32
-    %c2410 = arith.constant 1.0 : f32
-    %c2412 = arith.constant 903.0 : f32
-    %c2448 = arith.constant 3.0 : f32
-    %c2451 = arith.constant 2.0 : f32
-    %c2453 = arith.constant 2.0 : f32
-    %c2455 = arith.constant 1.0 : f32
-    %c2467 = arith.constant 0 : i32
-    %c2477 = arith.constant 1.0 : f32
-    %c2479 = arith.constant 16777216.0 : f32
-    %c2482 = arith.constant 920.0 : f32
-    %c2519 = arith.constant 1.0 : f32
-    %c2521 = arith.constant 920.0 : f32
-    %c2557 = arith.constant 3.0 : f32
-    %c2560 = arith.constant 2.0 : f32
-    %c2562 = arith.constant 2.0 : f32
-    %c2564 = arith.constant 1.0 : f32
-    %c2566 = arith.constant 0.793700526 : f32
-    %c2578 = arith.constant 0 : i32
-    %c2588 = arith.constant 1.0 : f32
-    %c2590 = arith.constant 16777216.0 : f32
-    %c2593 = arith.constant 937.0 : f32
-    %c2630 = arith.constant 1.0 : f32
-    %c2632 = arith.constant 937.0 : f32
-    %c2668 = arith.constant 3.0 : f32
-    %c2671 = arith.constant 2.0 : f32
-    %c2673 = arith.constant 2.0 : f32
-    %c2675 = arith.constant 1.0 : f32
-    %c2677 = arith.constant 0.629960525 : f32
-    %c2689 = arith.constant 0 : i32
-    %c2699 = arith.constant 1.0 : f32
-    %c2701 = arith.constant 16777216.0 : f32
-    %c2704 = arith.constant 954.0 : f32
-    %c2741 = arith.constant 1.0 : f32
-    %c2743 = arith.constant 954.0 : f32
-    %c2779 = arith.constant 3.0 : f32
-    %c2782 = arith.constant 2.0 : f32
-    %c2784 = arith.constant 2.0 : f32
-    %c2786 = arith.constant 1.0 : f32
-    %c2788 = arith.constant 0.5 : f32
-    %c2800 = arith.constant 0 : i32
-    %c2810 = arith.constant 1.0 : f32
-    %c2812 = arith.constant 16777216.0 : f32
-    %c2815 = arith.constant 971.0 : f32
-    %c2852 = arith.constant 1.0 : f32
-    %c2854 = arith.constant 971.0 : f32
-    %c2890 = arith.constant 3.0 : f32
-    %c2893 = arith.constant 2.0 : f32
-    %c2895 = arith.constant 2.0 : f32
-    %c2897 = arith.constant 1.0 : f32
-    %c2899 = arith.constant 0.396850263 : f32
-    %c2911 = arith.constant 0 : i32
-    %c2921 = arith.constant 1.0 : f32
-    %c2923 = arith.constant 16777216.0 : f32
-    %c2926 = arith.constant 988.0 : f32
-    %c2963 = arith.constant 1.0 : f32
-    %c2965 = arith.constant 988.0 : f32
-    %c3001 = arith.constant 3.0 : f32
-    %c3004 = arith.constant 2.0 : f32
-    %c3006 = arith.constant 2.0 : f32
-    %c3008 = arith.constant 1.0 : f32
-    %c3010 = arith.constant 0.314980262 : f32
-    %c3022 = arith.constant 0 : i32
-    %c3032 = arith.constant 1.0 : f32
-    %c3034 = arith.constant 16777216.0 : f32
-    %c3037 = arith.constant 1005.0 : f32
-    %c3074 = arith.constant 1.0 : f32
-    %c3076 = arith.constant 1005.0 : f32
-    %c3112 = arith.constant 3.0 : f32
-    %c3115 = arith.constant 2.0 : f32
-    %c3117 = arith.constant 2.0 : f32
-    %c3119 = arith.constant 1.0 : f32
-    %c3121 = arith.constant 0.25 : f32
-    %c3123 = arith.constant 0.785 : f32
-    %c3131 = arith.constant 800.0 : f32
-    %c3133 = arith.constant 12.0 : f32
-    %c3140 = arith.constant 800.0 : f32
-    %c3142 = arith.constant 1.5 : f32
-    %c3148 = arith.constant 3.14159265 : f32
-    %c3150 = arith.constant 180.0 : f32
-    %c3152 = arith.constant 0.0 : f32
-    %c3154 = arith.constant 0.115129255 : f32
-    %c3156 = arith.constant 0.08 : f32
-    %c3163 = arith.constant 1.0 : f32
-    %c3165 = arith.constant 0.25 : f32
-    %c3167 = arith.constant 48000.0 : f32
-    %c3184 = arith.constant 0.5 : f32
-    %c3186 = arith.constant 48000.0 : f32
-    %c3202 = arith.constant 48000.0 : f32
-    %c3219 = arith.constant 2.0 : f32
-    %c3221 = arith.constant 48000.0 : f32
-    %c3238 = arith.constant 4.0 : f32
-    %c3240 = arith.constant 48000.0 : f32
-    %c3257 = arith.constant 8.0 : f32
-    %c3259 = arith.constant 48000.0 : f32
-    %c3276 = arith.constant 16.0 : f32
-    %c3278 = arith.constant 48000.0 : f32
-    %ps3290 = tapir.per_sample (%ps2203, %ps1989, %ps2204, %ps1987, %ps1027) states () {
+    %c2213 = arith.constant 3.14159265 : f32
+    %v2211 = arith.mulf %v34, %c2213 : f32
+    %c2215 = arith.constant 180.0 : f32
+    %v2210 = arith.divf %v2211, %c2215 : f32
+    %v2209 = math.sin %v2210 : f32
+    %c2221 = arith.constant 0.0 : f32
+    %c2223 = arith.constant 1 : i32
+    %c2225 = arith.constant -1 : i32
+    %c2228 = arith.constant 0.7 : f32
+    %c2237 = arith.constant 1.0 : f32
+    %c2243 = arith.constant 343.0 : f32
+    %c2247 = arith.constant 0.02 : f32
+    %v2245 = arith.maximumf %p12, %c2247 : f32
+    %c2249 = arith.constant 2.0 : f32
+    %v2244 = arith.mulf %v2245, %c2249 : f32
+    %v2241 = arith.divf %c2243, %v2244 : f32
+    %c2251 = arith.constant -6.28318531 : f32
+    %v2240 = arith.mulf %v2241, %c2251 : f32
+    %c2253 = arith.constant 48000.0 : f32
+    %v2239 = arith.divf %v2240, %c2253 : f32
+    %v2238 = math.exp %v2239 : f32
+    %v2235 = arith.subf %c2237, %v2238 : f32
+    %c2258 = arith.constant 0.9 : f32
+    %v2256 = arith.mulf %v25, %c2258 : f32
+    %c2266 = arith.constant 1.0 : f32
+    %c2272 = arith.constant 20000.0 : f32
+    %c2275 = arith.constant 400000.0 : f32
+    %c2278 = arith.constant 1.0 : f32
+    %v2276 = arith.maximumf %p5, %c2278 : f32
+    %v2273 = arith.divf %c2275, %v2276 : f32
+    %v2270 = arith.minimumf %c2272, %v2273 : f32
+    %c2280 = arith.constant -6.28318531 : f32
+    %v2269 = arith.mulf %v2270, %c2280 : f32
+    %c2282 = arith.constant 48000.0 : f32
+    %v2268 = arith.divf %v2269, %c2282 : f32
+    %v2267 = math.exp %v2268 : f32
+    %v2264 = arith.subf %c2266, %v2267 : f32
+    %c2286 = arith.constant 0.8 : f32
+    %c2295 = arith.constant 0.279095954 : f32
+    %c2305 = arith.constant 3.14159265 : f32
+    %c2307 = arith.constant 180.0 : f32
+    %c2309 = arith.constant 0.0 : f32
+    %c2311 = arith.constant 0.7 : f32
+    %c2316 = arith.constant 800.0 : f32
+    %c2319 = arith.constant 5.0 : f32
+    %v2317 = arith.divf %c2319, %v2276 : f32
+    %c2326 = arith.constant 5.0 : f32
+    %c2331 = arith.constant 0.03 : f32
+    %v2329 = arith.mulf %v2276, %c2331 : f32
+    %c2334 = arith.constant 0.5 : f32
+    %c2339 = arith.constant 0.0 : f32
+    %c2341 = arith.constant 10.0 : f32
+    %c2359 = arith.constant 0 : i32
+    %c2369 = arith.constant 1.0 : f32
+    %c2371 = arith.constant 16777216.0 : f32
+    %c2374 = arith.constant 903.0 : f32
+    %c2411 = arith.constant 1.0 : f32
+    %c2413 = arith.constant 903.0 : f32
+    %c2449 = arith.constant 3.0 : f32
+    %c2452 = arith.constant 2.0 : f32
+    %c2454 = arith.constant 2.0 : f32
+    %c2456 = arith.constant 1.0 : f32
+    %c2468 = arith.constant 0 : i32
+    %c2478 = arith.constant 1.0 : f32
+    %c2480 = arith.constant 16777216.0 : f32
+    %c2483 = arith.constant 920.0 : f32
+    %c2520 = arith.constant 1.0 : f32
+    %c2522 = arith.constant 920.0 : f32
+    %c2558 = arith.constant 3.0 : f32
+    %c2561 = arith.constant 2.0 : f32
+    %c2563 = arith.constant 2.0 : f32
+    %c2565 = arith.constant 1.0 : f32
+    %c2567 = arith.constant 0.793700526 : f32
+    %c2579 = arith.constant 0 : i32
+    %c2589 = arith.constant 1.0 : f32
+    %c2591 = arith.constant 16777216.0 : f32
+    %c2594 = arith.constant 937.0 : f32
+    %c2631 = arith.constant 1.0 : f32
+    %c2633 = arith.constant 937.0 : f32
+    %c2669 = arith.constant 3.0 : f32
+    %c2672 = arith.constant 2.0 : f32
+    %c2674 = arith.constant 2.0 : f32
+    %c2676 = arith.constant 1.0 : f32
+    %c2678 = arith.constant 0.629960525 : f32
+    %c2690 = arith.constant 0 : i32
+    %c2700 = arith.constant 1.0 : f32
+    %c2702 = arith.constant 16777216.0 : f32
+    %c2705 = arith.constant 954.0 : f32
+    %c2742 = arith.constant 1.0 : f32
+    %c2744 = arith.constant 954.0 : f32
+    %c2780 = arith.constant 3.0 : f32
+    %c2783 = arith.constant 2.0 : f32
+    %c2785 = arith.constant 2.0 : f32
+    %c2787 = arith.constant 1.0 : f32
+    %c2789 = arith.constant 0.5 : f32
+    %c2801 = arith.constant 0 : i32
+    %c2811 = arith.constant 1.0 : f32
+    %c2813 = arith.constant 16777216.0 : f32
+    %c2816 = arith.constant 971.0 : f32
+    %c2853 = arith.constant 1.0 : f32
+    %c2855 = arith.constant 971.0 : f32
+    %c2891 = arith.constant 3.0 : f32
+    %c2894 = arith.constant 2.0 : f32
+    %c2896 = arith.constant 2.0 : f32
+    %c2898 = arith.constant 1.0 : f32
+    %c2900 = arith.constant 0.396850263 : f32
+    %c2912 = arith.constant 0 : i32
+    %c2922 = arith.constant 1.0 : f32
+    %c2924 = arith.constant 16777216.0 : f32
+    %c2927 = arith.constant 988.0 : f32
+    %c2964 = arith.constant 1.0 : f32
+    %c2966 = arith.constant 988.0 : f32
+    %c3002 = arith.constant 3.0 : f32
+    %c3005 = arith.constant 2.0 : f32
+    %c3007 = arith.constant 2.0 : f32
+    %c3009 = arith.constant 1.0 : f32
+    %c3011 = arith.constant 0.314980262 : f32
+    %c3023 = arith.constant 0 : i32
+    %c3033 = arith.constant 1.0 : f32
+    %c3035 = arith.constant 16777216.0 : f32
+    %c3038 = arith.constant 1005.0 : f32
+    %c3075 = arith.constant 1.0 : f32
+    %c3077 = arith.constant 1005.0 : f32
+    %c3113 = arith.constant 3.0 : f32
+    %c3116 = arith.constant 2.0 : f32
+    %c3118 = arith.constant 2.0 : f32
+    %c3120 = arith.constant 1.0 : f32
+    %c3122 = arith.constant 0.25 : f32
+    %c3124 = arith.constant 0.785 : f32
+    %c3132 = arith.constant 800.0 : f32
+    %c3134 = arith.constant 12.0 : f32
+    %c3141 = arith.constant 800.0 : f32
+    %c3143 = arith.constant 1.5 : f32
+    %c3149 = arith.constant 3.14159265 : f32
+    %c3151 = arith.constant 180.0 : f32
+    %c3153 = arith.constant 0.0 : f32
+    %c3155 = arith.constant 0.115129255 : f32
+    %c3157 = arith.constant 0.08 : f32
+    %c3164 = arith.constant 1.0 : f32
+    %c3166 = arith.constant 0.25 : f32
+    %c3168 = arith.constant 48000.0 : f32
+    %c3185 = arith.constant 0.5 : f32
+    %c3187 = arith.constant 48000.0 : f32
+    %c3203 = arith.constant 48000.0 : f32
+    %c3220 = arith.constant 2.0 : f32
+    %c3222 = arith.constant 48000.0 : f32
+    %c3239 = arith.constant 4.0 : f32
+    %c3241 = arith.constant 48000.0 : f32
+    %c3258 = arith.constant 8.0 : f32
+    %c3260 = arith.constant 48000.0 : f32
+    %c3277 = arith.constant 16.0 : f32
+    %c3279 = arith.constant 48000.0 : f32
+    %ps3291 = tapir.per_sample (%ps2204, %ps1989, %ps2205, %ps1987, %ps1027) states () {
     ^bb0(%x1_0: f32, %x1_1: f32, %x1_2: f32, %x1_3: f32, %x1_4: f32):
-      %iz2231 = arith.constant 0 : index
-      %st2232 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1673" slot = 0 lines = 1 : index -> f32
-      %st2254 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1682" slot = 0 lines = 1 : index -> f32
-      %st2261 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1717" slot = 0 lines = 1 : index -> f32
-      %st2283 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1726" slot = 0 lines = 1 : index -> f32
-      %st2289 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1742" slot = 0 lines = 1 : index -> f32
-      %st2292 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1743" slot = 0 lines = 1 : index -> f32
-      %st2356 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1820" slot = 0 lines = 1 : index -> i32
-      %st2363 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1825" slot = 0 lines = 1 : index -> f32
-      %st2366 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1828" slot = 0 lines = 1 : index -> f32
-      %st2371 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1835" slot = 0 lines = 1 : index -> f32
-      %st2465 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1891" slot = 0 lines = 1 : index -> i32
-      %st2472 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1896" slot = 0 lines = 1 : index -> f32
-      %st2475 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1899" slot = 0 lines = 1 : index -> f32
-      %st2480 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1906" slot = 0 lines = 1 : index -> f32
-      %st2576 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1962" slot = 0 lines = 1 : index -> i32
-      %st2583 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1967" slot = 0 lines = 1 : index -> f32
-      %st2586 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1970" slot = 0 lines = 1 : index -> f32
-      %st2591 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n1977" slot = 0 lines = 1 : index -> f32
-      %st2687 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2035" slot = 0 lines = 1 : index -> i32
-      %st2694 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2040" slot = 0 lines = 1 : index -> f32
-      %st2697 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2043" slot = 0 lines = 1 : index -> f32
-      %st2702 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2050" slot = 0 lines = 1 : index -> f32
-      %st2798 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2108" slot = 0 lines = 1 : index -> i32
-      %st2805 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2113" slot = 0 lines = 1 : index -> f32
-      %st2808 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2116" slot = 0 lines = 1 : index -> f32
-      %st2813 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2123" slot = 0 lines = 1 : index -> f32
-      %st2909 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2181" slot = 0 lines = 1 : index -> i32
-      %st2916 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2186" slot = 0 lines = 1 : index -> f32
-      %st2919 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2189" slot = 0 lines = 1 : index -> f32
-      %st2924 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2196" slot = 0 lines = 1 : index -> f32
-      %st3020 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2254" slot = 0 lines = 1 : index -> i32
-      %st3027 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2259" slot = 0 lines = 1 : index -> f32
-      %st3030 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2262" slot = 0 lines = 1 : index -> f32
-      %st3035 = tapir.line_load %iz2231 group = "tap.tap_gap_whistle.r1.n2269" slot = 0 lines = 1 : index -> f32
-      %v2218 = math.sin %x1_1 : f32
-      %v2217 = arith.cmpf ogt, %v2218, %c2220 : f32
-      %v2216 = arith.select %v2217, %c2222, %c2224 : i32
-      %v2225 = arith.sitofp %v2216 : i32 to f32
-      %v2207 = arith.mulf %v2208, %v2225 : f32
-      %v2206 = arith.mulf %v2207, %c2227 : f32
-      %v2205 = arith.mulf %v2206, %x1_2 : f32
-      %v53 = arith.addf %x1_0, %v2205 : f32
-      %v2253 = arith.subf %v53, %st2254 : f32
-      %v2233 = arith.mulf %v2234, %v2253 : f32
-      %v2230 = arith.addf %st2232, %v2233 : f32
-      %v2229 = arith.subf %v2230, %v53 : f32
-      %v2228 = arith.mulf %v2229, %v2255 : f32
-      %v52 = arith.addf %v53, %v2228 : f32
+      %iz2232 = arith.constant 0 : index
+      %st2233 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1673" slot = 0 lines = 1 : index -> f32
+      %st2255 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1682" slot = 0 lines = 1 : index -> f32
+      %st2262 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1717" slot = 0 lines = 1 : index -> f32
+      %st2284 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1726" slot = 0 lines = 1 : index -> f32
+      %st2290 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1742" slot = 0 lines = 1 : index -> f32
+      %st2293 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1743" slot = 0 lines = 1 : index -> f32
+      %st2357 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1820" slot = 0 lines = 1 : index -> i32
+      %st2364 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1825" slot = 0 lines = 1 : index -> f32
+      %st2367 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1828" slot = 0 lines = 1 : index -> f32
+      %st2372 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1835" slot = 0 lines = 1 : index -> f32
+      %st2466 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1891" slot = 0 lines = 1 : index -> i32
+      %st2473 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1896" slot = 0 lines = 1 : index -> f32
+      %st2476 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1899" slot = 0 lines = 1 : index -> f32
+      %st2481 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1906" slot = 0 lines = 1 : index -> f32
+      %st2577 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1962" slot = 0 lines = 1 : index -> i32
+      %st2584 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1967" slot = 0 lines = 1 : index -> f32
+      %st2587 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1970" slot = 0 lines = 1 : index -> f32
+      %st2592 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n1977" slot = 0 lines = 1 : index -> f32
+      %st2688 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2035" slot = 0 lines = 1 : index -> i32
+      %st2695 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2040" slot = 0 lines = 1 : index -> f32
+      %st2698 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2043" slot = 0 lines = 1 : index -> f32
+      %st2703 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2050" slot = 0 lines = 1 : index -> f32
+      %st2799 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2108" slot = 0 lines = 1 : index -> i32
+      %st2806 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2113" slot = 0 lines = 1 : index -> f32
+      %st2809 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2116" slot = 0 lines = 1 : index -> f32
+      %st2814 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2123" slot = 0 lines = 1 : index -> f32
+      %st2910 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2181" slot = 0 lines = 1 : index -> i32
+      %st2917 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2186" slot = 0 lines = 1 : index -> f32
+      %st2920 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2189" slot = 0 lines = 1 : index -> f32
+      %st2925 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2196" slot = 0 lines = 1 : index -> f32
+      %st3021 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2254" slot = 0 lines = 1 : index -> i32
+      %st3028 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2259" slot = 0 lines = 1 : index -> f32
+      %st3031 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2262" slot = 0 lines = 1 : index -> f32
+      %st3036 = tapir.line_load %iz2232 group = "tap.tap_gap_whistle.r1.n2269" slot = 0 lines = 1 : index -> f32
+      %v2219 = math.sin %x1_1 : f32
+      %v2218 = arith.cmpf ogt, %v2219, %c2221 : f32
+      %v2217 = arith.select %v2218, %c2223, %c2225 : i32
+      %v2226 = arith.sitofp %v2217 : i32 to f32
+      %v2208 = arith.mulf %v2209, %v2226 : f32
+      %v2207 = arith.mulf %v2208, %c2228 : f32
+      %v2206 = arith.mulf %v2207, %x1_2 : f32
+      %v53 = arith.addf %x1_0, %v2206 : f32
+      %v2254 = arith.subf %v53, %st2255 : f32
+      %v2234 = arith.mulf %v2235, %v2254 : f32
+      %v2231 = arith.addf %st2233, %v2234 : f32
+      %v2230 = arith.subf %v2231, %v53 : f32
+      %v2229 = arith.mulf %v2230, %v2256 : f32
+      %v52 = arith.addf %v53, %v2229 : f32
       %v20 = arith.mulf %v21, %v52 : f32
-      %v2282 = arith.subf %v20, %st2283 : f32
-      %v2262 = arith.mulf %v2263, %v2282 : f32
-      %v2260 = arith.addf %st2261, %v2262 : f32
-      %v2259 = arith.subf %v2260, %v20 : f32
-      %v2258 = arith.mulf %v2259, %c2285 : f32
-      %v19 = arith.addf %v20, %v2258 : f32
-      %v2291 = arith.subf %v19, %st2292 : f32
-      %v2290 = arith.mulf %v2291, %c2294 : f32
-      %v2288 = arith.addf %st2289, %v2290 : f32
-      %v2287 = arith.subf %v2288, %v19 : f32
-      %v2302 = arith.subf %p3, %x1_3 : f32
-      %v2301 = arith.mulf %v2302, %c2304 : f32
-      %v2300 = arith.divf %v2301, %c2306 : f32
-      %v2299 = math.cos %v2300 : f32
-      %v2298 = arith.negf %v2299 : f32
-      %v2297 = arith.maximumf %v2298, %c2308 : f32
-      %v2296 = arith.mulf %v2297, %c2310 : f32
-      %v2313 = arith.mulf %v2275, %x1_4 : f32
-      %v2312 = arith.divf %v2313, %c2315 : f32
-      %v2311 = math.tanh %v2312 : f32
-      %v2295 = arith.mulf %v2296, %v2311 : f32
-      %v2286 = arith.mulf %v2287, %v2295 : f32
-      %v18 = arith.addf %v19, %v2286 : f32
-      %v17 = arith.mulf %v18, %v2316 : f32
-      %v2331 = arith.addf %c2333, %v2297 : f32
-      %v2327 = arith.mulf %v2328, %v2331 : f32
-      %v2336 = arith.maximumf %x1_4, %c2338 : f32
-      %v2335 = arith.divf %v2336, %c2340 : f32
-      %v2334 = math.sqrt %v2335 : f32
-      %v2326 = arith.mulf %v2327, %v2334 : f32
-      %v2323 = arith.minimumf %c2325, %v2326 : f32
-      %v2355 = arith.addi %st2356, %c2358 : i32
-      %c2359 = arith.constant 8 : i32
-      %v2360 = arith.shrui %v2355, %c2359 : i32
-      %v2361 = arith.sitofp %v2360 : i32 to f32
-      %c2362 = arith.constant 5.96046448e-08 : f32
-      %v2354 = arith.mulf %v2361, %c2362 : f32
-      %v2353 = arith.cmpf olt, %v2354, %st2363 : f32
-      %v2365 = arith.addf %st2366, %c2368 : f32
-      %v2364 = arith.remf %v2365, %c2370 : f32
-      %v2352 = arith.select %v2353, %v2364, %st2371 : f32
-      %hk2374 = arith.constant -2.14748352e+09 : f32
-      %hk2375 = arith.constant 2.14748352e+09 : f32
-      %hk2376 = arith.constant -2048144777 : i32
-      %h2377 = arith.maximumf %c2373, %hk2374 : f32
-      %h2378 = arith.minimumf %h2377, %hk2375 : f32
-      %h2379 = arith.fptosi %h2378 : f32 to i32
-      %h2380 = arith.muli %h2379, %hk2376 : i32
-      %hk2381 = arith.constant -1640531535 : i32
-      %h2382 = arith.maximumf %v2352, %hk2374 : f32
-      %h2383 = arith.minimumf %h2382, %hk2375 : f32
-      %h2384 = arith.fptosi %h2383 : f32 to i32
-      %h2385 = arith.muli %h2384, %hk2381 : i32
-      %h2386 = arith.addi %h2385, %h2380 : i32
-      %hk2387 = arith.constant 668265263 : i32
-      %h2388 = arith.addi %h2386, %hk2387 : i32
-      %hk2389 = arith.constant 16 : i32
-      %hk2390 = arith.constant 13 : i32
-      %hk2391 = arith.constant 8 : i32
-      %h2392 = arith.shrui %h2388, %hk2389 : i32
-      %h2393 = arith.xori %h2388, %h2392 : i32
-      %hk2394 = arith.constant -2048144789 : i32
-      %h2395 = arith.muli %h2393, %hk2394 : i32
-      %h2396 = arith.shrui %h2395, %hk2390 : i32
-      %h2397 = arith.xori %h2395, %h2396 : i32
-      %hk2398 = arith.constant -1028477387 : i32
-      %h2399 = arith.muli %h2397, %hk2398 : i32
-      %h2400 = arith.shrui %h2399, %hk2389 : i32
-      %h2401 = arith.xori %h2399, %h2400 : i32
-      %h2402 = arith.shrui %h2401, %hk2391 : i32
-      %h2403 = arith.sitofp %h2402 : i32 to f32
-      %hk2404 = arith.constant 5.96046448e-08 : f32
-      %v2351 = arith.mulf %h2403, %hk2404 : f32
-      %v2408 = arith.addf %v2352, %c2410 : f32
-      %hk2413 = arith.constant -2.14748352e+09 : f32
-      %hk2414 = arith.constant 2.14748352e+09 : f32
-      %hk2415 = arith.constant -2048144777 : i32
-      %h2416 = arith.maximumf %c2412, %hk2413 : f32
-      %h2417 = arith.minimumf %h2416, %hk2414 : f32
-      %h2418 = arith.fptosi %h2417 : f32 to i32
-      %h2419 = arith.muli %h2418, %hk2415 : i32
-      %hk2420 = arith.constant -1640531535 : i32
-      %h2421 = arith.maximumf %v2408, %hk2413 : f32
-      %h2422 = arith.minimumf %h2421, %hk2414 : f32
-      %h2423 = arith.fptosi %h2422 : f32 to i32
-      %h2424 = arith.muli %h2423, %hk2420 : i32
-      %h2425 = arith.addi %h2424, %h2419 : i32
-      %hk2426 = arith.constant 668265263 : i32
-      %h2427 = arith.addi %h2425, %hk2426 : i32
-      %hk2428 = arith.constant 16 : i32
-      %hk2429 = arith.constant 13 : i32
-      %hk2430 = arith.constant 8 : i32
-      %h2431 = arith.shrui %h2427, %hk2428 : i32
-      %h2432 = arith.xori %h2427, %h2431 : i32
-      %hk2433 = arith.constant -2048144789 : i32
-      %h2434 = arith.muli %h2432, %hk2433 : i32
-      %h2435 = arith.shrui %h2434, %hk2429 : i32
-      %h2436 = arith.xori %h2434, %h2435 : i32
-      %hk2437 = arith.constant -1028477387 : i32
-      %h2438 = arith.muli %h2436, %hk2437 : i32
-      %h2439 = arith.shrui %h2438, %hk2428 : i32
-      %h2440 = arith.xori %h2438, %h2439 : i32
-      %h2441 = arith.shrui %h2440, %hk2430 : i32
-      %h2442 = arith.sitofp %h2441 : i32 to f32
-      %hk2443 = arith.constant 5.96046448e-08 : f32
-      %v2407 = arith.mulf %h2442, %hk2443 : f32
-      %v2406 = arith.subf %v2407, %v2351 : f32
-      %v2445 = arith.mulf %v2354, %v2354 : f32
-      %v2449 = arith.mulf %v2354, %c2451 : f32
-      %v2446 = arith.subf %c2448, %v2449 : f32
-      %v2444 = arith.mulf %v2445, %v2446 : f32
-      %v2405 = arith.mulf %v2406, %v2444 : f32
-      %v2350 = arith.addf %v2351, %v2405 : f32
-      %v2349 = arith.mulf %v2350, %c2453 : f32
-      %v2348 = arith.subf %v2349, %c2455 : f32
-      %v2464 = arith.addi %st2465, %c2467 : i32
-      %c2468 = arith.constant 8 : i32
-      %v2469 = arith.shrui %v2464, %c2468 : i32
-      %v2470 = arith.sitofp %v2469 : i32 to f32
-      %c2471 = arith.constant 5.96046448e-08 : f32
-      %v2463 = arith.mulf %v2470, %c2471 : f32
-      %v2462 = arith.cmpf olt, %v2463, %st2472 : f32
-      %v2474 = arith.addf %st2475, %c2477 : f32
-      %v2473 = arith.remf %v2474, %c2479 : f32
-      %v2461 = arith.select %v2462, %v2473, %st2480 : f32
-      %hk2483 = arith.constant -2.14748352e+09 : f32
-      %hk2484 = arith.constant 2.14748352e+09 : f32
-      %hk2485 = arith.constant -2048144777 : i32
-      %h2486 = arith.maximumf %c2482, %hk2483 : f32
-      %h2487 = arith.minimumf %h2486, %hk2484 : f32
-      %h2488 = arith.fptosi %h2487 : f32 to i32
-      %h2489 = arith.muli %h2488, %hk2485 : i32
-      %hk2490 = arith.constant -1640531535 : i32
-      %h2491 = arith.maximumf %v2461, %hk2483 : f32
-      %h2492 = arith.minimumf %h2491, %hk2484 : f32
-      %h2493 = arith.fptosi %h2492 : f32 to i32
-      %h2494 = arith.muli %h2493, %hk2490 : i32
-      %h2495 = arith.addi %h2494, %h2489 : i32
-      %hk2496 = arith.constant 668265263 : i32
-      %h2497 = arith.addi %h2495, %hk2496 : i32
-      %hk2498 = arith.constant 16 : i32
-      %hk2499 = arith.constant 13 : i32
-      %hk2500 = arith.constant 8 : i32
-      %h2501 = arith.shrui %h2497, %hk2498 : i32
-      %h2502 = arith.xori %h2497, %h2501 : i32
-      %hk2503 = arith.constant -2048144789 : i32
-      %h2504 = arith.muli %h2502, %hk2503 : i32
-      %h2505 = arith.shrui %h2504, %hk2499 : i32
-      %h2506 = arith.xori %h2504, %h2505 : i32
-      %hk2507 = arith.constant -1028477387 : i32
-      %h2508 = arith.muli %h2506, %hk2507 : i32
-      %h2509 = arith.shrui %h2508, %hk2498 : i32
-      %h2510 = arith.xori %h2508, %h2509 : i32
-      %h2511 = arith.shrui %h2510, %hk2500 : i32
-      %h2512 = arith.sitofp %h2511 : i32 to f32
-      %hk2513 = arith.constant 5.96046448e-08 : f32
-      %v2460 = arith.mulf %h2512, %hk2513 : f32
-      %v2517 = arith.addf %v2461, %c2519 : f32
-      %hk2522 = arith.constant -2.14748352e+09 : f32
-      %hk2523 = arith.constant 2.14748352e+09 : f32
-      %hk2524 = arith.constant -2048144777 : i32
-      %h2525 = arith.maximumf %c2521, %hk2522 : f32
-      %h2526 = arith.minimumf %h2525, %hk2523 : f32
-      %h2527 = arith.fptosi %h2526 : f32 to i32
-      %h2528 = arith.muli %h2527, %hk2524 : i32
-      %hk2529 = arith.constant -1640531535 : i32
-      %h2530 = arith.maximumf %v2517, %hk2522 : f32
-      %h2531 = arith.minimumf %h2530, %hk2523 : f32
-      %h2532 = arith.fptosi %h2531 : f32 to i32
-      %h2533 = arith.muli %h2532, %hk2529 : i32
-      %h2534 = arith.addi %h2533, %h2528 : i32
-      %hk2535 = arith.constant 668265263 : i32
-      %h2536 = arith.addi %h2534, %hk2535 : i32
-      %hk2537 = arith.constant 16 : i32
-      %hk2538 = arith.constant 13 : i32
-      %hk2539 = arith.constant 8 : i32
-      %h2540 = arith.shrui %h2536, %hk2537 : i32
-      %h2541 = arith.xori %h2536, %h2540 : i32
-      %hk2542 = arith.constant -2048144789 : i32
-      %h2543 = arith.muli %h2541, %hk2542 : i32
-      %h2544 = arith.shrui %h2543, %hk2538 : i32
-      %h2545 = arith.xori %h2543, %h2544 : i32
-      %hk2546 = arith.constant -1028477387 : i32
-      %h2547 = arith.muli %h2545, %hk2546 : i32
-      %h2548 = arith.shrui %h2547, %hk2537 : i32
-      %h2549 = arith.xori %h2547, %h2548 : i32
-      %h2550 = arith.shrui %h2549, %hk2539 : i32
-      %h2551 = arith.sitofp %h2550 : i32 to f32
-      %hk2552 = arith.constant 5.96046448e-08 : f32
-      %v2516 = arith.mulf %h2551, %hk2552 : f32
-      %v2515 = arith.subf %v2516, %v2460 : f32
-      %v2554 = arith.mulf %v2463, %v2463 : f32
-      %v2558 = arith.mulf %v2463, %c2560 : f32
-      %v2555 = arith.subf %c2557, %v2558 : f32
-      %v2553 = arith.mulf %v2554, %v2555 : f32
-      %v2514 = arith.mulf %v2515, %v2553 : f32
-      %v2459 = arith.addf %v2460, %v2514 : f32
-      %v2458 = arith.mulf %v2459, %c2562 : f32
-      %v2457 = arith.subf %v2458, %c2564 : f32
-      %v2456 = arith.mulf %v2457, %c2566 : f32
-      %v2347 = arith.addf %v2348, %v2456 : f32
-      %v2575 = arith.addi %st2576, %c2578 : i32
-      %c2579 = arith.constant 8 : i32
-      %v2580 = arith.shrui %v2575, %c2579 : i32
-      %v2581 = arith.sitofp %v2580 : i32 to f32
-      %c2582 = arith.constant 5.96046448e-08 : f32
-      %v2574 = arith.mulf %v2581, %c2582 : f32
-      %v2573 = arith.cmpf olt, %v2574, %st2583 : f32
-      %v2585 = arith.addf %st2586, %c2588 : f32
-      %v2584 = arith.remf %v2585, %c2590 : f32
-      %v2572 = arith.select %v2573, %v2584, %st2591 : f32
-      %hk2594 = arith.constant -2.14748352e+09 : f32
-      %hk2595 = arith.constant 2.14748352e+09 : f32
-      %hk2596 = arith.constant -2048144777 : i32
-      %h2597 = arith.maximumf %c2593, %hk2594 : f32
-      %h2598 = arith.minimumf %h2597, %hk2595 : f32
-      %h2599 = arith.fptosi %h2598 : f32 to i32
-      %h2600 = arith.muli %h2599, %hk2596 : i32
-      %hk2601 = arith.constant -1640531535 : i32
-      %h2602 = arith.maximumf %v2572, %hk2594 : f32
-      %h2603 = arith.minimumf %h2602, %hk2595 : f32
-      %h2604 = arith.fptosi %h2603 : f32 to i32
-      %h2605 = arith.muli %h2604, %hk2601 : i32
-      %h2606 = arith.addi %h2605, %h2600 : i32
-      %hk2607 = arith.constant 668265263 : i32
-      %h2608 = arith.addi %h2606, %hk2607 : i32
-      %hk2609 = arith.constant 16 : i32
-      %hk2610 = arith.constant 13 : i32
-      %hk2611 = arith.constant 8 : i32
-      %h2612 = arith.shrui %h2608, %hk2609 : i32
-      %h2613 = arith.xori %h2608, %h2612 : i32
-      %hk2614 = arith.constant -2048144789 : i32
-      %h2615 = arith.muli %h2613, %hk2614 : i32
-      %h2616 = arith.shrui %h2615, %hk2610 : i32
-      %h2617 = arith.xori %h2615, %h2616 : i32
-      %hk2618 = arith.constant -1028477387 : i32
-      %h2619 = arith.muli %h2617, %hk2618 : i32
-      %h2620 = arith.shrui %h2619, %hk2609 : i32
-      %h2621 = arith.xori %h2619, %h2620 : i32
-      %h2622 = arith.shrui %h2621, %hk2611 : i32
-      %h2623 = arith.sitofp %h2622 : i32 to f32
-      %hk2624 = arith.constant 5.96046448e-08 : f32
-      %v2571 = arith.mulf %h2623, %hk2624 : f32
-      %v2628 = arith.addf %v2572, %c2630 : f32
-      %hk2633 = arith.constant -2.14748352e+09 : f32
-      %hk2634 = arith.constant 2.14748352e+09 : f32
-      %hk2635 = arith.constant -2048144777 : i32
-      %h2636 = arith.maximumf %c2632, %hk2633 : f32
-      %h2637 = arith.minimumf %h2636, %hk2634 : f32
-      %h2638 = arith.fptosi %h2637 : f32 to i32
-      %h2639 = arith.muli %h2638, %hk2635 : i32
-      %hk2640 = arith.constant -1640531535 : i32
-      %h2641 = arith.maximumf %v2628, %hk2633 : f32
-      %h2642 = arith.minimumf %h2641, %hk2634 : f32
-      %h2643 = arith.fptosi %h2642 : f32 to i32
-      %h2644 = arith.muli %h2643, %hk2640 : i32
-      %h2645 = arith.addi %h2644, %h2639 : i32
-      %hk2646 = arith.constant 668265263 : i32
-      %h2647 = arith.addi %h2645, %hk2646 : i32
-      %hk2648 = arith.constant 16 : i32
-      %hk2649 = arith.constant 13 : i32
-      %hk2650 = arith.constant 8 : i32
-      %h2651 = arith.shrui %h2647, %hk2648 : i32
-      %h2652 = arith.xori %h2647, %h2651 : i32
-      %hk2653 = arith.constant -2048144789 : i32
-      %h2654 = arith.muli %h2652, %hk2653 : i32
-      %h2655 = arith.shrui %h2654, %hk2649 : i32
-      %h2656 = arith.xori %h2654, %h2655 : i32
-      %hk2657 = arith.constant -1028477387 : i32
-      %h2658 = arith.muli %h2656, %hk2657 : i32
-      %h2659 = arith.shrui %h2658, %hk2648 : i32
-      %h2660 = arith.xori %h2658, %h2659 : i32
-      %h2661 = arith.shrui %h2660, %hk2650 : i32
-      %h2662 = arith.sitofp %h2661 : i32 to f32
-      %hk2663 = arith.constant 5.96046448e-08 : f32
-      %v2627 = arith.mulf %h2662, %hk2663 : f32
-      %v2626 = arith.subf %v2627, %v2571 : f32
-      %v2665 = arith.mulf %v2574, %v2574 : f32
-      %v2669 = arith.mulf %v2574, %c2671 : f32
-      %v2666 = arith.subf %c2668, %v2669 : f32
-      %v2664 = arith.mulf %v2665, %v2666 : f32
-      %v2625 = arith.mulf %v2626, %v2664 : f32
-      %v2570 = arith.addf %v2571, %v2625 : f32
-      %v2569 = arith.mulf %v2570, %c2673 : f32
-      %v2568 = arith.subf %v2569, %c2675 : f32
-      %v2567 = arith.mulf %v2568, %c2677 : f32
-      %v2346 = arith.addf %v2347, %v2567 : f32
-      %v2686 = arith.addi %st2687, %c2689 : i32
-      %c2690 = arith.constant 8 : i32
-      %v2691 = arith.shrui %v2686, %c2690 : i32
-      %v2692 = arith.sitofp %v2691 : i32 to f32
-      %c2693 = arith.constant 5.96046448e-08 : f32
-      %v2685 = arith.mulf %v2692, %c2693 : f32
-      %v2684 = arith.cmpf olt, %v2685, %st2694 : f32
-      %v2696 = arith.addf %st2697, %c2699 : f32
-      %v2695 = arith.remf %v2696, %c2701 : f32
-      %v2683 = arith.select %v2684, %v2695, %st2702 : f32
-      %hk2705 = arith.constant -2.14748352e+09 : f32
-      %hk2706 = arith.constant 2.14748352e+09 : f32
-      %hk2707 = arith.constant -2048144777 : i32
-      %h2708 = arith.maximumf %c2704, %hk2705 : f32
-      %h2709 = arith.minimumf %h2708, %hk2706 : f32
-      %h2710 = arith.fptosi %h2709 : f32 to i32
-      %h2711 = arith.muli %h2710, %hk2707 : i32
-      %hk2712 = arith.constant -1640531535 : i32
-      %h2713 = arith.maximumf %v2683, %hk2705 : f32
-      %h2714 = arith.minimumf %h2713, %hk2706 : f32
-      %h2715 = arith.fptosi %h2714 : f32 to i32
-      %h2716 = arith.muli %h2715, %hk2712 : i32
-      %h2717 = arith.addi %h2716, %h2711 : i32
-      %hk2718 = arith.constant 668265263 : i32
-      %h2719 = arith.addi %h2717, %hk2718 : i32
-      %hk2720 = arith.constant 16 : i32
-      %hk2721 = arith.constant 13 : i32
-      %hk2722 = arith.constant 8 : i32
-      %h2723 = arith.shrui %h2719, %hk2720 : i32
-      %h2724 = arith.xori %h2719, %h2723 : i32
-      %hk2725 = arith.constant -2048144789 : i32
-      %h2726 = arith.muli %h2724, %hk2725 : i32
-      %h2727 = arith.shrui %h2726, %hk2721 : i32
-      %h2728 = arith.xori %h2726, %h2727 : i32
-      %hk2729 = arith.constant -1028477387 : i32
-      %h2730 = arith.muli %h2728, %hk2729 : i32
-      %h2731 = arith.shrui %h2730, %hk2720 : i32
-      %h2732 = arith.xori %h2730, %h2731 : i32
-      %h2733 = arith.shrui %h2732, %hk2722 : i32
-      %h2734 = arith.sitofp %h2733 : i32 to f32
-      %hk2735 = arith.constant 5.96046448e-08 : f32
-      %v2682 = arith.mulf %h2734, %hk2735 : f32
-      %v2739 = arith.addf %v2683, %c2741 : f32
-      %hk2744 = arith.constant -2.14748352e+09 : f32
-      %hk2745 = arith.constant 2.14748352e+09 : f32
-      %hk2746 = arith.constant -2048144777 : i32
-      %h2747 = arith.maximumf %c2743, %hk2744 : f32
-      %h2748 = arith.minimumf %h2747, %hk2745 : f32
-      %h2749 = arith.fptosi %h2748 : f32 to i32
-      %h2750 = arith.muli %h2749, %hk2746 : i32
-      %hk2751 = arith.constant -1640531535 : i32
-      %h2752 = arith.maximumf %v2739, %hk2744 : f32
-      %h2753 = arith.minimumf %h2752, %hk2745 : f32
-      %h2754 = arith.fptosi %h2753 : f32 to i32
-      %h2755 = arith.muli %h2754, %hk2751 : i32
-      %h2756 = arith.addi %h2755, %h2750 : i32
-      %hk2757 = arith.constant 668265263 : i32
-      %h2758 = arith.addi %h2756, %hk2757 : i32
-      %hk2759 = arith.constant 16 : i32
-      %hk2760 = arith.constant 13 : i32
-      %hk2761 = arith.constant 8 : i32
-      %h2762 = arith.shrui %h2758, %hk2759 : i32
-      %h2763 = arith.xori %h2758, %h2762 : i32
-      %hk2764 = arith.constant -2048144789 : i32
-      %h2765 = arith.muli %h2763, %hk2764 : i32
-      %h2766 = arith.shrui %h2765, %hk2760 : i32
-      %h2767 = arith.xori %h2765, %h2766 : i32
-      %hk2768 = arith.constant -1028477387 : i32
-      %h2769 = arith.muli %h2767, %hk2768 : i32
-      %h2770 = arith.shrui %h2769, %hk2759 : i32
-      %h2771 = arith.xori %h2769, %h2770 : i32
-      %h2772 = arith.shrui %h2771, %hk2761 : i32
-      %h2773 = arith.sitofp %h2772 : i32 to f32
-      %hk2774 = arith.constant 5.96046448e-08 : f32
-      %v2738 = arith.mulf %h2773, %hk2774 : f32
-      %v2737 = arith.subf %v2738, %v2682 : f32
-      %v2776 = arith.mulf %v2685, %v2685 : f32
-      %v2780 = arith.mulf %v2685, %c2782 : f32
-      %v2777 = arith.subf %c2779, %v2780 : f32
-      %v2775 = arith.mulf %v2776, %v2777 : f32
-      %v2736 = arith.mulf %v2737, %v2775 : f32
-      %v2681 = arith.addf %v2682, %v2736 : f32
-      %v2680 = arith.mulf %v2681, %c2784 : f32
-      %v2679 = arith.subf %v2680, %c2786 : f32
-      %v2678 = arith.mulf %v2679, %c2788 : f32
-      %v2345 = arith.addf %v2346, %v2678 : f32
-      %v2797 = arith.addi %st2798, %c2800 : i32
-      %c2801 = arith.constant 8 : i32
-      %v2802 = arith.shrui %v2797, %c2801 : i32
-      %v2803 = arith.sitofp %v2802 : i32 to f32
-      %c2804 = arith.constant 5.96046448e-08 : f32
-      %v2796 = arith.mulf %v2803, %c2804 : f32
-      %v2795 = arith.cmpf olt, %v2796, %st2805 : f32
-      %v2807 = arith.addf %st2808, %c2810 : f32
-      %v2806 = arith.remf %v2807, %c2812 : f32
-      %v2794 = arith.select %v2795, %v2806, %st2813 : f32
-      %hk2816 = arith.constant -2.14748352e+09 : f32
-      %hk2817 = arith.constant 2.14748352e+09 : f32
-      %hk2818 = arith.constant -2048144777 : i32
-      %h2819 = arith.maximumf %c2815, %hk2816 : f32
-      %h2820 = arith.minimumf %h2819, %hk2817 : f32
-      %h2821 = arith.fptosi %h2820 : f32 to i32
-      %h2822 = arith.muli %h2821, %hk2818 : i32
-      %hk2823 = arith.constant -1640531535 : i32
-      %h2824 = arith.maximumf %v2794, %hk2816 : f32
-      %h2825 = arith.minimumf %h2824, %hk2817 : f32
-      %h2826 = arith.fptosi %h2825 : f32 to i32
-      %h2827 = arith.muli %h2826, %hk2823 : i32
-      %h2828 = arith.addi %h2827, %h2822 : i32
-      %hk2829 = arith.constant 668265263 : i32
-      %h2830 = arith.addi %h2828, %hk2829 : i32
-      %hk2831 = arith.constant 16 : i32
-      %hk2832 = arith.constant 13 : i32
-      %hk2833 = arith.constant 8 : i32
-      %h2834 = arith.shrui %h2830, %hk2831 : i32
-      %h2835 = arith.xori %h2830, %h2834 : i32
-      %hk2836 = arith.constant -2048144789 : i32
-      %h2837 = arith.muli %h2835, %hk2836 : i32
-      %h2838 = arith.shrui %h2837, %hk2832 : i32
-      %h2839 = arith.xori %h2837, %h2838 : i32
-      %hk2840 = arith.constant -1028477387 : i32
-      %h2841 = arith.muli %h2839, %hk2840 : i32
-      %h2842 = arith.shrui %h2841, %hk2831 : i32
-      %h2843 = arith.xori %h2841, %h2842 : i32
-      %h2844 = arith.shrui %h2843, %hk2833 : i32
-      %h2845 = arith.sitofp %h2844 : i32 to f32
-      %hk2846 = arith.constant 5.96046448e-08 : f32
-      %v2793 = arith.mulf %h2845, %hk2846 : f32
-      %v2850 = arith.addf %v2794, %c2852 : f32
-      %hk2855 = arith.constant -2.14748352e+09 : f32
-      %hk2856 = arith.constant 2.14748352e+09 : f32
-      %hk2857 = arith.constant -2048144777 : i32
-      %h2858 = arith.maximumf %c2854, %hk2855 : f32
-      %h2859 = arith.minimumf %h2858, %hk2856 : f32
-      %h2860 = arith.fptosi %h2859 : f32 to i32
-      %h2861 = arith.muli %h2860, %hk2857 : i32
-      %hk2862 = arith.constant -1640531535 : i32
-      %h2863 = arith.maximumf %v2850, %hk2855 : f32
-      %h2864 = arith.minimumf %h2863, %hk2856 : f32
-      %h2865 = arith.fptosi %h2864 : f32 to i32
-      %h2866 = arith.muli %h2865, %hk2862 : i32
-      %h2867 = arith.addi %h2866, %h2861 : i32
-      %hk2868 = arith.constant 668265263 : i32
-      %h2869 = arith.addi %h2867, %hk2868 : i32
-      %hk2870 = arith.constant 16 : i32
-      %hk2871 = arith.constant 13 : i32
-      %hk2872 = arith.constant 8 : i32
-      %h2873 = arith.shrui %h2869, %hk2870 : i32
-      %h2874 = arith.xori %h2869, %h2873 : i32
-      %hk2875 = arith.constant -2048144789 : i32
-      %h2876 = arith.muli %h2874, %hk2875 : i32
-      %h2877 = arith.shrui %h2876, %hk2871 : i32
-      %h2878 = arith.xori %h2876, %h2877 : i32
-      %hk2879 = arith.constant -1028477387 : i32
-      %h2880 = arith.muli %h2878, %hk2879 : i32
-      %h2881 = arith.shrui %h2880, %hk2870 : i32
-      %h2882 = arith.xori %h2880, %h2881 : i32
-      %h2883 = arith.shrui %h2882, %hk2872 : i32
-      %h2884 = arith.sitofp %h2883 : i32 to f32
-      %hk2885 = arith.constant 5.96046448e-08 : f32
-      %v2849 = arith.mulf %h2884, %hk2885 : f32
-      %v2848 = arith.subf %v2849, %v2793 : f32
-      %v2887 = arith.mulf %v2796, %v2796 : f32
-      %v2891 = arith.mulf %v2796, %c2893 : f32
-      %v2888 = arith.subf %c2890, %v2891 : f32
-      %v2886 = arith.mulf %v2887, %v2888 : f32
-      %v2847 = arith.mulf %v2848, %v2886 : f32
-      %v2792 = arith.addf %v2793, %v2847 : f32
-      %v2791 = arith.mulf %v2792, %c2895 : f32
-      %v2790 = arith.subf %v2791, %c2897 : f32
-      %v2789 = arith.mulf %v2790, %c2899 : f32
-      %v2344 = arith.addf %v2345, %v2789 : f32
-      %v2908 = arith.addi %st2909, %c2911 : i32
-      %c2912 = arith.constant 8 : i32
-      %v2913 = arith.shrui %v2908, %c2912 : i32
-      %v2914 = arith.sitofp %v2913 : i32 to f32
-      %c2915 = arith.constant 5.96046448e-08 : f32
-      %v2907 = arith.mulf %v2914, %c2915 : f32
-      %v2906 = arith.cmpf olt, %v2907, %st2916 : f32
-      %v2918 = arith.addf %st2919, %c2921 : f32
-      %v2917 = arith.remf %v2918, %c2923 : f32
-      %v2905 = arith.select %v2906, %v2917, %st2924 : f32
-      %hk2927 = arith.constant -2.14748352e+09 : f32
-      %hk2928 = arith.constant 2.14748352e+09 : f32
-      %hk2929 = arith.constant -2048144777 : i32
-      %h2930 = arith.maximumf %c2926, %hk2927 : f32
-      %h2931 = arith.minimumf %h2930, %hk2928 : f32
-      %h2932 = arith.fptosi %h2931 : f32 to i32
-      %h2933 = arith.muli %h2932, %hk2929 : i32
-      %hk2934 = arith.constant -1640531535 : i32
-      %h2935 = arith.maximumf %v2905, %hk2927 : f32
-      %h2936 = arith.minimumf %h2935, %hk2928 : f32
-      %h2937 = arith.fptosi %h2936 : f32 to i32
-      %h2938 = arith.muli %h2937, %hk2934 : i32
-      %h2939 = arith.addi %h2938, %h2933 : i32
-      %hk2940 = arith.constant 668265263 : i32
-      %h2941 = arith.addi %h2939, %hk2940 : i32
-      %hk2942 = arith.constant 16 : i32
-      %hk2943 = arith.constant 13 : i32
-      %hk2944 = arith.constant 8 : i32
-      %h2945 = arith.shrui %h2941, %hk2942 : i32
-      %h2946 = arith.xori %h2941, %h2945 : i32
-      %hk2947 = arith.constant -2048144789 : i32
-      %h2948 = arith.muli %h2946, %hk2947 : i32
-      %h2949 = arith.shrui %h2948, %hk2943 : i32
-      %h2950 = arith.xori %h2948, %h2949 : i32
-      %hk2951 = arith.constant -1028477387 : i32
-      %h2952 = arith.muli %h2950, %hk2951 : i32
-      %h2953 = arith.shrui %h2952, %hk2942 : i32
-      %h2954 = arith.xori %h2952, %h2953 : i32
-      %h2955 = arith.shrui %h2954, %hk2944 : i32
-      %h2956 = arith.sitofp %h2955 : i32 to f32
-      %hk2957 = arith.constant 5.96046448e-08 : f32
-      %v2904 = arith.mulf %h2956, %hk2957 : f32
-      %v2961 = arith.addf %v2905, %c2963 : f32
-      %hk2966 = arith.constant -2.14748352e+09 : f32
-      %hk2967 = arith.constant 2.14748352e+09 : f32
-      %hk2968 = arith.constant -2048144777 : i32
-      %h2969 = arith.maximumf %c2965, %hk2966 : f32
-      %h2970 = arith.minimumf %h2969, %hk2967 : f32
-      %h2971 = arith.fptosi %h2970 : f32 to i32
-      %h2972 = arith.muli %h2971, %hk2968 : i32
-      %hk2973 = arith.constant -1640531535 : i32
-      %h2974 = arith.maximumf %v2961, %hk2966 : f32
-      %h2975 = arith.minimumf %h2974, %hk2967 : f32
-      %h2976 = arith.fptosi %h2975 : f32 to i32
-      %h2977 = arith.muli %h2976, %hk2973 : i32
-      %h2978 = arith.addi %h2977, %h2972 : i32
-      %hk2979 = arith.constant 668265263 : i32
-      %h2980 = arith.addi %h2978, %hk2979 : i32
-      %hk2981 = arith.constant 16 : i32
-      %hk2982 = arith.constant 13 : i32
-      %hk2983 = arith.constant 8 : i32
-      %h2984 = arith.shrui %h2980, %hk2981 : i32
-      %h2985 = arith.xori %h2980, %h2984 : i32
-      %hk2986 = arith.constant -2048144789 : i32
-      %h2987 = arith.muli %h2985, %hk2986 : i32
-      %h2988 = arith.shrui %h2987, %hk2982 : i32
-      %h2989 = arith.xori %h2987, %h2988 : i32
-      %hk2990 = arith.constant -1028477387 : i32
-      %h2991 = arith.muli %h2989, %hk2990 : i32
-      %h2992 = arith.shrui %h2991, %hk2981 : i32
-      %h2993 = arith.xori %h2991, %h2992 : i32
-      %h2994 = arith.shrui %h2993, %hk2983 : i32
-      %h2995 = arith.sitofp %h2994 : i32 to f32
-      %hk2996 = arith.constant 5.96046448e-08 : f32
-      %v2960 = arith.mulf %h2995, %hk2996 : f32
-      %v2959 = arith.subf %v2960, %v2904 : f32
-      %v2998 = arith.mulf %v2907, %v2907 : f32
-      %v3002 = arith.mulf %v2907, %c3004 : f32
-      %v2999 = arith.subf %c3001, %v3002 : f32
-      %v2997 = arith.mulf %v2998, %v2999 : f32
-      %v2958 = arith.mulf %v2959, %v2997 : f32
-      %v2903 = arith.addf %v2904, %v2958 : f32
-      %v2902 = arith.mulf %v2903, %c3006 : f32
-      %v2901 = arith.subf %v2902, %c3008 : f32
-      %v2900 = arith.mulf %v2901, %c3010 : f32
-      %v2343 = arith.addf %v2344, %v2900 : f32
-      %v3019 = arith.addi %st3020, %c3022 : i32
-      %c3023 = arith.constant 8 : i32
-      %v3024 = arith.shrui %v3019, %c3023 : i32
-      %v3025 = arith.sitofp %v3024 : i32 to f32
-      %c3026 = arith.constant 5.96046448e-08 : f32
-      %v3018 = arith.mulf %v3025, %c3026 : f32
-      %v3017 = arith.cmpf olt, %v3018, %st3027 : f32
-      %v3029 = arith.addf %st3030, %c3032 : f32
-      %v3028 = arith.remf %v3029, %c3034 : f32
-      %v3016 = arith.select %v3017, %v3028, %st3035 : f32
-      %hk3038 = arith.constant -2.14748352e+09 : f32
-      %hk3039 = arith.constant 2.14748352e+09 : f32
-      %hk3040 = arith.constant -2048144777 : i32
-      %h3041 = arith.maximumf %c3037, %hk3038 : f32
-      %h3042 = arith.minimumf %h3041, %hk3039 : f32
-      %h3043 = arith.fptosi %h3042 : f32 to i32
-      %h3044 = arith.muli %h3043, %hk3040 : i32
-      %hk3045 = arith.constant -1640531535 : i32
-      %h3046 = arith.maximumf %v3016, %hk3038 : f32
-      %h3047 = arith.minimumf %h3046, %hk3039 : f32
-      %h3048 = arith.fptosi %h3047 : f32 to i32
-      %h3049 = arith.muli %h3048, %hk3045 : i32
-      %h3050 = arith.addi %h3049, %h3044 : i32
-      %hk3051 = arith.constant 668265263 : i32
-      %h3052 = arith.addi %h3050, %hk3051 : i32
-      %hk3053 = arith.constant 16 : i32
-      %hk3054 = arith.constant 13 : i32
-      %hk3055 = arith.constant 8 : i32
-      %h3056 = arith.shrui %h3052, %hk3053 : i32
-      %h3057 = arith.xori %h3052, %h3056 : i32
-      %hk3058 = arith.constant -2048144789 : i32
-      %h3059 = arith.muli %h3057, %hk3058 : i32
-      %h3060 = arith.shrui %h3059, %hk3054 : i32
-      %h3061 = arith.xori %h3059, %h3060 : i32
-      %hk3062 = arith.constant -1028477387 : i32
-      %h3063 = arith.muli %h3061, %hk3062 : i32
-      %h3064 = arith.shrui %h3063, %hk3053 : i32
-      %h3065 = arith.xori %h3063, %h3064 : i32
-      %h3066 = arith.shrui %h3065, %hk3055 : i32
-      %h3067 = arith.sitofp %h3066 : i32 to f32
-      %hk3068 = arith.constant 5.96046448e-08 : f32
-      %v3015 = arith.mulf %h3067, %hk3068 : f32
-      %v3072 = arith.addf %v3016, %c3074 : f32
-      %hk3077 = arith.constant -2.14748352e+09 : f32
-      %hk3078 = arith.constant 2.14748352e+09 : f32
-      %hk3079 = arith.constant -2048144777 : i32
-      %h3080 = arith.maximumf %c3076, %hk3077 : f32
-      %h3081 = arith.minimumf %h3080, %hk3078 : f32
-      %h3082 = arith.fptosi %h3081 : f32 to i32
-      %h3083 = arith.muli %h3082, %hk3079 : i32
-      %hk3084 = arith.constant -1640531535 : i32
-      %h3085 = arith.maximumf %v3072, %hk3077 : f32
-      %h3086 = arith.minimumf %h3085, %hk3078 : f32
-      %h3087 = arith.fptosi %h3086 : f32 to i32
-      %h3088 = arith.muli %h3087, %hk3084 : i32
-      %h3089 = arith.addi %h3088, %h3083 : i32
-      %hk3090 = arith.constant 668265263 : i32
-      %h3091 = arith.addi %h3089, %hk3090 : i32
-      %hk3092 = arith.constant 16 : i32
-      %hk3093 = arith.constant 13 : i32
-      %hk3094 = arith.constant 8 : i32
-      %h3095 = arith.shrui %h3091, %hk3092 : i32
-      %h3096 = arith.xori %h3091, %h3095 : i32
-      %hk3097 = arith.constant -2048144789 : i32
-      %h3098 = arith.muli %h3096, %hk3097 : i32
-      %h3099 = arith.shrui %h3098, %hk3093 : i32
-      %h3100 = arith.xori %h3098, %h3099 : i32
-      %hk3101 = arith.constant -1028477387 : i32
-      %h3102 = arith.muli %h3100, %hk3101 : i32
-      %h3103 = arith.shrui %h3102, %hk3092 : i32
-      %h3104 = arith.xori %h3102, %h3103 : i32
-      %h3105 = arith.shrui %h3104, %hk3094 : i32
-      %h3106 = arith.sitofp %h3105 : i32 to f32
-      %hk3107 = arith.constant 5.96046448e-08 : f32
-      %v3071 = arith.mulf %h3106, %hk3107 : f32
-      %v3070 = arith.subf %v3071, %v3015 : f32
-      %v3109 = arith.mulf %v3018, %v3018 : f32
-      %v3113 = arith.mulf %v3018, %c3115 : f32
-      %v3110 = arith.subf %c3112, %v3113 : f32
-      %v3108 = arith.mulf %v3109, %v3110 : f32
-      %v3069 = arith.mulf %v3070, %v3108 : f32
-      %v3014 = arith.addf %v3015, %v3069 : f32
-      %v3013 = arith.mulf %v3014, %c3117 : f32
-      %v3012 = arith.subf %v3013, %c3119 : f32
-      %v3011 = arith.mulf %v3012, %c3121 : f32
-      %v2342 = arith.addf %v2343, %v3011 : f32
-      %v2341 = arith.divf %v2342, %c3123 : f32
-      %v2322 = arith.mulf %v2323, %v2341 : f32
-      %v3129 = arith.mulf %v2275, %x1_4 : f32
-      %v3128 = arith.divf %v3129, %c3131 : f32
-      %v3127 = math.tanh %v3128 : f32
-      %v3126 = arith.mulf %v3127, %c3133 : f32
-      %v3125 = arith.mulf %v3126, %v2297 : f32
-      %v3138 = arith.mulf %v2275, %x1_4 : f32
-      %v3137 = arith.divf %v3138, %c3140 : f32
-      %v3136 = math.tanh %v3137 : f32
-      %v3135 = arith.mulf %v3136, %c3142 : f32
-      %v3146 = arith.mulf %v2302, %c3148 : f32
-      %v3145 = arith.divf %v3146, %c3150 : f32
-      %v3144 = math.cos %v3145 : f32
-      %v3143 = arith.maximumf %v3144, %c3152 : f32
-      %v3134 = arith.mulf %v3135, %v3143 : f32
-      %v3124 = arith.subf %v3125, %v3134 : f32
-      %v2321 = arith.subf %v2322, %v3124 : f32
-      %v2320 = arith.mulf %v2321, %c3154 : f32
-      %v2319 = math.exp %v2320 : f32
-      %v16 = arith.mulf %v17, %v2319 : f32
-      %v15 = arith.mulf %v16, %c3156 : f32
-      %v3161 = arith.maximumf %x1_4, %c3163 : f32
-      %v3160 = arith.mulf %v3161, %c3165 : f32
-      %v3159 = arith.divf %v3160, %c3167 : f32
-      %c3168 = arith.constant 0.5 : f32
-      %v3169 = arith.addf %v3159, %c3168 : f32
-      %v3170 = math.floor %v3169 : f32
-      %v3171 = arith.subf %v3159, %v3170 : f32
-      %c3172 = arith.constant -0.5 : f32
-      %v3173 = arith.cmpf ogt, %v3171, %c3172 : f32
-      %v3174 = arith.select %v3173, %v3171, %c3172 : f32
-      %c3175 = arith.constant 4.2949673e+09 : f32
-      %v3176 = arith.mulf %v3174, %c3175 : f32
-      %v3177 = arith.addf %v3176, %c3168 : f32
-      %v3178 = math.floor %v3177 : f32
-      %v3158 = arith.fptosi %v3178 : f32 to i32
-      %v3157 = arith.addi %st2356, %v3158 : i32
-      %v3182 = arith.mulf %v3161, %c3184 : f32
-      %v3181 = arith.divf %v3182, %c3186 : f32
-      %c3187 = arith.constant 0.5 : f32
-      %v3188 = arith.addf %v3181, %c3187 : f32
-      %v3189 = math.floor %v3188 : f32
-      %v3190 = arith.subf %v3181, %v3189 : f32
-      %c3191 = arith.constant -0.5 : f32
-      %v3192 = arith.cmpf ogt, %v3190, %c3191 : f32
-      %v3193 = arith.select %v3192, %v3190, %c3191 : f32
-      %c3194 = arith.constant 4.2949673e+09 : f32
-      %v3195 = arith.mulf %v3193, %c3194 : f32
-      %v3196 = arith.addf %v3195, %c3187 : f32
-      %v3197 = math.floor %v3196 : f32
-      %v3180 = arith.fptosi %v3197 : f32 to i32
-      %v3179 = arith.addi %st2465, %v3180 : i32
-      %v3200 = arith.divf %v3161, %c3202 : f32
-      %c3203 = arith.constant 0.5 : f32
-      %v3204 = arith.addf %v3200, %c3203 : f32
-      %v3205 = math.floor %v3204 : f32
-      %v3206 = arith.subf %v3200, %v3205 : f32
-      %c3207 = arith.constant -0.5 : f32
-      %v3208 = arith.cmpf ogt, %v3206, %c3207 : f32
-      %v3209 = arith.select %v3208, %v3206, %c3207 : f32
-      %c3210 = arith.constant 4.2949673e+09 : f32
-      %v3211 = arith.mulf %v3209, %c3210 : f32
-      %v3212 = arith.addf %v3211, %c3203 : f32
-      %v3213 = math.floor %v3212 : f32
-      %v3199 = arith.fptosi %v3213 : f32 to i32
-      %v3198 = arith.addi %st2576, %v3199 : i32
-      %v3217 = arith.mulf %v3161, %c3219 : f32
-      %v3216 = arith.divf %v3217, %c3221 : f32
-      %c3222 = arith.constant 0.5 : f32
-      %v3223 = arith.addf %v3216, %c3222 : f32
-      %v3224 = math.floor %v3223 : f32
-      %v3225 = arith.subf %v3216, %v3224 : f32
-      %c3226 = arith.constant -0.5 : f32
-      %v3227 = arith.cmpf ogt, %v3225, %c3226 : f32
-      %v3228 = arith.select %v3227, %v3225, %c3226 : f32
-      %c3229 = arith.constant 4.2949673e+09 : f32
-      %v3230 = arith.mulf %v3228, %c3229 : f32
-      %v3231 = arith.addf %v3230, %c3222 : f32
-      %v3232 = math.floor %v3231 : f32
-      %v3215 = arith.fptosi %v3232 : f32 to i32
-      %v3214 = arith.addi %st2687, %v3215 : i32
-      %v3236 = arith.mulf %v3161, %c3238 : f32
-      %v3235 = arith.divf %v3236, %c3240 : f32
-      %c3241 = arith.constant 0.5 : f32
-      %v3242 = arith.addf %v3235, %c3241 : f32
-      %v3243 = math.floor %v3242 : f32
-      %v3244 = arith.subf %v3235, %v3243 : f32
-      %c3245 = arith.constant -0.5 : f32
-      %v3246 = arith.cmpf ogt, %v3244, %c3245 : f32
-      %v3247 = arith.select %v3246, %v3244, %c3245 : f32
-      %c3248 = arith.constant 4.2949673e+09 : f32
-      %v3249 = arith.mulf %v3247, %c3248 : f32
-      %v3250 = arith.addf %v3249, %c3241 : f32
-      %v3251 = math.floor %v3250 : f32
-      %v3234 = arith.fptosi %v3251 : f32 to i32
-      %v3233 = arith.addi %st2798, %v3234 : i32
-      %v3255 = arith.mulf %v3161, %c3257 : f32
-      %v3254 = arith.divf %v3255, %c3259 : f32
-      %c3260 = arith.constant 0.5 : f32
-      %v3261 = arith.addf %v3254, %c3260 : f32
-      %v3262 = math.floor %v3261 : f32
-      %v3263 = arith.subf %v3254, %v3262 : f32
-      %c3264 = arith.constant -0.5 : f32
-      %v3265 = arith.cmpf ogt, %v3263, %c3264 : f32
-      %v3266 = arith.select %v3265, %v3263, %c3264 : f32
-      %c3267 = arith.constant 4.2949673e+09 : f32
-      %v3268 = arith.mulf %v3266, %c3267 : f32
-      %v3269 = arith.addf %v3268, %c3260 : f32
-      %v3270 = math.floor %v3269 : f32
-      %v3253 = arith.fptosi %v3270 : f32 to i32
-      %v3252 = arith.addi %st2909, %v3253 : i32
-      %v3274 = arith.mulf %v3161, %c3276 : f32
-      %v3273 = arith.divf %v3274, %c3278 : f32
-      %c3279 = arith.constant 0.5 : f32
-      %v3280 = arith.addf %v3273, %c3279 : f32
-      %v3281 = math.floor %v3280 : f32
-      %v3282 = arith.subf %v3273, %v3281 : f32
-      %c3283 = arith.constant -0.5 : f32
-      %v3284 = arith.cmpf ogt, %v3282, %c3283 : f32
-      %v3285 = arith.select %v3284, %v3282, %c3283 : f32
-      %c3286 = arith.constant 4.2949673e+09 : f32
-      %v3287 = arith.mulf %v3285, %c3286 : f32
-      %v3288 = arith.addf %v3287, %c3279 : f32
-      %v3289 = math.floor %v3288 : f32
-      %v3272 = arith.fptosi %v3289 : f32 to i32
-      %v3271 = arith.addi %st3020, %v3272 : i32
-      tapir.line_store %iz2231, %v2230 group = "tap.tap_gap_whistle.r1.n1673" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2230 group = "tap.tap_gap_whistle.r1.n1682" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2260 group = "tap.tap_gap_whistle.r1.n1717" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2260 group = "tap.tap_gap_whistle.r1.n1726" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2288 group = "tap.tap_gap_whistle.r1.n1742" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2288 group = "tap.tap_gap_whistle.r1.n1743" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v3157 group = "tap.tap_gap_whistle.r1.n1820" slot = 0 lines = 1 : index, i32
-      tapir.line_store %iz2231, %v2354 group = "tap.tap_gap_whistle.r1.n1825" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2352 group = "tap.tap_gap_whistle.r1.n1828" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2352 group = "tap.tap_gap_whistle.r1.n1835" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v3179 group = "tap.tap_gap_whistle.r1.n1891" slot = 0 lines = 1 : index, i32
-      tapir.line_store %iz2231, %v2463 group = "tap.tap_gap_whistle.r1.n1896" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2461 group = "tap.tap_gap_whistle.r1.n1899" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2461 group = "tap.tap_gap_whistle.r1.n1906" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v3198 group = "tap.tap_gap_whistle.r1.n1962" slot = 0 lines = 1 : index, i32
-      tapir.line_store %iz2231, %v2574 group = "tap.tap_gap_whistle.r1.n1967" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2572 group = "tap.tap_gap_whistle.r1.n1970" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2572 group = "tap.tap_gap_whistle.r1.n1977" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v3214 group = "tap.tap_gap_whistle.r1.n2035" slot = 0 lines = 1 : index, i32
-      tapir.line_store %iz2231, %v2685 group = "tap.tap_gap_whistle.r1.n2040" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2683 group = "tap.tap_gap_whistle.r1.n2043" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2683 group = "tap.tap_gap_whistle.r1.n2050" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v3233 group = "tap.tap_gap_whistle.r1.n2108" slot = 0 lines = 1 : index, i32
-      tapir.line_store %iz2231, %v2796 group = "tap.tap_gap_whistle.r1.n2113" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2794 group = "tap.tap_gap_whistle.r1.n2116" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2794 group = "tap.tap_gap_whistle.r1.n2123" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v3252 group = "tap.tap_gap_whistle.r1.n2181" slot = 0 lines = 1 : index, i32
-      tapir.line_store %iz2231, %v2907 group = "tap.tap_gap_whistle.r1.n2186" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2905 group = "tap.tap_gap_whistle.r1.n2189" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v2905 group = "tap.tap_gap_whistle.r1.n2196" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v3271 group = "tap.tap_gap_whistle.r1.n2254" slot = 0 lines = 1 : index, i32
-      tapir.line_store %iz2231, %v3018 group = "tap.tap_gap_whistle.r1.n2259" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v3016 group = "tap.tap_gap_whistle.r1.n2262" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz2231, %v3016 group = "tap.tap_gap_whistle.r1.n2269" slot = 0 lines = 1 : index, f32
+      %v2283 = arith.subf %v20, %st2284 : f32
+      %v2263 = arith.mulf %v2264, %v2283 : f32
+      %v2261 = arith.addf %st2262, %v2263 : f32
+      %v2260 = arith.subf %v2261, %v20 : f32
+      %v2259 = arith.mulf %v2260, %c2286 : f32
+      %v19 = arith.addf %v20, %v2259 : f32
+      %v2292 = arith.subf %v19, %st2293 : f32
+      %v2291 = arith.mulf %v2292, %c2295 : f32
+      %v2289 = arith.addf %st2290, %v2291 : f32
+      %v2288 = arith.subf %v2289, %v19 : f32
+      %v2303 = arith.subf %p3, %x1_3 : f32
+      %v2302 = arith.mulf %v2303, %c2305 : f32
+      %v2301 = arith.divf %v2302, %c2307 : f32
+      %v2300 = math.cos %v2301 : f32
+      %v2299 = arith.negf %v2300 : f32
+      %v2298 = arith.maximumf %v2299, %c2309 : f32
+      %v2297 = arith.mulf %v2298, %c2311 : f32
+      %v2314 = arith.mulf %v2276, %x1_4 : f32
+      %v2313 = arith.divf %v2314, %c2316 : f32
+      %v2312 = math.tanh %v2313 : f32
+      %v2296 = arith.mulf %v2297, %v2312 : f32
+      %v2287 = arith.mulf %v2288, %v2296 : f32
+      %v18 = arith.addf %v19, %v2287 : f32
+      %v17 = arith.mulf %v18, %v2317 : f32
+      %v2332 = arith.addf %c2334, %v2298 : f32
+      %v2328 = arith.mulf %v2329, %v2332 : f32
+      %v2337 = arith.maximumf %x1_4, %c2339 : f32
+      %v2336 = arith.divf %v2337, %c2341 : f32
+      %v2335 = math.sqrt %v2336 : f32
+      %v2327 = arith.mulf %v2328, %v2335 : f32
+      %v2324 = arith.minimumf %c2326, %v2327 : f32
+      %v2356 = arith.addi %st2357, %c2359 : i32
+      %c2360 = arith.constant 8 : i32
+      %v2361 = arith.shrui %v2356, %c2360 : i32
+      %v2362 = arith.sitofp %v2361 : i32 to f32
+      %c2363 = arith.constant 5.96046448e-08 : f32
+      %v2355 = arith.mulf %v2362, %c2363 : f32
+      %v2354 = arith.cmpf olt, %v2355, %st2364 : f32
+      %v2366 = arith.addf %st2367, %c2369 : f32
+      %v2365 = arith.remf %v2366, %c2371 : f32
+      %v2353 = arith.select %v2354, %v2365, %st2372 : f32
+      %hk2375 = arith.constant -2.14748352e+09 : f32
+      %hk2376 = arith.constant 2.14748352e+09 : f32
+      %hk2377 = arith.constant -2048144777 : i32
+      %h2378 = arith.maximumf %c2374, %hk2375 : f32
+      %h2379 = arith.minimumf %h2378, %hk2376 : f32
+      %h2380 = arith.fptosi %h2379 : f32 to i32
+      %h2381 = arith.muli %h2380, %hk2377 : i32
+      %hk2382 = arith.constant -1640531535 : i32
+      %h2383 = arith.maximumf %v2353, %hk2375 : f32
+      %h2384 = arith.minimumf %h2383, %hk2376 : f32
+      %h2385 = arith.fptosi %h2384 : f32 to i32
+      %h2386 = arith.muli %h2385, %hk2382 : i32
+      %h2387 = arith.addi %h2386, %h2381 : i32
+      %hk2388 = arith.constant 668265263 : i32
+      %h2389 = arith.addi %h2387, %hk2388 : i32
+      %hk2390 = arith.constant 16 : i32
+      %hk2391 = arith.constant 13 : i32
+      %hk2392 = arith.constant 8 : i32
+      %h2393 = arith.shrui %h2389, %hk2390 : i32
+      %h2394 = arith.xori %h2389, %h2393 : i32
+      %hk2395 = arith.constant -2048144789 : i32
+      %h2396 = arith.muli %h2394, %hk2395 : i32
+      %h2397 = arith.shrui %h2396, %hk2391 : i32
+      %h2398 = arith.xori %h2396, %h2397 : i32
+      %hk2399 = arith.constant -1028477387 : i32
+      %h2400 = arith.muli %h2398, %hk2399 : i32
+      %h2401 = arith.shrui %h2400, %hk2390 : i32
+      %h2402 = arith.xori %h2400, %h2401 : i32
+      %h2403 = arith.shrui %h2402, %hk2392 : i32
+      %h2404 = arith.sitofp %h2403 : i32 to f32
+      %hk2405 = arith.constant 5.96046448e-08 : f32
+      %v2352 = arith.mulf %h2404, %hk2405 : f32
+      %v2409 = arith.addf %v2353, %c2411 : f32
+      %hk2414 = arith.constant -2.14748352e+09 : f32
+      %hk2415 = arith.constant 2.14748352e+09 : f32
+      %hk2416 = arith.constant -2048144777 : i32
+      %h2417 = arith.maximumf %c2413, %hk2414 : f32
+      %h2418 = arith.minimumf %h2417, %hk2415 : f32
+      %h2419 = arith.fptosi %h2418 : f32 to i32
+      %h2420 = arith.muli %h2419, %hk2416 : i32
+      %hk2421 = arith.constant -1640531535 : i32
+      %h2422 = arith.maximumf %v2409, %hk2414 : f32
+      %h2423 = arith.minimumf %h2422, %hk2415 : f32
+      %h2424 = arith.fptosi %h2423 : f32 to i32
+      %h2425 = arith.muli %h2424, %hk2421 : i32
+      %h2426 = arith.addi %h2425, %h2420 : i32
+      %hk2427 = arith.constant 668265263 : i32
+      %h2428 = arith.addi %h2426, %hk2427 : i32
+      %hk2429 = arith.constant 16 : i32
+      %hk2430 = arith.constant 13 : i32
+      %hk2431 = arith.constant 8 : i32
+      %h2432 = arith.shrui %h2428, %hk2429 : i32
+      %h2433 = arith.xori %h2428, %h2432 : i32
+      %hk2434 = arith.constant -2048144789 : i32
+      %h2435 = arith.muli %h2433, %hk2434 : i32
+      %h2436 = arith.shrui %h2435, %hk2430 : i32
+      %h2437 = arith.xori %h2435, %h2436 : i32
+      %hk2438 = arith.constant -1028477387 : i32
+      %h2439 = arith.muli %h2437, %hk2438 : i32
+      %h2440 = arith.shrui %h2439, %hk2429 : i32
+      %h2441 = arith.xori %h2439, %h2440 : i32
+      %h2442 = arith.shrui %h2441, %hk2431 : i32
+      %h2443 = arith.sitofp %h2442 : i32 to f32
+      %hk2444 = arith.constant 5.96046448e-08 : f32
+      %v2408 = arith.mulf %h2443, %hk2444 : f32
+      %v2407 = arith.subf %v2408, %v2352 : f32
+      %v2446 = arith.mulf %v2355, %v2355 : f32
+      %v2450 = arith.mulf %v2355, %c2452 : f32
+      %v2447 = arith.subf %c2449, %v2450 : f32
+      %v2445 = arith.mulf %v2446, %v2447 : f32
+      %v2406 = arith.mulf %v2407, %v2445 : f32
+      %v2351 = arith.addf %v2352, %v2406 : f32
+      %v2350 = arith.mulf %v2351, %c2454 : f32
+      %v2349 = arith.subf %v2350, %c2456 : f32
+      %v2465 = arith.addi %st2466, %c2468 : i32
+      %c2469 = arith.constant 8 : i32
+      %v2470 = arith.shrui %v2465, %c2469 : i32
+      %v2471 = arith.sitofp %v2470 : i32 to f32
+      %c2472 = arith.constant 5.96046448e-08 : f32
+      %v2464 = arith.mulf %v2471, %c2472 : f32
+      %v2463 = arith.cmpf olt, %v2464, %st2473 : f32
+      %v2475 = arith.addf %st2476, %c2478 : f32
+      %v2474 = arith.remf %v2475, %c2480 : f32
+      %v2462 = arith.select %v2463, %v2474, %st2481 : f32
+      %hk2484 = arith.constant -2.14748352e+09 : f32
+      %hk2485 = arith.constant 2.14748352e+09 : f32
+      %hk2486 = arith.constant -2048144777 : i32
+      %h2487 = arith.maximumf %c2483, %hk2484 : f32
+      %h2488 = arith.minimumf %h2487, %hk2485 : f32
+      %h2489 = arith.fptosi %h2488 : f32 to i32
+      %h2490 = arith.muli %h2489, %hk2486 : i32
+      %hk2491 = arith.constant -1640531535 : i32
+      %h2492 = arith.maximumf %v2462, %hk2484 : f32
+      %h2493 = arith.minimumf %h2492, %hk2485 : f32
+      %h2494 = arith.fptosi %h2493 : f32 to i32
+      %h2495 = arith.muli %h2494, %hk2491 : i32
+      %h2496 = arith.addi %h2495, %h2490 : i32
+      %hk2497 = arith.constant 668265263 : i32
+      %h2498 = arith.addi %h2496, %hk2497 : i32
+      %hk2499 = arith.constant 16 : i32
+      %hk2500 = arith.constant 13 : i32
+      %hk2501 = arith.constant 8 : i32
+      %h2502 = arith.shrui %h2498, %hk2499 : i32
+      %h2503 = arith.xori %h2498, %h2502 : i32
+      %hk2504 = arith.constant -2048144789 : i32
+      %h2505 = arith.muli %h2503, %hk2504 : i32
+      %h2506 = arith.shrui %h2505, %hk2500 : i32
+      %h2507 = arith.xori %h2505, %h2506 : i32
+      %hk2508 = arith.constant -1028477387 : i32
+      %h2509 = arith.muli %h2507, %hk2508 : i32
+      %h2510 = arith.shrui %h2509, %hk2499 : i32
+      %h2511 = arith.xori %h2509, %h2510 : i32
+      %h2512 = arith.shrui %h2511, %hk2501 : i32
+      %h2513 = arith.sitofp %h2512 : i32 to f32
+      %hk2514 = arith.constant 5.96046448e-08 : f32
+      %v2461 = arith.mulf %h2513, %hk2514 : f32
+      %v2518 = arith.addf %v2462, %c2520 : f32
+      %hk2523 = arith.constant -2.14748352e+09 : f32
+      %hk2524 = arith.constant 2.14748352e+09 : f32
+      %hk2525 = arith.constant -2048144777 : i32
+      %h2526 = arith.maximumf %c2522, %hk2523 : f32
+      %h2527 = arith.minimumf %h2526, %hk2524 : f32
+      %h2528 = arith.fptosi %h2527 : f32 to i32
+      %h2529 = arith.muli %h2528, %hk2525 : i32
+      %hk2530 = arith.constant -1640531535 : i32
+      %h2531 = arith.maximumf %v2518, %hk2523 : f32
+      %h2532 = arith.minimumf %h2531, %hk2524 : f32
+      %h2533 = arith.fptosi %h2532 : f32 to i32
+      %h2534 = arith.muli %h2533, %hk2530 : i32
+      %h2535 = arith.addi %h2534, %h2529 : i32
+      %hk2536 = arith.constant 668265263 : i32
+      %h2537 = arith.addi %h2535, %hk2536 : i32
+      %hk2538 = arith.constant 16 : i32
+      %hk2539 = arith.constant 13 : i32
+      %hk2540 = arith.constant 8 : i32
+      %h2541 = arith.shrui %h2537, %hk2538 : i32
+      %h2542 = arith.xori %h2537, %h2541 : i32
+      %hk2543 = arith.constant -2048144789 : i32
+      %h2544 = arith.muli %h2542, %hk2543 : i32
+      %h2545 = arith.shrui %h2544, %hk2539 : i32
+      %h2546 = arith.xori %h2544, %h2545 : i32
+      %hk2547 = arith.constant -1028477387 : i32
+      %h2548 = arith.muli %h2546, %hk2547 : i32
+      %h2549 = arith.shrui %h2548, %hk2538 : i32
+      %h2550 = arith.xori %h2548, %h2549 : i32
+      %h2551 = arith.shrui %h2550, %hk2540 : i32
+      %h2552 = arith.sitofp %h2551 : i32 to f32
+      %hk2553 = arith.constant 5.96046448e-08 : f32
+      %v2517 = arith.mulf %h2552, %hk2553 : f32
+      %v2516 = arith.subf %v2517, %v2461 : f32
+      %v2555 = arith.mulf %v2464, %v2464 : f32
+      %v2559 = arith.mulf %v2464, %c2561 : f32
+      %v2556 = arith.subf %c2558, %v2559 : f32
+      %v2554 = arith.mulf %v2555, %v2556 : f32
+      %v2515 = arith.mulf %v2516, %v2554 : f32
+      %v2460 = arith.addf %v2461, %v2515 : f32
+      %v2459 = arith.mulf %v2460, %c2563 : f32
+      %v2458 = arith.subf %v2459, %c2565 : f32
+      %v2457 = arith.mulf %v2458, %c2567 : f32
+      %v2348 = arith.addf %v2349, %v2457 : f32
+      %v2576 = arith.addi %st2577, %c2579 : i32
+      %c2580 = arith.constant 8 : i32
+      %v2581 = arith.shrui %v2576, %c2580 : i32
+      %v2582 = arith.sitofp %v2581 : i32 to f32
+      %c2583 = arith.constant 5.96046448e-08 : f32
+      %v2575 = arith.mulf %v2582, %c2583 : f32
+      %v2574 = arith.cmpf olt, %v2575, %st2584 : f32
+      %v2586 = arith.addf %st2587, %c2589 : f32
+      %v2585 = arith.remf %v2586, %c2591 : f32
+      %v2573 = arith.select %v2574, %v2585, %st2592 : f32
+      %hk2595 = arith.constant -2.14748352e+09 : f32
+      %hk2596 = arith.constant 2.14748352e+09 : f32
+      %hk2597 = arith.constant -2048144777 : i32
+      %h2598 = arith.maximumf %c2594, %hk2595 : f32
+      %h2599 = arith.minimumf %h2598, %hk2596 : f32
+      %h2600 = arith.fptosi %h2599 : f32 to i32
+      %h2601 = arith.muli %h2600, %hk2597 : i32
+      %hk2602 = arith.constant -1640531535 : i32
+      %h2603 = arith.maximumf %v2573, %hk2595 : f32
+      %h2604 = arith.minimumf %h2603, %hk2596 : f32
+      %h2605 = arith.fptosi %h2604 : f32 to i32
+      %h2606 = arith.muli %h2605, %hk2602 : i32
+      %h2607 = arith.addi %h2606, %h2601 : i32
+      %hk2608 = arith.constant 668265263 : i32
+      %h2609 = arith.addi %h2607, %hk2608 : i32
+      %hk2610 = arith.constant 16 : i32
+      %hk2611 = arith.constant 13 : i32
+      %hk2612 = arith.constant 8 : i32
+      %h2613 = arith.shrui %h2609, %hk2610 : i32
+      %h2614 = arith.xori %h2609, %h2613 : i32
+      %hk2615 = arith.constant -2048144789 : i32
+      %h2616 = arith.muli %h2614, %hk2615 : i32
+      %h2617 = arith.shrui %h2616, %hk2611 : i32
+      %h2618 = arith.xori %h2616, %h2617 : i32
+      %hk2619 = arith.constant -1028477387 : i32
+      %h2620 = arith.muli %h2618, %hk2619 : i32
+      %h2621 = arith.shrui %h2620, %hk2610 : i32
+      %h2622 = arith.xori %h2620, %h2621 : i32
+      %h2623 = arith.shrui %h2622, %hk2612 : i32
+      %h2624 = arith.sitofp %h2623 : i32 to f32
+      %hk2625 = arith.constant 5.96046448e-08 : f32
+      %v2572 = arith.mulf %h2624, %hk2625 : f32
+      %v2629 = arith.addf %v2573, %c2631 : f32
+      %hk2634 = arith.constant -2.14748352e+09 : f32
+      %hk2635 = arith.constant 2.14748352e+09 : f32
+      %hk2636 = arith.constant -2048144777 : i32
+      %h2637 = arith.maximumf %c2633, %hk2634 : f32
+      %h2638 = arith.minimumf %h2637, %hk2635 : f32
+      %h2639 = arith.fptosi %h2638 : f32 to i32
+      %h2640 = arith.muli %h2639, %hk2636 : i32
+      %hk2641 = arith.constant -1640531535 : i32
+      %h2642 = arith.maximumf %v2629, %hk2634 : f32
+      %h2643 = arith.minimumf %h2642, %hk2635 : f32
+      %h2644 = arith.fptosi %h2643 : f32 to i32
+      %h2645 = arith.muli %h2644, %hk2641 : i32
+      %h2646 = arith.addi %h2645, %h2640 : i32
+      %hk2647 = arith.constant 668265263 : i32
+      %h2648 = arith.addi %h2646, %hk2647 : i32
+      %hk2649 = arith.constant 16 : i32
+      %hk2650 = arith.constant 13 : i32
+      %hk2651 = arith.constant 8 : i32
+      %h2652 = arith.shrui %h2648, %hk2649 : i32
+      %h2653 = arith.xori %h2648, %h2652 : i32
+      %hk2654 = arith.constant -2048144789 : i32
+      %h2655 = arith.muli %h2653, %hk2654 : i32
+      %h2656 = arith.shrui %h2655, %hk2650 : i32
+      %h2657 = arith.xori %h2655, %h2656 : i32
+      %hk2658 = arith.constant -1028477387 : i32
+      %h2659 = arith.muli %h2657, %hk2658 : i32
+      %h2660 = arith.shrui %h2659, %hk2649 : i32
+      %h2661 = arith.xori %h2659, %h2660 : i32
+      %h2662 = arith.shrui %h2661, %hk2651 : i32
+      %h2663 = arith.sitofp %h2662 : i32 to f32
+      %hk2664 = arith.constant 5.96046448e-08 : f32
+      %v2628 = arith.mulf %h2663, %hk2664 : f32
+      %v2627 = arith.subf %v2628, %v2572 : f32
+      %v2666 = arith.mulf %v2575, %v2575 : f32
+      %v2670 = arith.mulf %v2575, %c2672 : f32
+      %v2667 = arith.subf %c2669, %v2670 : f32
+      %v2665 = arith.mulf %v2666, %v2667 : f32
+      %v2626 = arith.mulf %v2627, %v2665 : f32
+      %v2571 = arith.addf %v2572, %v2626 : f32
+      %v2570 = arith.mulf %v2571, %c2674 : f32
+      %v2569 = arith.subf %v2570, %c2676 : f32
+      %v2568 = arith.mulf %v2569, %c2678 : f32
+      %v2347 = arith.addf %v2348, %v2568 : f32
+      %v2687 = arith.addi %st2688, %c2690 : i32
+      %c2691 = arith.constant 8 : i32
+      %v2692 = arith.shrui %v2687, %c2691 : i32
+      %v2693 = arith.sitofp %v2692 : i32 to f32
+      %c2694 = arith.constant 5.96046448e-08 : f32
+      %v2686 = arith.mulf %v2693, %c2694 : f32
+      %v2685 = arith.cmpf olt, %v2686, %st2695 : f32
+      %v2697 = arith.addf %st2698, %c2700 : f32
+      %v2696 = arith.remf %v2697, %c2702 : f32
+      %v2684 = arith.select %v2685, %v2696, %st2703 : f32
+      %hk2706 = arith.constant -2.14748352e+09 : f32
+      %hk2707 = arith.constant 2.14748352e+09 : f32
+      %hk2708 = arith.constant -2048144777 : i32
+      %h2709 = arith.maximumf %c2705, %hk2706 : f32
+      %h2710 = arith.minimumf %h2709, %hk2707 : f32
+      %h2711 = arith.fptosi %h2710 : f32 to i32
+      %h2712 = arith.muli %h2711, %hk2708 : i32
+      %hk2713 = arith.constant -1640531535 : i32
+      %h2714 = arith.maximumf %v2684, %hk2706 : f32
+      %h2715 = arith.minimumf %h2714, %hk2707 : f32
+      %h2716 = arith.fptosi %h2715 : f32 to i32
+      %h2717 = arith.muli %h2716, %hk2713 : i32
+      %h2718 = arith.addi %h2717, %h2712 : i32
+      %hk2719 = arith.constant 668265263 : i32
+      %h2720 = arith.addi %h2718, %hk2719 : i32
+      %hk2721 = arith.constant 16 : i32
+      %hk2722 = arith.constant 13 : i32
+      %hk2723 = arith.constant 8 : i32
+      %h2724 = arith.shrui %h2720, %hk2721 : i32
+      %h2725 = arith.xori %h2720, %h2724 : i32
+      %hk2726 = arith.constant -2048144789 : i32
+      %h2727 = arith.muli %h2725, %hk2726 : i32
+      %h2728 = arith.shrui %h2727, %hk2722 : i32
+      %h2729 = arith.xori %h2727, %h2728 : i32
+      %hk2730 = arith.constant -1028477387 : i32
+      %h2731 = arith.muli %h2729, %hk2730 : i32
+      %h2732 = arith.shrui %h2731, %hk2721 : i32
+      %h2733 = arith.xori %h2731, %h2732 : i32
+      %h2734 = arith.shrui %h2733, %hk2723 : i32
+      %h2735 = arith.sitofp %h2734 : i32 to f32
+      %hk2736 = arith.constant 5.96046448e-08 : f32
+      %v2683 = arith.mulf %h2735, %hk2736 : f32
+      %v2740 = arith.addf %v2684, %c2742 : f32
+      %hk2745 = arith.constant -2.14748352e+09 : f32
+      %hk2746 = arith.constant 2.14748352e+09 : f32
+      %hk2747 = arith.constant -2048144777 : i32
+      %h2748 = arith.maximumf %c2744, %hk2745 : f32
+      %h2749 = arith.minimumf %h2748, %hk2746 : f32
+      %h2750 = arith.fptosi %h2749 : f32 to i32
+      %h2751 = arith.muli %h2750, %hk2747 : i32
+      %hk2752 = arith.constant -1640531535 : i32
+      %h2753 = arith.maximumf %v2740, %hk2745 : f32
+      %h2754 = arith.minimumf %h2753, %hk2746 : f32
+      %h2755 = arith.fptosi %h2754 : f32 to i32
+      %h2756 = arith.muli %h2755, %hk2752 : i32
+      %h2757 = arith.addi %h2756, %h2751 : i32
+      %hk2758 = arith.constant 668265263 : i32
+      %h2759 = arith.addi %h2757, %hk2758 : i32
+      %hk2760 = arith.constant 16 : i32
+      %hk2761 = arith.constant 13 : i32
+      %hk2762 = arith.constant 8 : i32
+      %h2763 = arith.shrui %h2759, %hk2760 : i32
+      %h2764 = arith.xori %h2759, %h2763 : i32
+      %hk2765 = arith.constant -2048144789 : i32
+      %h2766 = arith.muli %h2764, %hk2765 : i32
+      %h2767 = arith.shrui %h2766, %hk2761 : i32
+      %h2768 = arith.xori %h2766, %h2767 : i32
+      %hk2769 = arith.constant -1028477387 : i32
+      %h2770 = arith.muli %h2768, %hk2769 : i32
+      %h2771 = arith.shrui %h2770, %hk2760 : i32
+      %h2772 = arith.xori %h2770, %h2771 : i32
+      %h2773 = arith.shrui %h2772, %hk2762 : i32
+      %h2774 = arith.sitofp %h2773 : i32 to f32
+      %hk2775 = arith.constant 5.96046448e-08 : f32
+      %v2739 = arith.mulf %h2774, %hk2775 : f32
+      %v2738 = arith.subf %v2739, %v2683 : f32
+      %v2777 = arith.mulf %v2686, %v2686 : f32
+      %v2781 = arith.mulf %v2686, %c2783 : f32
+      %v2778 = arith.subf %c2780, %v2781 : f32
+      %v2776 = arith.mulf %v2777, %v2778 : f32
+      %v2737 = arith.mulf %v2738, %v2776 : f32
+      %v2682 = arith.addf %v2683, %v2737 : f32
+      %v2681 = arith.mulf %v2682, %c2785 : f32
+      %v2680 = arith.subf %v2681, %c2787 : f32
+      %v2679 = arith.mulf %v2680, %c2789 : f32
+      %v2346 = arith.addf %v2347, %v2679 : f32
+      %v2798 = arith.addi %st2799, %c2801 : i32
+      %c2802 = arith.constant 8 : i32
+      %v2803 = arith.shrui %v2798, %c2802 : i32
+      %v2804 = arith.sitofp %v2803 : i32 to f32
+      %c2805 = arith.constant 5.96046448e-08 : f32
+      %v2797 = arith.mulf %v2804, %c2805 : f32
+      %v2796 = arith.cmpf olt, %v2797, %st2806 : f32
+      %v2808 = arith.addf %st2809, %c2811 : f32
+      %v2807 = arith.remf %v2808, %c2813 : f32
+      %v2795 = arith.select %v2796, %v2807, %st2814 : f32
+      %hk2817 = arith.constant -2.14748352e+09 : f32
+      %hk2818 = arith.constant 2.14748352e+09 : f32
+      %hk2819 = arith.constant -2048144777 : i32
+      %h2820 = arith.maximumf %c2816, %hk2817 : f32
+      %h2821 = arith.minimumf %h2820, %hk2818 : f32
+      %h2822 = arith.fptosi %h2821 : f32 to i32
+      %h2823 = arith.muli %h2822, %hk2819 : i32
+      %hk2824 = arith.constant -1640531535 : i32
+      %h2825 = arith.maximumf %v2795, %hk2817 : f32
+      %h2826 = arith.minimumf %h2825, %hk2818 : f32
+      %h2827 = arith.fptosi %h2826 : f32 to i32
+      %h2828 = arith.muli %h2827, %hk2824 : i32
+      %h2829 = arith.addi %h2828, %h2823 : i32
+      %hk2830 = arith.constant 668265263 : i32
+      %h2831 = arith.addi %h2829, %hk2830 : i32
+      %hk2832 = arith.constant 16 : i32
+      %hk2833 = arith.constant 13 : i32
+      %hk2834 = arith.constant 8 : i32
+      %h2835 = arith.shrui %h2831, %hk2832 : i32
+      %h2836 = arith.xori %h2831, %h2835 : i32
+      %hk2837 = arith.constant -2048144789 : i32
+      %h2838 = arith.muli %h2836, %hk2837 : i32
+      %h2839 = arith.shrui %h2838, %hk2833 : i32
+      %h2840 = arith.xori %h2838, %h2839 : i32
+      %hk2841 = arith.constant -1028477387 : i32
+      %h2842 = arith.muli %h2840, %hk2841 : i32
+      %h2843 = arith.shrui %h2842, %hk2832 : i32
+      %h2844 = arith.xori %h2842, %h2843 : i32
+      %h2845 = arith.shrui %h2844, %hk2834 : i32
+      %h2846 = arith.sitofp %h2845 : i32 to f32
+      %hk2847 = arith.constant 5.96046448e-08 : f32
+      %v2794 = arith.mulf %h2846, %hk2847 : f32
+      %v2851 = arith.addf %v2795, %c2853 : f32
+      %hk2856 = arith.constant -2.14748352e+09 : f32
+      %hk2857 = arith.constant 2.14748352e+09 : f32
+      %hk2858 = arith.constant -2048144777 : i32
+      %h2859 = arith.maximumf %c2855, %hk2856 : f32
+      %h2860 = arith.minimumf %h2859, %hk2857 : f32
+      %h2861 = arith.fptosi %h2860 : f32 to i32
+      %h2862 = arith.muli %h2861, %hk2858 : i32
+      %hk2863 = arith.constant -1640531535 : i32
+      %h2864 = arith.maximumf %v2851, %hk2856 : f32
+      %h2865 = arith.minimumf %h2864, %hk2857 : f32
+      %h2866 = arith.fptosi %h2865 : f32 to i32
+      %h2867 = arith.muli %h2866, %hk2863 : i32
+      %h2868 = arith.addi %h2867, %h2862 : i32
+      %hk2869 = arith.constant 668265263 : i32
+      %h2870 = arith.addi %h2868, %hk2869 : i32
+      %hk2871 = arith.constant 16 : i32
+      %hk2872 = arith.constant 13 : i32
+      %hk2873 = arith.constant 8 : i32
+      %h2874 = arith.shrui %h2870, %hk2871 : i32
+      %h2875 = arith.xori %h2870, %h2874 : i32
+      %hk2876 = arith.constant -2048144789 : i32
+      %h2877 = arith.muli %h2875, %hk2876 : i32
+      %h2878 = arith.shrui %h2877, %hk2872 : i32
+      %h2879 = arith.xori %h2877, %h2878 : i32
+      %hk2880 = arith.constant -1028477387 : i32
+      %h2881 = arith.muli %h2879, %hk2880 : i32
+      %h2882 = arith.shrui %h2881, %hk2871 : i32
+      %h2883 = arith.xori %h2881, %h2882 : i32
+      %h2884 = arith.shrui %h2883, %hk2873 : i32
+      %h2885 = arith.sitofp %h2884 : i32 to f32
+      %hk2886 = arith.constant 5.96046448e-08 : f32
+      %v2850 = arith.mulf %h2885, %hk2886 : f32
+      %v2849 = arith.subf %v2850, %v2794 : f32
+      %v2888 = arith.mulf %v2797, %v2797 : f32
+      %v2892 = arith.mulf %v2797, %c2894 : f32
+      %v2889 = arith.subf %c2891, %v2892 : f32
+      %v2887 = arith.mulf %v2888, %v2889 : f32
+      %v2848 = arith.mulf %v2849, %v2887 : f32
+      %v2793 = arith.addf %v2794, %v2848 : f32
+      %v2792 = arith.mulf %v2793, %c2896 : f32
+      %v2791 = arith.subf %v2792, %c2898 : f32
+      %v2790 = arith.mulf %v2791, %c2900 : f32
+      %v2345 = arith.addf %v2346, %v2790 : f32
+      %v2909 = arith.addi %st2910, %c2912 : i32
+      %c2913 = arith.constant 8 : i32
+      %v2914 = arith.shrui %v2909, %c2913 : i32
+      %v2915 = arith.sitofp %v2914 : i32 to f32
+      %c2916 = arith.constant 5.96046448e-08 : f32
+      %v2908 = arith.mulf %v2915, %c2916 : f32
+      %v2907 = arith.cmpf olt, %v2908, %st2917 : f32
+      %v2919 = arith.addf %st2920, %c2922 : f32
+      %v2918 = arith.remf %v2919, %c2924 : f32
+      %v2906 = arith.select %v2907, %v2918, %st2925 : f32
+      %hk2928 = arith.constant -2.14748352e+09 : f32
+      %hk2929 = arith.constant 2.14748352e+09 : f32
+      %hk2930 = arith.constant -2048144777 : i32
+      %h2931 = arith.maximumf %c2927, %hk2928 : f32
+      %h2932 = arith.minimumf %h2931, %hk2929 : f32
+      %h2933 = arith.fptosi %h2932 : f32 to i32
+      %h2934 = arith.muli %h2933, %hk2930 : i32
+      %hk2935 = arith.constant -1640531535 : i32
+      %h2936 = arith.maximumf %v2906, %hk2928 : f32
+      %h2937 = arith.minimumf %h2936, %hk2929 : f32
+      %h2938 = arith.fptosi %h2937 : f32 to i32
+      %h2939 = arith.muli %h2938, %hk2935 : i32
+      %h2940 = arith.addi %h2939, %h2934 : i32
+      %hk2941 = arith.constant 668265263 : i32
+      %h2942 = arith.addi %h2940, %hk2941 : i32
+      %hk2943 = arith.constant 16 : i32
+      %hk2944 = arith.constant 13 : i32
+      %hk2945 = arith.constant 8 : i32
+      %h2946 = arith.shrui %h2942, %hk2943 : i32
+      %h2947 = arith.xori %h2942, %h2946 : i32
+      %hk2948 = arith.constant -2048144789 : i32
+      %h2949 = arith.muli %h2947, %hk2948 : i32
+      %h2950 = arith.shrui %h2949, %hk2944 : i32
+      %h2951 = arith.xori %h2949, %h2950 : i32
+      %hk2952 = arith.constant -1028477387 : i32
+      %h2953 = arith.muli %h2951, %hk2952 : i32
+      %h2954 = arith.shrui %h2953, %hk2943 : i32
+      %h2955 = arith.xori %h2953, %h2954 : i32
+      %h2956 = arith.shrui %h2955, %hk2945 : i32
+      %h2957 = arith.sitofp %h2956 : i32 to f32
+      %hk2958 = arith.constant 5.96046448e-08 : f32
+      %v2905 = arith.mulf %h2957, %hk2958 : f32
+      %v2962 = arith.addf %v2906, %c2964 : f32
+      %hk2967 = arith.constant -2.14748352e+09 : f32
+      %hk2968 = arith.constant 2.14748352e+09 : f32
+      %hk2969 = arith.constant -2048144777 : i32
+      %h2970 = arith.maximumf %c2966, %hk2967 : f32
+      %h2971 = arith.minimumf %h2970, %hk2968 : f32
+      %h2972 = arith.fptosi %h2971 : f32 to i32
+      %h2973 = arith.muli %h2972, %hk2969 : i32
+      %hk2974 = arith.constant -1640531535 : i32
+      %h2975 = arith.maximumf %v2962, %hk2967 : f32
+      %h2976 = arith.minimumf %h2975, %hk2968 : f32
+      %h2977 = arith.fptosi %h2976 : f32 to i32
+      %h2978 = arith.muli %h2977, %hk2974 : i32
+      %h2979 = arith.addi %h2978, %h2973 : i32
+      %hk2980 = arith.constant 668265263 : i32
+      %h2981 = arith.addi %h2979, %hk2980 : i32
+      %hk2982 = arith.constant 16 : i32
+      %hk2983 = arith.constant 13 : i32
+      %hk2984 = arith.constant 8 : i32
+      %h2985 = arith.shrui %h2981, %hk2982 : i32
+      %h2986 = arith.xori %h2981, %h2985 : i32
+      %hk2987 = arith.constant -2048144789 : i32
+      %h2988 = arith.muli %h2986, %hk2987 : i32
+      %h2989 = arith.shrui %h2988, %hk2983 : i32
+      %h2990 = arith.xori %h2988, %h2989 : i32
+      %hk2991 = arith.constant -1028477387 : i32
+      %h2992 = arith.muli %h2990, %hk2991 : i32
+      %h2993 = arith.shrui %h2992, %hk2982 : i32
+      %h2994 = arith.xori %h2992, %h2993 : i32
+      %h2995 = arith.shrui %h2994, %hk2984 : i32
+      %h2996 = arith.sitofp %h2995 : i32 to f32
+      %hk2997 = arith.constant 5.96046448e-08 : f32
+      %v2961 = arith.mulf %h2996, %hk2997 : f32
+      %v2960 = arith.subf %v2961, %v2905 : f32
+      %v2999 = arith.mulf %v2908, %v2908 : f32
+      %v3003 = arith.mulf %v2908, %c3005 : f32
+      %v3000 = arith.subf %c3002, %v3003 : f32
+      %v2998 = arith.mulf %v2999, %v3000 : f32
+      %v2959 = arith.mulf %v2960, %v2998 : f32
+      %v2904 = arith.addf %v2905, %v2959 : f32
+      %v2903 = arith.mulf %v2904, %c3007 : f32
+      %v2902 = arith.subf %v2903, %c3009 : f32
+      %v2901 = arith.mulf %v2902, %c3011 : f32
+      %v2344 = arith.addf %v2345, %v2901 : f32
+      %v3020 = arith.addi %st3021, %c3023 : i32
+      %c3024 = arith.constant 8 : i32
+      %v3025 = arith.shrui %v3020, %c3024 : i32
+      %v3026 = arith.sitofp %v3025 : i32 to f32
+      %c3027 = arith.constant 5.96046448e-08 : f32
+      %v3019 = arith.mulf %v3026, %c3027 : f32
+      %v3018 = arith.cmpf olt, %v3019, %st3028 : f32
+      %v3030 = arith.addf %st3031, %c3033 : f32
+      %v3029 = arith.remf %v3030, %c3035 : f32
+      %v3017 = arith.select %v3018, %v3029, %st3036 : f32
+      %hk3039 = arith.constant -2.14748352e+09 : f32
+      %hk3040 = arith.constant 2.14748352e+09 : f32
+      %hk3041 = arith.constant -2048144777 : i32
+      %h3042 = arith.maximumf %c3038, %hk3039 : f32
+      %h3043 = arith.minimumf %h3042, %hk3040 : f32
+      %h3044 = arith.fptosi %h3043 : f32 to i32
+      %h3045 = arith.muli %h3044, %hk3041 : i32
+      %hk3046 = arith.constant -1640531535 : i32
+      %h3047 = arith.maximumf %v3017, %hk3039 : f32
+      %h3048 = arith.minimumf %h3047, %hk3040 : f32
+      %h3049 = arith.fptosi %h3048 : f32 to i32
+      %h3050 = arith.muli %h3049, %hk3046 : i32
+      %h3051 = arith.addi %h3050, %h3045 : i32
+      %hk3052 = arith.constant 668265263 : i32
+      %h3053 = arith.addi %h3051, %hk3052 : i32
+      %hk3054 = arith.constant 16 : i32
+      %hk3055 = arith.constant 13 : i32
+      %hk3056 = arith.constant 8 : i32
+      %h3057 = arith.shrui %h3053, %hk3054 : i32
+      %h3058 = arith.xori %h3053, %h3057 : i32
+      %hk3059 = arith.constant -2048144789 : i32
+      %h3060 = arith.muli %h3058, %hk3059 : i32
+      %h3061 = arith.shrui %h3060, %hk3055 : i32
+      %h3062 = arith.xori %h3060, %h3061 : i32
+      %hk3063 = arith.constant -1028477387 : i32
+      %h3064 = arith.muli %h3062, %hk3063 : i32
+      %h3065 = arith.shrui %h3064, %hk3054 : i32
+      %h3066 = arith.xori %h3064, %h3065 : i32
+      %h3067 = arith.shrui %h3066, %hk3056 : i32
+      %h3068 = arith.sitofp %h3067 : i32 to f32
+      %hk3069 = arith.constant 5.96046448e-08 : f32
+      %v3016 = arith.mulf %h3068, %hk3069 : f32
+      %v3073 = arith.addf %v3017, %c3075 : f32
+      %hk3078 = arith.constant -2.14748352e+09 : f32
+      %hk3079 = arith.constant 2.14748352e+09 : f32
+      %hk3080 = arith.constant -2048144777 : i32
+      %h3081 = arith.maximumf %c3077, %hk3078 : f32
+      %h3082 = arith.minimumf %h3081, %hk3079 : f32
+      %h3083 = arith.fptosi %h3082 : f32 to i32
+      %h3084 = arith.muli %h3083, %hk3080 : i32
+      %hk3085 = arith.constant -1640531535 : i32
+      %h3086 = arith.maximumf %v3073, %hk3078 : f32
+      %h3087 = arith.minimumf %h3086, %hk3079 : f32
+      %h3088 = arith.fptosi %h3087 : f32 to i32
+      %h3089 = arith.muli %h3088, %hk3085 : i32
+      %h3090 = arith.addi %h3089, %h3084 : i32
+      %hk3091 = arith.constant 668265263 : i32
+      %h3092 = arith.addi %h3090, %hk3091 : i32
+      %hk3093 = arith.constant 16 : i32
+      %hk3094 = arith.constant 13 : i32
+      %hk3095 = arith.constant 8 : i32
+      %h3096 = arith.shrui %h3092, %hk3093 : i32
+      %h3097 = arith.xori %h3092, %h3096 : i32
+      %hk3098 = arith.constant -2048144789 : i32
+      %h3099 = arith.muli %h3097, %hk3098 : i32
+      %h3100 = arith.shrui %h3099, %hk3094 : i32
+      %h3101 = arith.xori %h3099, %h3100 : i32
+      %hk3102 = arith.constant -1028477387 : i32
+      %h3103 = arith.muli %h3101, %hk3102 : i32
+      %h3104 = arith.shrui %h3103, %hk3093 : i32
+      %h3105 = arith.xori %h3103, %h3104 : i32
+      %h3106 = arith.shrui %h3105, %hk3095 : i32
+      %h3107 = arith.sitofp %h3106 : i32 to f32
+      %hk3108 = arith.constant 5.96046448e-08 : f32
+      %v3072 = arith.mulf %h3107, %hk3108 : f32
+      %v3071 = arith.subf %v3072, %v3016 : f32
+      %v3110 = arith.mulf %v3019, %v3019 : f32
+      %v3114 = arith.mulf %v3019, %c3116 : f32
+      %v3111 = arith.subf %c3113, %v3114 : f32
+      %v3109 = arith.mulf %v3110, %v3111 : f32
+      %v3070 = arith.mulf %v3071, %v3109 : f32
+      %v3015 = arith.addf %v3016, %v3070 : f32
+      %v3014 = arith.mulf %v3015, %c3118 : f32
+      %v3013 = arith.subf %v3014, %c3120 : f32
+      %v3012 = arith.mulf %v3013, %c3122 : f32
+      %v2343 = arith.addf %v2344, %v3012 : f32
+      %v2342 = arith.divf %v2343, %c3124 : f32
+      %v2323 = arith.mulf %v2324, %v2342 : f32
+      %v3130 = arith.mulf %v2276, %x1_4 : f32
+      %v3129 = arith.divf %v3130, %c3132 : f32
+      %v3128 = math.tanh %v3129 : f32
+      %v3127 = arith.mulf %v3128, %c3134 : f32
+      %v3126 = arith.mulf %v3127, %v2298 : f32
+      %v3139 = arith.mulf %v2276, %x1_4 : f32
+      %v3138 = arith.divf %v3139, %c3141 : f32
+      %v3137 = math.tanh %v3138 : f32
+      %v3136 = arith.mulf %v3137, %c3143 : f32
+      %v3147 = arith.mulf %v2303, %c3149 : f32
+      %v3146 = arith.divf %v3147, %c3151 : f32
+      %v3145 = math.cos %v3146 : f32
+      %v3144 = arith.maximumf %v3145, %c3153 : f32
+      %v3135 = arith.mulf %v3136, %v3144 : f32
+      %v3125 = arith.subf %v3126, %v3135 : f32
+      %v2322 = arith.subf %v2323, %v3125 : f32
+      %v2321 = arith.mulf %v2322, %c3155 : f32
+      %v2320 = math.exp %v2321 : f32
+      %v16 = arith.mulf %v17, %v2320 : f32
+      %v15 = arith.mulf %v16, %c3157 : f32
+      %v3162 = arith.maximumf %x1_4, %c3164 : f32
+      %v3161 = arith.mulf %v3162, %c3166 : f32
+      %v3160 = arith.divf %v3161, %c3168 : f32
+      %c3169 = arith.constant 0.5 : f32
+      %v3170 = arith.addf %v3160, %c3169 : f32
+      %v3171 = math.floor %v3170 : f32
+      %v3172 = arith.subf %v3160, %v3171 : f32
+      %c3173 = arith.constant -0.5 : f32
+      %v3174 = arith.cmpf ogt, %v3172, %c3173 : f32
+      %v3175 = arith.select %v3174, %v3172, %c3173 : f32
+      %c3176 = arith.constant 4.2949673e+09 : f32
+      %v3177 = arith.mulf %v3175, %c3176 : f32
+      %v3178 = arith.addf %v3177, %c3169 : f32
+      %v3179 = math.floor %v3178 : f32
+      %v3159 = arith.fptosi %v3179 : f32 to i32
+      %v3158 = arith.addi %st2357, %v3159 : i32
+      %v3183 = arith.mulf %v3162, %c3185 : f32
+      %v3182 = arith.divf %v3183, %c3187 : f32
+      %c3188 = arith.constant 0.5 : f32
+      %v3189 = arith.addf %v3182, %c3188 : f32
+      %v3190 = math.floor %v3189 : f32
+      %v3191 = arith.subf %v3182, %v3190 : f32
+      %c3192 = arith.constant -0.5 : f32
+      %v3193 = arith.cmpf ogt, %v3191, %c3192 : f32
+      %v3194 = arith.select %v3193, %v3191, %c3192 : f32
+      %c3195 = arith.constant 4.2949673e+09 : f32
+      %v3196 = arith.mulf %v3194, %c3195 : f32
+      %v3197 = arith.addf %v3196, %c3188 : f32
+      %v3198 = math.floor %v3197 : f32
+      %v3181 = arith.fptosi %v3198 : f32 to i32
+      %v3180 = arith.addi %st2466, %v3181 : i32
+      %v3201 = arith.divf %v3162, %c3203 : f32
+      %c3204 = arith.constant 0.5 : f32
+      %v3205 = arith.addf %v3201, %c3204 : f32
+      %v3206 = math.floor %v3205 : f32
+      %v3207 = arith.subf %v3201, %v3206 : f32
+      %c3208 = arith.constant -0.5 : f32
+      %v3209 = arith.cmpf ogt, %v3207, %c3208 : f32
+      %v3210 = arith.select %v3209, %v3207, %c3208 : f32
+      %c3211 = arith.constant 4.2949673e+09 : f32
+      %v3212 = arith.mulf %v3210, %c3211 : f32
+      %v3213 = arith.addf %v3212, %c3204 : f32
+      %v3214 = math.floor %v3213 : f32
+      %v3200 = arith.fptosi %v3214 : f32 to i32
+      %v3199 = arith.addi %st2577, %v3200 : i32
+      %v3218 = arith.mulf %v3162, %c3220 : f32
+      %v3217 = arith.divf %v3218, %c3222 : f32
+      %c3223 = arith.constant 0.5 : f32
+      %v3224 = arith.addf %v3217, %c3223 : f32
+      %v3225 = math.floor %v3224 : f32
+      %v3226 = arith.subf %v3217, %v3225 : f32
+      %c3227 = arith.constant -0.5 : f32
+      %v3228 = arith.cmpf ogt, %v3226, %c3227 : f32
+      %v3229 = arith.select %v3228, %v3226, %c3227 : f32
+      %c3230 = arith.constant 4.2949673e+09 : f32
+      %v3231 = arith.mulf %v3229, %c3230 : f32
+      %v3232 = arith.addf %v3231, %c3223 : f32
+      %v3233 = math.floor %v3232 : f32
+      %v3216 = arith.fptosi %v3233 : f32 to i32
+      %v3215 = arith.addi %st2688, %v3216 : i32
+      %v3237 = arith.mulf %v3162, %c3239 : f32
+      %v3236 = arith.divf %v3237, %c3241 : f32
+      %c3242 = arith.constant 0.5 : f32
+      %v3243 = arith.addf %v3236, %c3242 : f32
+      %v3244 = math.floor %v3243 : f32
+      %v3245 = arith.subf %v3236, %v3244 : f32
+      %c3246 = arith.constant -0.5 : f32
+      %v3247 = arith.cmpf ogt, %v3245, %c3246 : f32
+      %v3248 = arith.select %v3247, %v3245, %c3246 : f32
+      %c3249 = arith.constant 4.2949673e+09 : f32
+      %v3250 = arith.mulf %v3248, %c3249 : f32
+      %v3251 = arith.addf %v3250, %c3242 : f32
+      %v3252 = math.floor %v3251 : f32
+      %v3235 = arith.fptosi %v3252 : f32 to i32
+      %v3234 = arith.addi %st2799, %v3235 : i32
+      %v3256 = arith.mulf %v3162, %c3258 : f32
+      %v3255 = arith.divf %v3256, %c3260 : f32
+      %c3261 = arith.constant 0.5 : f32
+      %v3262 = arith.addf %v3255, %c3261 : f32
+      %v3263 = math.floor %v3262 : f32
+      %v3264 = arith.subf %v3255, %v3263 : f32
+      %c3265 = arith.constant -0.5 : f32
+      %v3266 = arith.cmpf ogt, %v3264, %c3265 : f32
+      %v3267 = arith.select %v3266, %v3264, %c3265 : f32
+      %c3268 = arith.constant 4.2949673e+09 : f32
+      %v3269 = arith.mulf %v3267, %c3268 : f32
+      %v3270 = arith.addf %v3269, %c3261 : f32
+      %v3271 = math.floor %v3270 : f32
+      %v3254 = arith.fptosi %v3271 : f32 to i32
+      %v3253 = arith.addi %st2910, %v3254 : i32
+      %v3275 = arith.mulf %v3162, %c3277 : f32
+      %v3274 = arith.divf %v3275, %c3279 : f32
+      %c3280 = arith.constant 0.5 : f32
+      %v3281 = arith.addf %v3274, %c3280 : f32
+      %v3282 = math.floor %v3281 : f32
+      %v3283 = arith.subf %v3274, %v3282 : f32
+      %c3284 = arith.constant -0.5 : f32
+      %v3285 = arith.cmpf ogt, %v3283, %c3284 : f32
+      %v3286 = arith.select %v3285, %v3283, %c3284 : f32
+      %c3287 = arith.constant 4.2949673e+09 : f32
+      %v3288 = arith.mulf %v3286, %c3287 : f32
+      %v3289 = arith.addf %v3288, %c3280 : f32
+      %v3290 = math.floor %v3289 : f32
+      %v3273 = arith.fptosi %v3290 : f32 to i32
+      %v3272 = arith.addi %st3021, %v3273 : i32
+      tapir.line_store %iz2232, %v2231 group = "tap.tap_gap_whistle.r1.n1673" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2231 group = "tap.tap_gap_whistle.r1.n1682" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2261 group = "tap.tap_gap_whistle.r1.n1717" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2261 group = "tap.tap_gap_whistle.r1.n1726" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2289 group = "tap.tap_gap_whistle.r1.n1742" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2289 group = "tap.tap_gap_whistle.r1.n1743" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v3158 group = "tap.tap_gap_whistle.r1.n1820" slot = 0 lines = 1 : index, i32
+      tapir.line_store %iz2232, %v2355 group = "tap.tap_gap_whistle.r1.n1825" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2353 group = "tap.tap_gap_whistle.r1.n1828" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2353 group = "tap.tap_gap_whistle.r1.n1835" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v3180 group = "tap.tap_gap_whistle.r1.n1891" slot = 0 lines = 1 : index, i32
+      tapir.line_store %iz2232, %v2464 group = "tap.tap_gap_whistle.r1.n1896" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2462 group = "tap.tap_gap_whistle.r1.n1899" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2462 group = "tap.tap_gap_whistle.r1.n1906" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v3199 group = "tap.tap_gap_whistle.r1.n1962" slot = 0 lines = 1 : index, i32
+      tapir.line_store %iz2232, %v2575 group = "tap.tap_gap_whistle.r1.n1967" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2573 group = "tap.tap_gap_whistle.r1.n1970" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2573 group = "tap.tap_gap_whistle.r1.n1977" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v3215 group = "tap.tap_gap_whistle.r1.n2035" slot = 0 lines = 1 : index, i32
+      tapir.line_store %iz2232, %v2686 group = "tap.tap_gap_whistle.r1.n2040" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2684 group = "tap.tap_gap_whistle.r1.n2043" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2684 group = "tap.tap_gap_whistle.r1.n2050" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v3234 group = "tap.tap_gap_whistle.r1.n2108" slot = 0 lines = 1 : index, i32
+      tapir.line_store %iz2232, %v2797 group = "tap.tap_gap_whistle.r1.n2113" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2795 group = "tap.tap_gap_whistle.r1.n2116" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2795 group = "tap.tap_gap_whistle.r1.n2123" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v3253 group = "tap.tap_gap_whistle.r1.n2181" slot = 0 lines = 1 : index, i32
+      tapir.line_store %iz2232, %v2908 group = "tap.tap_gap_whistle.r1.n2186" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2906 group = "tap.tap_gap_whistle.r1.n2189" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v2906 group = "tap.tap_gap_whistle.r1.n2196" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v3272 group = "tap.tap_gap_whistle.r1.n2254" slot = 0 lines = 1 : index, i32
+      tapir.line_store %iz2232, %v3019 group = "tap.tap_gap_whistle.r1.n2259" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v3017 group = "tap.tap_gap_whistle.r1.n2262" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz2232, %v3017 group = "tap.tap_gap_whistle.r1.n2269" slot = 0 lines = 1 : index, f32
       tapir.per_sample_yield %v15 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %c3294 = arith.constant 0.115129255 : f32
-    %v3292 = arith.mulf %p4, %c3294 : f32
-    %v3291 = math.exp %v3292 : f32
-    %c3304 = arith.constant 0.480297356 : f32
-    %c3306 = arith.constant 0.0 : f32
-    %ps3307 = tapir.per_sample (%ps3290) states () {
+    %c3295 = arith.constant 0.115129255 : f32
+    %v3293 = arith.mulf %p4, %c3295 : f32
+    %v3292 = math.exp %v3293 : f32
+    %c3305 = arith.constant 0.480297356 : f32
+    %c3307 = arith.constant 0.0 : f32
+    %ps3308 = tapir.per_sample (%ps3291) states () {
     ^bb0(%x0_0: f32):
-      %iz3298 = arith.constant 0 : index
-      %st3299 = tapir.line_load %iz3298 group = "tap.tap_gap_whistle.r0.n2374" slot = 0 lines = 1 : index -> f32
-      %st3302 = tapir.line_load %iz3298 group = "tap.tap_gap_whistle.r0.n2375" slot = 0 lines = 1 : index -> f32
-      %v14 = arith.mulf %x0_0, %v3291 : f32
-      %v3301 = arith.subf %v14, %st3302 : f32
-      %v3300 = arith.mulf %v3301, %c3304 : f32
-      %v3297 = arith.addf %st3299, %v3300 : f32
-      %v3296 = arith.subf %v3297, %v14 : f32
-      %v3295 = arith.mulf %v3296, %c3306 : f32
-      %v13 = arith.addf %v14, %v3295 : f32
-      tapir.line_store %iz3298, %v3297 group = "tap.tap_gap_whistle.r0.n2374" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3298, %v3297 group = "tap.tap_gap_whistle.r0.n2375" slot = 0 lines = 1 : index, f32
+      %iz3299 = arith.constant 0 : index
+      %st3300 = tapir.line_load %iz3299 group = "tap.tap_gap_whistle.r0.n2374" slot = 0 lines = 1 : index -> f32
+      %st3303 = tapir.line_load %iz3299 group = "tap.tap_gap_whistle.r0.n2375" slot = 0 lines = 1 : index -> f32
+      %v14 = arith.mulf %x0_0, %v3292 : f32
+      %v3302 = arith.subf %v14, %st3303 : f32
+      %v3301 = arith.mulf %v3302, %c3305 : f32
+      %v3298 = arith.addf %st3300, %v3301 : f32
+      %v3297 = arith.subf %v3298, %v14 : f32
+      %v3296 = arith.mulf %v3297, %c3307 : f32
+      %v13 = arith.addf %v14, %v3296 : f32
+      tapir.line_store %iz3299, %v3298 group = "tap.tap_gap_whistle.r0.n2374" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3299, %v3298 group = "tap.tap_gap_whistle.r0.n2375" slot = 0 lines = 1 : index, f32
       tapir.per_sample_yield %v13 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %c3320 = arith.constant 0.188961303 : f32
-    %c3322 = arith.constant 0.0 : f32
-    %ps3323 = tapir.per_sample (%ps3307) states () {
+    %c3321 = arith.constant 0.188961303 : f32
+    %c3323 = arith.constant 0.0 : f32
+    %ps3324 = tapir.per_sample (%ps3308) states () {
     ^bb0(%x5_0: f32):
-      %iz3314 = arith.constant 0 : index
-      %st3315 = tapir.line_load %iz3314 group = "tap.tap_gap_whistle.r5.n2393" slot = 0 lines = 1 : index -> f32
-      %st3318 = tapir.line_load %iz3314 group = "tap.tap_gap_whistle.r5.n2394" slot = 0 lines = 1 : index -> f32
-      %c3308 = arith.constant 1 : i32
-      %dl3309 = tapir.ring_read %c3308 ring = "tap.tap_gap_whistle.r5.n2402" max = 49 : f32
-      %v3317 = arith.subf %x5_0, %st3318 : f32
-      %v3316 = arith.mulf %v3317, %c3320 : f32
-      %v3313 = arith.addf %st3315, %v3316 : f32
-      %v3312 = arith.subf %v3313, %x5_0 : f32
-      %v3311 = arith.mulf %v3312, %c3322 : f32
-      %v3310 = arith.addf %x5_0, %v3311 : f32
-      tapir.ring_write %v3310 ring = "tap.tap_gap_whistle.r5.n2402" max = 49 : f32
-      tapir.line_store %iz3314, %v3313 group = "tap.tap_gap_whistle.r5.n2393" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3314, %v3313 group = "tap.tap_gap_whistle.r5.n2394" slot = 0 lines = 1 : index, f32
-      tapir.per_sample_yield %dl3309 : f32
+      %iz3315 = arith.constant 0 : index
+      %st3316 = tapir.line_load %iz3315 group = "tap.tap_gap_whistle.r5.n2393" slot = 0 lines = 1 : index -> f32
+      %st3319 = tapir.line_load %iz3315 group = "tap.tap_gap_whistle.r5.n2394" slot = 0 lines = 1 : index -> f32
+      %c3309 = arith.constant 1 : i32
+      %dl3310 = tapir.ring_read %c3309 ring = "tap.tap_gap_whistle.r5.n2402" max = 49 : f32
+      %v3318 = arith.subf %x5_0, %st3319 : f32
+      %v3317 = arith.mulf %v3318, %c3321 : f32
+      %v3314 = arith.addf %st3316, %v3317 : f32
+      %v3313 = arith.subf %v3314, %x5_0 : f32
+      %v3312 = arith.mulf %v3313, %c3323 : f32
+      %v3311 = arith.addf %x5_0, %v3312 : f32
+      tapir.ring_write %v3311 ring = "tap.tap_gap_whistle.r5.n2402" max = 49 : f32
+      tapir.line_store %iz3315, %v3314 group = "tap.tap_gap_whistle.r5.n2393" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3315, %v3314 group = "tap.tap_gap_whistle.r5.n2394" slot = 0 lines = 1 : index, f32
+      tapir.per_sample_yield %dl3310 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %bus3324 = tapir.channel_join %ps3307, %ps3323 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>
-    %pk3325 = tapir.peak %ps1027 : !tapir.audio<f32, 0, 1> -> f32
-    tapir.meter "speed" %pk3325 min = 0.0 max = 60.0 label = "Speed" : f32
-    %pk3329 = tapir.peak %ps1027 : !tapir.audio<f32, 0, 1> -> f32
-    %c3331 = arith.constant 0.0 : f32
-    %v3328 = arith.maximumf %pk3329, %c3331 : f32
-    %c3333 = arith.constant 0.836 : f32
-    %v3327 = arith.divf %v3328, %c3333 : f32
-    %c3335 = arith.constant 0.666666667 : f32
-    %v3326 = math.powf %v3327, %c3335 : f32
-    tapir.meter "scale" %v3326 min = 0.0 max = 12.0 label = "Beaufort" : f32
-    %pk3336 = tapir.peak %ps1986 : !tapir.audio<f32, 0, 1> -> f32
-    tapir.meter "crossing" %pk3336 min = 0.0 max = 60.0 label = "Across Gap" : f32
-    %c3345 = arith.constant 0.002 : f32
-    %ps3346 = tapir.per_sample (%ps2203) states () {
+    %bus3325 = tapir.channel_join %ps3308, %ps3324 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 2>
+    %pk3326 = tapir.peak %ps1027 : !tapir.audio<f32, 0, 1> -> f32
+    tapir.meter "speed" %pk3326 min = 0.0 max = 60.0 label = "Speed" : f32
+    %pk3330 = tapir.peak %ps1027 : !tapir.audio<f32, 0, 1> -> f32
+    %c3332 = arith.constant 0.0 : f32
+    %v3329 = arith.maximumf %pk3330, %c3332 : f32
+    %c3334 = arith.constant 0.836 : f32
+    %v3328 = arith.divf %v3329, %c3334 : f32
+    %c3336 = arith.constant 0.666666667 : f32
+    %v3327 = math.powf %v3328, %c3336 : f32
+    tapir.meter "scale" %v3327 min = 0.0 max = 12.0 label = "Beaufort" : f32
+    %pk3337 = tapir.peak %ps1986 : !tapir.audio<f32, 0, 1> -> f32
+    tapir.meter "crossing" %pk3337 min = 0.0 max = 60.0 label = "Across Gap" : f32
+    %c3346 = arith.constant 0.002 : f32
+    %ps3347 = tapir.per_sample (%ps2204) states () {
     ^bb0(%x6_0: f32):
-      %iz3338 = arith.constant 0 : index
-      %st3339 = tapir.line_load %iz3338 group = "tap.tap_gap_whistle.r6.n2346" slot = 0 lines = 1 : index -> f32
-      %st3343 = tapir.line_load %iz3338 group = "tap.tap_gap_whistle.r6.n2348" slot = 0 lines = 1 : index -> f32
-      %v3342 = math.absf %x6_0 : f32
-      %v3341 = arith.subf %v3342, %st3343 : f32
-      %v3340 = arith.mulf %v3341, %c3345 : f32
-      %v3337 = arith.addf %st3339, %v3340 : f32
-      tapir.line_store %iz3338, %v3337 group = "tap.tap_gap_whistle.r6.n2346" slot = 0 lines = 1 : index, f32
-      tapir.line_store %iz3338, %v3337 group = "tap.tap_gap_whistle.r6.n2348" slot = 0 lines = 1 : index, f32
-      tapir.per_sample_yield %v3337 : f32
+      %iz3339 = arith.constant 0 : index
+      %st3340 = tapir.line_load %iz3339 group = "tap.tap_gap_whistle.r6.n2346" slot = 0 lines = 1 : index -> f32
+      %st3344 = tapir.line_load %iz3339 group = "tap.tap_gap_whistle.r6.n2348" slot = 0 lines = 1 : index -> f32
+      %v3343 = math.absf %x6_0 : f32
+      %v3342 = arith.subf %v3343, %st3344 : f32
+      %v3341 = arith.mulf %v3342, %c3346 : f32
+      %v3338 = arith.addf %st3340, %v3341 : f32
+      tapir.line_store %iz3339, %v3338 group = "tap.tap_gap_whistle.r6.n2346" slot = 0 lines = 1 : index, f32
+      tapir.line_store %iz3339, %v3338 group = "tap.tap_gap_whistle.r6.n2348" slot = 0 lines = 1 : index, f32
+      tapir.per_sample_yield %v3338 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %pk3347 = tapir.peak %ps3346 : !tapir.audio<f32, 0, 1> -> f32
-    tapir.meter "tone" %pk3347 min = 0.0 max = 4.0 label = "Whistle" : f32
-    tapir.param_output "door.speaking" %pk3347 min = 0.0 max = 4.0 : f32
-    tapir.param_output "door.crossing" %pk3336 min = 0.0 max = 60.0 : f32
-    %c3352 = arith.constant 1000.0 : f32
-    %v3350 = arith.divf %p7, %c3352 : f32
-    %c3356 = arith.constant 0.3 : f32
-    %c3358 = arith.constant 0.5 : f32
-    %ps3359 = tapir.per_sample (%ps1986) states () {
+    %pk3348 = tapir.peak %ps3347 : !tapir.audio<f32, 0, 1> -> f32
+    tapir.meter "tone" %pk3348 min = 0.0 max = 4.0 label = "Whistle" : f32
+    tapir.param_output "door.speaking" %pk3348 min = 0.0 max = 4.0 : f32
+    tapir.param_output "door.crossing" %pk3337 min = 0.0 max = 60.0 : f32
+    %c3353 = arith.constant 1000.0 : f32
+    %v3351 = arith.divf %p7, %c3353 : f32
+    %c3357 = arith.constant 0.3 : f32
+    %c3359 = arith.constant 0.5 : f32
+    %ps3360 = tapir.per_sample (%ps1986) states () {
     ^bb0(%x7_0: f32):
-      %v3354 = arith.maximumf %x7_0, %c3356 : f32
-      %v3353 = arith.mulf %v3354, %c3358 : f32
-      %v3349 = arith.divf %v3350, %v3353 : f32
-      %v3348 = arith.mulf %v3349, %p8 : f32
-      tapir.per_sample_yield %v3348 : f32
+      %v3355 = arith.maximumf %x7_0, %c3357 : f32
+      %v3354 = arith.mulf %v3355, %c3359 : f32
+      %v3350 = arith.divf %v3351, %v3354 : f32
+      %v3349 = arith.mulf %v3350, %p8 : f32
+      tapir.per_sample_yield %v3349 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %pk3360 = tapir.peak %ps3359 : !tapir.audio<f32, 0, 1> -> f32
-    tapir.param_output "door.waves" %pk3360 min = 0.0 max = 20.0 : f32
-    %ps3362 = tapir.per_sample (%ps3290) states () {
+    %pk3361 = tapir.peak %ps3360 : !tapir.audio<f32, 0, 1> -> f32
+    tapir.param_output "door.waves" %pk3361 min = 0.0 max = 20.0 : f32
+    %ps3363 = tapir.per_sample (%ps3291) states () {
     ^bb0(%x8_0: f32):
-      %v3361 = arith.mulf %x8_0, %v3291 : f32
-      tapir.per_sample_yield %v3361 : f32
-    } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %ps3363 = tapir.per_sample (%dz1026) states () {
-    ^bb0(%x9_0: f32):
-      tapir.per_sample_yield %pk3336 : f32
+      %v3362 = arith.mulf %x8_0, %v3292 : f32
+      tapir.per_sample_yield %v3362 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
     %ps3364 = tapir.per_sample (%dz1026) states () {
-    ^bb0(%x10_0: f32):
-      tapir.per_sample_yield %pk3347 : f32
+    ^bb0(%x9_0: f32):
+      tapir.per_sample_yield %pk3337 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
     %ps3365 = tapir.per_sample (%dz1026) states () {
-    ^bb0(%x11_0: f32):
-      tapir.per_sample_yield %pk3360 : f32
+    ^bb0(%x10_0: f32):
+      tapir.per_sample_yield %pk3348 : f32
     } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-    %bus3366 = tapir.channel_join %ps3362, %ps3363, %ps3364, %ps3365 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 4>
-    tapir.visualizer_ref "hollow"(%bus3366) : (!tapir.audio<f32, 0, 4>)
-    tapir.output %bus3324 : !tapir.audio<f32, 0, 2>
+    %ps3366 = tapir.per_sample (%dz1026) states () {
+    ^bb0(%x11_0: f32):
+      tapir.per_sample_yield %pk3361 : f32
+    } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
+    %bus3367 = tapir.channel_join %ps3363, %ps3364, %ps3365, %ps3366 : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> !tapir.audio<f32, 0, 4>
+    tapir.visualizer_ref "hollow"(%bus3367) : (!tapir.audio<f32, 0, 4>)
+    tapir.output %bus3325 : !tapir.audio<f32, 0, 2>
   }
 }

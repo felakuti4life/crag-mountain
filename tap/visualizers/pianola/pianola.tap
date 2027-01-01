@@ -22,9 +22,9 @@ def tone_at(x, hz) {
   re  = br * br' + bi * bi';
   im  = bi * br' - br * bi';
   k   = 1 - exp(-1 / (0.005 * sr));
-  off = off' + k * (im * c - re * s - off');
+  far = far' + k * (im * c - re * s - far');
   pow = pow' + k * (br * br + bi * bi - pow');
-  at  = clamp(plain(hz) * (1 + clamp(off / (max(pow, 1e-12) * w), -0.5, 0.5)), 1, 24000);
+  at  = clamp(plain(hz) * (1 + clamp(far / (max(pow, 1e-12) * w), -0.5, 0.5)), 1, 24000);
   return tone { level = 2 * sqrt(pow).rms, hz = at.rms };
 }
 

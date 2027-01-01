@@ -61,7 +61,8 @@
       "type": "int",
       "min": 0,
       "max": 1,
-      "int_index": 0
+      "int_index": 0,
+      "label": "Heard"
     },
     {
       "name": "Output",
@@ -115,5 +116,5 @@
   "has_audio_output": true,
   "viz_width": 512,
   "viz_height": 256,
-  "compiled_with": "19d3167"
+  "compiled_with": "7cd1d26"
 }

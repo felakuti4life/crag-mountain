@@ -1,7 +1,9 @@
 "use strict";
 
+// Deployed next to this file.
+importScripts("tapdeck.js");
+
 function _makeImports(heapState, memState) {
-  const M = Math;
   const memcpyLike = (dst, src, size) => {
     const n = typeof size === "bigint" ? Number(size) : size;
     const d = typeof dst  === "bigint" ? Number(dst)  : dst;
@@ -12,6 +14,7 @@ function _makeImports(heapState, memState) {
   };
   return {
     env: {
+      ...Tapdeck.mathImports(),
       malloc(size) {
         const sz = typeof size === "bigint" ? Number(size) : size;
         const aligned = (sz + 7) & ~7;
@@ -36,53 +39,6 @@ function _makeImports(heapState, memState) {
       },
       memcpy:  memcpyLike,
       memmove: memcpyLike,
-      sinf: M.sin.bind(M), cosf: M.cos.bind(M), tanf: M.tan.bind(M),
-      asinf: M.asin.bind(M), acosf: M.acos.bind(M), atanf: M.atan.bind(M),
-      atan2f: M.atan2.bind(M), sqrtf: M.sqrt.bind(M), cbrtf: M.cbrt.bind(M),
-      expf: M.exp.bind(M), exp2f: M.pow.bind(M, 2), expm1f: M.expm1.bind(M),
-      logf: M.log.bind(M), log2f: M.log2.bind(M), log10f: M.log10.bind(M),
-      log1pf: M.log1p.bind(M), powf: M.pow.bind(M), fabsf: M.abs.bind(M),
-      floorf: M.floor.bind(M), ceilf: M.ceil.bind(M), truncf: M.trunc.bind(M),
-      roundf: M.round.bind(M),
-      fmodf: (a, b) => a - M.trunc(a / b) * b,
-      remainderf: (a, b) => a - M.round(a / b) * b,
-      fminf: M.min.bind(M), fmaxf: M.max.bind(M), hypotf: M.hypot.bind(M),
-      fmaf: (x, y, z) => x * y + z,
-      copysignf: (a, b) => M.abs(a) * (b < 0 || (b === 0 && (1/b) === -Infinity) ? -1 : 1),
-      sinhf: M.sinh.bind(M), coshf: M.cosh.bind(M), tanhf: M.tanh.bind(M),
-      asinhf: M.asinh.bind(M), acoshf: M.acosh.bind(M), atanhf: M.atanh.bind(M),
-      sin: M.sin.bind(M), cos: M.cos.bind(M), tan: M.tan.bind(M),
-      asin: M.asin.bind(M), acos: M.acos.bind(M), atan: M.atan.bind(M),
-      atan2: M.atan2.bind(M), sqrt: M.sqrt.bind(M), cbrt: M.cbrt.bind(M),
-      exp: M.exp.bind(M), exp2: M.pow.bind(M, 2), expm1: M.expm1.bind(M),
-      log: M.log.bind(M), log2: M.log2.bind(M), log10: M.log10.bind(M),
-      log1p: M.log1p.bind(M), pow: M.pow.bind(M), fabs: M.abs.bind(M),
-      floor: M.floor.bind(M), ceil: M.ceil.bind(M), trunc: M.trunc.bind(M),
-      round: M.round.bind(M),
-      fmod: (a, b) => a - M.trunc(a / b) * b,
-      remainder: (a, b) => a - M.round(a / b) * b,
-      fmin: M.min.bind(M), fmax: M.max.bind(M), hypot: M.hypot.bind(M),
-      fma: (x, y, z) => x * y + z,
-      copysign: (a, b) => M.abs(a) * (b < 0 || (b === 0 && (1/b) === -Infinity) ? -1 : 1),
-      sinh: M.sinh.bind(M), cosh: M.cosh.bind(M), tanh: M.tanh.bind(M),
-      asinh: M.asinh.bind(M), acosh: M.acosh.bind(M), atanh: M.atanh.bind(M),
-
-      tapir_rt_lambert_w(x) {
-        if (!isFinite(x)) return x;
-        const minArg = -1.0 / Math.E;
-        if (x < minArg) return NaN;
-        if (x === 0)   return 0;
-        let w = x < 1.0 ? x : Math.log(x);
-        for (let i = 0; i < 32; i++) {
-          const ew  = Math.exp(w);
-          const wew = w * ew;
-          const denom = ew * (w + 1) - ((w + 2) * (wew - x)) / (2 * w + 2);
-          const dw  = (wew - x) / denom;
-          w -= dw;
-          if (Math.abs(dw) < 1e-7) break;
-        }
-        return w;
-      },
     },
   };
 }

@@ -14,8 +14,8 @@
     {
       "name": "roll",
       "type": "float",
-      "min": -3.141593e+00,
-      "max": 3.141593e+00,
+      "min": -3.14159274,
+      "max": 3.14159274,
       "default": 0.000000e+00,
       "unit": "rad",
       "float_index": 1
@@ -49,5 +49,5 @@
   "has_audio_output": true,
   "viz_width": 1024,
   "viz_height": 512,
-  "compiled_with": "19d3167"
+  "compiled_with": "7cd1d26"
 }

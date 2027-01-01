@@ -14,8 +14,8 @@
     {
       "name": "azimuth_rad",
       "type": "float",
-      "min": -3.141593e+00,
-      "max": 3.141593e+00,
+      "min": -3.14159274,
+      "max": 3.14159274,
       "default": 0.000000e+00,
       "unit": "rad",
       "float_index": 1
@@ -23,8 +23,8 @@
     {
       "name": "elevation_rad",
       "type": "float",
-      "min": -1.570796e+00,
-      "max": 1.570796e+00,
+      "min": -1.57079632,
+      "max": 1.57079632,
       "default": 0.000000e+00,
       "unit": "rad",
       "float_index": 2
@@ -67,7 +67,7 @@
       "type": "float",
       "min": 0.000000e+00,
       "max": 1.000000e+00,
-      "default": 3.333333e-01,
+      "default": 0.33333333,
       "float_index": 4
     },
     {
@@ -75,7 +75,7 @@
       "type": "float",
       "min": 0.000000e+00,
       "max": 1.000000e+00,
-      "default": 3.333333e-01,
+      "default": 0.33333333,
       "float_index": 5
     },
     {
@@ -83,7 +83,7 @@
       "type": "float",
       "min": 0.000000e+00,
       "max": 1.000000e+00,
-      "default": 3.333333e-01,
+      "default": 0.33333333,
       "float_index": 6
     }
   ],
@@ -112,11 +112,11 @@
     }
   ],
   "visualizers": [
-    {"name": "position_combined", "width": 1024, "height": 1024, "audio_capture": "pcm_pos", "audio_buf_elems": 515}
+    {"name": "hrtf_spatializer_cipic_interp_position_combined", "width": 1024, "height": 1024, "audio_capture": "pcm_pos", "audio_buf_elems": 515}
   ],
   "has_visualizer": true,
   "has_audio_output": true,
   "viz_width": 1024,
   "viz_height": 512,
-  "compiled_with": "19d3167"
+  "compiled_with": "7cd1d26"
 }

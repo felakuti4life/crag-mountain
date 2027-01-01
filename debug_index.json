@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "gen_datetime": "2026-12-30 18:23 UTC",
-  "git_commit": "19d3167",
+  "gen_datetime": "2027-01-01 00:27 UTC",
+  "git_commit": "7cd1d26",
   "targets": [
     {
       "stem": "big_muff_full",

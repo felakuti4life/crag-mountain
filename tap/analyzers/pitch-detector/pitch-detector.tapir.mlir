@@ -17066,7 +17066,7 @@ module {
     %c15675 = arith.constant 1 : i32
     %c15677 = arith.constant 0 : i32
     %v2 = arith.select %v3, %c15675, %c15677 : i32
-    tapir.meter_int "lamp_heard" %v2 min = 0 max = 1 : i32
+    tapir.meter_int "lamp_heard" %v2 min = 0 max = 1 label = "Heard" : i32
     %c15684 = arith.constant 48000.0 : f32
     %c15687 = arith.constant 1.0 : f32
     %v15685 = arith.maximumf %v19, %c15687 : f32

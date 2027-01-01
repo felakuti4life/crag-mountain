@@ -257,14 +257,14 @@ viz workbench 512x256 (left, right, lifted, turn, laid_, work, inches, moved) {
   loud  = smooth(sat((db(max(max(i < n) max(abs(left[i]), abs(right[i])), 0.00001)) + 50) / 44), 10ms, 200ms);
   up    = smooth(lifted[n - 1], 30ms, 40ms);
   for k in 0..128 { held[k] = 0; lit[k] = 0; shake[k] = 0; }
-  youngest = 1000;
+  youngest = min(i < strings.max) if strings[i].alive > 0.5 then strings[i].age else 1000;
   for i in 0..strings.max {
     if strings[i].alive > 0.5 {
       k = floor(strings[i].pitch + 0.5);
       held[k]  = max(held[k], strings[i].gate);
       lit[k]   = max(lit[k], sat(strings[i].level));
       shake[k] = max(shake[k], sat(strings[i].nut));
-      if strings[i].age < youngest { youngest = strings[i].age; last = k; }
+      if strings[i].age == youngest { last = k; }
     }
   }
   for i in 0..n { code[21 + floor(turn[i] + 0.5)] = laid_[i]; }

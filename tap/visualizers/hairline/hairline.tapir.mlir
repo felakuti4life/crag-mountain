@@ -3105,7 +3105,7 @@ module {
     %c1400 = arith.constant 104 : i32
     %tbl1401 = arith.constant dense<[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]> : tensor<104xf32>
     %dz1408 = tapir.impulse : !tapir.audio<f32, 0, 1>
-    %voices1523 = tapir.dyn_parallel %c1400 captures(%tbl1401 : tensor<104xf32>) -> !tapir.audio<f32, 0, 1> {
+    %voices1543 = tapir.dyn_parallel %c1400 captures(%tbl1401 : tensor<104xf32>) -> !tapir.audio<f32, 0, 1> {
       ^bb0(%vi1402: index, %cap1404: f32):
         %vii1403 = arith.index_cast %vi1402 : index to i32
         %c1407 = arith.constant 0.0 : f32
@@ -3142,7 +3142,7 @@ module {
         %c1483 = arith.constant 1.0 : f32
         %v1481 = arith.subf %c1483, %v1420 : f32
         %c1492 = arith.constant 0.00415799815 : f32
-        %ps1493 = tapir.per_sample (%ps254) states () {
+        %ps1493, %ps1494, %ps1495 = tapir.per_sample (%ps254) states () {
         ^bb0(%x6_0: f32):
           %st1413 = tapir.line_load %vi1402 group = "tap.tap_hairline.r6.n970" slot = 0 lines = 104 : index -> f32
           %st1446 = tapir.line_load %vi1402 group = "tap.tap_hairline.r6.n985" slot = 0 lines = 104 : index -> f32
@@ -3192,50 +3192,74 @@ module {
           tapir.line_store %vi1402, %v1461 group = "tap.tap_hairline.r6.n1017" slot = 0 lines = 104 : index, f32
           tapir.line_store %vi1402, %v1484 group = "tap.tap_hairline.r6.n1019" slot = 0 lines = 104 : index, f32
           tapir.line_store %vi1402, %v1412 group = "tap.tap_hairline.r6.n1037" slot = 0 lines = 104 : index, f32
-          tapir.per_sample_yield %v1412 : f32
-        } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-        %ps1494 = tapir.per_sample (%ps1493) states () {
+          tapir.per_sample_yield %v1412, %v1473, %v1418 : f32, f32, f32
+        } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>)
+        %ps1496 = tapir.per_sample (%ps1493) states () {
         ^bb0(%x5_0: f32):
           %v1411 = math.sqrt %x5_0 : f32
           tapir.per_sample_yield %v1411 : f32
         } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-        %rms1495 = tapir.rms %ps1494 : !tapir.audio<f32, 0, 1> -> f32
-        %c1497 = arith.constant 2.0 : f32
-        %v1410 = arith.mulf %rms1495, %c1497 : f32
+        %rms1497 = tapir.rms %ps1496 : !tapir.audio<f32, 0, 1> -> f32
+        %c1499 = arith.constant 2.0 : f32
+        %v1410 = arith.mulf %rms1497, %c1499 : f32
         tapir.line_store %vi1402, %v1410 group = "tap.tap_hairline.voice.hairs" slot = 1 lines = 104 : index, f32
-        %c1503 = arith.constant 1.0 : f32
-        %c1508 = arith.constant 0.0 : f32
-        %c1512 = arith.constant 1.0e-12 : f32
-        %c1514 = arith.constant -0.5 : f32
-        %c1516 = arith.constant 0.5 : f32
-        %c1518 = arith.constant 1.0 : f32
-        %c1520 = arith.constant 24000.0 : f32
-        %ps1521 = tapir.per_sample (%ps1493) states () {
-        ^bb0(%x7_0: f32):
-          %v1510 = arith.maximumf %x7_0, %c1512 : f32
-          %v1509 = arith.mulf %v1510, %v1448 : f32
-          %v1506 = arith.divf %c1508, %v1509 : f32
-          %v1505 = arith.maximumf %v1506, %c1514 : f32
-          %v1504 = arith.minimumf %v1505, %c1516 : f32
-          %v1501 = arith.addf %c1503, %v1504 : f32
-          %v1500 = arith.mulf %v1430, %v1501 : f32
-          %v1499 = arith.maximumf %v1500, %c1518 : f32
-          %v1498 = arith.minimumf %v1499, %c1520 : f32
-          tapir.per_sample_yield %v1498 : f32
-        } : (!tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
-        %rms1522 = tapir.rms %ps1521 : !tapir.audio<f32, 0, 1> -> f32
-        tapir.line_store %vi1402, %rms1522 group = "tap.tap_hairline.voice.hairs" slot = 2 lines = 104 : index, f32
+        %c1505 = arith.constant 1.0 : f32
+        %c1528 = arith.constant 0.00415799815 : f32
+        %c1532 = arith.constant 1.0e-12 : f32
+        %c1534 = arith.constant -0.5 : f32
+        %c1536 = arith.constant 0.5 : f32
+        %c1538 = arith.constant 1.0 : f32
+        %c1540 = arith.constant 24000.0 : f32
+        %ps1541 = tapir.per_sample (%ps1494, %ps1495, %ps1493) states () {
+        ^bb0(%x7_0: f32, %x7_1: f32, %x7_2: f32):
+          %st1510 = tapir.line_load %vi1402 group = "tap.tap_hairline.r7.n1068" slot = 0 lines = 104 : index -> f32
+          %st1517 = tapir.line_load %vi1402 group = "tap.tap_hairline.r7.n1069" slot = 0 lines = 104 : index -> f32
+          %st1519 = tapir.line_load %vi1402 group = "tap.tap_hairline.r7.n1071" slot = 0 lines = 104 : index -> f32
+          %st1523 = tapir.line_load %vi1402 group = "tap.tap_hairline.r7.n1075" slot = 0 lines = 104 : index -> f32
+          %st1525 = tapir.line_load %vi1402 group = "tap.tap_hairline.r7.n1077" slot = 0 lines = 104 : index -> f32
+          %st1526 = tapir.line_load %vi1402 group = "tap.tap_hairline.r7.n1082" slot = 0 lines = 104 : index -> f32
+          %v1516 = arith.mulf %x7_0, %st1517 : f32
+          %v1518 = arith.mulf %x7_1, %st1519 : f32
+          %v1515 = arith.subf %v1516, %v1518 : f32
+          %v1514 = arith.mulf %v1515, %v1447 : f32
+          %v1522 = arith.mulf %x7_1, %st1523 : f32
+          %v1524 = arith.mulf %x7_0, %st1525 : f32
+          %v1521 = arith.addf %v1522, %v1524 : f32
+          %v1520 = arith.mulf %v1521, %v1456 : f32
+          %v1513 = arith.subf %v1514, %v1520 : f32
+          %v1512 = arith.subf %v1513, %st1526 : f32
+          %v1511 = arith.mulf %v1512, %c1528 : f32
+          %v1509 = arith.addf %st1510, %v1511 : f32
+          %v1530 = arith.maximumf %x7_2, %c1532 : f32
+          %v1529 = arith.mulf %v1530, %v1448 : f32
+          %v1508 = arith.divf %v1509, %v1529 : f32
+          %v1507 = arith.maximumf %v1508, %c1534 : f32
+          %v1506 = arith.minimumf %v1507, %c1536 : f32
+          %v1503 = arith.addf %c1505, %v1506 : f32
+          %v1502 = arith.mulf %v1430, %v1503 : f32
+          %v1501 = arith.maximumf %v1502, %c1538 : f32
+          %v1500 = arith.minimumf %v1501, %c1540 : f32
+          tapir.line_store %vi1402, %v1509 group = "tap.tap_hairline.r7.n1068" slot = 0 lines = 104 : index, f32
+          tapir.line_store %vi1402, %x7_1 group = "tap.tap_hairline.r7.n1069" slot = 0 lines = 104 : index, f32
+          tapir.line_store %vi1402, %x7_0 group = "tap.tap_hairline.r7.n1071" slot = 0 lines = 104 : index, f32
+          tapir.line_store %vi1402, %x7_1 group = "tap.tap_hairline.r7.n1075" slot = 0 lines = 104 : index, f32
+          tapir.line_store %vi1402, %x7_0 group = "tap.tap_hairline.r7.n1077" slot = 0 lines = 104 : index, f32
+          tapir.line_store %vi1402, %v1509 group = "tap.tap_hairline.r7.n1082" slot = 0 lines = 104 : index, f32
+          tapir.per_sample_yield %v1500 : f32
+        } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
+        %rms1542 = tapir.rms %ps1541 : !tapir.audio<f32, 0, 1> -> f32
+        tapir.line_store %vi1402, %rms1542 group = "tap.tap_hairline.voice.hairs" slot = 2 lines = 104 : index, f32
         tapir.parallel_yield %ps1409 : !tapir.audio<f32, 0, 1>
     }
     tapir.line_meter "hairs.alive" group = "tap.tap_hairline.voice.hairs" slot = 0 lines = 104 min = 0.0 max = 1.0 type = "bool"
     tapir.line_meter "hairs.level" group = "tap.tap_hairline.voice.hairs" slot = 1 lines = 104 min = 0.0 max = 1.0 type = "float"
     tapir.line_meter "hairs.hz" group = "tap.tap_hairline.voice.hairs" slot = 2 lines = 104 min = 0.0 max = 24000.0 type = "float"
-    %ps1524 = tapir.per_sample (%ps254, %voices1523) states () {
+    %ps1544 = tapir.per_sample (%ps254, %voices1543) states () {
     ^bb0(%x0_0: f32, %x0_1: f32):
       %v0 = arith.addf %x0_0, %x0_1 : f32
       tapir.per_sample_yield %v0 : f32
     } : (!tapir.audio<f32, 0, 1>, !tapir.audio<f32, 0, 1>) -> (!tapir.audio<f32, 0, 1>)
     tapir.visualizer_ref "hairline"(%ps254) : (!tapir.audio<f32, 0, 1>)
-    tapir.output %ps1524 : !tapir.audio<f32, 0, 1>
+    tapir.output %ps1544 : !tapir.audio<f32, 0, 1>
   }
 }
