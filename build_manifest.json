@@ -7074,17 +7074,17 @@
   "synth/mono_synth": {
    "flow": {
     "deps": {
-     "synth/mono_synth.tapir.mlir": "5b74ccd932552d79922baa8e30cc67d4",
+     "synth/mono_synth.tapir.mlir": "8fea816b9972496565c7bfdb98bff0a2",
      "utility/music_note.tapir.mlir": "66a1a217fff899de57fb07f7b801401b"
     },
     "key": "cad9d512a679a444d04d3132e8714b50",
     "outputs": {
-     "compiler_flow.json.gz": "92b5c09ec524969de64551e13fc158fe"
+     "compiler_flow.json.gz": "5daae03b3237d09dfc872d4918afd960"
     }
    },
    "mca": {
     "deps": {
-     "synth/mono_synth.tapir.mlir": "5b74ccd932552d79922baa8e30cc67d4",
+     "synth/mono_synth.tapir.mlir": "8fea816b9972496565c7bfdb98bff0a2",
      "utility/music_note.tapir.mlir": "66a1a217fff899de57fb07f7b801401b"
     },
     "key": "c53a496128a46d6aa4bab2dcbe44e649",
@@ -7093,12 +7093,12 @@
     }
    },
    "source": {
-    "digest": "5b74ccd932552d79922baa8e30cc67d4",
-    "updated": "2026-12-24T08:45:54.510883+00:00"
+    "digest": "8fea816b9972496565c7bfdb98bff0a2",
+    "updated": "2027-01-02T00:17:31.340120+00:00"
    },
    "wasm": {
     "deps": {
-     "synth/mono_synth.tapir.mlir": "5b74ccd932552d79922baa8e30cc67d4",
+     "synth/mono_synth.tapir.mlir": "8fea816b9972496565c7bfdb98bff0a2",
      "utility/music_note.tapir.mlir": "66a1a217fff899de57fb07f7b801401b",
      "visualizers/loudness-history.tapir.mlir": "ba34f31058750121c47492b9351db934",
      "visualizers/loudness-meter.tapir.mlir": "394ee043691837c4a609a939268d9e2e",
@@ -7107,8 +7107,8 @@
     "key": "cd8c8cd6aa89567fa23ffc20f77c8963",
     "outputs": {
      "mono_synth.wasm": "b0f2c0887cc1eb0225b374391e52e444",
-     "mono_synth.wasm.tapirdebug.json": "7b3225ed5f965d1b48437dc97158489f",
-     "mono_synth.wasm.tapirmeta": "f63b339e7927924f24efe652e34b15d2"
+     "mono_synth.wasm.tapirdebug.json": "22383eee5fc0f717ca642885eea1c747",
+     "mono_synth.wasm.tapirmeta": "fcbad316545c522c933f2b234e03d473"
     }
    }
   },
@@ -9806,16 +9806,16 @@
   "tap/synths/mono_synth": {
    "flow": {
     "deps": {
-     "tap/synths/mono_synth.tapir.mlir": "48f8fdc944a2633364db982710a6adc9"
+     "tap/synths/mono_synth.tapir.mlir": "051917218822644baa5687097a35c584"
     },
     "key": "1cf51d691b0994c2440b88cc92cfd0fb",
     "outputs": {
-     "compiler_flow.json.gz": "1c9dec734d5ee46047884975b09c717c"
+     "compiler_flow.json.gz": "751939fb2aeaf0a9c73de18f90839219"
     }
    },
    "mca": {
     "deps": {
-     "tap/synths/mono_synth.tapir.mlir": "48f8fdc944a2633364db982710a6adc9"
+     "tap/synths/mono_synth.tapir.mlir": "051917218822644baa5687097a35c584"
     },
     "key": "c53a496128a46d6aa4bab2dcbe44e649",
     "outputs": {
@@ -9823,18 +9823,18 @@
     }
    },
    "source": {
-    "digest": "f1184a0e0078e9f8f83dffa28d6761dc",
-    "updated": "2026-12-24T08:45:54.519822+00:00"
+    "digest": "813cae66f11eb3d8022dba6c18bcc26f",
+    "updated": "2027-01-02T00:17:31.358892+00:00"
    },
    "wasm": {
     "deps": {
-     "tap/synths/mono_synth.tapir.mlir": "48f8fdc944a2633364db982710a6adc9"
+     "tap/synths/mono_synth.tapir.mlir": "051917218822644baa5687097a35c584"
     },
     "key": "1abe0d66643cd0f1b0782ba2fdcce7b4",
     "outputs": {
      "mono_synth.wasm": "c850c88d8009834e2f9c757109abfc4b",
-     "mono_synth.wasm.tapirdebug.json": "52a9b68bf65c87d4fc4ee9498e72e6ac",
-     "mono_synth.wasm.tapirmeta": "80f907b34f88c997c23cd13b8eec56d7"
+     "mono_synth.wasm.tapirdebug.json": "15339a99006c880bbd9268470694db0e",
+     "mono_synth.wasm.tapirmeta": "98d4ae5ff7d2d425e266049078ad3dd9"
     }
    }
   },

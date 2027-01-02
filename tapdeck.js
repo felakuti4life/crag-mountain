@@ -329,6 +329,8 @@
         this._fireEventF32Fn   = null;
         this._fireEventI32Fn   = null;
         this._fireEventStructFn = null;
+        this._noteQueues       = new Map();
+        this._heldNotes        = [];
         this._bindSamplerFn    = null;
         this._isStablePtr      = 0;
         this._unstableCheckIdxPtr = 0;
@@ -363,6 +365,23 @@
             this._bindSampler(msg);
             break;
           case "fireEvent":
+          case "fireEventFloat":
+          case "fireEventInt":
+          case "fireEventStruct":
+            if (!this._holdNote(msg)) this._fire(msg);
+            break;
+          case "visualize":
+            this._handleVisualize(msg.idx);
+            break;
+          case "vizOnAudioThread":
+            this._vizOffThread = false;
+            break;
+        }
+      }
+
+      _fire(msg) {
+        switch (msg.type) {
+          case "fireEvent":
             if (this._fireEventFn)
               this._fireEventFn(msg.idx, msg.sampleOffset | 0);
             break;
@@ -377,13 +396,31 @@
           case "fireEventStruct":
             this._fireWorkletEventStruct(msg);
             break;
-          case "visualize":
-            this._handleVisualize(msg.idx);
-            break;
-          case "vizOnAudioThread":
-            this._vizOffThread = false;
-            break;
         }
+      }
+
+      // An event keeps as many firings per block as its queue is deep, and one
+      // more replaces the last.  Notes past that wait for the next block, and
+      // every note after them waits too, so that a note-off cannot overtake the
+      // note-on it ends.
+      _holdNote(msg) {
+        const queue = this._noteQueues.get(msg.type + msg.idx);
+        if (!queue) return false;
+        if (this._heldNotes.length === 0 && queue.used < queue.depth) {
+          queue.used++;
+          return false;
+        }
+        this._heldNotes.push(msg);
+        return true;
+      }
+
+      _fireHeldNotes() {
+        for (const queue of this._noteQueues.values()) queue.used = 0;
+        const held = this._heldNotes;
+        if (held.length === 0) return;
+        this._heldNotes = [];
+        for (const msg of held)
+          if (!this._holdNote(msg)) this._fire(msg);
       }
 
       async _handleInit(msg) {
@@ -408,6 +445,8 @@
         this._bindVisualizerExports(exports, msg.vizOffThread);
         this._bindMeterExports(exports);
         this._seedParams(msg);
+        for (const { key, depth } of msg.noteQueues || [])
+          this._noteQueues.set(key, { depth, used: 0 });
 
         // process() adds whole TapIR blocks until a render quantum is buffered, so
         // a buffer that cannot hold a quantum plus one block would never fill.
@@ -603,6 +642,7 @@
         const heapBefore = this._heapState.ptr;
         this._process();
         this._heapState.ptr = heapBefore;
+        this._fireHeldNotes();
       }
 
       _postMeters() {
@@ -697,6 +737,23 @@
       const end = memory.indexOf(0, start);
       return new TextDecoder().decode(memory.subarray(start, end));
     });
+  }
+
+  // The events that are bound to MIDI notes, by the message that fires each, and
+  // how many firings each keeps per block.
+  function noteQueues(meta) {
+    const queues = [];
+    for (const e of meta.events || []) {
+      const midi = e.midi && e.midi.type;
+      if (midi !== "note_on" && midi !== "note_off") continue;
+      const key = e.type === "void"   ? "fireEvent"       + e.void_index
+                : e.type === "float"  ? "fireEventFloat"  + e.float_index
+                : e.type === "int"    ? "fireEventInt"    + e.int_index
+                : e.type === "struct" ? "fireEventStruct" + e.int_index
+                : null;
+      if (key) queues.push({ key, depth: Math.max(1, e.queue || 1) });
+    }
+    return queues;
   }
 
   async function fetchOrThrow(url) {
@@ -1039,6 +1096,7 @@
         paramsI32Ptr: this._paramsI32Ptr,
         initialParams,
         initialParamsI32,
+        noteQueues:   noteQueues(this.meta),
         vizOffThread: this._vizOffThread,
       };
     }

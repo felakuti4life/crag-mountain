@@ -5,7 +5,7 @@ module {
 
     %fired, %at, %pitch, %vel =
         tapir.event_struct "note_on" type = @music_note subtype = "music_note"
-            infrequent : i1, i32, f32, f32
+            infrequent midi = "note_on" : i1, i32, f32, f32
 
     %c69  = arith.constant 69.0  : f32
     %c12  = arith.constant 12.0  : f32

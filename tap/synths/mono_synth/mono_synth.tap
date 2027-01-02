@@ -3,7 +3,7 @@ use "../visualizers/solo";
 
 meta { visualizer = "solo"; }
 
-event note_on: music_note slow;
+event note_on: music_note slow midi note_on;
 
 param cutoff  = 2khz  [200hz..8khz] slow;
 param attack  = 10ms  [1ms..2s]     slow;

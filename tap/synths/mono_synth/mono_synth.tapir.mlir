@@ -2780,7 +2780,7 @@ module {
     %p2 = tapir.param "decay" min = 1.0 max = 2000.0 default = 200.0 unit = "ms" infrequent : f32
     %p3 = tapir.param "sustain" min = 0.0 max = 1.0 default = 0.8 infrequent : f32
     %p4 = tapir.param "release" min = 1.0 max = 5000.0 default = 300.0 unit = "ms" infrequent : f32
-    %e5, %e6, %e7, %e8 = tapir.event_struct "note_on" type = @music_note subtype = "music_note" infrequent : i1, i32, f32, f32
+    %e5, %e6, %e7, %e8 = tapir.event_struct "note_on" type = @music_note subtype = "music_note" infrequent midi = "note_on" : i1, i32, f32, f32
     %c12 = arith.constant 2.0 : f32
     %c16 = arith.constant 69.0 : f32
     %v14 = arith.subf %e7, %c16 : f32
